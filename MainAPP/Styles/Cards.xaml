@@ -72,4 +72,36 @@
         <Setter Property="Padding" Value="10,3" />
     </Style>
 
+    <!--  ============ 页面级卡片样式（管理端/查询页统一容器） ============  -->
+    <!--  背景：此前 Settings/AuditQuery/WorkOrderManager/UserManager/RecipeManager 五页
+          各自裸写 Border（圆角 4/8 混用、Padding 10/12/14 混用）。
+          这里统一为：外层卡片圆角 8 + Padding 12，内层嵌套圆角 6。
+          统一后既保留"深色 + 1px 边框"的既有观感，又消除跨页离散。  -->
+
+    <!--  页面外层卡片：区块容器（过滤区 / 表格容器 / 详情面板）  -->
+    <Style x:Key="PageCard" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource SecondaryRegionBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="12" />
+    </Style>
+
+    <!--  页面内层卡片：卡片内的嵌套子块（如审计前后值对照），底色回落到 RegionBrush 以示层级  -->
+    <Style x:Key="PageInnerCard" TargetType="Border" BasedOn="{StaticResource PageCard}">
+        <Setter Property="Background" Value="{StaticResource RegionBrush}" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="10" />
+    </Style>
+
+    <!--  页面无内边距卡片：内容自带 Padding（如内嵌 DataGrid），仅提供边框与圆角  -->
+    <Style x:Key="PageCardFlush" TargetType="Border" BasedOn="{StaticResource PageCard}">
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <!--  页面 KPI 小卡：页首统计数字卡（成功/失败/成功率一类）  -->
+    <Style x:Key="PageKpiCard" TargetType="Border" BasedOn="{StaticResource PageCard}">
+        <Setter Property="CornerRadius" Value="6" />
+    </Style>
+
 </ResourceDictionary>

@@ -108,19 +108,15 @@
                 <ColumnDefinition Width="12" />
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
-            <Border Grid.Column="0" Padding="12" Background="{StaticResource SecondaryRegionBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8"><StackPanel><TextBlock FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_Success2}" /><TextBlock Margin="0,3,0,0" FontSize="22" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}" Text="{Binding SucceededCount}" /></StackPanel></Border>
-            <Border Grid.Column="2" Padding="12" Background="{StaticResource SecondaryRegionBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8"><StackPanel><TextBlock FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_Failed2}" /><TextBlock Margin="0,3,0,0" FontSize="22" FontWeight="Bold" Foreground="{StaticResource DangerBrush}" Text="{Binding FailedCount}" /></StackPanel></Border>
-            <Border Grid.Column="4" Padding="12" Background="{StaticResource SecondaryRegionBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8"><StackPanel><TextBlock FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_SuccessRate}" /><TextBlock Margin="0,3,0,0" FontSize="22" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Text="{Binding SuccessRateDisplay}" /></StackPanel></Border>
+            <Border Grid.Column="0" Style="{StaticResource PageKpiCard}"><StackPanel><TextBlock FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_Success2}" /><TextBlock Margin="0,3,0,0" FontSize="22" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}" Text="{Binding SucceededCount}" /></StackPanel></Border>
+            <Border Grid.Column="2" Style="{StaticResource PageKpiCard}"><StackPanel><TextBlock FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_Failed2}" /><TextBlock Margin="0,3,0,0" FontSize="22" FontWeight="Bold" Foreground="{StaticResource DangerBrush}" Text="{Binding FailedCount}" /></StackPanel></Border>
+            <Border Grid.Column="4" Style="{StaticResource PageKpiCard}"><StackPanel><TextBlock FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_SuccessRate}" /><TextBlock Margin="0,3,0,0" FontSize="22" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Text="{Binding SuccessRateDisplay}" /></StackPanel></Border>
         </Grid>
 
         <!--  过滤区  -->
         <Border
             Grid.Row="4"
-            Padding="12"
-            Background="{StaticResource SecondaryRegionBrush}"
-            BorderBrush="{StaticResource BorderBrush}"
-            BorderThickness="1"
-            CornerRadius="6">
+            Style="{StaticResource PageCard}">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Margin="12,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button
@@ -274,11 +270,7 @@
 
             <Border
                 Grid.Column="0"
-                Padding="0"
-                Background="{StaticResource SecondaryRegionBrush}"
-                BorderBrush="{StaticResource BorderBrush}"
-                BorderThickness="1"
-                CornerRadius="6">
+                Style="{StaticResource PageCardFlush}">
                 <Grid>
                     <DataGrid
                         AutoGenerateColumns="False"
@@ -375,11 +367,7 @@
             <!--  详情面板：选中行查看完整元信息 + 格式化前后值 JSON  -->
             <Border
                 Grid.Column="2"
-                Padding="14"
-                Background="{StaticResource SecondaryRegionBrush}"
-                BorderBrush="{StaticResource BorderBrush}"
-                BorderThickness="1"
-                CornerRadius="6">
+                Style="{StaticResource PageCard}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -454,13 +442,13 @@
                                     <TextBlock Grid.Row="6" Grid.Column="1" Margin="0,6,0,0" FontSize="{DynamicResource FontSizeHint}" Text="{Binding SelectedEntry.Detail}" TextWrapping="Wrap" />
                                 </Grid>
 
-                                <Border Margin="0,14,0,0" Padding="10" Background="{StaticResource RegionBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4">
+                                <Border Margin="0,14,0,0" Style="{StaticResource PageInnerCard}">
                                     <StackPanel>
                                         <TextBlock FontSize="{DynamicResource FontSizeCaption}" FontWeight="Bold" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_Before}" />
                                         <TextBlock Margin="0,6,0,0" FontFamily="Consolas" FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding SelectedEntry.BeforeJson, Converter={StaticResource JsonPrettyPrintConverter}, TargetNullValue=—}" TextWrapping="Wrap" />
                                     </StackPanel>
                                 </Border>
-                                <Border Margin="0,8,0,0" Padding="10" Background="{StaticResource RegionBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4">
+                                <Border Margin="0,8,0,0" Style="{StaticResource PageInnerCard}">
                                     <StackPanel>
                                         <TextBlock FontSize="{DynamicResource FontSizeCaption}" FontWeight="Bold" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_After}" />
                                         <TextBlock Margin="0,6,0,0" FontFamily="Consolas" FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding SelectedEntry.AfterJson, Converter={StaticResource JsonPrettyPrintConverter}, TargetNullValue=—}" TextWrapping="Wrap" />

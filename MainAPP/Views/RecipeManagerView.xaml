@@ -26,13 +26,13 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <DockPanel Grid.Row="0">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <DockPanel Grid.Row="0">                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <materialIcons:MaterialIcon Width="16" Height="16" VerticalAlignment="Center"
                                                     Foreground="{StaticResource SecondaryTextBrush}" Kind="Factory" />
                         <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeCaption}"
                                    Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_TargetDevice}" />
                         <ComboBox Margin="8,0,0,0" MinWidth="200" VerticalContentAlignment="Center"
+                                  Style="{StaticResource ComboBoxExtend}"
                                   ItemsSource="{Binding TargetDevices}" SelectedItem="{Binding SelectedTargetDevice}">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
@@ -463,6 +463,7 @@
                                     <TextBox Grid.Column="1" Margin="0,0,4,0" VerticalContentAlignment="Center"
                                              Text="{Binding PlcAddress, UpdateSourceTrigger=PropertyChanged}" />
                                     <ComboBox Grid.Column="2" Margin="0,0,4,0" VerticalContentAlignment="Center"
+                                              Style="{StaticResource ComboBoxExtend.Small}"
                                               ItemsSource="{Binding DataContext.PlcDataTypes, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                               SelectedItem="{Binding DataType, Mode=TwoWay}" />
                                     <!-- Value 列：Bool 类型显示下拉（True/False），其余类型文本框 -->
@@ -471,6 +472,7 @@
                                                  Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
                                                  Visibility="{Binding IsBool, Converter={StaticResource InvertedBooleanToVisibilityConverter}}" />
                                         <ComboBox VerticalContentAlignment="Center"
+                                                  Style="{StaticResource ComboBoxExtend.Small}"
                                                   ItemsSource="{Binding DataContext.BoolOptions, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                   SelectedItem="{Binding Value, Mode=TwoWay}"
                                                   Visibility="{Binding IsBool, Converter={StaticResource BooleanToVisibilityConverter}}" />

@@ -2802,3 +2802,4 @@ Core,InovanceStationOutOfRange,汇川站号 {0} 不在合法范围 (1-247),Inova
 Core,InovanceDataFormatInvalid,汇川数据格式无效：{0},Invalid Inovance data format: {0},無効な inovance データ形式: {0},Formato de dados Inovance inválido: {0}
 Core,InovanceBatchInt32LimitOutOfRange,汇川批量 Int32 上限 {0} 不在合法范围 (1-62),Inovance Int32 batch limit {0} is out of range (1-62),inovance Int32 バッチ上限 {0} が範囲外です (1-62),Limite de lote Int32 Inovance {0} fora da faixa (1-62)
 Core,AllenBradleySlotOutOfRange,罗克韦尔槽位 {0} 不在合法范围 (0-31),Allen-Bradley slot {0} is out of range (0-31),Allen-Bradley スロット {0} が範囲外です (0-31),Slot Allen-Bradley {0} fora da faixa (0-31)
+Wpf,Web_ChartBucket15Min,15 分钟粒度,15-min buckets,15 分バケット,baldes de 15 min

@@ -1,4 +1,4 @@
-<UserControl
+﻿<UserControl
     x:Class="MainAPP.Views.WorkOrderManagerView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -355,8 +355,7 @@
                 </Grid.RowDefinitions>
 
                 <!--  紧凑筛选条 + 高级筛选折叠  -->
-                <Border Grid.Row="0" Margin="18,16,18,10" Padding="12,10" CornerRadius="10"
-                        Background="{StaticResource SecondaryRegionBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                <Border Grid.Row="0" Margin="18,16,18,10" Style="{StaticResource PageCard}">
                     <StackPanel>
                         <DockPanel LastChildFill="False">
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -468,7 +467,7 @@
                                         <ColumnDefinition Width="8" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
-                                    <Border Grid.Column="0" Padding="12" CornerRadius="8" Background="{StaticResource SecondaryRegionBrush}"
+                                    <Border Grid.Column="0" Style="{StaticResource PageKpiCard}"
                                             ToolTip="{Binding TargetTooltip}" ToolTipService.ShowDuration="30000">
                                         <StackPanel>
                                             <TextBlock FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_PlannedOutput}" />
@@ -476,14 +475,14 @@
                                                        Text="{Binding SelectedWorkOrder.TargetQuantity, Converter={StaticResource LocFormatConverter}, ConverterParameter=F244}" />
                                         </StackPanel>
                                     </Border>
-                                    <Border Grid.Column="2" Padding="12" CornerRadius="8" Background="{StaticResource SecondaryRegionBrush}"
+                                    <Border Grid.Column="2" Style="{StaticResource PageKpiCard}"
                                             ToolTip="{Binding AchievementTooltip}" ToolTipService.ShowDuration="30000">
                                         <StackPanel>
                                             <TextBlock FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_AchievementRate}" />
                                             <TextBlock Margin="0,4,0,0" FontSize="22" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Text="{Binding SelectedAchievementText}" />
                                         </StackPanel>
                                     </Border>
-                                    <Border Grid.Column="4" Padding="12" CornerRadius="8" Background="{StaticResource SecondaryRegionBrush}"
+                                    <Border Grid.Column="4" Style="{StaticResource PageKpiCard}"
                                             ToolTip="{Binding DefectRateTooltip}" ToolTipService.ShowDuration="30000">
                                         <StackPanel>
                                             <TextBlock FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_DefectRate}" />
@@ -492,8 +491,7 @@
                                     </Border>
                                 </Grid>
 
-                                <Border Margin="0,0,0,12" Padding="14,12" CornerRadius="10"
-                                        Background="{StaticResource SecondaryRegionBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                                <Border Margin="0,0,0,12" Style="{StaticResource PageCard}">
                                     <StackPanel>
                                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsProductionLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
                                             <hc:LoadingCircle Width="14" Height="14" Foreground="{StaticResource SecondaryTextBrush}" />
@@ -542,7 +540,7 @@
                                 </Border>
 
                                 <!--  SN 追溯  -->
-                                <Border Margin="0,0,0,12" Padding="14,12" CornerRadius="10" Background="{StaticResource SecondaryRegionBrush}"
+                                <Border Margin="0,0,0,12" Style="{StaticResource PageCard}"
                                         Visibility="{Binding IsSnSupported, Converter={StaticResource BooleanToVisibilityConverter}}">
                                     <StackPanel>
                                         <DockPanel Margin="0,0,0,8">
@@ -619,7 +617,7 @@
                                 </Border>
 
                                 <!--  排程甘特  -->
-                                <Border Margin="0,0,0,12" Padding="14,12" CornerRadius="10" Background="{StaticResource SecondaryRegionBrush}">
+                                <Border Margin="0,0,0,12" Style="{StaticResource PageCard}">
                                     <StackPanel>
                                         <TextBlock Margin="0,0,0,8" FontWeight="Bold" Text="{x:Static resources:Strings.Lbl_WorkOrderSchedule}" />
                                         <Grid Height="200">
@@ -642,7 +640,7 @@
                                 </Border>
 
                                 <!--  时间线  -->
-                                <Border Margin="0,0,0,4" Padding="14,12" CornerRadius="10" Background="{StaticResource SecondaryRegionBrush}">
+                                <Border Margin="0,0,0,4" Style="{StaticResource PageCard}">
                                     <StackPanel>
                                         <TextBlock Margin="0,0,0,8" FontWeight="Bold" Text="{x:Static resources:Strings.Lbl_Timeline}" />
                                         <Grid Margin="0,4">

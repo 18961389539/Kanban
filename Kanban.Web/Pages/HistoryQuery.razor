@@ -136,7 +136,7 @@
             </section>
 
             <section class="card">
-                <div class="card-title">@L.T("Hq_ChartTitle") <span class="badge-soft">15 min</span></div>
+                <div class="card-title">@L.T("Hq_ChartTitle") <span class="badge-soft">@L.T("ChartBucket15Min")</span></div>
                 @if (ProdAnalysisDone && ProdChartData.Count > 0)
                 {
                     <EChart Option="@ProdChartOption" Height="340px" />

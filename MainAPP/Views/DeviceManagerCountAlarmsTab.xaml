@@ -356,7 +356,7 @@
                         Command="{Binding DataContext.ResetCounterAlarmValueCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                         CommandParameter="{Binding}"
                         Content="{x:Static resources:Strings.Lbl_ClearValue}"
-                        Style="{StaticResource IconButtonDefault}"
+                        Style="{StaticResource IconButtonWarning}"
                         Tag="{x:Static mi:MaterialIconKind.Refresh}" />
                     <Button
                         AutomationProperties.Name="{x:Static resources:Strings.Lbl_DeleteCounterAlarm}"

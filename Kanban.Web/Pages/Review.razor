@@ -273,7 +273,7 @@
         @* ──── 产量趋势 + 报警排行 ──── *@
         <div class="chart-grid two">
             <section class="card">
-                <div class="card-title">@L.T("Rv_Trend") <span class="badge-soft">15 min</span></div>
+                <div class="card-title">@L.T("Rv_Trend") <span class="badge-soft">@L.T("ChartBucket15Min")</span></div>
                 @if (Result.ChartData.Count > 0)
                 {
                     <EChart Option="@Result.TrendOption" Height="300px" />
