@@ -294,11 +294,11 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <TextBlock Grid.Row="0" Grid.Column="0" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Msg_TargetOutputPcsH}" />
-                            <TextBlock Grid.Row="0" Grid.Column="1" Margin="8,0,0,0" FontSize="12" FontFamily="Consolas" FontWeight="Bold"
+                            <TextBlock Grid.Row="0" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeMicro}" FontFamily="Consolas" FontWeight="Bold"
                                        Text="{Binding TargetCycle, Converter={StaticResource LocFormatConverter}, ConverterParameter=F246}"
                                        ToolTip="{Binding TargetCycleTooltip}" />
                             <TextBlock Grid.Row="1" Grid.Column="0" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Lbl_Recipe}" />
-                            <TextBlock Grid.Row="1" Grid.Column="1" Margin="8,0,0,0" FontSize="12" FontWeight="Bold"
+                            <TextBlock Grid.Row="1" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeMicro}" FontWeight="Bold"
                                        Text="{Binding RecipeName}" />
                             <Expander Grid.Row="2" Grid.ColumnSpan="2" Header="{x:Static resources:Strings.Lbl_PLCAddress}" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource ThirdlyTextBrush}">
                                 <StackPanel Margin="0,4,0,0">
@@ -329,13 +329,13 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <TextBlock Grid.Row="0" Grid.Column="0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Lbl_OKCount}" />
-                            <TextBlock Grid.Row="0" Grid.Column="1" Margin="8,0,0,0" FontSize="13" FontFamily="Consolas" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}"
+                            <TextBlock Grid.Row="0" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeCaption}" FontFamily="Consolas" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}"
                                        Text="{Binding PlcOkCount}" />
                             <TextBlock Grid.Row="1" Grid.Column="0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Lbl_NGCount}" />
-                            <TextBlock Grid.Row="1" Grid.Column="1" Margin="8,0,0,0" FontSize="13" FontFamily="Consolas" FontWeight="Bold" Foreground="{StaticResource DangerBrush}"
+                            <TextBlock Grid.Row="1" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeCaption}" FontFamily="Consolas" FontWeight="Bold" Foreground="{StaticResource DangerBrush}"
                                        Text="{Binding PlcNgCount}" />
                             <TextBlock Grid.Row="2" Grid.Column="0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Lbl_DeviceStatus}" />
-                            <TextBlock Grid.Row="2" Grid.Column="1" Margin="8,0,0,0" FontSize="13" FontWeight="Bold"
+                            <TextBlock Grid.Row="2" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeCaption}" FontWeight="Bold"
                                        Foreground="{Binding PlcStatusWord, Converter={StaticResource StateToBrushConverter}}"
                                        Text="{Binding StatusText}"
                                        ToolTip="{Binding PlcStatusWord, Converter={StaticResource LocFormatConverter}, ConverterParameter=F289}" />
@@ -358,7 +358,7 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <TextBlock Grid.Row="0" Grid.Column="0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Lbl_WorkOrderNo}" />
-                            <TextBlock Grid.Row="0" Grid.Column="1" Margin="8,0,0,0" FontSize="12" FontWeight="Bold" Text="{Binding WorkOrderNo}" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeMicro}" FontWeight="Bold" Text="{Binding WorkOrderNo}" />
                             <TextBlock Grid.Row="1" Grid.Column="0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Lbl_Product}" />
                             <TextBlock Grid.Row="1" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource SecondaryTextBrush}"
                                        Text="{Binding ProductName}" />
@@ -404,15 +404,15 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <TextBlock Grid.Row="0" Grid.Column="0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Ln_ActualCapacity}" />
-                            <TextBlock Grid.Row="0" Grid.Column="1" Margin="8,0,0,0" FontSize="12" FontFamily="Consolas" FontWeight="Bold"
+                            <TextBlock Grid.Row="0" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeMicro}" FontFamily="Consolas" FontWeight="Bold"
                                        Text="{Binding ActualCycleRate, Converter={StaticResource LocFormatConverter}, ConverterParameter=F267}"
                                        ToolTip="{Binding ActualCapacityTooltip}" />
                             <TextBlock Grid.Row="1" Grid.Column="0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Msg_TargetOutputPcsH}" />
-                            <TextBlock Grid.Row="1" Grid.Column="1" Margin="8,0,0,0" FontSize="12" FontFamily="Consolas" FontWeight="Bold"
+                            <TextBlock Grid.Row="1" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeMicro}" FontFamily="Consolas" FontWeight="Bold"
                                        Text="{Binding TargetCycle, Converter={StaticResource LocFormatConverter}, ConverterParameter=F246}"
                                        ToolTip="{Binding TargetCycleTooltip}" />
                             <TextBlock Grid.Row="2" Grid.Column="0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Lbl_Gap}" />
-                            <TextBlock Grid.Row="2" Grid.Column="1" Margin="8,0,0,0" FontSize="12" FontFamily="Consolas" FontWeight="Bold"
+                            <TextBlock Grid.Row="2" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeMicro}" FontFamily="Consolas" FontWeight="Bold"
                                        Text="{Binding CycleGapPercent, StringFormat={}{0:F1}%}"
                                        ToolTip="{Binding CycleGapTooltip}">
                                 <TextBlock.Style>
@@ -482,7 +482,7 @@
                                             <TextBlock Style="{StaticResource KpiCellLabel}" Text="{Binding DisplayName}" />
                                             <TextBlock
                                                 Margin="0,6,0,0"
-                                                FontSize="22"
+                                                FontSize="{DynamicResource FontSizeKpiMd22}"
                                                 FontFamily="Consolas"
                                                 FontWeight="Bold"
                                                 Text="{Binding Value.CurrentDisplayText}">
@@ -510,7 +510,7 @@
                                                 Content="{x:Static resources:Strings.Dsm_TrendChart}"
                                                 Style="{StaticResource ButtonDefault}"
                                                 Padding="10,4"
-                                                FontSize="12" />
+                                                FontSize="{DynamicResource FontSizeMicro}" />
                                         </StackPanel>
                                     </Border>
                                 </DataTemplate>
@@ -533,7 +533,7 @@
                                     Content="{x:Static resources:Strings.Dsm_BackToLiveCard}"
                                     Style="{StaticResource ButtonDefault}"
                                     Padding="10,4"
-                                    FontSize="12" />
+                                    FontSize="{DynamicResource FontSizeMicro}" />
                             </DockPanel>
                             <oxy:PlotView Model="{Binding TrendPlotModel}" Background="Transparent" />
                         </DockPanel>
@@ -550,7 +550,7 @@
                         <TextBlock
                             DockPanel.Dock="Right"
                             FontFamily="Consolas"
-                            FontSize="13"
+                            FontSize="{DynamicResource FontSizeCaption}"
                             FontWeight="Bold"
                             Text="{Binding HourBoardSummaryText}">
                             <TextBlock.Style>
@@ -598,7 +598,7 @@
                                     <DockPanel>
                                         <TextBlock
                                             DockPanel.Dock="Top"
-                                            FontSize="12"
+                                            FontSize="{DynamicResource FontSizeMicro}"
                                             FontWeight="Bold"
                                             Foreground="{StaticResource ThirdlyTextBrush}"
                                             Text="{Binding TimeLabel}" />
@@ -645,7 +645,7 @@
                         Visibility="{Binding IsOffShift, Converter={StaticResource BooleanToVisibilityConverter}}">
                         <TextBlock
                             HorizontalAlignment="Center"
-                            FontSize="13"
+                            FontSize="{DynamicResource FontSizeCaption}"
                             FontWeight="Bold"
                             Foreground="{StaticResource SecondaryTextBrush}"
                             Text="{x:Static resources:Strings.Hh_OffShift}" />
@@ -766,33 +766,33 @@
                                     <StackPanel HorizontalAlignment="Left" ToolTip="{Binding RunTimeTooltip}" ToolTipService.ShowDuration="30000">
                                         <StackPanel Orientation="Horizontal">
                                             <Rectangle Width="10" Height="10" Fill="{StaticResource StatusRunBrush}" />
-                                            <TextBlock Margin="6,0,0,0" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_Running}" />
+                                            <TextBlock Margin="6,0,0,0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_Running}" />
                                         </StackPanel>
-                                        <TextBlock Margin="16,4,0,0" FontSize="14" FontWeight="Bold" FontFamily="Consolas"
+                                        <TextBlock Margin="16,4,0,0" FontSize="{DynamicResource FontSizeBody}" FontWeight="Bold" FontFamily="Consolas"
                                                    Text="{Binding RunTimeHours, StringFormat={}{0:F1}h}" />
                                     </StackPanel>
                                     <StackPanel HorizontalAlignment="Center" ToolTip="{Binding AlarmTimeTooltip}" ToolTipService.ShowDuration="30000">
                                         <StackPanel Orientation="Horizontal">
                                             <Rectangle Width="10" Height="10" Fill="{StaticResource StatusAlarmBrush}" />
-                                            <TextBlock Margin="6,0,0,0" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_Alarm}" />
+                                            <TextBlock Margin="6,0,0,0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_Alarm}" />
                                         </StackPanel>
-                                        <TextBlock Margin="0,4,0,0" HorizontalAlignment="Center" FontSize="14" FontWeight="Bold" FontFamily="Consolas"
+                                        <TextBlock Margin="0,4,0,0" HorizontalAlignment="Center" FontSize="{DynamicResource FontSizeBody}" FontWeight="Bold" FontFamily="Consolas"
                                                    Text="{Binding AlarmTimeHours, StringFormat={}{0:F1}h}" />
                                     </StackPanel>
                                     <StackPanel HorizontalAlignment="Center" ToolTip="{Binding PausedTimeTooltip}" ToolTipService.ShowDuration="30000">
                                         <StackPanel Orientation="Horizontal">
                                             <Rectangle Width="10" Height="10" Fill="{StaticResource StatusPauseBrush}" />
-                                            <TextBlock Margin="6,0,0,0" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_Standby}" />
+                                            <TextBlock Margin="6,0,0,0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_Standby}" />
                                         </StackPanel>
-                                        <TextBlock Margin="0,4,0,0" HorizontalAlignment="Center" FontSize="14" FontWeight="Bold" FontFamily="Consolas"
+                                        <TextBlock Margin="0,4,0,0" HorizontalAlignment="Center" FontSize="{DynamicResource FontSizeBody}" FontWeight="Bold" FontFamily="Consolas"
                                                    Text="{Binding PausedTimeHours, StringFormat={}{0:F1}h}" />
                                     </StackPanel>
                                     <StackPanel HorizontalAlignment="Right" ToolTip="{Binding OfflineTimeTooltip}" ToolTipService.ShowDuration="30000">
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                             <Rectangle Width="10" Height="10" Fill="{StaticResource StatusIdleBrush}" />
-                                            <TextBlock Margin="6,0,0,0" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Status_Offline}" />
+                                            <TextBlock Margin="6,0,0,0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Status_Offline}" />
                                         </StackPanel>
-                                        <TextBlock Margin="0,4,16,0" HorizontalAlignment="Right" FontSize="14" FontWeight="Bold" FontFamily="Consolas"
+                                        <TextBlock Margin="0,4,16,0" HorizontalAlignment="Right" FontSize="{DynamicResource FontSizeBody}" FontWeight="Bold" FontFamily="Consolas"
                                                    Text="{Binding OfflineTimeFormatted}" />
                                     </StackPanel>
                                 </UniformGrid>
@@ -864,7 +864,7 @@
                                                        Foreground="{StaticResource ThirdlyTextBrush}"
                                                        Text="{Binding DurationText}" />
                                             <StackPanel>
-                                                <TextBlock FontSize="13" FontWeight="Bold" Text="{Binding Name}" />
+                                                <TextBlock FontSize="{DynamicResource FontSizeCaption}" FontWeight="Bold" Text="{Binding Name}" />
                                                 <TextBlock Margin="0,2,0,0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}"
                                                    Text="{Binding ValueText}" />
                                             </StackPanel>
@@ -937,7 +937,7 @@
                                                            FontSize="{DynamicResource FontSizeMicro}" FontFamily="Consolas"
                                                            Foreground="{StaticResource ThirdlyTextBrush}"
                                                            Text="{Binding EventTime, StringFormat={}{0:MM-dd HH:mm:ss}}" />
-                                                <TextBlock FontSize="13" Text="{Binding AlarmName}" />
+                                                <TextBlock FontSize="{DynamicResource FontSizeCaption}" Text="{Binding AlarmName}" />
                                             </DockPanel>
                                         </Border>
                                     </DataTemplate>

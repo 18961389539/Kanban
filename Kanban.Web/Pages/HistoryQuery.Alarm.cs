@@ -126,7 +126,7 @@ public partial class HistoryQuery
                     ["name"] = L.T("Hq_AlarmTriggered"),
                     ["type"] = "bar",
                     ["data"] = top.Select(s => s.TriggerCount).ToList(),
-                    ["itemStyle"] = new Dictionary<string, object?> { ["color"] = "#F87171" },
+                    ["itemStyle"] = new Dictionary<string, object?> { ["color"] = UiPalette.Alarm },
                 },
             },
         };

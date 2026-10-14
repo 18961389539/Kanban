@@ -478,7 +478,7 @@
                                    TextTrimming="CharacterEllipsis" />
                         <TextBlock Margin="0,2,0,0"
                                    Foreground="{StaticResource ThirdlyTextBrush}"
-                                   FontSize="12"
+                                   FontSize="{DynamicResource FontSizeMicro}"
                                    Text="{Binding SourceName}"
                                    TextTrimming="CharacterEllipsis" />
                         <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
@@ -565,7 +565,7 @@
                             <TextBlock FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"
                                        Text="{Binding DeviceName}" TextTrimming="CharacterEllipsis" ToolTip="{Binding DeviceName}" />
                             <TextBlock Grid.Column="1" Margin="10,0,0,0" Foreground="{StaticResource ThirdlyTextBrush}"
-                                       FontSize="12" Text="{Binding ValueSummary}" />
+                                       FontSize="{DynamicResource FontSizeMicro}" Text="{Binding ValueSummary}" />
                         </Grid>
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
                             <TextBlock Foreground="{StaticResource DangerBrush}" FontWeight="SemiBold" Text="{Binding AlarmCount}" />
@@ -950,7 +950,7 @@
             <Border Grid.Column="0" Padding="28" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource HintCard}" Visibility="{Binding HasNoDisplayRows, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <StackPanel HorizontalAlignment="Center">
                     <materialIcons:MaterialIcon HorizontalAlignment="Center" Foreground="{StaticResource ThirdlyTextBrush}" Kind="ChartTimelineVariant" Width="34" Height="34" />
-                    <TextBlock Margin="0,10,0,0" HorizontalAlignment="Center" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding EmptyStateTitle}" />
+                    <TextBlock Margin="0,10,0,0" HorizontalAlignment="Center" FontSize="{DynamicResource FontSizeKpiLabel}" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding EmptyStateTitle}" />
                     <TextBlock Margin="0,5,0,0" HorizontalAlignment="Center" Foreground="{StaticResource ThirdlyTextBrush}" Text="{Binding EmptyStateHint}" />
                 </StackPanel>
             </Border>
@@ -974,7 +974,7 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" MinWidth="0">
-                                <TextBlock FontSize="15"
+                                <TextBlock FontSize="{DynamicResource FontSizeKpiLabel}"
                                            FontWeight="SemiBold"
                                            Foreground="{StaticResource PrimaryTextBrush}"
                                            Text="{Binding SelectedRow.ValueName}"

@@ -10,7 +10,7 @@
     MinHeight="600"
     Background="#1A2029"
     FontFamily="Microsoft YaHei"
-    FontSize="14"
+    FontSize="{DynamicResource FontSizeBody}"
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">
     <Grid>
@@ -26,7 +26,7 @@
             BorderThickness="0,0,0,1">
             <TextBlock
                 x:Name="TitleText"
-                FontSize="18"
+                FontSize="{DynamicResource FontSizeKpiXs}"
                 FontWeight="SemiBold"
                 Foreground="#F3F4F6" />
         </Border>

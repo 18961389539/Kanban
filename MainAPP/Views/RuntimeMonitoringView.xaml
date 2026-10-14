@@ -193,7 +193,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource StatusAlarmBrush}" Text="{x:Static resources:Strings.Lbl_AcquisitionAbnormal}" />
+                    <TextBlock FontSize="{DynamicResource FontSizeBody}" FontWeight="SemiBold" Foreground="{StaticResource StatusAlarmBrush}" Text="{x:Static resources:Strings.Lbl_AcquisitionAbnormal}" />
                     <TextBlock Margin="0,4,0,0" Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding LastFailureMessage}" TextWrapping="Wrap" />
                     <TextBlock Margin="0,4,0,0" Foreground="{StaticResource SecondaryTextBrush}" Text="{Binding LastFailureAt, Converter={StaticResource LocFormatConverter}, ConverterParameter=F279}" />
                     <!-- 刷新本身抛异常（配置校验/设备快照/资源采样）：数据已停止更新，必须显式告知，
@@ -218,7 +218,7 @@
                      断连状态下改展示断线持续时长——此时用户真正想知道的是"断了多久"。 -->
                 <StackPanel Grid.Column="1" Margin="20,0,0,0" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <TextBlock HorizontalAlignment="Right" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_ConsecutiveFailures}" />
-                    <TextBlock HorizontalAlignment="Right" FontSize="22" FontWeight="Bold" Foreground="{StaticResource StatusAlarmBrush}"
+                    <TextBlock HorizontalAlignment="Right" FontSize="{DynamicResource FontSizeKpiMd22}" FontWeight="Bold" Foreground="{StaticResource StatusAlarmBrush}"
                                Text="{Binding ConsecutiveFailureCycles}"
                                ToolTip="{Binding ConsecutiveFailTooltip}" ToolTipService.ShowDuration="30000" />
                     <StackPanel.Style>
@@ -234,7 +234,7 @@
                 </StackPanel>
                 <StackPanel Grid.Column="1" Margin="20,0,0,0" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <TextBlock HorizontalAlignment="Right" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_DisconnectDuration}" />
-                    <TextBlock HorizontalAlignment="Right" FontSize="22" FontWeight="Bold" Foreground="{StaticResource StatusAlarmBrush}" Text="{Binding DisconnectDurationText}"
+                    <TextBlock HorizontalAlignment="Right" FontSize="{DynamicResource FontSizeKpiMd22}" FontWeight="Bold" Foreground="{StaticResource StatusAlarmBrush}" Text="{Binding DisconnectDurationText}"
                                ToolTip="{Binding DisconnectDurationTooltip}" ToolTipService.ShowDuration="30000" />
                     <StackPanel.Style>
                         <Style TargetType="StackPanel">

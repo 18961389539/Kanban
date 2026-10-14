@@ -244,25 +244,25 @@
             ["tooltip"] = new Dictionary<string, object?>
             {
                 ["trigger"] = "axis",
-                ["backgroundColor"] = "#212834",
-                ["borderColor"] = "#2A323F",
-                ["textStyle"] = new Dictionary<string, object?> { ["color"] = "#E5E7EB" },
+                ["backgroundColor"] = EChartTheme.Card,
+                ["borderColor"] = EChartTheme.Border,
+                ["textStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.TextColor },
             },
             ["grid"] = new Dictionary<string, object?> { ["left"] = 52, ["right"] = 16, ["top"] = 24, ["bottom"] = 28 },
             ["xAxis"] = new Dictionary<string, object?>
             {
                 ["type"] = "category",
                 ["data"] = items.Select(i => i.Name).ToList(),
-                ["axisLabel"] = new Dictionary<string, object?> { ["color"] = "#8B92A0", ["hideOverlap"] = true },
-                ["axisLine"] = new Dictionary<string, object?> { ["lineStyle"] = new Dictionary<string, object?> { ["color"] = "#2A323F" } },
+                ["axisLabel"] = new Dictionary<string, object?> { ["color"] = EChartTheme.AxisLabelColor, ["hideOverlap"] = true },
+                ["axisLine"] = new Dictionary<string, object?> { ["lineStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.Border } },
             },
             ["yAxis"] = new Dictionary<string, object?>
             {
                 ["type"] = "value",
                 ["name"] = "ms",
-                ["nameTextStyle"] = new Dictionary<string, object?> { ["color"] = "#8B92A0" },
-                ["axisLabel"] = new Dictionary<string, object?> { ["color"] = "#8B92A0" },
-                ["splitLine"] = new Dictionary<string, object?> { ["lineStyle"] = new Dictionary<string, object?> { ["color"] = "#212834" } },
+                ["nameTextStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.AxisLabelColor },
+                ["axisLabel"] = new Dictionary<string, object?> { ["color"] = EChartTheme.AxisLabelColor },
+                ["splitLine"] = new Dictionary<string, object?> { ["lineStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.Card } },
             },
             ["series"] = new object[]
             {
@@ -270,8 +270,8 @@
                 {
                     ["type"] = "bar",
                     ["data"] = items.Select(i => i.Ms).ToList(),
-                    ["itemStyle"] = new Dictionary<string, object?> { ["color"] = "#378ADD" },
-                    ["label"] = new Dictionary<string, object?> { ["show"] = true, ["position"] = "top", ["color"] = "#9CA3AF" },
+                    ["itemStyle"] = new Dictionary<string, object?> { ["color"] = UiPalette.Primary },
+                    ["label"] = new Dictionary<string, object?> { ["show"] = true, ["position"] = "top", ["color"] = EChartTheme.MutedTextColor },
                 },
             },
         };

@@ -284,43 +284,18 @@ public partial class HistoryQuery
     private static string PageSummary(int page, int totalPages, int total)
         => L.T("Hq_PageInfo", page, totalPages, total);
 
-    // ──────────── 共享 ECharts 选项片段（深色主题对齐看板调色板） ────────────
+    // ──────────── 共享 ECharts 选项片段 ────────────
+    // 颜色与 grid 已收敛到 EChartTheme（单一来源），此处仅转发，保持既有调用点不变。
 
-    protected static Dictionary<string, object?> Tooltip() => new()
-    {
-        ["trigger"] = "axis",
-        ["backgroundColor"] = "#212834",
-        ["borderColor"] = "#2A323F",
-        ["textStyle"] = new Dictionary<string, object?> { ["color"] = "#E5E7EB" },
-    };
+    protected static Dictionary<string, object?> Tooltip() => EChartTheme.TooltipAxis();
 
-    protected static Dictionary<string, object?> AxisLabel() => new()
-    {
-        ["color"] = "#8B92A0",
-        ["hideOverlap"] = true,
-    };
+    protected static Dictionary<string, object?> AxisLabel() => EChartTheme.AxisLabel();
 
-    protected static Dictionary<string, object?> AxisLine() => new()
-    {
-        ["lineStyle"] = new Dictionary<string, object?> { ["color"] = "#2A323F" },
-    };
+    protected static Dictionary<string, object?> AxisLine() => EChartTheme.AxisLine();
 
-    protected static Dictionary<string, object?> ValueAxis() => new()
-    {
-        ["type"] = "value",
-        ["axisLabel"] = new Dictionary<string, object?> { ["color"] = "#8B92A0" },
-        ["splitLine"] = new Dictionary<string, object?> { ["lineStyle"] = new Dictionary<string, object?> { ["color"] = "#212834" } },
-    };
+    protected static Dictionary<string, object?> ValueAxis() => EChartTheme.ValueAxis();
 
-    protected static object[] DataZoom() =>
-    [
-        new Dictionary<string, object?> { ["type"] = "inside" },
-        new Dictionary<string, object?> { ["type"] = "slider", ["height"] = 14, ["bottom"] = 6, ["borderColor"] = "#2A323F" },
-    ];
+    protected static object[] DataZoom() => EChartTheme.DataZoom();
 
-    protected static Dictionary<string, object?> Legend(string[] data) => new()
-    {
-        ["data"] = data,
-        ["textStyle"] = new Dictionary<string, object?> { ["color"] = "#9CA3AF" },
-    };
+    protected static Dictionary<string, object?> Legend(string[] data) => EChartTheme.Legend(data);
 }

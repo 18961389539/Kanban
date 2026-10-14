@@ -166,8 +166,8 @@ public partial class HistoryQuery
                 // 数据为 Oee*100（0~100），量程必须一致，否则柱高溢出约 100 倍、刻度恒为 1%
                 // （审查修复 2026-08-15：原 max=1 与 series 数据量纲不匹配）
                 ["max"] = 100,
-                ["axisLabel"] = new Dictionary<string, object?> { ["color"] = "#8B92A0", ["formatter"] = "{value}%" },
-                ["splitLine"] = new Dictionary<string, object?> { ["lineStyle"] = new Dictionary<string, object?> { ["color"] = "#212834" } },
+                ["axisLabel"] = new Dictionary<string, object?> { ["color"] = EChartTheme.AxisLabelColor, ["formatter"] = "{value}%" },
+                ["splitLine"] = new Dictionary<string, object?> { ["lineStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.Card } },
             },
             ["series"] = new object[]
             {
@@ -176,8 +176,8 @@ public partial class HistoryQuery
                     ["name"] = "OEE",
                     ["type"] = "bar",
                     ["data"] = OeShifts.Select(s => Math.Round(s.Oee * 100, 1)).ToList(),
-                    ["itemStyle"] = new Dictionary<string, object?> { ["color"] = "#34D399" },
-                    ["label"] = new Dictionary<string, object?> { ["show"] = true, ["position"] = "top", ["color"] = "#9CA3AF", ["formatter"] = "{c}%" },
+                    ["itemStyle"] = new Dictionary<string, object?> { ["color"] = UiPalette.Run },
+                    ["label"] = new Dictionary<string, object?> { ["show"] = true, ["position"] = "top", ["color"] = EChartTheme.MutedTextColor, ["formatter"] = "{c}%" },
                 },
             },
         };

@@ -12,7 +12,7 @@
     MinHeight="400"
     Background="#1A2029"
     FontFamily="Microsoft YaHei"
-    FontSize="14"
+    FontSize="{DynamicResource FontSizeBody}"
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">
     <Grid Margin="24,20,24,20">
@@ -25,7 +25,7 @@
         <TextBlock
             Grid.Row="0"
             Margin="0,0,0,14"
-            FontSize="18"
+            FontSize="{DynamicResource FontSizeKpiXs}"
             FontWeight="SemiBold"
             Foreground="#F3F4F6"
             Text="{x:Static resources:Strings.Ux_ShortcutHelpTitle}" />

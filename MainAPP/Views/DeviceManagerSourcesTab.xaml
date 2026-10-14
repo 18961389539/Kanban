@@ -46,7 +46,7 @@
             <TextBlock
                 DockPanel.Dock="Left"
                 VerticalAlignment="Center"
-                FontSize="14"
+                FontSize="{DynamicResource FontSizeBody}"
                 FontWeight="SemiBold"
                 Text="{x:Static resources:Strings.Dsm_SourceSectionTitle}" />
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -144,7 +144,7 @@
             <TextBlock
                 DockPanel.Dock="Left"
                 VerticalAlignment="Center"
-                FontSize="14"
+                FontSize="{DynamicResource FontSizeBody}"
                 FontWeight="SemiBold"
                 Text="{x:Static resources:Strings.Dsm_ValueSectionTitle}" />
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -415,7 +415,7 @@
             <TextBlock
                 DockPanel.Dock="Left"
                 VerticalAlignment="Center"
-                FontSize="14"
+                FontSize="{DynamicResource FontSizeBody}"
                 FontWeight="SemiBold"
                 Text="{x:Static resources:Strings.Dsm_EnumTableTitle}" />
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">

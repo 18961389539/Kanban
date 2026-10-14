@@ -10,13 +10,25 @@
     <sys:Double x:Key="FontSizeHero">48</sys:Double>
     <sys:Double x:Key="FontSizeKpiLg">32</sys:Double>
     <sys:Double x:Key="FontSizeKpiMd">26</sys:Double>
+    <!--  KpiMd22：卡片内 KPI 数值（22px Bold，成功数/达成率/连续失败次数一类）。
+          与 KpiMd(26) 区分：后者用于页首大号主指标，本键用于卡片内的次级数值。  -->
+    <sys:Double x:Key="FontSizeKpiMd22">22</sys:Double>
     <sys:Double x:Key="FontSizeKpiSm">20</sys:Double>
     <sys:Double x:Key="FontSizeKpiXs">18</sys:Double>
     <sys:Double x:Key="FontSizeKpiLabel">15</sys:Double>
+    <!--  Body：正文/强调文本（14px，状态强调、箭头符号、行内关键提示）。  -->
+    <sys:Double x:Key="FontSizeBody">14</sys:Double>
     <sys:Double x:Key="FontSizeCaption">13</sys:Double>
     <sys:Double x:Key="FontSizeHint">13</sys:Double>
     <sys:Double x:Key="FontSizeMicro">12</sys:Double>
     <sys:Double x:Key="FontSizePageTitle">28</sys:Double>
     <sys:Double x:Key="FontSizeSectionTitle">19</sys:Double>
     <sys:Double x:Key="FontSizeSubtitle">16</sys:Double>
+
+    <!--  ============ 刻意保留的小字号（不纳入缩放） ============  -->
+    <!--  以下字号没有语义键，因为它们是"比 Micro 更小一级"的辅助信息，
+          且与原层级形成刻意的递减排布（如 DataSourceMonitoringView 中
+          SourceName=Micro(12) 与 PlcAddress=11 构成主辅两级）。
+          归并到 Micro 会抹平层级，故保留字面量。  -->
+    <!--  Views 中保留的字面量：11（辅助地址/单位文本）、10、17、24（个别一次性装饰）  -->
 </ResourceDictionary>

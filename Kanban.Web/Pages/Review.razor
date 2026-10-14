@@ -782,8 +782,8 @@
                 ["yAxis"] = ValueAxis(),
                 ["series"] = new object[]
                 {
-                    new Dictionary<string, object?> { ["name"] = L.T("Hq_ChartOk"), ["type"] = "bar", ["stack"] = "t", ["data"] = r.ChartData.Select(d => d.Ok).ToList(), ["itemStyle"] = new Dictionary<string, object?> { ["color"] = "#34D399" } },
-                    new Dictionary<string, object?> { ["name"] = L.T("Hq_ChartNg"), ["type"] = "bar", ["stack"] = "t", ["data"] = r.ChartData.Select(d => d.Ng).ToList(), ["itemStyle"] = new Dictionary<string, object?> { ["color"] = "#F87171" } },
+                    new Dictionary<string, object?> { ["name"] = L.T("Hq_ChartOk"), ["type"] = "bar", ["stack"] = "t", ["data"] = r.ChartData.Select(d => d.Ok).ToList(), ["itemStyle"] = new Dictionary<string, object?> { ["color"] = UiPalette.Run } },
+                    new Dictionary<string, object?> { ["name"] = L.T("Hq_ChartNg"), ["type"] = "bar", ["stack"] = "t", ["data"] = r.ChartData.Select(d => d.Ng).ToList(), ["itemStyle"] = new Dictionary<string, object?> { ["color"] = UiPalette.Alarm } },
                 },
             };
         }
@@ -806,7 +806,7 @@
                 ["yAxis"] = ValueAxis(),
                 ["series"] = new object[]
                 {
-                    new Dictionary<string, object?> { ["name"] = L.T("Rv_AlarmCol"), ["type"] = "bar", ["data"] = r.Alarms.Select(a => a.TriggerCount).ToList(), ["itemStyle"] = new Dictionary<string, object?> { ["color"] = "#F87171" } },
+                    new Dictionary<string, object?> { ["name"] = L.T("Rv_AlarmCol"), ["type"] = "bar", ["data"] = r.Alarms.Select(a => a.TriggerCount).ToList(), ["itemStyle"] = new Dictionary<string, object?> { ["color"] = UiPalette.Alarm } },
                 },
             };
         }
@@ -842,9 +842,9 @@
                 {
                     ["trigger"] = "item",
                     ["formatter"] = "__ganttTooltip",
-                    ["backgroundColor"] = "#212834",
-                    ["borderColor"] = "#2A323F",
-                    ["textStyle"] = new Dictionary<string, object?> { ["color"] = "#E5E7EB" },
+                    ["backgroundColor"] = EChartTheme.Card,
+                    ["borderColor"] = EChartTheme.Border,
+                    ["textStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.TextColor },
                 },
                 ["grid"] = new Dictionary<string, object?> { ["left"] = 16, ["right"] = 24, ["top"] = 16, ["bottom"] = 28 },
                 ["xAxis"] = new Dictionary<string, object?> { ["type"] = "time", ["axisLabel"] = AxisLabel(), ["axisLine"] = AxisLine() },
@@ -852,8 +852,8 @@
                 {
                     ["type"] = "category",
                     ["data"] = stateNames,
-                    ["axisLabel"] = new Dictionary<string, object?> { ["color"] = "#9CA3AF" },
-                    ["splitLine"] = new Dictionary<string, object?> { ["lineStyle"] = new Dictionary<string, object?> { ["color"] = "#212834" } },
+                    ["axisLabel"] = new Dictionary<string, object?> { ["color"] = EChartTheme.MutedTextColor },
+                    ["splitLine"] = new Dictionary<string, object?> { ["lineStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.Card } },
                 },
                 ["series"] = new object[]
                 {
@@ -913,33 +913,33 @@
     private static Dictionary<string, object?> Tooltip() => new()
     {
         ["trigger"] = "axis",
-        ["backgroundColor"] = "#212834",
-        ["borderColor"] = "#2A323F",
-        ["textStyle"] = new Dictionary<string, object?> { ["color"] = "#E5E7EB" },
+        ["backgroundColor"] = EChartTheme.Card,
+        ["borderColor"] = EChartTheme.Border,
+        ["textStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.TextColor },
     };
 
     private static Dictionary<string, object?> AxisLabel() => new()
     {
-        ["color"] = "#8B92A0",
+        ["color"] = EChartTheme.AxisLabelColor,
         ["hideOverlap"] = true,
     };
 
     private static Dictionary<string, object?> AxisLine() => new()
     {
-        ["lineStyle"] = new Dictionary<string, object?> { ["color"] = "#2A323F" },
+        ["lineStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.Border },
     };
 
     private static Dictionary<string, object?> ValueAxis() => new()
     {
         ["type"] = "value",
-        ["axisLabel"] = new Dictionary<string, object?> { ["color"] = "#8B92A0" },
-        ["splitLine"] = new Dictionary<string, object?> { ["lineStyle"] = new Dictionary<string, object?> { ["color"] = "#212834" } },
+        ["axisLabel"] = new Dictionary<string, object?> { ["color"] = EChartTheme.AxisLabelColor },
+        ["splitLine"] = new Dictionary<string, object?> { ["lineStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.Card } },
     };
 
     private static Dictionary<string, object?> Legend(string[] data) => new()
     {
         ["data"] = data,
-        ["textStyle"] = new Dictionary<string, object?> { ["color"] = "#9CA3AF" },
+        ["textStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.LegendColor },
     };
 
     private async Task ExportYesterdayAsync()

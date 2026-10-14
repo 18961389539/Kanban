@@ -471,7 +471,7 @@
                                             ToolTip="{Binding TargetTooltip}" ToolTipService.ShowDuration="30000">
                                         <StackPanel>
                                             <TextBlock FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_PlannedOutput}" />
-                                            <TextBlock Margin="0,4,0,0" FontSize="22" FontWeight="Bold"
+                                            <TextBlock Margin="0,4,0,0" FontSize="{DynamicResource FontSizeKpiMd22}" FontWeight="Bold"
                                                        Text="{Binding SelectedWorkOrder.TargetQuantity, Converter={StaticResource LocFormatConverter}, ConverterParameter=F244}" />
                                         </StackPanel>
                                     </Border>
@@ -479,14 +479,14 @@
                                             ToolTip="{Binding AchievementTooltip}" ToolTipService.ShowDuration="30000">
                                         <StackPanel>
                                             <TextBlock FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_AchievementRate}" />
-                                            <TextBlock Margin="0,4,0,0" FontSize="22" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Text="{Binding SelectedAchievementText}" />
+                                            <TextBlock Margin="0,4,0,0" FontSize="{DynamicResource FontSizeKpiMd22}" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Text="{Binding SelectedAchievementText}" />
                                         </StackPanel>
                                     </Border>
                                     <Border Grid.Column="4" Style="{StaticResource PageKpiCard}"
                                             ToolTip="{Binding DefectRateTooltip}" ToolTipService.ShowDuration="30000">
                                         <StackPanel>
                                             <TextBlock FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_DefectRate}" />
-                                            <TextBlock Margin="0,4,0,0" FontSize="22" FontWeight="Bold" Foreground="{StaticResource WarningBrush}" Text="{Binding SelectedDefectRateText}" />
+                                            <TextBlock Margin="0,4,0,0" FontSize="{DynamicResource FontSizeKpiMd22}" FontWeight="Bold" Foreground="{StaticResource WarningBrush}" Text="{Binding SelectedDefectRateText}" />
                                         </StackPanel>
                                     </Border>
                                 </Grid>

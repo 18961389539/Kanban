@@ -12,7 +12,7 @@
     MinHeight="500"
     Background="{StaticResource BackgroundBrush}"
     FontFamily="Microsoft YaHei"
-    FontSize="14"
+    FontSize="{DynamicResource FontSizeBody}"
     ResizeMode="NoResize"
     ShowInTaskbar="False"
     WindowStartupLocation="CenterOwner"
@@ -120,7 +120,7 @@
             <ScrollViewer Grid.Row="2" Margin="0,24,0,0" VerticalScrollBarVisibility="Auto">
                 <StackPanel>
                 <TextBlock
-                    FontSize="18"
+                    FontSize="{DynamicResource FontSizeKpiXs}"
                     FontWeight="SemiBold"
                     Foreground="{StaticResource PrimaryTextBrush}"
                     Text="{Binding StepTitle}" />

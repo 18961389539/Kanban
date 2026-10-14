@@ -365,7 +365,7 @@
                 <Border Style="{StaticResource KpiCell}" ToolTip="{Binding MostFrequentKpiToolTip}" ToolTipService.ShowDuration="30000">
                     <StackPanel>
                         <TextBlock Style="{StaticResource KpiCellLabel}" Text="{Binding MostFrequentLabel}" />
-                        <TextBlock FontSize="16" Text="{Binding MostFrequentAlarm}" TextTrimming="CharacterEllipsis">
+                        <TextBlock FontSize="{DynamicResource FontSizeSubtitle}" Text="{Binding MostFrequentAlarm}" TextTrimming="CharacterEllipsis">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock" BasedOn="{StaticResource StatsKpiValue}">
                                     <Setter Property="ToolTip" Value="{Binding MostFrequentAlarm}" />
@@ -398,7 +398,7 @@
                         </Style.Triggers>
                     </Style>
                 </Border.Style>
-                <TextBlock FontSize="12" FontWeight="Bold"
+                <TextBlock FontSize="{DynamicResource FontSizeMicro}" FontWeight="Bold"
                            Foreground="{StaticResource DangerBrush}"
                            Text="{Binding StatsErrorText}"
                            TextWrapping="Wrap"
@@ -437,7 +437,7 @@
                                             </Style.Triggers>
                                         </Style>
                                     </Border.Style>
-                                    <TextBlock FontSize="12" FontWeight="Bold" Text="{Binding ActiveCount}">
+                                    <TextBlock FontSize="{DynamicResource FontSizeMicro}" FontWeight="Bold" Text="{Binding ActiveCount}">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="Foreground" Value="{StaticResource StatusAlarmBrush}" />
@@ -452,7 +452,7 @@
                                 </Border>
                                 <!-- 截断提示：过滤后条数超过展示上限时显示 -->
                                 <TextBlock Margin="8,0,0,0" VerticalAlignment="Center"
-                                           FontSize="12" FontWeight="Medium"
+                                           FontSize="{DynamicResource FontSizeMicro}" FontWeight="Medium"
                                            Foreground="{StaticResource WarningBrush}"
                                            Text="{Binding ActiveTruncationHint}"
                                            ToolTip="{Binding ActiveTruncationHint}">
@@ -531,7 +531,7 @@
                                                                 </materialIcons:MaterialIcon.Style>
                                                             </materialIcons:MaterialIcon>
                                                             <TextBlock Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center"
-                                                                       FontSize="14" FontWeight="Bold"
+                                                                       FontSize="{DynamicResource FontSizeBody}" FontWeight="Bold"
                                                                        Foreground="{StaticResource PrimaryTextBrush}"
                                                                        Text="{Binding DisplayName}"
                                                                        TextTrimming="CharacterEllipsis"
@@ -547,9 +547,9 @@
                                                                 <ColumnDefinition Width="Auto" />
                                                                 <ColumnDefinition Width="*" />
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock FontSize="13" Foreground="{StaticResource ThirdlyTextBrush}"
+                                                            <TextBlock FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource ThirdlyTextBrush}"
                                                                        Text="{Binding EventTime, StringFormat={}{0:MM-dd HH:mm:ss}}" />
-                                                            <TextBlock Grid.Column="1" Margin="10,0,0,0" FontSize="13"
+                                                            <TextBlock Grid.Column="1" Margin="10,0,0,0" FontSize="{DynamicResource FontSizeCaption}"
                                                                        Foreground="{StaticResource ThirdlyTextBrush}"
                                                                        Text="{Binding DeviceName}" TextTrimming="CharacterEllipsis"
                                                                        ToolTip="{Binding DeviceName}" />
@@ -610,10 +610,10 @@
                             <Border Style="{StaticResource ChartCardTitleBar}" />
                             <TextBlock Style="{StaticResource SectionTitleText}" Margin="8,0,0,0" Text="{x:Static resources:Strings.Lbl_RecentEventStream}" />
                             <!-- P0-3 修复：事件流总数 + 截断提示（超 500 条合并项时告知还有更多） -->
-                            <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" FontSize="12" FontWeight="Medium"
+                            <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeMicro}" FontWeight="Medium"
                                        Foreground="{StaticResource ThirdlyTextBrush}"
                                        Text="{Binding RecentEventTotalCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=K919}" />
-                            <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="12" FontWeight="Medium"
+                            <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeMicro}" FontWeight="Medium"
                                        Foreground="{StaticResource WarningBrush}"
                                        Text="{Binding RecentEventTruncationHint}"
                                        ToolTip="{Binding RecentEventTruncationHint}">
@@ -665,13 +665,13 @@
                                                     </materialIcons:MaterialIcon>
                                                     <!-- 中间内容：报警名 + 设备 + 类型 -->
                                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                        <TextBlock FontSize="13" FontWeight="Medium"
+                                                        <TextBlock FontSize="{DynamicResource FontSizeCaption}" FontWeight="Medium"
                                                                    Foreground="{StaticResource PrimaryTextBrush}"
                                                                    Text="{Binding DisplayName}"
                                                                    TextTrimming="CharacterEllipsis"
                                                                    ToolTip="{Binding DisplayName}" />
                                                         <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
-                                                            <TextBlock FontSize="12" Foreground="{StaticResource ThirdlyTextBrush}" Text="{Binding DeviceName}" />
+                                                            <TextBlock FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{Binding DeviceName}" />
                                                             <TextBlock Margin="8,0,0,0" Style="{StaticResource AlarmEventText}"
                                                                        Text="{Binding EventType, Converter={StaticResource EventTypeToTextConverter}}" />
                                                         </StackPanel>
@@ -685,7 +685,7 @@
                                                                 BorderBrush="{StaticResource StatusWarnBrush}"
                                                                 Visibility="{Binding IsStormGroup, Converter={StaticResource BooleanToVisibilityConverter}}"
                                                                 ToolTip="{Binding RepeatTooltip}">
-                                                            <TextBlock FontSize="12" FontWeight="Bold"
+                                                            <TextBlock FontSize="{DynamicResource FontSizeMicro}" FontWeight="Bold"
                                                                        Foreground="{StaticResource StatusWarnBrush}"
                                                                        Text="{Binding RepeatBadge}" />
                                                         </Border>
@@ -726,7 +726,7 @@
                                 <Border Style="{StaticResource ChartCardTitleBar}" />
                                 <TextBlock Style="{StaticResource SectionTitleText}" Margin="8,0,0,0" Text="{x:Static resources:Strings.Lbl_TriggerCountTop10}" />
                                 <!-- P0-3 修复：Top 排行截断提示（超 10 个聚类组时告知还有更多） -->
-                                <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="12" FontWeight="Medium"
+                                <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeMicro}" FontWeight="Medium"
                                            Foreground="{StaticResource WarningBrush}"
                                            Text="{Binding TopAlarmTruncationHint}"
                                            ToolTip="{Binding TopAlarmTruncationHint}">
@@ -758,7 +758,7 @@
                                                 <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="0,0,8,0">
                                                     <TextBlock Width="24" TextAlignment="Center"
                                                                VerticalAlignment="Center"
-                                                               FontSize="14" FontWeight="Bold"
+                                                               FontSize="{DynamicResource FontSizeBody}" FontWeight="Bold"
                                                                Foreground="{StaticResource PrimaryBrush}"
                                                                Text="{Binding Rank}" />
                                                     <Ellipse Width="8" Height="8" Margin="4,8,0,0"
@@ -766,7 +766,7 @@
                                                 </StackPanel>
                                                 <!-- 中间内容：报警名 + 设备 -->
                                                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,8,0">
-                                                    <TextBlock FontSize="13" FontWeight="Medium"
+                                                    <TextBlock FontSize="{DynamicResource FontSizeCaption}" FontWeight="Medium"
                                                                Foreground="{StaticResource PrimaryTextBrush}"
                                                                Text="{Binding DisplayName}"
                                                                TextTrimming="CharacterEllipsis"
@@ -779,7 +779,7 @@
                                                         Background="{StaticResource SecondaryRegionBrush}"
                                                         ToolTip="{Binding RankValueTooltip}"
                                                         ToolTipService.ShowDuration="30000">
-                                                    <TextBlock FontSize="12" Foreground="{StaticResource SecondaryTextBrush}"
+                                                    <TextBlock FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource SecondaryTextBrush}"
                                                                Text="{Binding RankValueText}" />
                                                 </Border>
                                             </Grid>

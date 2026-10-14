@@ -140,7 +140,7 @@ public partial class HistoryQuery
             ["legend"] = new Dictionary<string, object?>
             {
                 ["data"] = new[] { L.T("Hq_ChartOk"), L.T("Hq_ChartNg") },
-                ["textStyle"] = new Dictionary<string, object?> { ["color"] = "#9CA3AF" },
+                ["textStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.LegendColor },
             },
             ["grid"] = new Dictionary<string, object?> { ["left"] = 52, ["right"] = 16, ["top"] = 36, ["bottom"] = 44 },
             ["xAxis"] = new Dictionary<string, object?>
@@ -160,7 +160,7 @@ public partial class HistoryQuery
                     ["type"] = "bar",
                     ["stack"] = "total",
                     ["data"] = ProdChartData.Select(d => d.Ok).ToList(),
-                    ["itemStyle"] = new Dictionary<string, object?> { ["color"] = "#34D399" },
+                    ["itemStyle"] = new Dictionary<string, object?> { ["color"] = UiPalette.Run },
                 },
                 new Dictionary<string, object?>
                 {
@@ -168,7 +168,7 @@ public partial class HistoryQuery
                     ["type"] = "bar",
                     ["stack"] = "total",
                     ["data"] = ProdChartData.Select(d => d.Ng).ToList(),
-                    ["itemStyle"] = new Dictionary<string, object?> { ["color"] = "#F87171" },
+                    ["itemStyle"] = new Dictionary<string, object?> { ["color"] = UiPalette.Alarm },
                 },
             },
         };

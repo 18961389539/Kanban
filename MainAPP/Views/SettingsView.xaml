@@ -211,7 +211,7 @@
                                 </Ellipse>
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    FontSize="14"
+                                    FontSize="{DynamicResource FontSizeBody}"
                                     FontWeight="Medium"
                                     Foreground="{StaticResource PrimaryTextBrush}"
                                     Text="{Binding LicenseStatusText}" />
@@ -248,20 +248,20 @@
                             <StackPanel Margin="0,0,20,8" Orientation="Horizontal">
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    FontSize="12"
+                                    FontSize="{DynamicResource FontSizeMicro}"
                                     Foreground="{StaticResource ThirdlyTextBrush}"
                                     Text="{x:Static resources:Strings.Lbl_MachineCode}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontFamily="Consolas" FontSize="14" FontWeight="Bold"
+                                    FontFamily="Consolas" FontSize="{DynamicResource FontSizeBody}" FontWeight="Bold"
                                     Foreground="{StaticResource PrimaryTextBrush}"
                                     Text="{Binding MachineCode}" />
                             </StackPanel>
                             <StackPanel Margin="0,0,20,8" Orientation="Horizontal">
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    FontSize="12"
+                                    FontSize="{DynamicResource FontSizeMicro}"
                                     Foreground="{StaticResource ThirdlyTextBrush}"
                                     Text="{x:Static resources:Strings.Lbl_LicenseType}" />
                                 <TextBlock
@@ -273,7 +273,7 @@
                             <StackPanel Margin="0,0,20,8" Orientation="Horizontal">
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    FontSize="12"
+                                    FontSize="{DynamicResource FontSizeMicro}"
                                     Foreground="{StaticResource ThirdlyTextBrush}"
                                     Text="{x:Static resources:Strings.Lbl_ActivationTime}" />
                                 <TextBlock
@@ -285,7 +285,7 @@
                             <StackPanel Margin="0,0,20,8" Orientation="Horizontal">
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    FontSize="12"
+                                    FontSize="{DynamicResource FontSizeMicro}"
                                     Foreground="{StaticResource ThirdlyTextBrush}"
                                     Text="{x:Static resources:Strings.Lbl_ExpiryTime}" />
                                 <TextBlock
@@ -305,13 +305,13 @@
                                 </StackPanel.Visibility>
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    FontSize="12"
+                                    FontSize="{DynamicResource FontSizeMicro}"
                                     Foreground="{StaticResource ThirdlyTextBrush}"
                                     Text="{x:Static resources:Strings.Lbl_LicenseKey}" />
                                 <TextBlock
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
-                                    FontFamily="Consolas" FontSize="14" FontWeight="Bold"
+                                    FontFamily="Consolas" FontSize="{DynamicResource FontSizeBody}" FontWeight="Bold"
                                     Foreground="{StaticResource PrimaryTextBrush}"
                                     Text="{Binding ProductKeyText}" />
                                 <Button
@@ -347,7 +347,7 @@
                                     Style="{StaticResource SettingsGlassCard}">
                                     <StackPanel>
                                         <TextBlock Style="{StaticResource SectionTitleText}" Text="{x:Static resources:Strings.Lbl_DataAcquisitionMode}" />
-                                        <TextBlock Margin="0,4,0,4" FontSize="12" Foreground="{StaticResource ThirdlyTextBrush}"
+                                        <TextBlock Margin="0,4,0,4" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}"
                                                    Text="{x:Static resources:Strings.Lbl_RemoteModeConnectsKanbanCollectorService}" />
                                         <hc:Divider Margin="0,8" />
 
@@ -385,7 +385,7 @@
                                                 ToolTip="{x:Static resources:Strings.Lbl_TestWhetherCollectorSignalRConnectionReachable}"
                                                 IsEnabled="{Binding IsRemoteMode}" />
                                             <TextBlock
-                                                VerticalAlignment="Center" Margin="12,0,0,0" FontSize="12"
+                                                VerticalAlignment="Center" Margin="12,0,0,0" FontSize="{DynamicResource FontSizeMicro}"
                                                 Text="{Binding CollectorTestResult}">
                                                 <TextBlock.Style>
                                                     <Style TargetType="TextBlock">
@@ -416,7 +416,7 @@
                                     Style="{StaticResource SettingsGlassCard}">
                                     <StackPanel>
                                         <TextBlock Style="{StaticResource SectionTitleText}" Text="{x:Static resources:Strings.Lbl_RunMode}" />
-                                        <TextBlock Margin="0,4,0,4" FontSize="12" Foreground="{StaticResource ThirdlyTextBrush}"
+                                        <TextBlock Margin="0,4,0,4" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}"
                                                    Text="{x:Static resources:Strings.Lbl_ViewerModeKeepsOnlyDashboardPages}" />
                                         <hc:Divider Margin="0,8" />
 
@@ -454,7 +454,7 @@
                                     <StackPanel>
                                         <TextBlock
                                             Margin="0,4,0,4"
-                                            FontSize="12"
+                                            FontSize="{DynamicResource FontSizeMicro}"
                                             Foreground="{StaticResource ThirdlyTextBrush}"
                                             Text="{x:Static resources:Strings.Settings_DisplayHint}" />
                                         <hc:Divider Margin="0,8" />
@@ -562,7 +562,7 @@
                                     Style="{StaticResource SettingsGlassCard}">
                                     <StackPanel>
                                         <TextBlock Style="{StaticResource SectionTitleText}" Text="{x:Static resources:Strings.Lbl_PLCConnectionConfig}" />
-                                        <TextBlock Margin="0,4,0,4" FontSize="12" Foreground="{StaticResource ThirdlyTextBrush}"
+                                        <TextBlock Margin="0,4,0,4" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}"
                                                    Text="{x:Static resources:Strings.Lbl_ConfigureCommunicationAddressAcquisitionRateDisp}" />
                                         <hc:Divider Margin="0,8" />
 
@@ -883,7 +883,7 @@
                                         <TextBlock Style="{StaticResource SectionTitleText}" Text="{x:Static resources:Strings.Lbl_AcquisitionStrategy}" />
                                         <TextBlock
                                             Margin="0,4,0,4"
-                                            FontSize="12"
+                                            FontSize="{DynamicResource FontSizeMicro}"
                                             Foreground="{StaticResource ThirdlyTextBrush}"
                                             Text="{x:Static resources:Strings.Lbl_AdjustBatchReadPollingHistoryWrite}" />
                                         <hc:Divider Margin="0,8" />
@@ -998,7 +998,7 @@
                                             </Grid.ColumnDefinitions>
                                             <StackPanel>
                                                 <TextBlock Style="{StaticResource SectionTitleText}" Text="{x:Static resources:Strings.Lbl_ShiftConfiguration}" />
-                                                <TextBlock Margin="0,4,0,0" FontSize="12" Foreground="{StaticResource ThirdlyTextBrush}"
+                                                <TextBlock Margin="0,4,0,0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}"
                                                            Text="{x:Static resources:Strings.Lbl_ManageProductionShiftsTimeRanges}" />
                                             </StackPanel>
                                             <Button
@@ -1080,7 +1080,7 @@
                                                                         Grid.Column="1"
                                                                         Margin="0,0,0,8"
                                                                         VerticalAlignment="Bottom"
-                                                                        FontSize="18"
+                                                                        FontSize="{DynamicResource FontSizeKpiXs}"
                                                                         Foreground="{StaticResource ThirdlyTextBrush}"
                                                                         Text="—" />
                                                                     <hc:TimePicker

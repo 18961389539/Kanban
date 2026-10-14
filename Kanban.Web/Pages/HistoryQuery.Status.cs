@@ -116,9 +116,9 @@ public partial class HistoryQuery
             ["tooltip"] = new Dictionary<string, object?>
             {
                 ["trigger"] = "item",
-                ["backgroundColor"] = "#212834",
-                ["borderColor"] = "#2A323F",
-                ["textStyle"] = new Dictionary<string, object?> { ["color"] = "#E5E7EB" },
+                ["backgroundColor"] = EChartTheme.Card,
+                ["borderColor"] = EChartTheme.Border,
+                ["textStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.TextColor },
             },
             ["legend"] = Legend([L.T("Status_Running"), L.T("Status_Alarm"), L.T("Status_Paused")]),
             ["series"] = new object[]
@@ -128,7 +128,7 @@ public partial class HistoryQuery
                     ["type"] = "pie",
                     ["radius"] = new[] { "45%", "72%" },
                     ["center"] = new[] { "50%", "52%" },
-                    ["label"] = new Dictionary<string, object?> { ["color"] = "#9CA3AF", ["formatter"] = "{b}: {c} h" },
+                    ["label"] = new Dictionary<string, object?> { ["color"] = EChartTheme.MutedTextColor, ["formatter"] = "{b}: {c} h" },
                     ["data"] = new object[]
                     {
                         new Dictionary<string, object?> { ["name"] = L.T("Status_Running"), ["value"] = Math.Round(StRunSeconds / 3600.0, 2), ["itemStyle"] = new Dictionary<string, object?> { ["color"] = UiPalette.Run } },
@@ -199,9 +199,9 @@ public partial class HistoryQuery
             {
                 ["trigger"] = "item",
                 ["formatter"] = "__ganttTooltip",
-                ["backgroundColor"] = "#212834",
-                ["borderColor"] = "#2A323F",
-                ["textStyle"] = new Dictionary<string, object?> { ["color"] = "#E5E7EB" },
+                ["backgroundColor"] = EChartTheme.Card,
+                ["borderColor"] = EChartTheme.Border,
+                ["textStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.TextColor },
             },
             ["grid"] = new Dictionary<string, object?> { ["left"] = 16, ["right"] = 24, ["top"] = 16, ["bottom"] = 44 },
             ["xAxis"] = new Dictionary<string, object?>
@@ -214,8 +214,8 @@ public partial class HistoryQuery
             {
                 ["type"] = "category",
                 ["data"] = stateNames,
-                ["axisLabel"] = new Dictionary<string, object?> { ["color"] = "#9CA3AF" },
-                ["splitLine"] = new Dictionary<string, object?> { ["lineStyle"] = new Dictionary<string, object?> { ["color"] = "#212834" } },
+                ["axisLabel"] = new Dictionary<string, object?> { ["color"] = EChartTheme.MutedTextColor },
+                ["splitLine"] = new Dictionary<string, object?> { ["lineStyle"] = new Dictionary<string, object?> { ["color"] = EChartTheme.Card } },
             },
             ["dataZoom"] = DataZoom(),
             ["series"] = new object[]

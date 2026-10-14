@@ -481,7 +481,7 @@
                                                 </TextBlock.Style>
                                             </TextBlock>
                                             <TextBlock
-                                                FontSize="13"
+                                                FontSize="{DynamicResource FontSizeCaption}"
                                                 Foreground="{StaticResource PrimaryTextBrush}"
                                                 TextWrapping="Wrap"
                                                 Text="{Binding Text}" />
@@ -586,7 +586,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <Border Width="30" Height="30" CornerRadius="8" Background="{StaticResource StatusRunSoftBrush}">
                                         <TextBlock
-                                            Text="▲" FontSize="14" FontWeight="Bold"
+                                            Text="▲" FontSize="{DynamicResource FontSizeBody}" FontWeight="Bold"
                                             Foreground="{StaticResource StatusRunBrush}"
                                             HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
@@ -611,7 +611,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <Border Width="30" Height="30" CornerRadius="8" Background="{StaticResource StatusAlarmSoftBrush}">
                                         <TextBlock
-                                            Text="▼" FontSize="14" FontWeight="Bold"
+                                            Text="▼" FontSize="{DynamicResource FontSizeBody}" FontWeight="Bold"
                                             Foreground="{StaticResource StatusAlarmBrush}"
                                             HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
@@ -749,14 +749,14 @@
                                                     </Border.Style>
                                                     <TextBlock
                                                         Text="{Binding Rank}"
-                                                        FontSize="13" FontWeight="Medium"
+                                                        FontSize="{DynamicResource FontSizeCaption}" FontWeight="Medium"
                                                         Foreground="{StaticResource DarkBrush}"
                                                         HorizontalAlignment="Center"
                                                         VerticalAlignment="Center" />
                                                 </Border>
                                                 <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
                                                     <TextBlock
-                                                        FontSize="13" FontWeight="Medium"
+                                                        FontSize="{DynamicResource FontSizeCaption}" FontWeight="Medium"
                                                         Foreground="{StaticResource PrimaryTextBrush}"
                                                         Text="{Binding AlarmName}"
                                                         TextTrimming="CharacterEllipsis" />
@@ -767,7 +767,7 @@
                                                 </StackPanel>
                                                 <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
                                                     <TextBlock
-                                                        FontFamily="Consolas" FontSize="15" FontWeight="Bold"
+                                                        FontFamily="Consolas" FontSize="{DynamicResource FontSizeKpiLabel}" FontWeight="Bold"
                                                         Foreground="{StaticResource StatusAlarmBrush}"
                                                         Text="{Binding TriggerCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F291}" />
                                                     <TextBlock
@@ -870,22 +870,22 @@
                         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
                             <StackPanel Orientation="Horizontal" Margin="0,0,16,0">
                                 <Border Width="10" Height="10" CornerRadius="2" Background="{StaticResource StatusRunBrush}" Opacity="0.6" VerticalAlignment="Center" />
-                                <TextBlock Margin="5,0,0,0" FontSize="12" VerticalAlignment="Center"
+                                <TextBlock Margin="5,0,0,0" FontSize="{DynamicResource FontSizeMicro}" VerticalAlignment="Center"
                                            Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Status_Running}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,16,0">
                                 <Border Width="10" Height="10" CornerRadius="2" Background="{StaticResource StatusAlarmBrush}" Opacity="0.6" VerticalAlignment="Center" />
-                                <TextBlock Margin="5,0,0,0" FontSize="12" VerticalAlignment="Center"
+                                <TextBlock Margin="5,0,0,0" FontSize="{DynamicResource FontSizeMicro}" VerticalAlignment="Center"
                                            Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Status_Alarm}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <Border Width="10" Height="10" CornerRadius="2" Background="{StaticResource StatusPauseBrush}" Opacity="0.6" VerticalAlignment="Center" />
-                                <TextBlock Margin="5,0,0,0" FontSize="12" VerticalAlignment="Center"
+                                <TextBlock Margin="5,0,0,0" FontSize="{DynamicResource FontSizeMicro}" VerticalAlignment="Center"
                                            Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Status_Paused}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <Border Width="10" Height="10" CornerRadius="2" Background="{StaticResource BorderBrush}" Opacity="0.5" VerticalAlignment="Center" />
-                                <TextBlock Margin="5,0,0,0" FontSize="12" VerticalAlignment="Center"
+                                <TextBlock Margin="5,0,0,0" FontSize="{DynamicResource FontSizeMicro}" VerticalAlignment="Center"
                                            Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Status_Offline}" />
                             </StackPanel>
                         </StackPanel>
@@ -1098,10 +1098,10 @@
                                                         <RowDefinition Height="6" />
                                                     </Grid.RowDefinitions>
                                                     <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
-                                                        <TextBlock FontFamily="Consolas" FontSize="12" FontWeight="SemiBold"
+                                                        <TextBlock FontFamily="Consolas" FontSize="{DynamicResource FontSizeMicro}" FontWeight="SemiBold"
                                                                    Foreground="{StaticResource StatusRunBrush}"
                                                                    Text="{Binding OkCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F257}" />
-                                                        <TextBlock Margin="12,0,0,0" FontFamily="Consolas" FontSize="12" FontWeight="SemiBold"
+                                                        <TextBlock Margin="12,0,0,0" FontFamily="Consolas" FontSize="{DynamicResource FontSizeMicro}" FontWeight="SemiBold"
                                                                    Foreground="{StaticResource StatusAlarmBrush}"
                                                                    Text="{Binding NgCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F258}" />
                                                     </StackPanel>
