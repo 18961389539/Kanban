@@ -17,6 +17,7 @@ BenchmarkDotNet.Artifacts/
 
 # ── 测试输出 ──
 .test-build/
+.test-out/
 TestResults/
 *.trx
 *.coverage
