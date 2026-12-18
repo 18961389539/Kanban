@@ -29,6 +29,7 @@ public static class MainAppPresentationServiceCollectionExtensions
         services.AddSingleton<ApplicationStartupCoordinator>();
         services.AddSingleton<RemoteDataLinkBootstrapper>();
         services.AddSingleton<IDialogService, DialogService>();
+        services.AddSingleton<IQualityDialogService, QualityDialogService>();
         services.AddSingleton<IUserHelpService, UserHelpService>();
         services.AddSingleton<PageHelpService>();
         services.AddSingleton<IFirstRunGuideService, FirstRunGuideService>();
@@ -114,6 +115,7 @@ public static class MainAppPresentationServiceCollectionExtensions
 
     private static void AddWorkOrderPresentationModule(this IServiceCollection services)
     {
+        services.AddSingleton<QualityViewModel>();
         services.AddSingleton<WorkOrderManagerViewModel>(sp => new WorkOrderManagerViewModel(
             sp.GetRequiredService<WorkOrderRepository>(), sp.GetRequiredService<IWorkOrderService>(),
             sp.GetRequiredService<DeviceRepository>(), sp.GetRequiredService<IDialogService>(),
@@ -140,7 +142,10 @@ public static class MainAppPresentationServiceCollectionExtensions
         RegisterPage<AuditQueryView, AuditQueryViewModel>(services, NavigationPageCatalog.Audit);
         RegisterPage<RecipeManagerView, RecipeManagerViewModel>(services, NavigationPageCatalog.RecipeManager);
         RegisterPage<DataSourceMonitoringView, DataSourceMonitoringViewModel>(services, NavigationPageCatalog.DataSourceMonitoring);
+        RegisterPage<QualityView, QualityViewModel>(services, NavigationPageCatalog.Quality);
         services.AddSingleton<MainWindowViewModel>();
+        // 页面 ViewModel 需要"跳去设置页"等跨页导航时注入 INavigationService（由主窗口 VM 实现）。
+        services.AddSingleton<INavigationService>(sp => sp.GetRequiredService<MainWindowViewModel>());
         services.AddSingleton<MainWindow>();
         return services;
     }

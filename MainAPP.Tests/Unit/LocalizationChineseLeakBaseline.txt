@@ -1,15 +1,439 @@
+AssistantFactSheet.cs	)}{top.Alarm}，累计 {Hours(top.Seconds)} 小时（同一条报警触发到恢复配对求和，未恢复算到查询结束）。
+AssistantFactSheet.cs	)}，报警声音{(settings.EnableAlarmSound ?
+AssistantFactSheet.cs	)}，生成时刻 {Clock(settings.AutomaticDailyReportTime)}，{(settings.AutomaticDailyReportIsMaster ?
+AssistantFactSheet.cs	)}，界面缩放 {settings.UiScale * 100:0}%，轮播{(settings.IsDisplayCarouselActive ?
+AssistantFactSheet.cs	, names)}。这是种类，不是件数。
+AssistantFactSheet.cs	, offline)}。这是现在的状态原因。
+AssistantFactSheet.cs	, shown)}。这是触发次数，不是当前还没恢复的条数。
+AssistantFactSheet.cs	AI 模型：{AiModelText()}
+AssistantFactSheet.cs	PLC 连接 {Blank(profile.Name)}：{BrandText(config.Brand)}，{Blank(config.IpAddress)}:{config.Port}，超时 {c
+AssistantFactSheet.cs	{Blank(shift.Name)} {Clock(shift.StartTime)} 至 {Clock(shift.EndTime)}
+AssistantFactSheet.cs	{Math.Max(0, (int)Math.Round(remain.TotalMinutes))} 分钟
+AssistantFactSheet.cs	{Math.Max(1, (int)Math.Round(span.TotalMinutes))} 分钟
+AssistantFactSheet.cs	{device.Name.Trim()} 的地址：{string.Join(
+AssistantFactSheet.cs	{device.Name.Trim()}：停机 {Hours(alarm + paused)} 小时（报警 {Hours(alarm)} 小时，待机 {Hours(paused)} 小时），运行 {H
+AssistantFactSheet.cs	{device.Name.Trim()}：综合 OEE {Percent(oee)}（{OeeBand(oee)}），良品率 {Percent(quality)}（{QualityBand(quali
+AssistantFactSheet.cs	{device.TargetCycle} 件/小时
+AssistantFactSheet.cs	{from:yyyy-MM-dd HH:mm} 至 {to:yyyy-MM-dd HH:mm}
+AssistantFactSheet.cs	{group.Name} {group.Count} 次
+AssistantFactSheet.cs	{name.Trim()} {level}{count} 件
+AssistantFactSheet.cs	{period} 没有可查停机的设备。
+AssistantFactSheet.cs	{period} 没有可算 OEE 的设备。
+AssistantFactSheet.cs	{period} 的 OEE（窗口差分 + 状态时长，和 OEE 历史查询同一套口径）：
+AssistantFactSheet.cs	{period} 的停机（停机时长 = 报警时长 + 待机时长，不含离线；和概览页停机分析同一套状态段口径）：
+AssistantFactSheet.cs	{period}没有审计记录。
+AssistantFactSheet.cs	{period}没有报警记录。
+AssistantFactSheet.cs	{period}没有新增缺陷件数。
+AssistantFactSheet.cs	{period}没有条码记录。
+AssistantFactSheet.cs	{period}没有状态记录。
+AssistantFactSheet.cs	{period}缺陷新增（窗口差分，不是累计末值）：{string.Join(
+AssistantFactSheet.cs	{remain.TotalHours:0.0} 小时
+AssistantFactSheet.cs	{row.device.Name.Trim()}：{status}，当前配方 {recipe}，目标产能 {target}，当前班次合格 {deviceOk} 件，不良 {deviceNg} 件，良品
+AssistantFactSheet.cs	{row.device.TargetCycle} 件/小时
+AssistantFactSheet.cs	{span.TotalHours:0.0} 小时
+AssistantFactSheet.cs	{state}，机器码 {machine}
+AssistantFactSheet.cs	一般
+AssistantFactSheet.cs	三菱
+AssistantFactSheet.cs	下面是{period}的产量快照，是班次累计，不是窗口差分。
+AssistantFactSheet.cs	下面每台的当前配方是设备现在的配置，不是历史当时的配方。性能率和开动率是首页已经算好的当前班次。还差的件数用同一套额定：目标产能乘以已运行小时。
+AssistantFactSheet.cs	不良
+AssistantFactSheet.cs	不良计数
+AssistantFactSheet.cs	不限
+AssistantFactSheet.cs	严重
+AssistantFactSheet.cs	产量快照 {shown.Trim()} {log.Timestamp:yyyy-MM-dd HH:mm} {Blank(log.ShiftName)} 班次累计合格 {log.OkProduction
+AssistantFactSheet.cs	产量快照这次没有查到。
+AssistantFactSheet.cs	今天
+AssistantFactSheet.cs	今天{state}工单 {order.OrderNo}，{order.DeviceName}，产品 {Blank(order.ProductName)}{pieces}。
+AssistantFactSheet.cs	今天工单上没有产品名称。
+AssistantFactSheet.cs	今天工单上的产品名称：{string.Join(
+AssistantFactSheet.cs	今天持续时间最长的报警：{label}，{DurationText(best)}。从触发算到恢复，还没恢复的算到现在。这是时长，不是次数。
+AssistantFactSheet.cs	今天没有已结束的工单。
+AssistantFactSheet.cs	今天的报警次数这次没有查到。
+AssistantFactSheet.cs	今天触发过的报警：{string.Join(
+AssistantFactSheet.cs	今天还没有触发过报警。
+AssistantFactSheet.cs	停用
+AssistantFactSheet.cs	全厂
+AssistantFactSheet.cs	全厂不汇总综合 OEE。综合 OEE 只按单台给出。
+AssistantFactSheet.cs	合格
+AssistantFactSheet.cs	合格计数
+AssistantFactSheet.cs	合计：停机 {Hours(totalAlarm + totalPaused)} 小时（报警 {Hours(totalAlarm)} 小时，待机 {Hours(totalPaused)} 小时），运行 
+AssistantFactSheet.cs	启用
+AssistantFactSheet.cs	地址 {alarm.PlcAddress.Trim()}
+AssistantFactSheet.cs	基恩士
+AssistantFactSheet.cs	复位地址 {device.ProductionResetAddress.Trim()}
+AssistantFactSheet.cs	失败
+AssistantFactSheet.cs	完整模式
+AssistantFactSheet.cs	审计 {entry.Timestamp:yyyy-MM-dd HH:mm} {who} {entry.Action} {target} {result}。
+AssistantFactSheet.cs	展示模式
+AssistantFactSheet.cs	工单完成率是合格数除以目标，和工单页同一套。不良数不计入完成率。
+AssistantFactSheet.cs	工单看的是现在的状态，不是问句那段历史。
+AssistantFactSheet.cs	工程师
+AssistantFactSheet.cs	已中止
+AssistantFactSheet.cs	已完成
+AssistantFactSheet.cs	已完成且达到目标
+AssistantFactSheet.cs	已完成但未达目标
+AssistantFactSheet.cs	已激活但已过期（到期 {license?.ExpireDate?.ToLocalTime():yyyy-MM-dd}）
+AssistantFactSheet.cs	已激活，到期 {license?.ExpireDate?.ToLocalTime():yyyy-MM-dd}
+AssistantFactSheet.cs	已激活，永久授权
+AssistantFactSheet.cs	已超期未完成
+AssistantFactSheet.cs	已达标待完成
+AssistantFactSheet.cs	已配置
+AssistantFactSheet.cs	开动率 {Percent(availability)}
+AssistantFactSheet.cs	当前未恢复报警 {activeAlarms.Count(alarm => alarm.IsActive)} 条：{string.Join(
+AssistantFactSheet.cs	当前未恢复报警这次没有查到。
+AssistantFactSheet.cs	当前没有排到班次。下面的班次件数仍是首页正在累加的数，换班归零。
+AssistantFactSheet.cs	当前没有未恢复报警。
+AssistantFactSheet.cs	当前没有离线设备。
+AssistantFactSheet.cs	当前班次全厂：合格 {ok} 件，不良 {ng} 件，合计 {ok + ng} 件，良品率 {Percent(OeeCalculator.CalculateQualityRate(ok, ng))}。
+AssistantFactSheet.cs	当前班次离额定差得最多的是 {worstName}，还差 {worstPieces} 件。按已运行小时的额定，不是按整班时间。
+AssistantFactSheet.cs	当前班次良品率最低的是 {worstQuality.device.Name.Trim()}，{Percent(quality)}。综合 OEE 最低的是 {worstOee.device.Name.T
+AssistantFactSheet.cs	当前班次：{shift.Name}，{start:HH:mm} 至 {end:HH:mm}。下面的班次件数是首页正在累加的数，换班归零。
+AssistantFactSheet.cs	当前离线：{string.Join(
+AssistantFactSheet.cs	当前设备
+AssistantFactSheet.cs	待机
+AssistantFactSheet.cs	性能率 {Percent(performance)}
+AssistantFactSheet.cs	恢复
+AssistantFactSheet.cs	成功
+AssistantFactSheet.cs	报警
+AssistantFactSheet.cs	报警 {device.Alarms.Count} 个、缺陷 {device.Defects.Count} 个、计数报警 {device.CounterAlarms.Count} 个、数据源 {devi
+AssistantFactSheet.cs	报警记录 {alarm.DeviceName} {alarm.AlarmName}{address} {alarm.EventTime:yyyy-MM-dd HH:mm} {kind}。
+AssistantFactSheet.cs	授权：{LicenseText()}。
+AssistantFactSheet.cs	操作员
+AssistantFactSheet.cs	日报：自动日报{(settings.EnableAutomaticDailyReport ?
+AssistantFactSheet.cs	显示：语言 {Blank(settings.EffectiveLanguageCode)}，标题 {Blank(settings.AppTitle)}，{(settings.IsDarkTheme ?
+AssistantFactSheet.cs	最长停机报警：{(top.Device.Length > 0 ? top.Device +
+AssistantFactSheet.cs	未填
+AssistantFactSheet.cs	未激活
+AssistantFactSheet.cs	未登录
+AssistantFactSheet.cs	未知
+AssistantFactSheet.cs	未获取
+AssistantFactSheet.cs	未设
+AssistantFactSheet.cs	未配置
+AssistantFactSheet.cs	本地采集模式
+AssistantFactSheet.cs	本班已过 {elapsed / total * 100:0.0}%，还剩 {RemainText(remain)}。这是时间进度，不是产量进度。
+AssistantFactSheet.cs	机型 {Blank(device.MachineType)}
+AssistantFactSheet.cs	条码 {row.Sn.Trim()}，{Blank(row.DeviceName)}，{row.Timestamp:yyyy-MM-dd HH:mm}，{result}。
+AssistantFactSheet.cs	欧姆龙
+AssistantFactSheet.cs	正常生产
+AssistantFactSheet.cs	汇川
+AssistantFactSheet.cs	没有参数
+AssistantFactSheet.cs	没有名为 {name} 的设备。
+AssistantFactSheet.cs	没有设备配置。
+AssistantFactSheet.cs	没有账号。
+AssistantFactSheet.cs	没有这个查询。
+AssistantFactSheet.cs	没有进行中的工单。
+AssistantFactSheet.cs	没有适合这台设备机型的配方。
+AssistantFactSheet.cs	激活码与本机机器码不匹配
+AssistantFactSheet.cs	状态
+AssistantFactSheet.cs	状态记录 {shown.Trim()} {row.EventTime:yyyy-MM-dd HH:mm} 从 {from} 到 {to}。
+AssistantFactSheet.cs	班次：{shiftText}。
+AssistantFactSheet.cs	目标产能 {device.TargetCycle} 件/小时
+AssistantFactSheet.cs	目标产能 未设
+AssistantFactSheet.cs	相对计划的偏差是完成率减去计划时间进度，小于 -10% 算进度落后。这和本班已过百分之几不是同一套。
+AssistantFactSheet.cs	离线
+AssistantFactSheet.cs	离线(PLC)
+AssistantFactSheet.cs	离线(通讯中断)
+AssistantFactSheet.cs	离线(采集停止)
+AssistantFactSheet.cs	离线(采集空窗)
+AssistantFactSheet.cs	管理员
+AssistantFactSheet.cs	红
+AssistantFactSheet.cs	综合 OEE = 良品率 × 性能率 × 开动率；开动率 = 运行 ÷（运行 + 报警），不含待机和离线；性能率按目标产能和运行小时折算；这里不汇总全厂 OEE。
+AssistantFactSheet.cs	绿
+AssistantFactSheet.cs	罗克韦尔
+AssistantFactSheet.cs	良品率 {Percent(quality)}
+AssistantFactSheet.cs	西门子
+AssistantFactSheet.cs	触发
+AssistantFactSheet.cs	设备状态：运行 {list.Count(word => word == (int)DeviceStatus.Running)} 台，报警 {list.Count(word => word == (in
+AssistantFactSheet.cs	试用中，剩余 {remainingTrialDays ?? 0} 天
+AssistantFactSheet.cs	试用失效（检测到时间回拨），未激活
+AssistantFactSheet.cs	试用已过期，未激活
+AssistantFactSheet.cs	账号 {user.DisplayLabel.Trim()}，用户名 {user.Username.Trim()}，角色 {RoleText(user.Role)}，{state}。
+AssistantFactSheet.cs	轻微
+AssistantFactSheet.cs	运行
+AssistantFactSheet.cs	运行：{RunModeText(settings.RunMode)}，{DataModeText(settings.DataMode)}，看板刷新间隔 {settings.DashboardRefre
+AssistantFactSheet.cs	还有更多审计记录，这次没有全部列出。
+AssistantFactSheet.cs	还有更多条码，这次没有全部列出。
+AssistantFactSheet.cs	这台
+AssistantFactSheet.cs	这台综合 OEE 里更低的是{string.Join(
+AssistantFactSheet.cs	这次没有查到。
+AssistantFactSheet.cs	这段时间没有产量快照。
+AssistantFactSheet.cs	这段时间没有可配对的停机报警记录。
+AssistantFactSheet.cs	进度落后
+AssistantFactSheet.cs	进行中工单 {order.OrderNo}，{order.DeviceName}，产品 {Blank(order.ProductName)}，目标 {order.TargetQuantity} 件{p
+AssistantFactSheet.cs	远程模型已开启，地址 {Blank(model.EndpointUrl)}，模型 {Blank(model.ModelName)}，密钥{key}。
+AssistantFactSheet.cs	远程模型未开启，使用内置本地模型。
+AssistantFactSheet.cs	远程采集模式
+AssistantFactSheet.cs	连接档案 {profileName}
+AssistantFactSheet.cs	选中设备
+AssistantFactSheet.cs	通用
+AssistantFactSheet.cs	配方
+AssistantFactSheet.cs	配方 {Blank(recipe.Name)}（机型 {machine}{error}）：{itemText}。
+AssistantFactSheet.cs	配方地址 {device.RecipeAddress.Trim()}
+AssistantFactSheet.cs	配方库共 {recipes.Count} 个。
+AssistantFactSheet.cs	配方库是空的。
+AssistantFactSheet.cs	配方库这次没有查到。
+AssistantFactSheet.cs	采集：轮询间隔 {settings.PollingIntervalMs} 毫秒，历史写入每 {settings.HistoryWriteIntervalScans} 次扫描，批量读上限 {settin
+AssistantFactSheet.cs	阈值：综合 OEE {Percent(KpiThresholds.OeeGood)} 绿、{Percent(KpiThresholds.OeeWarning)} 黄；达成率 {Percent(KpiT
+AssistantFactSheet.cs	颜色档和看板相同：良品率达到 {KpiThresholds.QualityGood * 100:0}% 为绿、达到 {KpiThresholds.QualityWarning * 100:0}% 为黄
+AssistantFactSheet.cs	黄
+AssistantFactSheet.cs	，从 {started:yyyy-MM-dd HH:mm} 到现在窗口合格 {orderOk} 件，不良 {orderNg} 件
+AssistantFactSheet.cs	，合格 {ok} 件，不良 {ng} 件
+AssistantFactSheet.cs	，完成率 {Percent(rate)}，合格数已达到目标
+AssistantFactSheet.cs	，完成率 {Percent(rate)}，还差 {left} 件
+AssistantFactSheet.cs	，当前节拍 {speed:0.0} 件/小时，目标产能未设
+AssistantFactSheet.cs	，当前节拍 {speed:0.0} 件/小时，速度达成率 {Percent(achieved)}
+AssistantFactSheet.cs	，性能率 {Percent(row.runtime.PerformanceRate)}，开动率 {Percent(row.runtime.AvailabilityRate)}
+AssistantFactSheet.cs	，按已运行小时已达到额定
+AssistantFactSheet.cs	，按已运行小时额定 {ideal:0} 件，还差 {pieces} 件
+AssistantFactSheet.cs	，校验未通过（{recipe.LoadErrorSummary}）
+AssistantFactSheet.cs	，相对计划：{ScheduleText(kind)}，偏差 {deviation * 100:0.0} 个百分点
+AssistantFactSheet.cs	，范围 {BoundText(item.Min)}~{BoundText(item.Max)}
+AssistantFactSheet.cs	，运行不足 5 秒，没有当前节拍
+AssistantFileReader.cs	\n（只列了前 {MaxListedFiles} 个。）
+AssistantFileReader.cs	\n（后面还有，未全部列出。）
+AssistantFileReader.cs	\n（手册还有相关内容，未全部列出。）
+AssistantFileReader.cs	yyyy年M月d日
+AssistantFileReader.cs	{bytes} 字节
+AssistantFileReader.cs	{info}。文件是空的。
+AssistantFileReader.cs	{info}。文件里没有包含“{key}”的行。
+AssistantFileReader.cs	{info}。这是 {kind} 文件，只能看到文件信息，不能读出文字内容。
+AssistantFileReader.cs	{info}，共 {shown.Count} 行，开头内容：
+AssistantFileReader.cs	{info}，包含“{key}”的 {hits.Count} 行：
+AssistantFileReader.cs	{info}，文件较大，只读了开头 {shown.Count} 行：
+AssistantFileReader.cs	什么
+AssistantFileReader.cs	今天
+AssistantFileReader.cs	使用手册 {Path.GetFileName(path)} 匹配“{query}”：
+AssistantFileReader.cs	使用手册 {Path.GetFileName(path)} 目录：
+AssistantFileReader.cs	使用手册里没有找到“{query}”。可以不带 topic 查看目录。
+AssistantFileReader.cs	信息
+AssistantFileReader.cs	关键词
+AssistantFileReader.cs	前天
+AssistantFileReader.cs	后面还有
+AssistantFileReader.cs	吗
+AssistantFileReader.cs	呢
+AssistantFileReader.cs	哪些
+AssistantFileReader.cs	哪里
+AssistantFileReader.cs	在哪儿
+AssistantFileReader.cs	在哪里
+AssistantFileReader.cs	如何
+AssistantFileReader.cs	导出文件 {label}/{found.Name}，{SizeText(found.Length)}，修改于 {found.LastWriteTime:yyyy-MM-dd HH:mm}
+AssistantFileReader.cs	导出文件共 {ordered.Count} 个（按时间从新到旧）：
+AssistantFileReader.cs	导出目录 Exports 和 Reports 里还没有文件。
+AssistantFileReader.cs	怎么
+AssistantFileReader.cs	手册
+AssistantFileReader.cs	手册中
+AssistantFileReader.cs	手册里
+AssistantFileReader.cs	文件名无效。只能读导出目录里的文件，文件名不能带路径。
+AssistantFileReader.cs	日志 {target.Name} 最近 {lines.Count} 行中匹配 {result.Count} 行{suffixText}，从新到旧：
+AssistantFileReader.cs	日志 {target.Name} 没有匹配的记录{suffixText}。
+AssistantFileReader.cs	日志 {target.Name} 还是空的。
+AssistantFileReader.cs	日志日期只支持 今天、昨天、前天 或 yyyy-MM-dd。
+AssistantFileReader.cs	日志目录里还没有日志文件。
+AssistantFileReader.cs	日志级别只支持信息、警告、错误、致命、调试。
+AssistantFileReader.cs	昨天
+AssistantFileReader.cs	最新
+AssistantFileReader.cs	最近
+AssistantFileReader.cs	未知格式
+AssistantFileReader.cs	没有 {wanted.Value:yyyy-MM-dd} 的日志。现有日志日期：{string.Join(
+AssistantFileReader.cs	没有找到内置使用手册。
+AssistantFileReader.cs	没有找到导出文件 {raw}。可以先查看导出文件列表。
+AssistantFileReader.cs	没有日志目录，还没有日志文件。
+AssistantFileReader.cs	级别
+AssistantFileReader.cs	致命
+AssistantFileReader.cs	警告
+AssistantFileReader.cs	详细
+AssistantFileReader.cs	请问
+AssistantFileReader.cs	调试
+AssistantFileReader.cs	错误
+AssistantFileReader.cs	需要文件名，例如 Exports/xxx.csv。
+AssistantPrompt.cs	\n（已截断）
+AssistantPrompt.cs	你是这块生产看板的问答助手。需要数据时自己调用工具。
+AssistantPrompt.cs	这次结果太长，没有全部带上。
+AssistantPrompt.cs	问题：
+AssistantQuery.cs	, names)}，{Percent(lowest)}。只在有产量的设备里比。
+AssistantQuery.cs	@"(?:最近|过去|近)(?<n>\d+)天
+AssistantQuery.cs	@"(?<m>\d{1,2})月(?<d>\d{1,2})日
+AssistantQuery.cs	@"(?<n>\d+)天前
+AssistantQuery.cs	@"(?<y>\d{4})年(?<m>\d{1,2})月
+AssistantQuery.cs	@"(?<y>\d{4})年(?<m>\d{1,2})月(?<d>\d{1,2})日
+AssistantQuery.cs	{Clock(window)}，{ScopeName(scope)}：合格 {ok} 件，不良 {ng} 件，合计 {total} 件
+AssistantQuery.cs	{Clock(window)}，{ScopeName(scope)}：这次没有查到。
+AssistantQuery.cs	{Clock(window)}，合格率最低的是 {string.Join(
+AssistantQuery.cs	{Clock(window)}，没有产量，排不出合格率最低的设备。
+AssistantQuery.cs	{clock}。这段没有产量，没有良品率。{tail}
+AssistantQuery.cs	{clock}，良品率 {Percent(OeeCalculator.CalculateQualityRate(ok, ng))}。{tail}
+AssistantQuery.cs	{clock}：报警时长这次没有查到。
+AssistantQuery.cs	{clock}：有状态切换的 {counted} 台，报警时长合计 {Hours(alarm)} 小时。
+AssistantQuery.cs	{clock}：没有状态切换记录，没有算出报警时长。
+AssistantQuery.cs	{earlier.From:yyyy-MM-dd HH:mm} 至 {earlier.To:yyyy-MM-dd HH:mm}
+AssistantQuery.cs	{from:yyyy-MM-dd HH:mm} 至 {to:yyyy-MM-dd HH:mm} 超出保留的 {retentionDays} 天，没有查到。
+AssistantQuery.cs	{later.From:yyyy-MM-dd HH:mm} 至 {later.To:yyyy-MM-dd HH:mm}
+AssistantQuery.cs	{left} 和 {right} 一样多，都是 {later.Total} 件。两段都是窗口差分。
+AssistantQuery.cs	{left} 比 {right} {word} {Math.Abs(gap)} 件。两段都是窗口差分。
+AssistantQuery.cs	{window.From:yyyy-MM-dd HH:mm} 至 {window.To:yyyy-MM-dd HH:mm}
+AssistantQuery.cs	どの設備
+AssistantQuery.cs	アラーム時間
+AssistantQuery.cs	一昨日
+AssistantQuery.cs	上一班
+AssistantQuery.cs	上个星期
+AssistantQuery.cs	上个月
+AssistantQuery.cs	上周
+AssistantQuery.cs	上星期
+AssistantQuery.cs	上月
+AssistantQuery.cs	产量
+AssistantQuery.cs	今天
+AssistantQuery.cs	今年
+AssistantQuery.cs	今日
+AssistantQuery.cs	件数
+AssistantQuery.cs	全厂
+AssistantQuery.cs	几件
+AssistantQuery.cs	出来高
+AssistantQuery.cs	前のシフト
+AssistantQuery.cs	前天
+AssistantQuery.cs	前年
+AssistantQuery.cs	去年
+AssistantQuery.cs	另有 {missing} 台没有状态切换，没有计入。
+AssistantQuery.cs	合格率
+AssistantQuery.cs	品質
+AssistantQuery.cs	哪一台
+AssistantQuery.cs	哪台
+AssistantQuery.cs	多
+AssistantQuery.cs	多少件
+AssistantQuery.cs	大前天
+AssistantQuery.cs	少
+AssistantQuery.cs	工場全体
+AssistantQuery.cs	当前班次
+AssistantQuery.cs	当前设备
+AssistantQuery.cs	报警时长
+AssistantQuery.cs	拖后腿
+AssistantQuery.cs	昨天
+AssistantQuery.cs	昨日
+AssistantQuery.cs	最も低い
+AssistantQuery.cs	最低
+AssistantQuery.cs	最长的是 {worstName}，{Hours(worst)} 小时。
+AssistantQuery.cs	本周
+AssistantQuery.cs	本月
+AssistantQuery.cs	本班
+AssistantQuery.cs	没有这台设备，算不了。
+AssistantQuery.cs	班次
+AssistantQuery.cs	班次窗 {window.ShiftName}（{window.From:yyyy-MM-dd HH:mm} 至 {window.To:yyyy-MM-dd HH:mm}）
+AssistantQuery.cs	生产情况
+AssistantQuery.cs	生産
+AssistantQuery.cs	良品率
+AssistantQuery.cs	这一班
+AssistantQuery.cs	这个时间还没到，没有查到。
+AssistantQuery.cs	这个月
+AssistantQuery.cs	这个班次没有排班，算不了。
+AssistantQuery.cs	这台
+AssistantQuery.cs	这周
+AssistantQuery.cs	这是状态里的报警时长，不是报警次数。
+AssistantQuery.cs	这是班次窗口差分，不是首页累计。
+AssistantQuery.cs	这是窗口差分。
+AssistantQuery.cs	选中的设备
+AssistantQuery.cs	选中设备
+AssistantSqlExecutor.cs	<blob {bytes.Length} 字节>
+AssistantSqlExecutor.cs	SQL 不能为空。
+AssistantSqlExecutor.cs	SQL 执行失败：
+AssistantSqlExecutor.cs	SQL 里有未闭合的引号。
+AssistantSqlExecutor.cs	SQL 里有未闭合的方括号。
+AssistantSqlExecutor.cs	SQL 里有未闭合的注释。
+AssistantSqlExecutor.cs	UPDATE / DELETE 必须带 WHERE 条件。
+AssistantSqlExecutor.cs	一次只能执行一条 SQL 语句。
+AssistantSqlExecutor.cs	写入只支持 INSERT / UPDATE / DELETE / REPLACE 单条语句。
+AssistantSqlExecutor.cs	写入完成，影响 {affected} 行。
+AssistantSqlExecutor.cs	写入语句不允许包含 {token.ToUpperInvariant()}。
+AssistantSqlExecutor.cs	单次写入最多 {MaxWriteRows} 行，本次影响 {affected} 行，已回滚。
+AssistantSqlExecutor.cs	数据库文件不存在：{fileName}
+AssistantSqlExecutor.cs	查询只支持 SELECT / WITH 只读语句。
+AssistantSqlExecutor.cs	查询完成，没有可显示的列。
+AssistantSqlExecutor.cs	查询完成，没有返回数据行（列：
+AssistantSqlExecutor.cs	查询语句不允许包含 {token.ToUpperInvariant()}。
+AssistantSqlExecutor.cs	没有这个数据库。可选：
+AssistantSqlExecutor.cs	（共 {rows} 行）
+AssistantSqlExecutor.cs	（只列前 {MaxReadRows} 行，结果还没跑完）
+AssistantTools.cs	SQL 写入
+AssistantTools.cs	SQL 工具没有配置。
+AssistantTools.cs	SQL 查询
+AssistantTools.cs	\n（后面还有，这次只带了前面一段。）
+AssistantTools.cs	产量
+AssistantTools.cs	产量快照
+AssistantTools.cs	今天的
+AssistantTools.cs	使用手册
+AssistantTools.cs	停机
+AssistantTools.cs	全厂
+AssistantTools.cs	列出产量快照。
+AssistantTools.cs	列出报警的触发和恢复，以及当前还没恢复的报警。
+AssistantTools.cs	列出本机数据目录下 Exports（历史查询导出）和 Reports（自动日报）里的文件名称、大小和修改时间。只读。
+AssistantTools.cs	列出运行、报警、暂停、离线的状态切换。
+AssistantTools.cs	单条 SQL 语句。
+AssistantTools.cs	只保留包含这个词的行。
+AssistantTools.cs	合格率
+AssistantTools.cs	在指定 SQLite 数据库上执行一条写入语句，只支持 INSERT / UPDATE / DELETE / REPLACE；UPDATE 和 DELETE 必须带 WHERE，单次最多影响 500 
+AssistantTools.cs	在指定 SQLite 数据库上执行一条只读 SELECT / WITH 查询，最多返回 200 行。需要先看表名和字段时，查该库的 sqlite_master（如 SELECT name, sql F
+AssistantTools.cs	审计
+AssistantTools.cs	导出文件
+AssistantTools.cs	导出文件名，可带 Exports/ 或 Reports/ 前缀；只写文件名，不能带路径。
+AssistantTools.cs	工单
+AssistantTools.cs	当前运行
+AssistantTools.cs	手册章节标题或正文关键词；留空列出手册目录。
+AssistantTools.cs	报警时长
+AssistantTools.cs	报警记录
+AssistantTools.cs	按时间窗查询停机：停机时长（报警加待机）、运行、报警、待机、离线时长，以及最长的停机报警。
+AssistantTools.cs	按时间窗查询每台设备的 OEE：良品率、性能率、开动率、综合 OEE，以及合格和不良件数、运行和报警时长。
+AssistantTools.cs	数据库名：
+AssistantTools.cs	整个厂
+AssistantTools.cs	文件读取工具没有配置。
+AssistantTools.cs	日志日期：今天、昨天、前天或 yyyy-MM-dd；留空看最近一份日志。
+AssistantTools.cs	日志级别：信息、警告、错误、致命、调试；留空看全部。
+AssistantTools.cs	条码
+AssistantTools.cs	查询产量和合格率。
+AssistantTools.cs	查询审计。
+AssistantTools.cs	查询工单。
+AssistantTools.cs	查询当前班次、配方、性能率、开动率和综合 OEE。
+AssistantTools.cs	查询条码记录。
+AssistantTools.cs	查询状态为报警的小时。
+AssistantTools.cs	查询系统配置：采集参数、运行与显示设置、日报设置、班次、KPI 阈值、授权状态和 AI 模型配置（密钥只显示是否已配置）。
+AssistantTools.cs	查询设备点位地址。
+AssistantTools.cs	查询设备配置：机型、连接档案、目标产能、复位地址和各类点位数量，以及各连接档案的 PLC 品牌、地址、端口和超时。
+AssistantTools.cs	查询账号。
+AssistantTools.cs	查询这段时间的缺陷件数。
+AssistantTools.cs	查询配方库：配方名称、适用机型、各参数项的值、范围和单位；带设备名时只看适合这台设备机型的配方。
+AssistantTools.cs	没有权限查询这项。
+AssistantTools.cs	状态记录
+AssistantTools.cs	的
+AssistantTools.cs	系统配置
+AssistantTools.cs	缺陷
+AssistantTools.cs	设备名。这台表示当前选中的设备。
+AssistantTools.cs	设备地址
+AssistantTools.cs	设备配置
+AssistantTools.cs	读取一个导出文件的内容：CSV、JSON、TXT、MD 等文本文件显示开头若干行，可用关键词筛选；PDF 等非文本文件只返回文件名、大小和修改时间。只读。
+AssistantTools.cs	读取内置用户使用手册：留空列出手册目录；带 topic 按章节标题或正文关键词返回匹配的章节内容。所有角色可读。
+AssistantTools.cs	读取导出文件
+AssistantTools.cs	读取本机运行日志：按日期取一份日志（默认最近一份），可按级别和关键词筛选，从新到旧显示最近一段。只读。
+AssistantTools.cs	账号
+AssistantTools.cs	运行日志
+AssistantTools.cs	这次没有查到。
+AssistantTools.cs	配方
+AssistantTools.cs	问句里的时间，例如昨天、当前班次、近7天。
 ChartService.cs	停机时长(分钟)
 MainWindowViewModel.cs	初始
+MarkdownHelpRenderer.cs	减小字号
+MarkdownHelpRenderer.cs	回到顶部
+MarkdownHelpRenderer.cs	增大字号
 OverviewViewModel.cs	仅供测试/旧调用适配；生产路径使用分层构造器
 ProductionLineViewModel.cs	ProductionLineViewModel 构造完成：LineDevices.Count={LineCount}
 ProductionLineViewModel.cs	ProductionLineViewModel 构造：Devices.Count={DeviceCount}, Runtimes.Count={RuntimeCount}
 ProductionLineViewModel.cs	TryAddLineDevice 成功：{Name}({Id})，当前 LineDevices.Count={Count}
 ProductionLineViewModel.cs	TryAddLineDevice 跳过：设备 {Name}({Id}) 未找到对应 Runtime
 ProductionLineViewModel.cs	全部设备 OEE 清零命令异常
+RemoteAuditService.cs	远程审计
+RemoteRuntimeSink.cs	元数据
+RemoteRuntimeSink.cs	报警
+RemoteRuntimeSink.cs	状态
 SettingsViewModel.cs	PLC={DraftSettings.PlcConfig.IpAddress}:{DraftSettings.PlcConfig.Port} 班次={DraftSettings.Shifts.Coun
 TaskExtensions.cs	Fire-and-forget Task 发生未观察异常
-UserHelpService.cs	MainAPP用户使用手册.md
-UserHelpService.cs	手册
+UserManualLocator.cs	MainAPP用户使用手册.md
+UserManualLocator.cs	手册
 WorkOrderSampleBuilder.cs	传感器模组
 WorkOrderSampleBuilder.cs	因设备故障中止
 WorkOrderSampleBuilder.cs	外壳组件A

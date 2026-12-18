@@ -13,10 +13,21 @@ public sealed record AssistantHistoryFacts(DateTime From, DateTime To);
 /// <summary>把已经发生的对话交给模型。超长时从最早的一整轮开始丢，当前问题留下。</summary>
 public static class AssistantPrompt
 {
-    /// <summary>留给这次生成的 token。上下文总长见 <see cref="LocalLlamaHost.ContextTokens"/>。</summary>
+    /// <summary>本地 llama-server 的上下文窗口，与其启动参数 -c 一致。</summary>
+    public const int LocalContextTokens = LocalLlamaHost.ContextTokens;
+
+    /// <summary>远程 OpenAI 兼容模型的上下文窗口：128K（输入+输出）。</summary>
+    public const int RemoteContextTokens = 128 * 1024;
+
+    /// <summary>留给这次生成的 token。</summary>
     public const int ReservedReplyTokens = 2048;
 
-    public const int MaxInputTokens = LocalLlamaHost.ContextTokens - ReservedReplyTokens;
+    /// <summary>本地端点的输入预算（未显式指定上下文时的默认值）。</summary>
+    public const int MaxInputTokens = LocalContextTokens - ReservedReplyTokens;
+
+    /// <summary>按端点上下文窗口算出的输入 token 预算（上下文总长减去留给回复的量）。</summary>
+    public static int InputBudget(LlmEndpoint endpoint)
+        => (endpoint.ContextTokens > ReservedReplyTokens ? endpoint.ContextTokens : LocalContextTokens) - ReservedReplyTokens;
 
     public const string System = "你是这块生产看板的问答助手。需要数据时自己调用工具。";
 
@@ -56,7 +67,8 @@ public static class AssistantPrompt
         IEnumerable<(bool IsUser, string Text)> earlier,
         string question,
         string? contextLine = null,
-        int overheadTokens = 0)
+        int overheadTokens = 0,
+        int maxInputTokens = MaxInputTokens)
     {
         var messages = new List<AssistantChatMessage>();
         foreach (var turn in earlier)
@@ -69,13 +81,16 @@ public static class AssistantPrompt
         }
 
         messages.Add(UserMessage(question, contextLine));
-        return Fit(messages, overheadTokens);
+        return Fit(messages, overheadTokens, maxInputTokens);
     }
 
-    public static List<AssistantChatMessage> Fit(IReadOnlyList<AssistantChatMessage> messages, int overheadTokens = 0)
+    public static List<AssistantChatMessage> Fit(
+        IReadOnlyList<AssistantChatMessage> messages,
+        int overheadTokens = 0,
+        int maxInputTokens = MaxInputTokens)
     {
         var kept = new List<AssistantChatMessage>(messages);
-        while (kept.Count > 1 && Estimate(kept) + overheadTokens > MaxInputTokens)
+        while (kept.Count > 1 && Estimate(kept) + overheadTokens > maxInputTokens)
         {
             if (!DropOldestTurn(kept))
                 break;
@@ -87,9 +102,12 @@ public static class AssistantPrompt
     }
 
     /// <summary>当前这一轮的工具结果太长时，从最后一条开始截短，直到放得进上下文。</summary>
-    public static void ShrinkTools(List<AssistantChatMessage> messages, int overheadTokens)
+    public static void ShrinkTools(
+        List<AssistantChatMessage> messages,
+        int overheadTokens,
+        int maxInputTokens = MaxInputTokens)
     {
-        for (var guard = 0; guard < 12 && Estimate(messages) + overheadTokens > MaxInputTokens; guard++)
+        for (var guard = 0; guard < 12 && Estimate(messages) + overheadTokens > maxInputTokens; guard++)
         {
             var index = -1;
             for (var i = messages.Count - 1; i >= 0; i--)

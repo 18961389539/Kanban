@@ -1,4 +1,5 @@
 using Kanban.Contracts.Dtos;
+using Kanban.Contracts.Enums;
 
 namespace Kanban.Contracts.Abstractions;
 
@@ -83,6 +84,18 @@ public interface IKanbanHubServer
     /// 服务端 Count + Skip/Take 分页；与采集侧共用同一存储（sn_events.db）。
     /// </summary>
     Task<SnEventQueryResponse> QuerySnEventsAsync(SnEventQueryRequest request);
+
+    /// <summary>质量检验单分页查询（Unary）：按设备/类型/状态/时间窗/关键字过滤，服务端分页。</summary>
+    Task<QualityInspectionQueryResponse> QueryQualityInspectionsAsync(QualityInspectionQueryRequest request);
+
+    /// <summary>单张质量检验单明细（含检验项与测量值）；不存在返回 null。</summary>
+    Task<QualityInspectionDto?> GetQualityInspectionAsync(int id);
+
+    /// <summary>质量概览（检验合格率、NCR 分布、过程能力 Cp/Cpk、每日趋势）。</summary>
+    Task<QualityOverviewDto> GetQualityOverviewAsync(QualityOverviewRequest request);
+
+    /// <summary>不良处置单（NCR）分页查询（Unary）。</summary>
+    Task<NonconformanceQueryResponse> QueryNonconformancesAsync(NonconformanceQueryRequest request);
 
     /// <summary>拉取设备配置（Remote 模式屏端零配置：设备列表从此获取，不依赖本地 devices.json）</summary>
     Task<IReadOnlyList<DeviceConfigDto>> GetDevicesAsync();
@@ -207,4 +220,30 @@ public interface IKanbanAdminServer
     /// 危险写操作：调用方负责二次确认；返回写入成功的设备数与参与总数。
     /// </summary>
     Task<OeeResetAllResultDto> ResetAllOeeAsync();
+
+    /// <summary>
+    /// 新增/更新质量检验单（含检验项与测量值）。Result 由服务端按规格限重算，客户端传入的 Result 被忽略；
+    /// 空白检验单号由服务端按日期生成。返回落库后的完整检验单。
+    /// </summary>
+    Task<QualityInspectionDto> UpsertQualityInspectionAsync(QualityInspectionDto inspection);
+
+    /// <summary>关闭质量检验单（置 Closed 并写 ClosedAt）；不存在返回 null。</summary>
+    Task<QualityInspectionDto?> CloseQualityInspectionAsync(int id);
+
+    /// <summary>删除质量检验单（级联删除检验项与测量值）。</summary>
+    Task DeleteQualityInspectionAsync(int id);
+
+    /// <summary>新增/更新不良处置单（NCR）。空白单号由服务端按日期生成。</summary>
+    Task<NonconformanceDto> UpsertNonconformanceAsync(NonconformanceDto nonconformance);
+
+    /// <summary>
+    /// 更新不良处置单状态/处置方式/原因分析与纠正措施。
+    /// status=Closed 时写 ClosedAt；不存在返回 null。
+    /// </summary>
+    Task<NonconformanceDto?> UpdateNonconformanceStatusAsync(
+        int id,
+        NonconformanceStatus status,
+        NonconformanceDisposition? disposition,
+        string? rootCause,
+        string? action);
 }

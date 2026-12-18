@@ -405,7 +405,19 @@ public partial class AppSettings : ObservableObject
     public bool HasCompletedFirstRunGuide
     {
         get => _hasCompletedFirstRunGuide;
-    set => SetProperty(ref _hasCompletedFirstRunGuide, value);
+        set => SetProperty(ref _hasCompletedFirstRunGuide, value);
+    }
+
+    private AiModelConfig _aiModel = new();
+
+    /// <summary>
+    /// AI 问答的远程模型配置（端点地址、API 密钥、模型名）。
+    /// 未启用或地址非法时，问答回退到内置本地 llama-server。
+    /// </summary>
+    public AiModelConfig AiModel
+    {
+        get => _aiModel;
+        set => SetProperty(ref _aiModel, value);
     }
 
     private ObservableCollection<ShiftConfig> _shifts = GetDefaultShifts();
@@ -558,6 +570,7 @@ public partial class AppSettings : ObservableObject
             RunMode = RunMode,
             DisplayCarouselEnabled = DisplayCarouselEnabled,
             HasCompletedFirstRunGuide = HasCompletedFirstRunGuide,
+            AiModel = AiModel.CreateSnapshot(),
             // 锁内快照拷贝：与原地写入方互斥（审查修复 2026-08-13）
             Shifts = LockedShiftsSnapshot(),
         };

@@ -30,6 +30,7 @@ public sealed class KanbanHub : Hub<IKanbanHubClient>, IKanbanHubServer
     private readonly IAuditService _auditService;
     private readonly ISnEventStore _snEventStore;
     private readonly IActiveAlarmStateService _activeAlarmStateService;
+    private readonly IQualityRepository _qualityRepository;
     private readonly ILogger? _logger;
 
     /// <summary>SN 追溯单页上限（防客户端传超大 PageSize 一次拉全表；工单明细页 20/页远低于此）。</summary>
@@ -49,6 +50,7 @@ public sealed class KanbanHub : Hub<IKanbanHubClient>, IKanbanHubServer
         IAuditService auditService,
         ISnEventStore snEventStore,
         IActiveAlarmStateService activeAlarmStateService,
+        IQualityRepository qualityRepository,
         ILogger<KanbanHub>? logger = null)
     {
         _snapshotAggregator = snapshotAggregator;
@@ -64,6 +66,7 @@ public sealed class KanbanHub : Hub<IKanbanHubClient>, IKanbanHubServer
         _auditService = auditService;
         _snEventStore = snEventStore;
         _activeAlarmStateService = activeAlarmStateService;
+        _qualityRepository = qualityRepository;
         _logger = logger;
     }
 
@@ -188,6 +191,75 @@ public sealed class KanbanHub : Hub<IKanbanHubClient>, IKanbanHubServer
             // 查询失败不中断连接：记录日志并返回空结果（客户端按空态提示，与历史查询 Error 语义一致）。
             _logger?.LogError(ex, "SN 追溯查询失败 Sn={Sn} WorkOrderId={WorkOrderId}", request.Sn, request.WorkOrderId);
             return Task.FromResult(new SnEventQueryResponse { Page = request.Page, PageSize = request.PageSize });
+        }
+    }
+
+    /// <inheritdoc />
+    public Task<QualityInspectionQueryResponse> QueryQualityInspectionsAsync(QualityInspectionQueryRequest request)
+    {
+        try
+        {
+            return Task.FromResult(_qualityRepository.QueryInspections(request ?? new QualityInspectionQueryRequest()));
+        }
+        catch (Exception ex)
+        {
+            _logger?.LogError(ex, "质量检验单查询失败");
+            return Task.FromResult(new QualityInspectionQueryResponse
+            {
+                Page = request?.Page ?? 1,
+                PageSize = request?.PageSize ?? 20,
+            });
+        }
+    }
+
+    /// <inheritdoc />
+    public Task<QualityInspectionDto?> GetQualityInspectionAsync(int id)
+    {
+        try
+        {
+            return Task.FromResult(_qualityRepository.GetInspection(id));
+        }
+        catch (Exception ex)
+        {
+            _logger?.LogError(ex, "质量检验单明细查询失败 Id={Id}", id);
+            return Task.FromResult<QualityInspectionDto?>(null);
+        }
+    }
+
+    /// <inheritdoc />
+    public Task<QualityOverviewDto> GetQualityOverviewAsync(QualityOverviewRequest request)
+    {
+        try
+        {
+            return Task.FromResult(_qualityRepository.GetOverview(request ?? new QualityOverviewRequest()));
+        }
+        catch (Exception ex)
+        {
+            _logger?.LogError(ex, "质量概览查询失败");
+            var now = DateTime.Now;
+            return Task.FromResult(new QualityOverviewDto
+            {
+                From = request?.From ?? now.Date.AddDays(-29),
+                To = request?.To ?? now,
+            });
+        }
+    }
+
+    /// <inheritdoc />
+    public Task<NonconformanceQueryResponse> QueryNonconformancesAsync(NonconformanceQueryRequest request)
+    {
+        try
+        {
+            return Task.FromResult(_qualityRepository.QueryNonconformances(request ?? new NonconformanceQueryRequest()));
+        }
+        catch (Exception ex)
+        {
+            _logger?.LogError(ex, "不良处置单查询失败");
+            return Task.FromResult(new NonconformanceQueryResponse
+            {
+                Page = request?.Page ?? 1,
+                PageSize = request?.PageSize ?? 20,
+            });
         }
     }
 

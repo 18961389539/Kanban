@@ -1093,6 +1093,8 @@ public partial class SettingsViewModel : CommunityToolkit.Mvvm.ComponentModel.Ob
             target.EnableAutomaticDailyReport = source.EnableAutomaticDailyReport;
             target.AutomaticDailyReportTime = source.AutomaticDailyReportTime;
             target.AutomaticDailyReportIsMaster = source.AutomaticDailyReportIsMaster;
+            // AI 问答远程模型配置：快照整体复制，漏拷会导致保存后改动被静默丢弃。
+            target.AiModel = source.AiModel.CreateSnapshot();
             // 审查修复 2026-08-13：改为锁内原地更新而非替换集合实例——
             // ①ProductionLineViewModel 等订阅方挂在旧实例上，替换会使其订阅永久失效（僵尸引用）；
             // ②本地模式下采集轮询线程也会枚举 Shifts，与写入方原地更新用同一把锁互斥。

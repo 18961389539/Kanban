@@ -18,7 +18,7 @@ namespace MainAPP.ViewModels;
 /// <summary>
 /// 操作审计查询页 ViewModel：按时间/操作人/操作类型/结果过滤审计记录，分页展示；
 /// 支持将当前过滤结果导出 CSV（可读）/JSON（完整归档，含前后值）到本地文件。
-/// 仅 Admin 可访问（NavigationPageCatalog 的 RequiredRole 控制）。
+/// 所有角色可访问（只读页面，NavigationPageCatalog 无 RequiredRole 限制）。
 /// </summary>
 public partial class AuditQueryViewModel : ObservableObject, INavigationPageLifecycle
 {

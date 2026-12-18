@@ -35,10 +35,47 @@ public static class AssistantToolCatalog
         "设备名。这台表示当前选中的设备。",
         false);
 
+    private static AssistantToolParam Database { get; } = new(
+        "database",
+        "数据库名：" + string.Join("、", AssistantSqlExecutor.Databases.Keys) + "。",
+        true);
+
+    private static AssistantToolParam Sql { get; } = new(
+        "sql",
+        "单条 SQL 语句。",
+        true);
+
+    private static AssistantToolParam LogDate { get; } = new(
+        "date",
+        "日志日期：今天、昨天、前天或 yyyy-MM-dd；留空看最近一份日志。",
+        false);
+
+    private static AssistantToolParam LogLevel { get; } = new(
+        "level",
+        "日志级别：信息、警告、错误、致命、调试；留空看全部。",
+        false);
+
+    private static AssistantToolParam Keyword { get; } = new(
+        "keyword",
+        "只保留包含这个词的行。",
+        false);
+
+    private static AssistantToolParam ExportName { get; } = new(
+        "name",
+        "导出文件名，可带 Exports/ 或 Reports/ 前缀；只写文件名，不能带路径。",
+        true);
+
+    private static AssistantToolParam ManualTopic { get; } = new(
+        "topic",
+        "手册章节标题或正文关键词；留空列出手册目录。",
+        false);
+
     public static IReadOnlyList<AssistantToolSpec> All { get; } =
     [
         Tool("query_output", "产量", "查询产量和合格率。", Period, Device),
         Tool("query_alarm_duration", "报警时长", "查询状态为报警的小时。", Period, Device),
+        Tool("query_oee", "OEE", "按时间窗查询每台设备的 OEE：良品率、性能率、开动率、综合 OEE，以及合格和不良件数、运行和报警时长。", Period, Device),
+        Tool("query_downtime", "停机", "按时间窗查询停机：停机时长（报警加待机）、运行、报警、待机、离线时长，以及最长的停机报警。", Period, Device),
         Tool("list_alarms", "报警记录", "列出报警的触发和恢复，以及当前还没恢复的报警。", Period, Device),
         Tool("list_status", "状态记录", "列出运行、报警、暂停、离线的状态切换。", Period, Device),
         Tool("list_defects", "缺陷", "查询这段时间的缺陷件数。", Period, Device),
@@ -49,16 +86,25 @@ public static class AssistantToolCatalog
         Tool("list_accounts", "账号", "查询账号。"),
         Tool("list_audit", "审计", "查询审计。", Period),
         Tool("list_addresses", "设备地址", "查询设备点位地址。"),
+        Tool("list_device_config", "设备配置", "查询设备配置：机型、连接档案、目标产能、复位地址和各类点位数量，以及各连接档案的 PLC 品牌、地址、端口和超时。", Device),
+        Tool("list_recipes", "配方", "查询配方库：配方名称、适用机型、各参数项的值、范围和单位；带设备名时只看适合这台设备机型的配方。", Device),
+        Tool("list_config", "系统配置", "查询系统配置：采集参数、运行与显示设置、日报设置、班次、KPI 阈值、授权状态和 AI 模型配置（密钥只显示是否已配置）。"),
+        Tool("read_log", "运行日志", "读取本机运行日志：按日期取一份日志（默认最近一份），可按级别和关键词筛选，从新到旧显示最近一段。只读。", LogDate, LogLevel, Keyword),
+        Tool("list_exports", "导出文件", "列出本机数据目录下 Exports（历史查询导出）和 Reports（自动日报）里的文件名称、大小和修改时间。只读。"),
+        Tool("read_export", "读取导出文件", "读取一个导出文件的内容：CSV、JSON、TXT、MD 等文本文件显示开头若干行，可用关键词筛选；PDF 等非文本文件只返回文件名、大小和修改时间。只读。", ExportName, Keyword),
+        Tool("read_manual", "使用手册", "读取内置用户使用手册：留空列出手册目录；带 topic 按章节标题或正文关键词返回匹配的章节内容。所有角色可读。", ManualTopic),
+        Tool("query_sql", "SQL 查询", "在指定 SQLite 数据库上执行一条只读 SELECT / WITH 查询，最多返回 200 行。需要先看表名和字段时，查该库的 sqlite_master（如 SELECT name, sql FROM sqlite_master WHERE type='table'）。", Database, Sql),
+        Tool("execute_sql", "SQL 写入", "在指定 SQLite 数据库上执行一条写入语句，只支持 INSERT / UPDATE / DELETE / REPLACE；UPDATE 和 DELETE 必须带 WHERE，单次最多影响 500 行，超过会回滚。", Database, Sql),
     ];
 
     private static AssistantToolSpec Tool(string name, string title, string description, params AssistantToolParam[] parameters)
         => new(name, title, description, parameters);
 
-    /// <summary>账号和审计只给管理员，点位地址只给工程师及以上。其余查询所有角色都能用。</summary>
+    /// <summary>审计和手册所有角色都能读；账号、系统配置、运行日志和直连 SQL 只给管理员，点位地址、设备配置、配方和导出文件只给工程师及以上。其余查询所有角色都能用。</summary>
     public static UserRole? RequiredRole(string name) => name switch
     {
-        "list_accounts" or "list_audit" => UserRole.Admin,
-        "list_addresses" => UserRole.Engineer,
+        "list_accounts" or "list_config" or "read_log" or "query_sql" or "execute_sql" => UserRole.Admin,
+        "list_addresses" or "list_device_config" or "list_recipes" or "list_exports" or "read_export" => UserRole.Engineer,
         _ => null,
     };
 
@@ -152,12 +198,21 @@ public sealed class AssistantToolBroker : IAssistantToolBroker
     private readonly IAssistantQueryEngine _engine;
     private readonly IAssistantFactSheet _facts;
     private readonly IAuthorizationService _authorization;
+    private readonly IAssistantSqlExecutor? _sql;
+    private readonly IAssistantFileReader? _files;
 
-    public AssistantToolBroker(IAssistantQueryEngine engine, IAssistantFactSheet facts, IAuthorizationService authorization)
+    public AssistantToolBroker(
+        IAssistantQueryEngine engine,
+        IAssistantFactSheet facts,
+        IAuthorizationService authorization,
+        IAssistantSqlExecutor? sql = null,
+        IAssistantFileReader? files = null)
     {
         _engine = engine;
         _facts = facts;
         _authorization = authorization;
+        _sql = sql;
+        _files = files;
     }
 
     public IReadOnlyList<AssistantToolSpec> Tools => AssistantToolCatalog.ForRole(CurrentRole);
@@ -176,9 +231,13 @@ public sealed class AssistantToolBroker : IAssistantToolBroker
         try
         {
             var (period, device) = ReadArgs(argumentsJson);
-            var text = name is "query_output" or "query_alarm_duration"
-                ? Metric(name, period, device, userQuestion, now, selectedDeviceName, cancellationToken)
-                : _facts.ReadSection(name, now, selectedDeviceName, period, device);
+            var text = name switch
+            {
+                "query_output" or "query_alarm_duration" => Metric(name, period, device, userQuestion, now, selectedDeviceName, cancellationToken),
+                "query_sql" or "execute_sql" => ExecuteSql(name, argumentsJson, cancellationToken),
+                "read_log" or "list_exports" or "read_export" or "read_manual" => ReadFile(name, argumentsJson),
+                _ => _facts.ReadSection(name, now, selectedDeviceName, period, device),
+            };
             return Limit(text);
         }
         catch (OperationCanceledException)
@@ -208,6 +267,61 @@ public sealed class AssistantToolBroker : IAssistantToolBroker
         var question = AssistantToolQuestions.ForMetric(name, period, device, userQuestion);
         var text = _engine.Answer(now, question, selectedDeviceName, cancellationToken);
         return text;
+    }
+
+    private string ExecuteSql(string name, string argumentsJson, CancellationToken cancellationToken)
+    {
+        if (_sql == null)
+            return "SQL 工具没有配置。";
+        var (database, sql) = ReadSqlArgs(argumentsJson);
+        return _sql.Execute(name, database, sql, cancellationToken);
+    }
+
+    private string ReadFile(string name, string argumentsJson)
+    {
+        if (_files == null)
+            return "文件读取工具没有配置。";
+        return name switch
+        {
+            "read_log" => _files.ReadLog(Arg(argumentsJson, "date"), Arg(argumentsJson, "level"), Arg(argumentsJson, "keyword")),
+            "list_exports" => _files.ListExports(),
+            "read_export" => _files.ReadExport(Arg(argumentsJson, "name"), Arg(argumentsJson, "keyword")),
+            _ => _files.ReadManual(Arg(argumentsJson, "topic")),
+        };
+    }
+
+    private static string Arg(string? json, string name)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+            return "";
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            if (document.RootElement.ValueKind != JsonValueKind.Object)
+                return "";
+            return Text(document.RootElement, name);
+        }
+        catch (JsonException)
+        {
+            return "";
+        }
+    }
+
+    private static (string Database, string Sql) ReadSqlArgs(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+            return ("", "");
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            if (document.RootElement.ValueKind != JsonValueKind.Object)
+                return ("", "");
+            return (Text(document.RootElement, "database"), Text(document.RootElement, "sql"));
+        }
+        catch (JsonException)
+        {
+            return ("", "");
+        }
     }
 
     private static (string Period, string Device) ReadArgs(string? json)

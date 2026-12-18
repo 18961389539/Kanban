@@ -58,7 +58,7 @@ When you need step-by-step help:
 
 On first launch, a **quick guide** may appear; the last step also offers **Open User Manual**.
 
-> Other shortcuts: `Ctrl+1`–`Ctrl+9` open the first nine sidebar pages the signed-in account can see. For an administrator or an engineer the first nine are Home, Production Line, Alarm Center, Work Orders, Review, History Query, AI Q&A, Device Manager, and Recipes. An operator does not see Device Manager or Recipes. The first seven end at AI Q&A, the eighth is Data Monitoring, and `Ctrl+9` does nothing. Viewer mode keeps only Home, Production Line, Alarm Center, and Data Monitoring. `Ctrl+L` switches the current user; `F11` toggles fullscreen.
+> Other shortcuts: `Ctrl+1`–`Ctrl+9` open the first nine sidebar pages the signed-in account can see. For an administrator or an engineer the first nine are Home, Production Line, Alarm Center, Work Orders, Review, History Query, AI Q&A, Device Manager, and Recipes. An operator does not see Device Manager or Recipes. The first seven end at AI Q&A, the eighth is Audit Log, the ninth is Data Monitoring, and Quality sits at the end of the sidebar with no shortcut. Viewer mode keeps only Home, Production Line, Alarm Center, and Data Monitoring. `Ctrl+L` switches the current user; `F11` toggles fullscreen.
 
 ## 3. Main Interface Overview
 
@@ -86,7 +86,7 @@ The left sidebar lists pages from top to bottom in the order below (some entries
 | Gear | System Settings | Data source, PLC, shifts, refresh, licensing (Admin) |
 | Monitor | Runtime Monitor | Acquisition service and system health (Admin) |
 | Users | User Management | Accounts and roles (Admin) |
-| Shield | Audit Log | Configuration and operation audit trail (Admin) |
+| Shield | Audit Log | Configuration and operation audit trail (all roles can read) |
 | Chart | Data Monitoring | Live data source samples |
 
 ![Production Line example](screenshots/02_production_line.png)
@@ -470,6 +470,10 @@ When one rate is clearly low: quality sends you to Output Query for OK and NG; a
 <!-- page-help:assistant -->
 AI Q&A answers production questions with the local model. After you click Send, the model chooses what to look up, the program runs the query and returns the result, and the model writes the answer. One turn looks up at most four times, then answers from what it already has. Stop keeps the text already written. Opening this page does not start the model. The first send prepares the model, and downloads the weights when they are not on this computer. Operators, engineers, and administrators can open the page. Viewer mode does not show it.
 
+Configuration can be queried too, by role: administrators can ask for system settings (acquisition parameters, run and display settings, daily report settings, shifts, KPI thresholds, license status, and AI model configuration; the key only reports whether it is set and never shows its value); engineers and above can also ask for device configuration (machine type, connection profile, target output, PLC brand, address, and port) and recipe parameter values. These lookups are read-only and change no configuration.
+
+Run logs, export files, and the built-in manual can be read too, also by role: administrators can read this computer’s run log (one file by date, filtered by level and keyword, newest entries first); engineers and above can list and read export files under Exports and Reports in the local data directory (CSV, JSON, TXT, and MD text files show the beginning, while PDF and other non-text files return only the name, size, and modified time, with no text); every role can read the built-in manual (no topic lists the contents, and a topic returns matching sections by heading or body keyword). These lookups are read-only and cannot read files outside the export directories.
+
 ### How to ask
 
 The box is a single line. Enter does the same thing as Send. While an answer is in progress, the box and the five buttons cannot be used.
@@ -520,7 +524,7 @@ The model chooses the kind of lookup. The program can only read the items below.
 - Current runtime: the current shift, the recipe configured now, performance, and availability. Shift piece counts are the numbers still adding up on Home, and they reset at shift change. Overall OEE is given per device. The plant is not rolled into one OEE. There is no separate recipe list.
 - Barcodes: serial number, device, time, and good or defect.
 - Accounts: display name, user name, role, and whether the account is enabled. Passwords are not included.
-- Audit: time, operator, action, target, and success or failure. The before-and-after content is not included.
+- Audit: time, operator, action, target, and success or failure. The before-and-after content is not included. Every role can query this.
 - Device addresses: points such as good count, defect count, status, and recipe. Connection passwords and connection strings are not included.
 
 When nothing is found, or the lookup fails, the result is a sentence such as “nothing was found this time”, and the model answers from that.
@@ -745,9 +749,9 @@ This page manages accounts. It needs an administrator. Pick a person on the left
 
 ### The three roles
 
-- Operator: Home, Production Line, Alarm Center, Work Orders, Review, History Query, Data Source Monitor, and Device Detail opened from Home.
+- Operator: Home, Production Line, Alarm Center, Work Orders, Review, History Query, AI Q&A, Audit Log, Data Monitoring, Quality, and Device Detail opened from Home.
 - Engineer: those pages, plus Device Manager and Recipes.
-- Administrator: those pages, plus Settings, Runtime Monitor, User Management, and Audit Log.
+- Administrator: those pages, plus Settings, Runtime Monitor, and User Management.
 
 When the role is unclear, ask the shift leader or an administrator first.
 
@@ -782,7 +786,7 @@ This window switches the current account. In full mode the program already logs 
 ![Audit Log](screenshots/13_audit.png)
 
 <!-- page-help:audit -->
-This page shows who did what, and when. It needs an administrator. It only reads the record. It does not change devices or production. Opening the page runs one query for the default range. The top of the page says whether the record chain is intact. Records are kept for 365 days by default.
+This page shows who did what, and when. Every role can open it; it does not need an administrator. It only reads the record. It does not change devices or production. Opening the page runs one query for the default range. The top of the page says whether the record chain is intact. Records are kept for 365 days by default.
 
 ### Range and filters
 

@@ -2,6 +2,7 @@ using Kanban.Collector.Core.Data;
 using Kanban.Collector.Core.Mapping;
 using Kanban.Contracts.Abstractions;
 using Kanban.Contracts.Dtos;
+using Kanban.Contracts.Enums;
 using Kanban.Collector.Core.Services;
 using Kanban.Collector.Services;
 using Microsoft.AspNetCore.SignalR;
@@ -19,17 +20,20 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
     private readonly IAuditService _auditService;
     private readonly ILogger<KanbanAdminHub> _logger;
     private readonly IPlcDataAcquisitionService? _dataAcquisitionService;
+    private readonly IQualityRepository? _qualityRepository;
 
     public KanbanAdminHub(
         ConfigSyncHandler configSyncHandler,
         IAuditService auditService,
         ILogger<KanbanAdminHub> logger,
-        IPlcDataAcquisitionService? dataAcquisitionService = null)
+        IPlcDataAcquisitionService? dataAcquisitionService = null,
+        IQualityRepository? qualityRepository = null)
     {
         _configSyncHandler = configSyncHandler;
         _auditService = auditService;
         _logger = logger;
         _dataAcquisitionService = dataAcquisitionService;
+        _qualityRepository = qualityRepository;
     }
 
     public Task RecordAuditAsync(AuditLogRecordRequest request)
@@ -206,6 +210,115 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
             throw;
         }
     }
+
+    public async Task<QualityInspectionDto> UpsertQualityInspectionAsync(QualityInspectionDto inspection)
+    {
+        var repository = RequireQualityRepository();
+        try
+        {
+            var saved = repository.UpsertInspection(inspection);
+            AuditLog.Record("Quality.Inspection.Upsert", "QualityInspection", saved.Id.ToString(),
+                detail: inspection.Id > 0 ? "更新质量检验单" : "新增质量检验单",
+                after: new { saved.InspectionNo, saved.Result, saved.DeviceId, ItemCount = saved.Items.Count },
+                @operator: ResolveOperator());
+            return await Task.FromResult(saved);
+        }
+        catch (Exception ex)
+        {
+            AuditLog.Record("Quality.Inspection.Upsert", "QualityInspection",
+                inspection.Id > 0 ? inspection.Id.ToString() : null,
+                succeeded: false, detail: ex.Message, @operator: ResolveOperator());
+            throw;
+        }
+    }
+
+    public async Task<QualityInspectionDto?> CloseQualityInspectionAsync(int id)
+    {
+        var repository = RequireQualityRepository();
+        try
+        {
+            var closed = repository.CloseInspection(id);
+            AuditLog.Record("Quality.Inspection.Close", "QualityInspection", id.ToString(),
+                detail: closed is null ? "关闭质量检验单（不存在）" : "关闭质量检验单",
+                after: closed is null ? null : new { closed.Status, closed.Result },
+                @operator: ResolveOperator());
+            return await Task.FromResult(closed);
+        }
+        catch (Exception ex)
+        {
+            AuditLog.Record("Quality.Inspection.Close", "QualityInspection", id.ToString(),
+                succeeded: false, detail: ex.Message, @operator: ResolveOperator());
+            throw;
+        }
+    }
+
+    public async Task DeleteQualityInspectionAsync(int id)
+    {
+        var repository = RequireQualityRepository();
+        try
+        {
+            repository.DeleteInspection(id);
+            AuditLog.Record("Quality.Inspection.Delete", "QualityInspection", id.ToString(),
+                detail: "删除质量检验单", @operator: ResolveOperator());
+            await Task.CompletedTask;
+        }
+        catch (Exception ex)
+        {
+            AuditLog.Record("Quality.Inspection.Delete", "QualityInspection", id.ToString(),
+                succeeded: false, detail: ex.Message, @operator: ResolveOperator());
+            throw;
+        }
+    }
+
+    public async Task<NonconformanceDto> UpsertNonconformanceAsync(NonconformanceDto nonconformance)
+    {
+        var repository = RequireQualityRepository();
+        try
+        {
+            var saved = repository.UpsertNonconformance(nonconformance);
+            AuditLog.Record("Quality.Ncr.Upsert", "Nonconformance", saved.Id.ToString(),
+                detail: nonconformance.Id > 0 ? "更新不良处置单" : "新增不良处置单",
+                after: new { saved.NcrNo, saved.DefectName, saved.Severity, saved.Disposition, saved.Status },
+                @operator: ResolveOperator());
+            return await Task.FromResult(saved);
+        }
+        catch (Exception ex)
+        {
+            AuditLog.Record("Quality.Ncr.Upsert", "Nonconformance",
+                nonconformance.Id > 0 ? nonconformance.Id.ToString() : null,
+                succeeded: false, detail: ex.Message, @operator: ResolveOperator());
+            throw;
+        }
+    }
+
+    public async Task<NonconformanceDto?> UpdateNonconformanceStatusAsync(
+        int id,
+        NonconformanceStatus status,
+        NonconformanceDisposition? disposition,
+        string? rootCause,
+        string? action)
+    {
+        var repository = RequireQualityRepository();
+        try
+        {
+            var updated = repository.UpdateNonconformanceStatus(id, status, disposition, rootCause, action);
+            AuditLog.Record("Quality.Ncr.UpdateStatus", "Nonconformance", id.ToString(),
+                detail: $"更新不良处置单状态为 {status}",
+                after: updated is null ? null : new { updated.Status, updated.Disposition },
+                @operator: ResolveOperator());
+            return await Task.FromResult(updated);
+        }
+        catch (Exception ex)
+        {
+            AuditLog.Record("Quality.Ncr.UpdateStatus", "Nonconformance", id.ToString(),
+                succeeded: false, detail: ex.Message, @operator: ResolveOperator());
+            throw;
+        }
+    }
+
+    private IQualityRepository RequireQualityRepository()
+        => _qualityRepository
+           ?? throw new InvalidOperationException("质量体系仓储不可用，无法执行质量写操作");
 
     private string ResolveOperator()
     {

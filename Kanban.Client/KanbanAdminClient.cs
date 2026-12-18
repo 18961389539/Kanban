@@ -79,6 +79,27 @@ public sealed class KanbanAdminClient : IKanbanAdminClient, IAsyncDisposable
     public Task<OeeResetAllResultDto> ResetAllOeeAsync(CancellationToken ct = default)
         => _client.ResetAllOeeAsync(ct);
 
+    public Task<QualityInspectionDto> UpsertQualityInspectionAsync(QualityInspectionDto inspection, CancellationToken ct = default)
+        => _client.UpsertQualityInspectionAsync(inspection, ct);
+
+    public Task<QualityInspectionDto?> CloseQualityInspectionAsync(int id, CancellationToken ct = default)
+        => _client.CloseQualityInspectionAsync(id, ct);
+
+    public Task DeleteQualityInspectionAsync(int id, CancellationToken ct = default)
+        => _client.DeleteQualityInspectionAsync(id, ct);
+
+    public Task<NonconformanceDto> UpsertNonconformanceAsync(NonconformanceDto nonconformance, CancellationToken ct = default)
+        => _client.UpsertNonconformanceAsync(nonconformance, ct);
+
+    public Task<NonconformanceDto?> UpdateNonconformanceStatusAsync(
+        int id,
+        Kanban.Contracts.Enums.NonconformanceStatus status,
+        Kanban.Contracts.Enums.NonconformanceDisposition? disposition,
+        string? rootCause,
+        string? action,
+        CancellationToken ct = default)
+        => _client.UpdateNonconformanceStatusAsync(id, status, disposition, rootCause, action, ct);
+
     public Task RecordAuditAsync(AuditLogRecordRequest request, CancellationToken ct = default)
         => _client.RecordAuditAsync(request, ct);
 

@@ -438,6 +438,54 @@
                                         </Border>
                                     </StackPanel>
                                 </Border>
+
+                                <!--  AI 助手模型  -->
+                                <Border
+                                    x:Name="AiModelSection"
+                                    Margin="0,16,0,0"
+                                    Padding="20"
+                                    VerticalAlignment="Top"
+                                    Style="{StaticResource SettingsGlassCard}">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource SectionTitleText}" Text="{x:Static resources:Strings.Settings_AiAssistant}" />
+                                        <TextBlock Margin="0,4,0,4" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}"
+                                                   Text="{x:Static resources:Strings.Settings_AiModelDesc}" />
+                                        <hc:Divider Margin="0,8" />
+
+                                        <CheckBox
+                                            AutomationProperties.Name="{x:Static resources:Strings.Settings_AiUseRemote}"
+                                            Content="{x:Static resources:Strings.Settings_AiUseRemote}"
+                                            IsChecked="{Binding DraftSettings.AiModel.Enabled}" />
+                                        <hc:TextBox
+                                            Margin="0,10,0,0"
+                                            hc:InfoElement.Title="{x:Static resources:Strings.Settings_AiEndpointUrl}"
+                                            hc:InfoElement.TitlePlacement="Top"
+                                            hc:InfoElement.Placeholder="https://example.com/v1"
+                                            AutomationProperties.Name="{x:Static resources:Strings.Settings_AiEndpointUrl}"
+                                            Style="{StaticResource SettingsTextBox}"
+                                            IsEnabled="{Binding DraftSettings.AiModel.Enabled}"
+                                            Text="{Binding DraftSettings.AiModel.EndpointUrl, UpdateSourceTrigger=PropertyChanged}"
+                                            ToolTip="{x:Static resources:Strings.Settings_AiEndpointUrlHint}" />
+                                        <hc:TextBox
+                                            Margin="0,10,0,0"
+                                            hc:InfoElement.Title="{x:Static resources:Strings.Settings_AiApiKey}"
+                                            hc:InfoElement.TitlePlacement="Top"
+                                            AutomationProperties.Name="{x:Static resources:Strings.Settings_AiApiKey}"
+                                            Style="{StaticResource SettingsTextBox}"
+                                            IsEnabled="{Binding DraftSettings.AiModel.Enabled}"
+                                            Text="{Binding DraftSettings.AiModel.ApiKey, UpdateSourceTrigger=PropertyChanged}" />
+                                        <hc:TextBox
+                                            Margin="0,10,0,0"
+                                            hc:InfoElement.Title="{x:Static resources:Strings.Settings_AiModelName}"
+                                            hc:InfoElement.TitlePlacement="Top"
+                                            hc:InfoElement.Placeholder="Qwen4-35B-A3B"
+                                            AutomationProperties.Name="{x:Static resources:Strings.Settings_AiModelName}"
+                                            Style="{StaticResource SettingsTextBox}"
+                                            IsEnabled="{Binding DraftSettings.AiModel.Enabled}"
+                                            Text="{Binding DraftSettings.AiModel.ModelName, UpdateSourceTrigger=PropertyChanged}"
+                                            ToolTip="{x:Static resources:Strings.Settings_AiModelNameHint}" />
+                                    </StackPanel>
+                                </Border>
                             </StackPanel>
                         </ScrollViewer>
                     </hc:TabItem>

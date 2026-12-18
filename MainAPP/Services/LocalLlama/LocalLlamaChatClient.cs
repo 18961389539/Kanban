@@ -11,12 +11,12 @@ namespace MainAPP.Services;
 
 public interface ILocalLlamaChatClient
 {
-    Task<string> CompleteAsync(Uri endpoint, string system, string user, CancellationToken cancellationToken = default);
+    Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default);
 
-    IAsyncEnumerable<string> StreamAsync(Uri endpoint, string system, string user, CancellationToken cancellationToken = default);
+    IAsyncEnumerable<string> StreamAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default);
 
     IAsyncEnumerable<AssistantChatDelta> StreamRoundAsync(
-        Uri endpoint,
+        LlmEndpoint endpoint,
         IReadOnlyList<AssistantChatMessage> messages,
         IReadOnlyList<AssistantToolSpec> tools,
         bool allowTools,
@@ -30,11 +30,12 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
 
     public LocalLlamaChatClient(HttpMessageHandler? handler = null) => _handler = handler;
 
-    public async Task<string> CompleteAsync(Uri endpoint, string system, string user, CancellationToken cancellationToken = default)
+    public async Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
     {
         using var client = CreateClient();
-        var request = CreateRequest(system, user, stream: false);
-        using var response = await client.PostAsJsonAsync(new Uri(endpoint, "v1/chat/completions"), request, cancellationToken)
+        using var httpRequest = CreateRequestMessage(endpoint, CreateRequest(system, user, endpoint.ModelName, stream: false));
+        using var response = await client
+            .SendAsync(httpRequest, cancellationToken)
             .ConfigureAwait(false);
         if (!response.IsSuccessStatusCode)
             throw new InvalidOperationException($"HTTP {(int)response.StatusCode}");
@@ -47,16 +48,13 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
     }
 
     public async IAsyncEnumerable<string> StreamAsync(
-        Uri endpoint,
+        LlmEndpoint endpoint,
         string system,
         string user,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         using var client = CreateClient();
-        using var httpRequest = new HttpRequestMessage(HttpMethod.Post, new Uri(endpoint, "v1/chat/completions"))
-        {
-            Content = JsonContent.Create(CreateRequest(system, user, stream: true)),
-        };
+        using var httpRequest = CreateRequestMessage(endpoint, CreateRequest(system, user, endpoint.ModelName, stream: true));
         using var response = await client
             .SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
             .ConfigureAwait(false);
@@ -82,17 +80,18 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
     }
 
     public async IAsyncEnumerable<AssistantChatDelta> StreamRoundAsync(
-        Uri endpoint,
+        LlmEndpoint endpoint,
         IReadOnlyList<AssistantChatMessage> messages,
         IReadOnlyList<AssistantToolSpec> tools,
         bool allowTools,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         using var client = CreateClient();
-        using var httpRequest = new HttpRequestMessage(HttpMethod.Post, new Uri(endpoint, "v1/chat/completions"))
+        using var httpRequest = new HttpRequestMessage(HttpMethod.Post, new Uri(endpoint.BaseUrl, "v1/chat/completions"))
         {
-            Content = new StringContent(CreateRoundRequest(messages, tools, allowTools), Encoding.UTF8, "application/json"),
+            Content = new StringContent(CreateRoundRequest(messages, tools, allowTools, endpoint.ModelName), Encoding.UTF8, "application/json"),
         };
+        ApplyAuth(httpRequest, endpoint);
         using var response = await client
             .SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
             .ConfigureAwait(false);
@@ -158,13 +157,16 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
     private static string CreateRoundRequest(
         IReadOnlyList<AssistantChatMessage> messages,
         IReadOnlyList<AssistantToolSpec> tools,
-        bool allowTools)
+        bool allowTools,
+        string? modelName = null)
     {
         var payload = new JsonObject
         {
             ["stream"] = true,
             ["messages"] = new JsonArray(messages.Select(MessageJson).ToArray()),
         };
+        if (!string.IsNullOrWhiteSpace(modelName))
+            payload["model"] = modelName.Trim();
         if (tools.Count > 0)
         {
             payload["tools"] = ToolJson(tools);
@@ -305,14 +307,32 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
         public StringBuilder Arguments { get; } = new();
     }
 
-    private static ChatRequest CreateRequest(string system, string user, bool stream) => new(
+    private static ChatRequest CreateRequest(string system, string user, string? modelName, bool stream) => new(
     [
         new ChatMessage("system", system),
         new ChatMessage("user", user),
     ])
     {
         Stream = stream,
+        Model = string.IsNullOrWhiteSpace(modelName) ? null : modelName.Trim(),
     };
+
+    /// <summary>组装带鉴权的请求：远程服务需要 Bearer 密钥；本地 llama-server 无密钥。</summary>
+    private static HttpRequestMessage CreateRequestMessage(LlmEndpoint endpoint, ChatRequest request)
+    {
+        var httpRequest = new HttpRequestMessage(HttpMethod.Post, new Uri(endpoint.BaseUrl, "v1/chat/completions"))
+        {
+            Content = JsonContent.Create(request),
+        };
+        ApplyAuth(httpRequest, endpoint);
+        return httpRequest;
+    }
+
+    private static void ApplyAuth(HttpRequestMessage request, LlmEndpoint endpoint)
+    {
+        if (!string.IsNullOrWhiteSpace(endpoint.ApiKey))
+            request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", endpoint.ApiKey.Trim());
+    }
 
     private static string? ReadDelta(string payload)
     {
@@ -336,6 +356,11 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
     {
         [JsonPropertyName("stream")]
         public bool Stream { get; init; }
+
+        /// <summary>远程服务必填的模型名；本地 llama-server 为 null（不序列化该字段）。</summary>
+        [JsonPropertyName("model")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? Model { get; init; }
     }
 
     private sealed record ChatMessage(

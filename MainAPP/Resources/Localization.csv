@@ -30,14 +30,36 @@ Wpf,Assistant_OmittedDetails,逐台明细,per-device lines,設備ごとの明細
 Wpf,Assistant_RepeatedNote,反复问过：{0}。这是提问记录，不是新算出来的数。,Asked more than once: {0}. This is a record of the question and not a newly calculated number.,繰り返し聞かれた質問：{0}。これは質問の記録で新しく計算した数ではありません。,Perguntado mais de uma vez: {0}. Isto é um registro da pergunta e não um número recém-calculado.
 Wpf,Assistant_Send,发送,Send,送信,Enviar
 Wpf,Assistant_InputHint,可以问报警、工单或产量。例如今天有哪些报警,Ask about alarms work orders or output. For example which alarms happened today,アラーム・工単・出来高を聞けます。例：今日のアラーム,Pergunte sobre alarmes ordens ou produção. Por exemplo quais alarmes houve hoje
-Wpf,Assistant_Preparing,正在准备本地模型。第一次使用会下载权重。,Preparing the local model. The first use downloads the weights.,ローカルモデルを準備しています。初回は重みをダウンロードします。,Preparando o modelo local. O primeiro uso baixa os pesos.
+Wpf,Assistant_InputLabel,提问输入,Question input,質問入力,Campo de pergunta
+Wpf,Assistant_Transcript,对话记录,Conversation,会話履歴,Histórico da conversa
+Wpf,Assistant_Preparing,正在准备模型服务。,Preparing the model service.,モデルサービスを準備しています。,Preparando o serviço de modelo.
 Wpf,Assistant_Answering,正在回答,Answering,回答しています,Respondendo
 Wpf,Assistant_Querying,正在查询看板数据。,Querying the board.,看板のデータを照会しています。,Consultando os dados do painel.
 Wpf,Assistant_TooLong,请把问题收成一段话。,Keep the question to one short paragraph.,質問は一段落に収めてください。,Deixe a pergunta em um parágrafo curto.
 Wpf,Assistant_NoServer,发布目录里没有本地模型程序，这次回答不了。,The published folder has no local model program so this question cannot be answered.,公開フォルダにローカルモデルのプログラムがないため回答できません。,A pasta publicada não tem o programa do modelo local e esta pergunta não pode ser respondida.
 Wpf,Assistant_Failed,这次没有答上：{0},No answer this time: {0},今回は答えられませんでした：{0},Sem resposta desta vez: {0}
+Wpf,Assistant_RemoteNotConfigured,尚未配置远程模型服务。请先在设置中启用，并填写服务地址、API 密钥和模型名称。,"The remote model service is not configured yet. Enable it in Settings and provide the service URL, the API key and the model name.",リモートモデルサービスが未設定です。設定で有効にし、サービスアドレス、APIキー、モデル名を入力してください。,"O serviço de modelo remoto não está configurado. Ative-o nas Configurações e preencha o URL do serviço, a chave de API e o nome do modelo."
+Wpf,Assistant_QueriedTools,已查询：{0},Queried: {0},照会済み：{0},Consultado: {0}
+Wpf,Assistant_QueryingTools,正在查询：{0}…,Querying: {0}...,照会中：{0}…,Consultando: {0}...
+Wpf,Assistant_NoticeTip,回答中出现的数字未在查询结果中核对，请以页面数据为准。,Numbers in this answer were not checked against the query results; rely on the page data.,回答内の数字は照会結果と照合されていません。ページのデータを正としてください。,Os números desta resposta não foram conferidos com os resultados da consulta; considere os dados da página.
+Wpf,Assistant_ScrollBottom,回到底部,Back to bottom,一番下へ,Voltar ao fim
+Wpf,Assistant_Clear,清空对话,Clear chat,会話を消去,Limpar conversa
+Wpf,Assistant_Copy,复制,Copy,コピー,Copiar
+Wpf,Assistant_RoleAi,AI 助手,AI Assistant,AIアシスタント,Assistente de IA
+Wpf,Assistant_RoleUser,我,Me,自分,Eu
+Wpf,Assistant_QuickAsks,快捷提问,Quick asks,クイック質問,Perguntas rápidas
+Wpf,Assistant_GoToSettings,去设置,Open settings,設定を開く,Abrir configurações
+Wpf,Assistant_Retry,重试,Retry,再試行,Tentar novamente
+Wpf,Settings_AiAssistant,AI 助手,AI Assistant,AIアシスタント,Assistente de IA
+Wpf,Settings_AiModelDesc,问答使用远程 OpenAI 兼容模型服务；未启用或未填写时问答不可用。,"Q&A uses a remote OpenAI-compatible model service; it is unavailable unless enabled and filled in.",質問はリモートの OpenAI 互換モデルサービスを使用します。有効化と入力が完了しない限り利用できません。,"As perguntas usam um serviço de modelo remoto compatível com OpenAI; ficam indisponíveis se não ativado ou preenchido."
+Wpf,Settings_AiUseRemote,启用远程模型服务,Enable the remote model service,リモートモデルサービスを有効化,Ativar o serviço de modelo remoto
+Wpf,Settings_AiEndpointUrl,服务地址,Service URL,サービスアドレス,URL do serviço
+Wpf,Settings_AiEndpointUrlHint,OpenAI 兼容接口基地址，例如 https://example.com/v1,"OpenAI-compatible base URL, e.g. https://example.com/v1",OpenAI 互換のベース URL（例：https://example.com/v1）,"URL base compatível com OpenAI, ex.: https://example.com/v1"
+Wpf,Settings_AiApiKey,API 密钥,API key,APIキー,Chave de API
+Wpf,Settings_AiModelName,模型名称,Model name,モデル名,Nome do modelo
+Wpf,Settings_AiModelNameHint,远程服务必填，例如 Qwen4-35B-A3B,"Required by remote services, e.g. Qwen4-35B-A3B",リモートサービスでは必須（例：Qwen4-35B-A3B）,"Obrigatório para serviços remotos, ex.: Qwen4-35B-A3B"
 Wpf,Assistant_Unrecognized,这次算不了。请写明时间和指标，例如某一天的产量或合格率。,This cannot be calculated. Name the period and the measure such as output or quality for a day.,今回は計算できません。期間と指標を書いてください。,Não dá para calcular desta vez. Indique o período e a medida.
-Wpf,Assistant_ContextPage,上一页：{0},Previous page: {0},前のページ：{0},Página anterior: {0}
+Wpf,Assistant_ContextPage,来源页：{0},Source page: {0},参照元のページ：{0},Página de origem: {0}
 Wpf,Assistant_ContextDevice,设备：{0},Device: {0},設備：{0},Dispositivo: {0}
 Wpf,Assistant_ContextDeviceNone,设备：还没有选中,Device: none selected,設備：未選択,Dispositivo: nenhum selecionado
 Wpf,Assistant_ContextRange,查询时间：{0} 至 {1},Query time: {0} to {1},照会期間：{0} から {1},Período da consulta: {0} até {1}
@@ -73,7 +95,7 @@ Wpf,Common_Show,显示,Show,表示,Mostrar
 Wpf,Common_Hide,隐藏,Hide,非表示,Ocultar
 Wpf,Settings_DangerConfirmTitle,危险操作确认,Dangerous Operation Confirmation,危険操作の確認,Confirmação de operação perigosa
 Wpf,Settings_Warn_PlcChanged,PLC 连接参数已变更，保存后将断开当前 PLC 连接并按新参数重连。,PLC connection parameters changed. Saving will disconnect the current PLC and reconnect with the new parameters.,PLC接続パラメータが変更されました。保存すると現在のPLC接続を切断し、新しいパラメータで再接続します。,"Os parâmetros de conexão do PLC foram alterados. Ao salvar, a conexão atual será encerrada e restabelecida com os novos parâmetros."
-Wpf,Settings_Warn_DataModeChanged,数据采集模式已变更，保存后需重启应用才能生效（本地 / 远端采集服务）。,Data acquisition mode changed. A restart is required after saving for it to take effect (local / remote collector service).,データ収集モードが変更されました。保存後、アプリの再起動が必要です（ローカル / リモート収集サービス）,"O modo de aquisição de dados foi alterado. É necessário reiniciar o aplicativo após salvar (serviço local/remoto de coleta)."
+Wpf,Settings_Warn_DataModeChanged,数据采集模式已变更，保存后需重启应用才能生效（本地 / 远端采集服务）。,Data acquisition mode changed. A restart is required after saving for it to take effect (local / remote collector service).,データ収集モードが変更されました。保存後、アプリの再起動が必要です（ローカル / リモート収集サービス）,O modo de aquisição de dados foi alterado. É necessário reiniciar o aplicativo após salvar (serviço local/remoto de coleta).
 Wpf,Settings_DataModeRestartTitle,数据模式已更改,Data Mode Changed,データモードが変更されました,Modo de dados alterado
 Wpf,Settings_DataModeRestartPrompt,数据模式已保存，需重启应用后生效。是否立即重启？选择「否」请稍后手动重启。,"Data mode saved. It takes effect after a restart. Restart now? If you choose No, restart manually later.",データモードを保存しました。再起動後に有効になります。今すぐ再起動しますか？「いいえ」の場合は後で手動で再起動してください。,"Modo de dados salvo. Entra em vigor após reiniciar. Reiniciar agora? Se escolher Não, reinicie manualmente depois."
 Wpf,Settings_Warn_RunModeChanged,运行模式已变更，保存后将改变运行模式（完整 / 仅展示）。,Run mode changed. Saving will change the run mode (full / viewer only).,実行モードが変更されました。保存すると実行モード（フル / 表示のみ）が変更されます。,"O modo de execução foi alterado. Ao salvar, o modo será alterado (completo/somente visualização)."
@@ -1485,7 +1507,7 @@ Wpf,Msg_Disabled,禁用,Disabled,無効,Desabilitada
 Wpf,Msg_SearchUsernameDisplayName,搜索用户名 / 显示名,Search username / display name,ユーザー名 / 表示名を検索,Pesquisar nome de usuário / nome de exibição
 Wpf,Msg_NoMatchingUsers,无匹配用户,No matching users,一致するユーザーがいません,Nenhum usuário correspondente
 Wpf,Msg_ExportScope,导出范围,Export Scope,エクスポート範囲,Escopo de exportação
-Wpf,Msg_ExportAllFilteredResultsYesExports,"导出全部筛选结果？「是」导出全部，「否」只导出当前这一页，「取消」不导出。",Export all filtered results? Yes exports everything. No exports this page only. Cancel exports nothing.,絞り込み結果をすべてエクスポートしますか？「はい」で全件、「いいえ」で現在のページのみ、「キャンセル」で中止。,Exportar todos os resultados filtrados? Sim exporta tudo. Não exporta só esta página. Cancelar não exporta.
+Wpf,Msg_ExportAllFilteredResultsYesExports,导出全部筛选结果？「是」导出全部，「否」只导出当前这一页，「取消」不导出。,Export all filtered results? Yes exports everything. No exports this page only. Cancel exports nothing.,絞り込み結果をすべてエクスポートしますか？「はい」で全件、「いいえ」で現在のページのみ、「キャンセル」で中止。,Exportar todos os resultados filtrados? Sim exporta tudo. Não exporta só esta página. Cancelar não exporta.
 Wpf,Msg_AllFilteredResultsRows,全量筛选结果（共 {0} 条）,All filtered results ({0} rows),絞り込み結果の全件（{0} 件）,Todos os resultados filtrados ({0} linhas)
 Wpf,Msg_OperatorText,操作员,Operator,オペレーター,Operador
 Wpf,Msg_Engineer,工程师,Engineer,エンジニア,Engenheiro
@@ -1972,7 +1994,7 @@ Wpf,Lbl_TotalRecoveryEventsSinceMidnightToday,今日 0:00 起的历史恢复总�
 Wpf,Lbl_EarliestStartedAlarmYetRecoveredLive,当前最早开始且尚未恢复的报警；实时快照；受级别/设备/搜索筛选影响,Earliest-started alarm not yet recovered; live snapshot; affected by level/device/search filters,未復帰アラームのうち最も早く発生し継続中のもの。リアルタイム。レベル/設備/検索フィルタの影響あり,Alarme mais antigo ainda não recuperado; snapshot em tempo real; afetado pelos filtros de nível/dispositivo/pesquisa
 Wpf,Lbl_NumberDevicesUnrecoveredAlarmsLiveSnapshot,当前未恢复报警涉及的设备台数；实时快照；受级别/设备/搜索筛选影响,Number of devices with unrecovered alarms; live snapshot; affected by level/device/search filters,未復帰アラームがある設備台数。リアルタイム。レベル/設備/検索フィルタの影響あり,Nº de dispositivos com alarmes não recuperados; snapshot em tempo real; afetado pelos filtros de nível/dispositivo/pesquisa
 Wpf,Lbl_TopAlarmTriggerCountSelectedTime,所选时间范围内、且符合当前级别/设备/搜索筛选的触发次数第一名；约每 60 秒刷新,"Top alarm by trigger count in the selected time range, after level, device, and search filters; refreshed about every 60s",選択した時間範囲で、レベル/設備/検索フィルタ後の発生回数第1位。約60秒更新,"Alarme com mais disparos no período selecionado, após filtros de nível, dispositivo e pesquisa; atualizado a cada ~60 s"
-Wpf,Lbl_EventStreamTopListFollowSelected,事件流与 Top 排行跟随时间范围，并受级别、设备和搜索筛选。今日触发和恢复只随设备筛选，从今天 0:00 起算。,"Event stream and Top list follow the selected range and the level, device, and search filters. Today's trigger and recover counts follow only the device filter and always start at midnight.","イベント流と Top は時間範囲とレベル/設備/検索に従います。本日の発生・復帰は設備フィルタのみ、本日 0:00 から集計します。","O fluxo de eventos e o Top seguem o período e os filtros de nível, dispositivo e pesquisa. Disparos e recuperações de hoje seguem só o dispositivo e contam desde 0:00."
+Wpf,Lbl_EventStreamTopListFollowSelected,事件流与 Top 排行跟随时间范围，并受级别、设备和搜索筛选。今日触发和恢复只随设备筛选，从今天 0:00 起算。,"Event stream and Top list follow the selected range and the level, device, and search filters. Today's trigger and recover counts follow only the device filter and always start at midnight.",イベント流と Top は時間範囲とレベル/設備/検索に従います。本日の発生・復帰は設備フィルタのみ、本日 0:00 から集計します。,"O fluxo de eventos e o Top seguem o período e os filtros de nível, dispositivo e pesquisa. Disparos e recuperações de hoje seguem só o dispositivo e contam desde 0:00."
 Wpf,Lbl_RepeatedTriggersSameAlarmWithinShort,同一报警在短时间内重复触发已合并显示，共 {0} 条,Repeated triggers of the same alarm within a short window merged; {0} events total,同じアラームの短時間内の繰り返しを統合表示。合計 {0} 件,Disparos repetidos do mesmo alarme numa janela curta foram mesclados; {0} eventos no total
 Wpf,Lbl_VersusYesterdaySameTimeYesterdayToday,较昨日同期：昨日 {0} / 今日 {1},Versus yesterday at the same time: yesterday {0} / today {1},昨日同期比：昨日 {0}／今日 {1},Comparado com ontem no mesmo horário: ontem {0} / hoje {1}
 Wpf,Lbl_JustNow,刚刚,Just now,たった今,Agora mesmo
@@ -2114,11 +2136,11 @@ Core,RecipeNotFound,配方不存在：{0},Recipe not found: {0},レシピが見�
 Core,RecipeApplyCancelled,下发已取消，已回滚,"Apply cancelled, rolled back",適用をキャンセルし、ロールバックしました,"Apply cancelled, rolled back"
 Core,RecipeWriteInProgress,参数 {0} 写入中…,Writing parameter {0}…,パラメータ {0} を書き込み中…,Writing parameter {0}…
 Core,RecipeStringNotRolledBack,字符串参数未自动回滚（避免截断值覆盖真实数据），请人工核对,String parameter was not rolled back automatically (to avoid truncated values overwriting real data); please verify manually,文字列パラメータは自動ロールバックされませんでした（切り詰め値が実データを上書きするのを避けるため）。手動で確認してください,Parâmetro de string não foi revertido automaticamente (para evitar que valores truncados sobrescrevam dados reais); verifique manualmente
-Core,RecipeRollbackIncomplete,回滚不完整（{0}），请人工确认 PLC 当前值,"Rollback incomplete ({0}); verify the current PLC values manually",ロールバックが不完全です（{0}）。PLC の現在値を手動で確認してください,"Rollback incompleto ({0}); verifique os valores atuais do PLC manualmente"
+Core,RecipeRollbackIncomplete,回滚不完整（{0}），请人工确认 PLC 当前值,Rollback incomplete ({0}); verify the current PLC values manually,ロールバックが不完全です（{0}）。PLC の現在値を手動で確認してください,Rollback incompleto ({0}); verifique os valores atuais do PLC manualmente
 Core,RecipeRollbackItemFailed,回滚失败：{0},Rollback failed: {0},ロールバック失敗：{0},Rollback failed: {0}
 Core,RecipeRollbackRestored,已恢复写入前的值,Restored the value from before the write,書き込み前の値に戻しました,Restored the value from before the write
-Core,RecipeDeviceRunning,设备正在运行，禁止下发配方,"Device is running; recipe apply is blocked",設備が稼働中のため、レシピを適用できません,"Device is running; recipe apply is blocked"
-Core,RecipeApplyBusy,该设备正在下发配方，请等待当前下发完成,"A recipe apply is already running on this device; wait for it to finish",この設備ではレシピ適用が進行中です。完了までお待ちください,"A recipe apply is already running on this device; wait for it to finish"
+Core,RecipeDeviceRunning,设备正在运行，禁止下发配方,Device is running; recipe apply is blocked,設備が稼働中のため、レシピを適用できません,Device is running; recipe apply is blocked
+Core,RecipeApplyBusy,该设备正在下发配方，请等待当前下发完成,A recipe apply is already running on this device; wait for it to finish,この設備ではレシピ適用が進行中です。完了までお待ちください,A recipe apply is already running on this device; wait for it to finish
 Core,RecipeLoadInvalid,配方未通过校验，禁止下发：{0},Recipe failed validation and cannot be applied: {0},レシピが検証を通過していないため、適用できません：{0},Recipe failed validation and cannot be applied: {0}
 Wpf,Language_Portuguese,葡萄牙语,Portuguese,ポルトガル語,Português
 Wpf,Alarm_LocalizedNames,多语言名称,Localized names,多言語名称,Nomes localizados
@@ -2561,11 +2583,11 @@ Wpf,Web_St_BatchInt32,BatchInt32 上限,BatchInt32 Limit,BatchInt32 上限,Limit
 Wpf,Web_Val_Yes,是,Yes,はい,Sim
 Wpf,Web_Val_No,否,No,いいえ,Não
 Wpf,Msg_PageExported,已导出当前页数据 → {0},Current page exported → {0},現在のページをエクスポートしました → {0},Página atual exportada → {0}
-Wpf,Home_Tip_SpeedAchievement,"速度达成率 = 当前速度 ÷ 目标产能，结果限制在 0～100%。\n当前速度 = (OK+NG) ÷ 运行小时；仅运行状态累计时长，报警/待机时速度保持不变；运行不足 5 秒时速度为 0。\n当前：{0:N0} 件/h ÷ {1:N0} 件/h = {2:P0}\n着色：≥90% 绿 / ≥70% 黄 / <70% 红。这不是工单完成率。","Speed achievement = current speed ÷ target capacity, clamped to 0–100%.\nCurrent speed = (OK+NG) ÷ running hours; RunTime accumulates only while Running and stays unchanged during alarm/standby; speed is 0 if RunTime < 5s.\nNow: {0:N0} pcs/h ÷ {1:N0} pcs/h = {2:P0}\nColors: ≥90% green / ≥70% yellow / <70% red. This is not work-order completion.","速度達成率 = 現在速度 ÷ 目標能力（0～100% に制限）。\n現在速度 = (OK+NG) ÷ 稼働時間（時間）；稼働状態のみ累計し、警報/待機中は変わりません。稼働が 5 秒未満なら 0。\n現在：{0:N0} 個/h ÷ {1:N0} 個/h = {2:P0}\n色：≥90% 緑 / ≥70% 黄 / <70% 赤。工単完成率ではありません。","Taxa de realização = velocidade atual ÷ capacidade alvo, limitada a 0–100%.\nVelocidade = (OK+NG) ÷ horas em execução; o tempo só acumula em Running e não muda em alarme/espera; 0 se RunTime < 5s.\nAgora: {0:N0} pçs/h ÷ {1:N0} pçs/h = {2:P0}\nCores: ≥90% verde / ≥70% amarelo / <70% vermelho. Não é a conclusão da ordem."
-Wpf,Home_Tip_RealtimeSpeed,"当前速度（件/小时）= (OK产量 + NG产量) ÷ 运行时长（小时）。\n运行时长只在设备运行时累计；报警/待机期间产量与时长都不变，故速度保持。运行不足 5 秒显示为 0，避免启动瞬间失真。\n当前：({0:N0}+{1:N0}) ÷ {2} = {3} 件/h","Current speed (pcs/h) = (OK + NG) ÷ running hours.\nRunTime accumulates only while Running; during alarm/standby both output and time stay still so speed holds. Below 5s running time the speed is 0 to avoid startup spikes.\nNow: ({0:N0}+{1:N0}) ÷ {2} = {3} pcs/h","現在速度（個/時）= (OK + NG) ÷ 稼働時間（時間）。\n稼働時間は運転中のみ累計。警報/待機中は生産も時間も増えないため速度は維持。稼働 5 秒未満は 0（起動直後の歪み防止）。\n現在：({0:N0}+{1:N0}) ÷ {2} = {3} 個/h","Velocidade atual (pçs/h) = (OK + NG) ÷ horas em execução.\nO tempo só acumula em Running; em alarme/espera a velocidade permanece. Abaixo de 5s a velocidade é 0.\nAgora: ({0:N0}+{1:N0}) ÷ {2} = {3} pçs/h"
-Wpf,Home_Tip_WorkOrderProgress,"工单完成率 = 工单内 OK 产量 ÷ 计划产量，超额时封顶 100%。\n口径为工单时间窗口内的合格产量（与工单管理页一致），不是会话累计，也不是速度达成率。\n当前：{0:N0} / {1:N0} 件 = {2}","Work-order completion = OK output in the order window ÷ planned quantity, capped at 100%.\nUses OK count in the work-order time window (same as the Work Order page), not session totals and not speed achievement.\nNow: {0:N0} / {1:N0} pcs = {2}","工単完成率 = 工単内 OK 生産量 ÷ 計画数量（100% 上限）。\n工単時間窓の合格数（作業指示ページと同じ）。セッション累計でも速度達成率でもありません。\n現在：{0:N0} / {1:N0} 個 = {2}","Conclusão da ordem = OK na janela da ordem ÷ quantidade planejada, limitado a 100%.\nUsa OK da janela da ordem (igual à página de Ordens), não o total da sessão nem a realização de velocidade.\nAgora: {0:N0} / {1:N0} pçs = {2}"
-Wpf,Home_Tip_WorkOrderTarget,"工单设置数量 = 该工单的计划产量（目标件数）。\n当前：{0:N0} 件","Work-order target = planned quantity for this order.\nNow: {0:N0} pcs","工単設定数量 = この工単の計画生産数。\n現在：{0:N0} 個","Quantidade da ordem = quantidade planejada desta ordem.\nAgora: {0:N0} pçs"
-Wpf,Home_Tip_WorkOrderOk,"工单已生产 = 工单时间窗口内的 OK 产量（非会话累计、不含 NG）。\n当前：{0} 件","Work-order produced = OK output in the order time window (not session total, excludes NG).\nNow: {0} pcs","工単生産済 = 工単時間窓の OK 数（セッション累計ではなく、NG を含まない）。\n現在：{0} 個","Produzido na ordem = OK na janela da ordem (não o total da sessão; exclui NG).\nAgora: {0} pçs"
+Wpf,Home_Tip_SpeedAchievement,速度达成率 = 当前速度 ÷ 目标产能，结果限制在 0～100%。\n当前速度 = (OK+NG) ÷ 运行小时；仅运行状态累计时长，报警/待机时速度保持不变；运行不足 5 秒时速度为 0。\n当前：{0:N0} 件/h ÷ {1:N0} 件/h = {2:P0}\n着色：≥90% 绿 / ≥70% 黄 / <70% 红。这不是工单完成率。,"Speed achievement = current speed ÷ target capacity, clamped to 0–100%.\nCurrent speed = (OK+NG) ÷ running hours; RunTime accumulates only while Running and stays unchanged during alarm/standby; speed is 0 if RunTime < 5s.\nNow: {0:N0} pcs/h ÷ {1:N0} pcs/h = {2:P0}\nColors: ≥90% green / ≥70% yellow / <70% red. This is not work-order completion.",速度達成率 = 現在速度 ÷ 目標能力（0～100% に制限）。\n現在速度 = (OK+NG) ÷ 稼働時間（時間）；稼働状態のみ累計し、警報/待機中は変わりません。稼働が 5 秒未満なら 0。\n現在：{0:N0} 個/h ÷ {1:N0} 個/h = {2:P0}\n色：≥90% 緑 / ≥70% 黄 / <70% 赤。工単完成率ではありません。,"Taxa de realização = velocidade atual ÷ capacidade alvo, limitada a 0–100%.\nVelocidade = (OK+NG) ÷ horas em execução; o tempo só acumula em Running e não muda em alarme/espera; 0 se RunTime < 5s.\nAgora: {0:N0} pçs/h ÷ {1:N0} pçs/h = {2:P0}\nCores: ≥90% verde / ≥70% amarelo / <70% vermelho. Não é a conclusão da ordem."
+Wpf,Home_Tip_RealtimeSpeed,当前速度（件/小时）= (OK产量 + NG产量) ÷ 运行时长（小时）。\n运行时长只在设备运行时累计；报警/待机期间产量与时长都不变，故速度保持。运行不足 5 秒显示为 0，避免启动瞬间失真。\n当前：({0:N0}+{1:N0}) ÷ {2} = {3} 件/h,Current speed (pcs/h) = (OK + NG) ÷ running hours.\nRunTime accumulates only while Running; during alarm/standby both output and time stay still so speed holds. Below 5s running time the speed is 0 to avoid startup spikes.\nNow: ({0:N0}+{1:N0}) ÷ {2} = {3} pcs/h,現在速度（個/時）= (OK + NG) ÷ 稼働時間（時間）。\n稼働時間は運転中のみ累計。警報/待機中は生産も時間も増えないため速度は維持。稼働 5 秒未満は 0（起動直後の歪み防止）。\n現在：({0:N0}+{1:N0}) ÷ {2} = {3} 個/h,Velocidade atual (pçs/h) = (OK + NG) ÷ horas em execução.\nO tempo só acumula em Running; em alarme/espera a velocidade permanece. Abaixo de 5s a velocidade é 0.\nAgora: ({0:N0}+{1:N0}) ÷ {2} = {3} pçs/h
+Wpf,Home_Tip_WorkOrderProgress,工单完成率 = 工单内 OK 产量 ÷ 计划产量，超额时封顶 100%。\n口径为工单时间窗口内的合格产量（与工单管理页一致），不是会话累计，也不是速度达成率。\n当前：{0:N0} / {1:N0} 件 = {2},"Work-order completion = OK output in the order window ÷ planned quantity, capped at 100%.\nUses OK count in the work-order time window (same as the Work Order page), not session totals and not speed achievement.\nNow: {0:N0} / {1:N0} pcs = {2}",工単完成率 = 工単内 OK 生産量 ÷ 計画数量（100% 上限）。\n工単時間窓の合格数（作業指示ページと同じ）。セッション累計でも速度達成率でもありません。\n現在：{0:N0} / {1:N0} 個 = {2},"Conclusão da ordem = OK na janela da ordem ÷ quantidade planejada, limitado a 100%.\nUsa OK da janela da ordem (igual à página de Ordens), não o total da sessão nem a realização de velocidade.\nAgora: {0:N0} / {1:N0} pçs = {2}"
+Wpf,Home_Tip_WorkOrderTarget,工单设置数量 = 该工单的计划产量（目标件数）。\n当前：{0:N0} 件,Work-order target = planned quantity for this order.\nNow: {0:N0} pcs,工単設定数量 = この工単の計画生産数。\n現在：{0:N0} 個,Quantidade da ordem = quantidade planejada desta ordem.\nAgora: {0:N0} pçs
+Wpf,Home_Tip_WorkOrderOk,工单已生产 = 工单时间窗口内的 OK 产量（非会话累计、不含 NG）。\n当前：{0} 件,"Work-order produced = OK output in the order time window (not session total, excludes NG).\nNow: {0} pcs",工単生産済 = 工単時間窓の OK 数（セッション累計ではなく、NG を含まない）。\n現在：{0} 個,Produzido na ordem = OK na janela da ordem (não o total da sessão; exclui NG).\nAgora: {0} pçs
 Wpf,Home_WorkOrderNg,工单不良,Order NG,工単不良,NG da ordem
 Wpf,Home_WorkOrderQuality,工单良率,Order Quality,工単良品率,Qualidade da ordem
 Wpf,Home_ShiftOk,当班良品数,Shift OK,当シフト良品数,OK do turno
@@ -2573,12 +2595,12 @@ Wpf,Home_ShiftTotalOutput,当班总产量,Shift total output,当シフト総生�
 Wpf,Home_CumulativeQuality,累计良率,Cumulative quality,累計良品率,Qualidade acumulada
 Wpf,Home_WorkOrderCumulativeOk,工单累计良品数,Order cumulative OK,工単累計良品数,OK acumulado da ordem
 Wpf,Home_WorkOrderAchievement,工单达成率,Order achievement,工単達成率,Realização da ordem
-Wpf,Home_WorkOrderSchedule,"计划结束 {0} · 剩余 {1}","Est. end {0} · {1} left","計画終了 {0}・残り {1}","Fim prev. {0} · restam {1}"
-Wpf,Home_WorkOrderOverdue,"已超时 {0}","Overdue by {0}","超過 {0}","Atrasada em {0}"
-Wpf,Home_WorkOrderBehind,"滞后计划 {0}pp","{0}pp behind plan","計画より {0}pp 遅れ","{0}pp atrás do plano"
-Wpf,Home_WorkOrderAhead,"超前计划 {0}pp","{0}pp ahead of plan","計画より {0}pp 先行","{0}pp à frente do plano"
+Wpf,Home_WorkOrderSchedule,计划结束 {0} · 剩余 {1},Est. end {0} · {1} left,計画終了 {0}・残り {1},Fim prev. {0} · restam {1}
+Wpf,Home_WorkOrderOverdue,已超时 {0},Overdue by {0},超過 {0},Atrasada em {0}
+Wpf,Home_WorkOrderBehind,滞后计划 {0}pp,{0}pp behind plan,計画より {0}pp 遅れ,{0}pp atrás do plano
+Wpf,Home_WorkOrderAhead,超前计划 {0}pp,{0}pp ahead of plan,計画より {0}pp 先行,{0}pp à frente do plano
 Wpf,Home_WorkOrderEmpty,暂无进行中工单,No active work order,進行中の工単なし,Nenhuma ordem ativa
-Wpf,Home_WorkOrderEmptyHint,"当前设备未关联进行中的工单,请先到工单管理开始一张工单","No running order is linked to the current device. Start one in Work Orders.","現在の設備に進行中の工単がありません。工単管理で開始してください。","Nenhuma ordem em andamento vinculada ao dispositivo atual. Inicie uma em Ordens de produção."
+Wpf,Home_WorkOrderEmptyHint,"当前设备未关联进行中的工单,请先到工单管理开始一张工单",No running order is linked to the current device. Start one in Work Orders.,現在の設備に進行中の工単がありません。工単管理で開始してください。,Nenhuma ordem em andamento vinculada ao dispositivo atual. Inicie uma em Ordens de produção.
 Wpf,Csv_Hd_Timestamp,事件时间,Time,時刻,Hora
 Wpf,Csv_Hd_DeviceId,设备ID,Device ID,設備ID,ID do dispositivo
 Wpf,Csv_Hd_DeviceName,设备名称,Device name,設備名,Nome do dispositivo
@@ -2598,37 +2620,37 @@ Wpf,Csv_Hd_PrevStateText,前一状态文本,Prev state (text),前状態（文字
 Wpf,Csv_Hd_CurrStateText,当前状态文本,Current state (text),現在状態（文字列）,Estado atual (texto)
 Wpf,Csv_Hd_Metric,指标,Metric,指標,Métrica
 Wpf,Csv_Hd_Value,值,Value,値,Valor
-Wpf,Csv_Alarm_Summary,"触发：{0} 次，恢复：{1} 次，待恢复：{2} 条","Triggered: {0}, recovered: {1}, pending: {2}","トリガー：{0} 回、復旧：{1} 回、未復旧：{2} 件","Disparos: {0}, recuperados: {1}, pendentes: {2}"
-Wpf,Csv_Prod_Range,"查询区间：{0} ~ {1}","Range: {0} ~ {1}","照会期間：{0} ~ {1}","Período: {0} ~ {1}"
-Wpf,Csv_Prod_Summary,"总 OK：{0} 件，总 NG：{1} 件，良品率：{2}","Total OK: {0}, total NG: {1}, quality: {2}","合計 OK：{0} 個、合計 NG：{1} 個、良品率：{2}","OK total: {0}, NG total: {1}, qualidade: {2}"
-Wpf,Csv_Export_PageHint,"本文件仅包含当前页数据（每页最多 {0} 条），并非全量导出。","This file contains only the current page (max {0} rows), not the full export.","このファイルは現在のページのみ（1ページ最大 {0} 件）、一括エクスポートではありません。","Este arquivo contém apenas a página atual (máx. {0} linhas), não a exportação completa."
-Wpf,Csv_WorkOrder_FileName,"工单列表_{0:yyyyMMddHHmm}.csv","work_orders_{0:yyyyMMddHHmm}.csv","工単リスト_{0:yyyyMMddHHmm}.csv","ordens_{0:yyyyMMddHHmm}.csv"
-Wpf,Csv_DailyReport_FileName,"生产日报_{0:yyyyMMdd}_{1}.pdf","daily_report_{0:yyyyMMdd}_{1}.pdf","生産日報_{0:yyyyMMdd}_{1}.pdf","relatorio_diario_{0:yyyyMMdd}_{1}.pdf"
-Wpf,Recipe_SwitchDiscardConfirm,"切换配方会放弃当前未保存的编辑，是否继续？","Switching recipes discards unsaved edits. Continue?","レシピ切替で未保存の編集が失われます。続行しますか？","Trocar de receita descartará edições não salvas. Continuar?"
+Wpf,Csv_Alarm_Summary,触发：{0} 次，恢复：{1} 次，待恢复：{2} 条,"Triggered: {0}, recovered: {1}, pending: {2}",トリガー：{0} 回、復旧：{1} 回、未復旧：{2} 件,"Disparos: {0}, recuperados: {1}, pendentes: {2}"
+Wpf,Csv_Prod_Range,查询区间：{0} ~ {1},Range: {0} ~ {1},照会期間：{0} ~ {1},Período: {0} ~ {1}
+Wpf,Csv_Prod_Summary,总 OK：{0} 件，总 NG：{1} 件，良品率：{2},"Total OK: {0}, total NG: {1}, quality: {2}",合計 OK：{0} 個、合計 NG：{1} 個、良品率：{2},"OK total: {0}, NG total: {1}, qualidade: {2}"
+Wpf,Csv_Export_PageHint,本文件仅包含当前页数据（每页最多 {0} 条），并非全量导出。,"This file contains only the current page (max {0} rows), not the full export.",このファイルは現在のページのみ（1ページ最大 {0} 件）、一括エクスポートではありません。,"Este arquivo contém apenas a página atual (máx. {0} linhas), não a exportação completa."
+Wpf,Csv_WorkOrder_FileName,工单列表_{0:yyyyMMddHHmm}.csv,work_orders_{0:yyyyMMddHHmm}.csv,工単リスト_{0:yyyyMMddHHmm}.csv,ordens_{0:yyyyMMddHHmm}.csv
+Wpf,Csv_DailyReport_FileName,生产日报_{0:yyyyMMdd}_{1}.pdf,daily_report_{0:yyyyMMdd}_{1}.pdf,生産日報_{0:yyyyMMdd}_{1}.pdf,relatorio_diario_{0:yyyyMMdd}_{1}.pdf
+Wpf,Recipe_SwitchDiscardConfirm,切换配方会放弃当前未保存的编辑，是否继续？,Switching recipes discards unsaved edits. Continue?,レシピ切替で未保存の編集が失われます。続行しますか？,Trocar de receita descartará edições não salvas. Continuar?
 Wpf,Recipe_ApplyUnsaved,当前配方有未保存的修改，请先保存再下发,This recipe has unsaved edits. Save it before applying,未保存の変更があります。適用する前に保存してください,Esta receita tem edições não salvas. Salve antes de aplicar
-Wpf,Home_Tip_ShiftOk,"当班良品数 = 本班次会话累计 OK 产量（不含 NG），与工单窗口累计不是同一口径。\n当前：{0} 件","Shift OK = session cumulative OK this shift (excludes NG), not the work-order window count.\nNow: {0} pcs","当シフト良品数 = 当シフトのセッション累計 OK（NG を含まない）。工単時間窓の累計とは異なります。\n現在：{0} 個","OK do turno = OK acumulado da sessão neste turno (exclui NG), não a janela da ordem.\nAgora: {0} pçs"
-Wpf,Home_Tip_WorkOrderCumulativeOk,"工单累计良品数 = 工单时间窗口内的 OK 产量（非当班会话累计、不含 NG）。\n当前：{0} 件","Order cumulative OK = OK output in the order time window (not shift session total, excludes NG).\nNow: {0} pcs","工単累計良品数 = 工単時間窓の OK 数（当シフトのセッション累計ではなく、NG を含まない）。\n現在：{0} 個","OK acumulado da ordem = OK na janela da ordem (não o total da sessão do turno; exclui NG).\nAgora: {0} pçs"
-Wpf,Home_Tip_WorkOrderAchievement,"工单达成率 = 工单内 OK 产量 ÷ 计划产量，超额时封顶 100%。\n口径为工单时间窗口内的合格产量（与工单管理页一致），不是当班会话累计，也不是速度达成率。\n当前：{0:N0} / {1:N0} 件 = {2}","Order achievement = OK output in the order window ÷ planned quantity, capped at 100%.\nUses OK count in the work-order time window (same as the Work Order page), not shift session totals and not speed achievement.\nNow: {0:N0} / {1:N0} pcs = {2}","工単達成率 = 工単内 OK 生産量 ÷ 計画数量（100% 上限）。\n工単時間窓の合格数（作業指示ページと同じ）。当シフト累計でも速度達成率でもありません。\n現在：{0:N0} / {1:N0} 個 = {2}","Realização da ordem = OK na janela da ordem ÷ quantidade planejada, limitado a 100%.\nUsa OK da janela da ordem (igual à página de Ordens), não o total da sessão do turno nem a realização de velocidade.\nAgora: {0:N0} / {1:N0} pçs = {2}"
-Wpf,Home_Tip_WorkOrderNg,"工单不良 = 工单时间窗口内的 NG 产量（非会话累计）。\n当前：{0:N0} 件","Work-order NG = reject count in the order time window (not session total).\nNow: {0:N0} pcs","工単不良 = 工単時間窓の NG 数（セッション累計ではない）。\n現在：{0:N0} 個","NG da ordem = rejeitos na janela da ordem (não o total da sessão).\nAgora: {0:N0} pçs"
-Wpf,Home_Tip_WorkOrderQuality,"工单良率 = 工单内 OK ÷ (OK+NG)。无产量时显示 —。达标线 95%。\n当前：{0:N0} / {1:N0} = {2}\n与合格率卡片的会话累计良率口径不同。","Work-order quality = OK ÷ (OK+NG) in the order window. Shows — when there is no output. Target is 95%.\nNow: {0:N0} / {1:N0} = {2}\nThis is not the session quality on the Quality card.","工単良品率 = 工単内 OK ÷ (OK+NG)。生産なしは —。目標 95%。\n現在：{0:N0} / {1:N0} = {2}\n品質カードのセッション累計良品率とは口径が異なります。","Qualidade da ordem = OK ÷ (OK+NG) na janela da ordem. Mostra — sem produção. Meta 95%.\nAgora: {0:N0} / {1:N0} = {2}\nNão é a qualidade acumulada da sessão no cartão de Qualidade."
-Wpf,Home_Tip_TargetCycle,"目标周期（秒/件）= 3600 ÷ 设备目标产能（件/小时），来自设备配置。\n当前目标产能 {0:N0} 件/h → {1}","Target cycle (s/pc) = 3600 ÷ device target capacity (pcs/h), from device setup.\nTarget capacity {0:N0} pcs/h → {1}","目標サイクル（秒/個）= 3600 ÷ デバイス目標能力（個/時）。デバイス設定値。\n目標能力 {0:N0} 個/h → {1}","Ciclo alvo (s/pç) = 3600 ÷ capacidade alvo do dispositivo (pçs/h), da configuração.\nCapacidade {0:N0} pçs/h → {1}"
-Wpf,Home_Tip_ActualCycle,"实际周期（秒/件）= 3600 ÷ 当前速度。当前速度为 0 时显示 —。\n当前速度 {0:N0} 件/h → {1}\n与目标对比：{2}","Actual cycle (s/pc) = 3600 ÷ current speed. Shows — when speed is 0.\nCurrent speed {0:N0} pcs/h → {1}\nVs target: {2}","実サイクル（秒/個）= 3600 ÷ 現在速度。速度 0 のときは —。\n現在速度 {0:N0} 個/h → {1}\n目標との差：{2}","Ciclo real (s/pç) = 3600 ÷ velocidade atual. Mostra — se a velocidade for 0.\nVelocidade {0:N0} pçs/h → {1}\nVs alvo: {2}"
-Wpf,Home_Tip_RunTime,"运行时长：设备处于「运行」状态的累计时间。占比分母 = 运行+报警+待机+离线。\n当前：{0}（{1:P0}）","Running time: accumulated time in Running. Share denominator = run+alarm+standby+offline.\nNow: {0} ({1:P0})","稼働時間：運転状態の累計。比率の分母 = 運転+警報+待機+オフライン。\n現在：{0}（{1:P0}）","Tempo em execução: acumulado em Running. Denominador = execução+alarme+espera+offline.\nAgora: {0} ({1:P0})"
-Wpf,Home_Tip_AlarmTime,"报警时长：设备处于「报警」状态的累计时间。占比分母含离线。\n当前：{0}（{1:P0}）","Alarm time: accumulated time in Alarm. Share includes offline in the denominator.\nNow: {0} ({1:P0})","警報時間：警報状態の累計。比率の分母にオフラインを含む。\n現在：{0}（{1:P0}）","Tempo em alarme: acumulado em Alarm. A parcela inclui offline no denominador.\nAgora: {0} ({1:P0})"
-Wpf,Home_Tip_PausedTime,"待机时长：设备处于「待机/暂停」状态的累计时间。占比分母含离线。\n当前：{0}（{1:P0}）","Standby time: accumulated time in Paused/Standby. Share includes offline in the denominator.\nNow: {0} ({1:P0})","待機時間：一時停止/待機状態の累計。比率の分母にオフラインを含む。\n現在：{0}（{1:P0}）","Tempo em espera: acumulado em Paused/Standby. A parcela inclui offline no denominador.\nAgora: {0} ({1:P0})"
-Wpf,Home_Tip_OfflineTime,"离线时长：通讯中断、采集停止或状态字离线的累计时间。计入展示占比，不计入 OEE 可用率分母。\n当前：{0}（{1:P0}）","Offline time: accumulated time from comms loss, acquisition stop, or PLC offline. Included in display share, excluded from OEE availability denominator.\nNow: {0} ({1:P0})","オフライン時間：通信途絶・収集停止・状態語オフラインの累計。表示比率には含むが、OEE 可動率の分母には含めない。\n現在：{0}（{1:P0}）","Tempo offline: perda de comunicação, coleta parada ou PLC offline. Entra na parcela de exibição, não no denominador da disponibilidade do OEE.\nAgora: {0} ({1:P0})"
-Wpf,Home_Tip_Clock,"本机当前墙钟时间，格式 月-日 时:分:秒，主页可见时每秒刷新。\n当前：{0}","Local wall-clock time as MM-dd HH:mm:ss, refreshed every second while Home is visible.\nNow: {0}","ローカル壁時計。形式 月-日 時:分:秒。ホーム表示中は毎秒更新。\n現在：{0}","Relógio local no formato MM-dd HH:mm:ss, atualizado a cada segundo na Home.\nAgora: {0}"
-Wpf,Home_Tip_Shift,"当前班次名称与时间窗。百分比为班次已用时长 / 班次总时长。\n{0}\n{1}","Current shift name and window. Percentage is elapsed / total shift length.\n{0}\n{1}","現在のシフト名と時間帯。パーセントは経過 / シフト全長。\n{0}\n{1}","Turno atual e janela. A porcentagem é decorrido / duração total do turno.\n{0}\n{1}"
-Wpf,Home_Tip_Oee,"OEE = 可用率 × 性能率 × 合格率。\n当前：{0} = {1}\n着色：≥85% 绿 / ≥60% 黄 / <60% 红。","OEE = Availability × Performance × Quality.\nNow: {0} = {1}\nColors: ≥85% green / ≥60% yellow / <60% red.","OEE = 可動率 × 性能率 × 良品率。\n現在：{0} = {1}\n色：≥85% 緑 / ≥60% 黄 / <60% 赤。","OEE = Disponibilidade × Desempenho × Qualidade.\nAgora: {0} = {1}\nCores: ≥85% verde / ≥60% amarelo / <60% vermelho."
-Wpf,Home_Tip_Availability,"时间稼动率 = 运行时间 ÷（运行时间 + 报警时间）。待机和离线不计入分母。\n当前：{0} = {1}","Availability = running time ÷ (running time + alarm time). Standby and offline are excluded.\nNow: {0} = {1}","時間稼働率 = 稼働時間 ÷（稼働時間 + アラーム時間）。待機とオフラインは分母に含めない。\n現在：{0} = {1}","Disponibilidade = tempo em execução ÷ (tempo em execução + tempo em alarme). Espera e offline ficam de fora.\nAgora: {0} = {1}"
-Wpf,Home_Tip_Performance,"性能率 = 实际总产量(OK+NG) ÷ (目标产能 × 运行小时)。\n当前：{0} = {1}","Performance = actual output (OK+NG) ÷ (target capacity × running hours).\nNow: {0} = {1}","性能率 = 実績総生産(OK+NG) ÷ (目標能力 × 稼働時間)。\n現在：{0} = {1}","Desempenho = produção real (OK+NG) ÷ (capacidade alvo × horas em execução).\nAgora: {0} = {1}"
-Wpf,Home_Tip_Quality,"合格率 = OK ÷ (OK+NG)。良品率达标线 95%：达到为绿，否则为红。\n当前：{0} = {1}","Quality = OK ÷ (OK+NG). Target is 95%: green if met, otherwise red.\nNow: {0} = {1}","良品率 = OK ÷ (OK+NG)。目標 95%：達成で緑、未達で赤。\n現在：{0} = {1}","Qualidade = OK ÷ (OK+NG). Meta 95%: verde se atingida, senão vermelho.\nAgora: {0} = {1}"
-Wpf,Home_Tip_TotalOutput,"总产量 = OK + NG（会话累计，含不良品）。\n当前：OK {0:N0} + NG {1:N0} = {2:N0} 件","Total output = OK + NG (session cumulative, includes rejects).\nNow: OK {0:N0} + NG {1:N0} = {2:N0} pcs","総生産 = OK + NG（セッション累計、不良含む）。\n現在：OK {0:N0} + NG {1:N0} = {2:N0} 個","Produção total = OK + NG (acumulado da sessão, inclui rejeitos).\nAgora: OK {0:N0} + NG {1:N0} = {2:N0} pçs"
-Wpf,Home_Tip_NgRate,"不良率 = NG ÷ (OK+NG)，越低越好。无产量时为 0。\n当前：{0:N0} / {1:N0} = {2}","NG rate = NG ÷ (OK+NG); lower is better. 0 when there is no output.\nNow: {0:N0} / {1:N0} = {2}","不良率 = NG ÷ (OK+NG)。低いほど良い。生産なしは 0。\n現在：{0:N0} / {1:N0} = {2}","Taxa de NG = NG ÷ (OK+NG); quanto menor, melhor. 0 sem produção.\nAgora: {0:N0} / {1:N0} = {2}"
-Wpf,Home_Tip_QualityGap,"相对良品率目标 95% 的差距。正数=超出目标，负数=尚未达标。\n当前合格率 {0}，差距 {1}","Gap versus the 95% quality target. Positive = above target, negative = still short.\nQuality now {0}, gap {1}","良品率目標 95% との差。正=目標超過、負=未達。\n現在の良品率 {0}、差 {1}","Diferença em relação à meta de 95%. Positivo = acima, negativo = ainda abaixo.\nQualidade agora {0}, diferença {1}"
-Wpf,Home_Tip_QualityTrend,"绿柱为本班次每小时良品数（该小时 OK 增量）。折线为本班次累计良率，每小时一个点：该小时最后一次 OK ÷ (OK+NG)。横轴覆盖整班。","Green bars are hourly OK output this shift. The line is cumulative shift quality, one point per hour: that hour's latest OK ÷ (OK+NG). The axis covers the whole shift.","緑の棒は当シフトの1時間あたりの良品数。折れ線は当シフト累計良品率で、1時間に1点：その時間の最後の OK ÷ (OK+NG)。横軸はシフト全時間。","Barras verdes = OK por hora do turno. A linha é a qualidade acumulada, um ponto por hora: o último OK ÷ (OK+NG) daquela hora. O eixo cobre o turno inteiro."
-Wpf,Home_Tip_CurrentShift,"本班次会话累计 OK / NG。箭头对比上一班次同期口径。\nOK {0}   NG {1}","Current-shift session OK / NG. Arrows compare with the previous shift.\nOK {0}   NG {1}","当シフトのセッション累計 OK / NG。矢印は前シフトとの差。\nOK {0}   NG {1}","OK / NG acumulados do turno atual. Setas comparam com o turno anterior.\nOK {0}   NG {1}"
-Wpf,Home_Tip_LastShift,"上一完整班次的产量汇总。\n{0}\nOK {1:N0}   NG {2:N0}","Previous complete shift output summary.\n{0}\nOK {1:N0}   NG {2:N0}","直前の完了シフトの生産集計。\n{0}\nOK {1:N0}   NG {2:N0}","Resumo do turno completo anterior.\n{0}\nOK {1:N0}   NG {2:N0}"
+Wpf,Home_Tip_ShiftOk,当班良品数 = 本班次会话累计 OK 产量（不含 NG），与工单窗口累计不是同一口径。\n当前：{0} 件,"Shift OK = session cumulative OK this shift (excludes NG), not the work-order window count.\nNow: {0} pcs",当シフト良品数 = 当シフトのセッション累計 OK（NG を含まない）。工単時間窓の累計とは異なります。\n現在：{0} 個,"OK do turno = OK acumulado da sessão neste turno (exclui NG), não a janela da ordem.\nAgora: {0} pçs"
+Wpf,Home_Tip_WorkOrderCumulativeOk,工单累计良品数 = 工单时间窗口内的 OK 产量（非当班会话累计、不含 NG）。\n当前：{0} 件,"Order cumulative OK = OK output in the order time window (not shift session total, excludes NG).\nNow: {0} pcs",工単累計良品数 = 工単時間窓の OK 数（当シフトのセッション累計ではなく、NG を含まない）。\n現在：{0} 個,OK acumulado da ordem = OK na janela da ordem (não o total da sessão do turno; exclui NG).\nAgora: {0} pçs
+Wpf,Home_Tip_WorkOrderAchievement,工单达成率 = 工单内 OK 产量 ÷ 计划产量，超额时封顶 100%。\n口径为工单时间窗口内的合格产量（与工单管理页一致），不是当班会话累计，也不是速度达成率。\n当前：{0:N0} / {1:N0} 件 = {2},"Order achievement = OK output in the order window ÷ planned quantity, capped at 100%.\nUses OK count in the work-order time window (same as the Work Order page), not shift session totals and not speed achievement.\nNow: {0:N0} / {1:N0} pcs = {2}",工単達成率 = 工単内 OK 生産量 ÷ 計画数量（100% 上限）。\n工単時間窓の合格数（作業指示ページと同じ）。当シフト累計でも速度達成率でもありません。\n現在：{0:N0} / {1:N0} 個 = {2},"Realização da ordem = OK na janela da ordem ÷ quantidade planejada, limitado a 100%.\nUsa OK da janela da ordem (igual à página de Ordens), não o total da sessão do turno nem a realização de velocidade.\nAgora: {0:N0} / {1:N0} pçs = {2}"
+Wpf,Home_Tip_WorkOrderNg,工单不良 = 工单时间窗口内的 NG 产量（非会话累计）。\n当前：{0:N0} 件,Work-order NG = reject count in the order time window (not session total).\nNow: {0:N0} pcs,工単不良 = 工単時間窓の NG 数（セッション累計ではない）。\n現在：{0:N0} 個,NG da ordem = rejeitos na janela da ordem (não o total da sessão).\nAgora: {0:N0} pçs
+Wpf,Home_Tip_WorkOrderQuality,工单良率 = 工单内 OK ÷ (OK+NG)。无产量时显示 —。达标线 95%。\n当前：{0:N0} / {1:N0} = {2}\n与合格率卡片的会话累计良率口径不同。,Work-order quality = OK ÷ (OK+NG) in the order window. Shows — when there is no output. Target is 95%.\nNow: {0:N0} / {1:N0} = {2}\nThis is not the session quality on the Quality card.,工単良品率 = 工単内 OK ÷ (OK+NG)。生産なしは —。目標 95%。\n現在：{0:N0} / {1:N0} = {2}\n品質カードのセッション累計良品率とは口径が異なります。,Qualidade da ordem = OK ÷ (OK+NG) na janela da ordem. Mostra — sem produção. Meta 95%.\nAgora: {0:N0} / {1:N0} = {2}\nNão é a qualidade acumulada da sessão no cartão de Qualidade.
+Wpf,Home_Tip_TargetCycle,目标周期（秒/件）= 3600 ÷ 设备目标产能（件/小时），来自设备配置。\n当前目标产能 {0:N0} 件/h → {1},"Target cycle (s/pc) = 3600 ÷ device target capacity (pcs/h), from device setup.\nTarget capacity {0:N0} pcs/h → {1}",目標サイクル（秒/個）= 3600 ÷ デバイス目標能力（個/時）。デバイス設定値。\n目標能力 {0:N0} 個/h → {1},"Ciclo alvo (s/pç) = 3600 ÷ capacidade alvo do dispositivo (pçs/h), da configuração.\nCapacidade {0:N0} pçs/h → {1}"
+Wpf,Home_Tip_ActualCycle,实际周期（秒/件）= 3600 ÷ 当前速度。当前速度为 0 时显示 —。\n当前速度 {0:N0} 件/h → {1}\n与目标对比：{2},Actual cycle (s/pc) = 3600 ÷ current speed. Shows — when speed is 0.\nCurrent speed {0:N0} pcs/h → {1}\nVs target: {2},実サイクル（秒/個）= 3600 ÷ 現在速度。速度 0 のときは —。\n現在速度 {0:N0} 個/h → {1}\n目標との差：{2},Ciclo real (s/pç) = 3600 ÷ velocidade atual. Mostra — se a velocidade for 0.\nVelocidade {0:N0} pçs/h → {1}\nVs alvo: {2}
+Wpf,Home_Tip_RunTime,运行时长：设备处于「运行」状态的累计时间。占比分母 = 运行+报警+待机+离线。\n当前：{0}（{1:P0}）,Running time: accumulated time in Running. Share denominator = run+alarm+standby+offline.\nNow: {0} ({1:P0}),稼働時間：運転状態の累計。比率の分母 = 運転+警報+待機+オフライン。\n現在：{0}（{1:P0}）,Tempo em execução: acumulado em Running. Denominador = execução+alarme+espera+offline.\nAgora: {0} ({1:P0})
+Wpf,Home_Tip_AlarmTime,报警时长：设备处于「报警」状态的累计时间。占比分母含离线。\n当前：{0}（{1:P0}）,Alarm time: accumulated time in Alarm. Share includes offline in the denominator.\nNow: {0} ({1:P0}),警報時間：警報状態の累計。比率の分母にオフラインを含む。\n現在：{0}（{1:P0}）,Tempo em alarme: acumulado em Alarm. A parcela inclui offline no denominador.\nAgora: {0} ({1:P0})
+Wpf,Home_Tip_PausedTime,待机时长：设备处于「待机/暂停」状态的累计时间。占比分母含离线。\n当前：{0}（{1:P0}）,Standby time: accumulated time in Paused/Standby. Share includes offline in the denominator.\nNow: {0} ({1:P0}),待機時間：一時停止/待機状態の累計。比率の分母にオフラインを含む。\n現在：{0}（{1:P0}）,Tempo em espera: acumulado em Paused/Standby. A parcela inclui offline no denominador.\nAgora: {0} ({1:P0})
+Wpf,Home_Tip_OfflineTime,离线时长：通讯中断、采集停止或状态字离线的累计时间。计入展示占比，不计入 OEE 可用率分母。\n当前：{0}（{1:P0}）,"Offline time: accumulated time from comms loss, acquisition stop, or PLC offline. Included in display share, excluded from OEE availability denominator.\nNow: {0} ({1:P0})",オフライン時間：通信途絶・収集停止・状態語オフラインの累計。表示比率には含むが、OEE 可動率の分母には含めない。\n現在：{0}（{1:P0}）,"Tempo offline: perda de comunicação, coleta parada ou PLC offline. Entra na parcela de exibição, não no denominador da disponibilidade do OEE.\nAgora: {0} ({1:P0})"
+Wpf,Home_Tip_Clock,本机当前墙钟时间，格式 月-日 时:分:秒，主页可见时每秒刷新。\n当前：{0},"Local wall-clock time as MM-dd HH:mm:ss, refreshed every second while Home is visible.\nNow: {0}",ローカル壁時計。形式 月-日 時:分:秒。ホーム表示中は毎秒更新。\n現在：{0},"Relógio local no formato MM-dd HH:mm:ss, atualizado a cada segundo na Home.\nAgora: {0}"
+Wpf,Home_Tip_Shift,当前班次名称与时间窗。百分比为班次已用时长 / 班次总时长。\n{0}\n{1},Current shift name and window. Percentage is elapsed / total shift length.\n{0}\n{1},現在のシフト名と時間帯。パーセントは経過 / シフト全長。\n{0}\n{1},Turno atual e janela. A porcentagem é decorrido / duração total do turno.\n{0}\n{1}
+Wpf,Home_Tip_Oee,OEE = 可用率 × 性能率 × 合格率。\n当前：{0} = {1}\n着色：≥85% 绿 / ≥60% 黄 / <60% 红。,OEE = Availability × Performance × Quality.\nNow: {0} = {1}\nColors: ≥85% green / ≥60% yellow / <60% red.,OEE = 可動率 × 性能率 × 良品率。\n現在：{0} = {1}\n色：≥85% 緑 / ≥60% 黄 / <60% 赤。,OEE = Disponibilidade × Desempenho × Qualidade.\nAgora: {0} = {1}\nCores: ≥85% verde / ≥60% amarelo / <60% vermelho.
+Wpf,Home_Tip_Availability,时间稼动率 = 运行时间 ÷（运行时间 + 报警时间）。待机和离线不计入分母。\n当前：{0} = {1},Availability = running time ÷ (running time + alarm time). Standby and offline are excluded.\nNow: {0} = {1},時間稼働率 = 稼働時間 ÷（稼働時間 + アラーム時間）。待機とオフラインは分母に含めない。\n現在：{0} = {1},Disponibilidade = tempo em execução ÷ (tempo em execução + tempo em alarme). Espera e offline ficam de fora.\nAgora: {0} = {1}
+Wpf,Home_Tip_Performance,性能率 = 实际总产量(OK+NG) ÷ (目标产能 × 运行小时)。\n当前：{0} = {1},Performance = actual output (OK+NG) ÷ (target capacity × running hours).\nNow: {0} = {1},性能率 = 実績総生産(OK+NG) ÷ (目標能力 × 稼働時間)。\n現在：{0} = {1},Desempenho = produção real (OK+NG) ÷ (capacidade alvo × horas em execução).\nAgora: {0} = {1}
+Wpf,Home_Tip_Quality,合格率 = OK ÷ (OK+NG)。良品率达标线 95%：达到为绿，否则为红。\n当前：{0} = {1},"Quality = OK ÷ (OK+NG). Target is 95%: green if met, otherwise red.\nNow: {0} = {1}",良品率 = OK ÷ (OK+NG)。目標 95%：達成で緑、未達で赤。\n現在：{0} = {1},"Qualidade = OK ÷ (OK+NG). Meta 95%: verde se atingida, senão vermelho.\nAgora: {0} = {1}"
+Wpf,Home_Tip_TotalOutput,总产量 = OK + NG（会话累计，含不良品）。\n当前：OK {0:N0} + NG {1:N0} = {2:N0} 件,"Total output = OK + NG (session cumulative, includes rejects).\nNow: OK {0:N0} + NG {1:N0} = {2:N0} pcs",総生産 = OK + NG（セッション累計、不良含む）。\n現在：OK {0:N0} + NG {1:N0} = {2:N0} 個,"Produção total = OK + NG (acumulado da sessão, inclui rejeitos).\nAgora: OK {0:N0} + NG {1:N0} = {2:N0} pçs"
+Wpf,Home_Tip_NgRate,不良率 = NG ÷ (OK+NG)，越低越好。无产量时为 0。\n当前：{0:N0} / {1:N0} = {2},NG rate = NG ÷ (OK+NG); lower is better. 0 when there is no output.\nNow: {0:N0} / {1:N0} = {2},不良率 = NG ÷ (OK+NG)。低いほど良い。生産なしは 0。\n現在：{0:N0} / {1:N0} = {2},"Taxa de NG = NG ÷ (OK+NG); quanto menor, melhor. 0 sem produção.\nAgora: {0:N0} / {1:N0} = {2}"
+Wpf,Home_Tip_QualityGap,相对良品率目标 95% 的差距。正数=超出目标，负数=尚未达标。\n当前合格率 {0}，差距 {1},"Gap versus the 95% quality target. Positive = above target, negative = still short.\nQuality now {0}, gap {1}",良品率目標 95% との差。正=目標超過、負=未達。\n現在の良品率 {0}、差 {1},"Diferença em relação à meta de 95%. Positivo = acima, negativo = ainda abaixo.\nQualidade agora {0}, diferença {1}"
+Wpf,Home_Tip_QualityTrend,绿柱为本班次每小时良品数（该小时 OK 增量）。折线为本班次累计良率，每小时一个点：该小时最后一次 OK ÷ (OK+NG)。横轴覆盖整班。,"Green bars are hourly OK output this shift. The line is cumulative shift quality, one point per hour: that hour's latest OK ÷ (OK+NG). The axis covers the whole shift.",緑の棒は当シフトの1時間あたりの良品数。折れ線は当シフト累計良品率で、1時間に1点：その時間の最後の OK ÷ (OK+NG)。横軸はシフト全時間。,"Barras verdes = OK por hora do turno. A linha é a qualidade acumulada, um ponto por hora: o último OK ÷ (OK+NG) daquela hora. O eixo cobre o turno inteiro."
+Wpf,Home_Tip_CurrentShift,本班次会话累计 OK / NG。箭头对比上一班次同期口径。\nOK {0}   NG {1},Current-shift session OK / NG. Arrows compare with the previous shift.\nOK {0}   NG {1},当シフトのセッション累計 OK / NG。矢印は前シフトとの差。\nOK {0}   NG {1},OK / NG acumulados do turno atual. Setas comparam com o turno anterior.\nOK {0}   NG {1}
+Wpf,Home_Tip_LastShift,上一完整班次的产量汇总。\n{0}\nOK {1:N0}   NG {2:N0},Previous complete shift output summary.\n{0}\nOK {1:N0}   NG {2:N0},直前の完了シフトの生産集計。\n{0}\nOK {1:N0}   NG {2:N0},Resumo do turno completo anterior.\n{0}\nOK {1:N0}   NG {2:N0}
 Wpf,Ln_Tip_SessionOk,会话累计 OK 产量（不含 NG）。与工单窗口产量不是同一口径。\n当前：{0:N0} 件,Session cumulative OK (excludes NG). Not the work-order window count.\nNow: {0:N0} pcs,セッション累計 OK（NG を含まない）。工単時間窓の数量とは異なります。\n現在：{0:N0} 個,OK acumulado da sessão (exclui NG). Não é a contagem da janela da ordem.\nAgora: {0:N0} pçs
 Wpf,Ln_Tip_SessionNg,会话累计 NG 产量。与工单窗口不良不是同一口径。\n当前：{0:N0} 件,Session cumulative NG. Not the work-order window reject count.\nNow: {0:N0} pcs,セッション累計 NG。工単時間窓の不良数とは異なります。\n現在：{0:N0} 個,NG acumulado da sessão. Não é o rejeito da janela da ordem.\nAgora: {0:N0} pçs
 Wpf,Ln_Tip_CycleCompare,节拍对比 = 实际周期 / 目标周期。实际周期 = 运行秒 ÷ (OK+NG)；慢于目标时标红。\n当前：{0},Cycle compare = actual / target. Actual = running seconds ÷ (OK+NG); red when slower than target.\nNow: {0},サイクル比較 = 実サイクル / 目標。実 = 稼働秒 ÷ (OK+NG)。目標より遅いと赤。\n現在：{0},Comparação de ciclo = real / alvo. Real = segundos em execução ÷ (OK+NG); vermelho se mais lento.\nAgora: {0}
@@ -2765,7 +2787,6 @@ Wpf,Web_NotFound,页面不存在,Page not found,ページが見つかりませ�
 Wpf,Web_NotFoundHint,请从顶栏选择功能页面,Use the top navigation to open a page,上部ナビからページを開いてください,Use a navegação superior para abrir uma página
 Wpf,Web_SkipToContent,跳到主要内容,Skip to main content,メインコンテンツへ,Ir para o conteúdo principal
 Wpf,Web_MainNav,主导航,Main navigation,メインナビ,Navegação principal
-
 Wpf,Ux_ViewerRecoveryTitle,展示模式恢复,Exit Viewer Mode,表示モードの復帰,Sair do modo de exibição
 Wpf,Ux_ViewerRecoveryPrompt,请输入管理员密码以退出展示模式,Enter an administrator password to exit Viewer mode,表示モードを終了するには管理者パスワードを入力してください,Digite a senha do administrador para sair do modo de exibição
 Wpf,Ux_ViewerRecoverySuccess,已恢复为完整模式,Back to Full mode,完整モードに戻りました,Modo completo restaurado
@@ -2803,3 +2824,119 @@ Core,InovanceDataFormatInvalid,汇川数据格式无效：{0},Invalid Inovance d
 Core,InovanceBatchInt32LimitOutOfRange,汇川批量 Int32 上限 {0} 不在合法范围 (1-62),Inovance Int32 batch limit {0} is out of range (1-62),inovance Int32 バッチ上限 {0} が範囲外です (1-62),Limite de lote Int32 Inovance {0} fora da faixa (1-62)
 Core,AllenBradleySlotOutOfRange,罗克韦尔槽位 {0} 不在合法范围 (0-31),Allen-Bradley slot {0} is out of range (0-31),Allen-Bradley スロット {0} が範囲外です (0-31),Slot Allen-Bradley {0} fora da faixa (0-31)
 Wpf,Web_ChartBucket15Min,15 分钟粒度,15-min buckets,15 分バケット,baldes de 15 min
+Wpf,Qm_Title,质量管理,Quality Management,品質管理,Gestão da qualidade
+Wpf,Qm_Kpi_Inspections,检验单数,Inspections,検査票数,Inspeções
+Wpf,Qm_Kpi_PassRate,检验合格率,Pass Rate,検査合格率,Taxa de aprovação
+Wpf,Qm_Kpi_Fail,不合格单,Failed,不合格票,Reprovadas
+Wpf,Qm_Kpi_Pending,待判定,Pending,判定待ち,Pendentes
+Wpf,Qm_Kpi_OpenNcr,未关闭 NCR,Open NCRs,未クローズ NCR,NCRs abertos
+Wpf,Qm_Kpi_NcrTotal,NCR 总数,Total NCRs,NCR 合計,Total de NCRs
+Wpf,Qm_Kpi_NcrQty,不良数量,Defect Qty,不良数量,Quantidade de defeitos
+Wpf,Qm_TrendTitle,每日检验趋势,Daily Inspection Trend,日別検査トレンド,Tendência diária de inspeções
+Wpf,Qm_TrendInspections,检验数,Inspections,検査数,Inspeções
+Wpf,Qm_TrendPassed,合格,Passed,合格,Aprovadas
+Wpf,Qm_TrendFailed,不合格,Failed,不合格,Reprovadas
+Wpf,Qm_TrendNcr,NCR,NCR,NCR,NCR
+Wpf,Qm_DispositionTitle,处置方式分布,Disposition Distribution,処置方法の分布,Distribuição de disposição
+Wpf,Qm_TopDefectsTitle,缺陷排行,Top Defects,不具合ランキング,Principais defeitos
+Wpf,Qm_CapabilityTitle,过程能力（SPC）,Process Capability (SPC),工程能力（SPC）,Capacidade do processo (SPC)
+Wpf,Qm_Cap_Item,检验项,Characteristic,検査項目,Característica
+Wpf,Qm_Cap_Samples,样本数,Samples,サンプル数,Amostras
+Wpf,Qm_Cap_Mean,均值,Mean,平均,Média
+Wpf,Qm_Cap_StdDev,标准差,Std Dev,標準偏差,Desvio padrão
+Wpf,Qm_Cap_Cp,Cp,Cp,Cp,Cp
+Wpf,Qm_Cap_Cpk,Cpk,Cpk,Cpk,Cpk
+Wpf,Qm_Cap_Oos,超差数,Out of Spec,規格外数,Fora da especificação
+Wpf,Qm_Cap_Ppm,预计 PPM,Est. PPM,推定 PPM,PPM estimado
+Wpf,Qm_Cap_Empty,暂无带规格限的测量数据,No measurements with specification limits yet,規格限付きの測定データがありません,Ainda não há medições com limites de especificação
+Wpf,Qm_InspectionsTitle,质量检验单,Quality Inspections,品質検査票,Inspeções de qualidade
+Wpf,Qm_NoInspections,暂无检验单,No inspections,検査票がありません,Nenhuma inspeção
+Wpf,Qm_InspectionNo,检验单号,Inspection No.,検査票番号,Nº da inspeção
+Wpf,Qm_Type,类型,Type,種別,Tipo
+Wpf,Qm_Product,产品,Product,製品,Produto
+Wpf,Qm_BatchSn,批次 / SN,Batch / SN,ロット / SN,Lote / SN
+Wpf,Qm_Inspector,检验员,Inspector,検査員,Inspetor
+Wpf,Qm_SampleSize,样本,Sample,サンプル,Amostra
+Wpf,Qm_Result,判定,Result,判定,Resultado
+Wpf,Qm_Status,状态,Status,状態,Status
+Wpf,Qm_DetailTitle,检验单明细,Inspection Detail,検査票の明細,Detalhe da inspeção
+Wpf,Qm_ItemName,检验项,Item,検査項目,Item
+Wpf,Qm_Unit,单位,Unit,単位,Unidade
+Wpf,Qm_Nominal,名义值,Nominal,公称値,Nominal
+Wpf,Qm_LowerLimit,下限,Lower Limit,下限,Limite inferior
+Wpf,Qm_UpperLimit,上限,Upper Limit,上限,Limite superior
+Wpf,Qm_Measurements,测量值,Measurements,測定値,Medições
+Wpf,Qm_NoItems,无检验项,No items,検査項目がありません,Sem itens
+Wpf,Qm_NcrTitle,不良处置单（NCR）,Nonconformance Reports (NCR),不適合処置票（NCR）,Relatórios de não conformidade (NCR)
+Wpf,Qm_NoNcr,暂无不良处置单,No nonconformance reports,不適合処置票がありません,Nenhum relatório de não conformidade
+Wpf,Qm_NcrNo,NCR 单号,NCR No.,NCR 番号,Nº do NCR
+Wpf,Qm_Defect,缺陷,Defect,不具合,Defeito
+Wpf,Qm_Severity,严重度,Severity,重要度,Gravidade
+Wpf,Qm_Qty,数量,Qty,数量,Qtd.
+Wpf,Qm_Disposition,处置,Disposition,処置,Disposição
+Wpf,Qm_Owner,负责人,Owner,担当者,Responsável
+Wpf,Qm_NcrDetailTitle,不良处置详情,NCR Detail,不適合処置の詳細,Detalhe do NCR
+Wpf,Qm_Description,描述,Description,内容,Descrição
+Wpf,Qm_RootCause,原因分析,Root Cause,原因分析,Causa raiz
+Wpf,Qm_Action,纠正措施,Corrective Action,是正処置,Ação corretiva
+Wpf,Qm_AllDevices,全部设备,All devices,すべての設備,Todos os equipamentos
+Wpf,Qm_SelectHint,点击行查看明细,Click a row to view details,行をクリックして詳細を表示,Clique em uma linha para ver detalhes
+Wpf,Qm_Type_IQC,来料检验,Incoming (IQC),受入検査（IQC）,Recebimento (IQC)
+Wpf,Qm_Type_IPQC,过程检验,In-process (IPQC),工程内検査（IPQC）,Em processo (IPQC)
+Wpf,Qm_Type_FQC,成品检验,Final (FQC),完成品検査（FQC）,Final (FQC)
+Wpf,Qm_Type_OQC,出货检验,Outgoing (OQC),出荷検査（OQC）,Expedição (OQC)
+Wpf,Qm_Type_FirstArticle,首件检验,First Article,初品検査,Primeira peça
+Wpf,Qm_Status_Open,检验中,Open,検査中,Em aberto
+Wpf,Qm_Status_Closed,已关闭,Closed,クローズ済み,Fechada
+Wpf,Qm_Status_Void,已作废,Void,無効,Anulada
+Wpf,Qm_Result_Pending,待判定,Pending,判定待ち,Pendente
+Wpf,Qm_Result_Pass,合格,Pass,合格,Aprovado
+Wpf,Qm_Result_Fail,不合格,Fail,不合格,Reprovado
+Wpf,Qm_NcrStatus_Open,待处理,Open,未対応,Aberto
+Wpf,Qm_NcrStatus_InProgress,处理中,In Progress,対応中,Em andamento
+Wpf,Qm_NcrStatus_Closed,已关闭,Closed,クローズ済み,Fechado
+Wpf,Qm_Sev_Minor,轻微,Minor,軽微,Leve
+Wpf,Qm_Sev_Major,主要,Major,重要,Maior
+Wpf,Qm_Sev_Critical,严重,Critical,致命的,Crítico
+Wpf,Qm_Disp_Pending,待定,Pending,未定,Pendente
+Wpf,Qm_Disp_Rework,返工,Rework,手直し,Retrabalho
+Wpf,Qm_Disp_Scrap,报废,Scrap,廃棄,Sucata
+Wpf,Qm_Disp_Concession,让步接收,Concession,特採,Concessão
+Wpf,Qm_Disp_Return,退货,Return,返品,Devolução
+Wpf,Qm_NoDefects,暂无缺陷记录,No defects recorded,不具合記録がありません,Nenhum defeito registrado
+Wpf,Qm_NoDispositions,暂无处置记录,No dispositions recorded,処置記録がありません,Nenhuma disposição registrada
+Wpf,Nav_Quality,质量管理,Quality,品質管理,Qualidade
+Wpf,Qm_Batch,批次,Batch,ロット,Lote
+Wpf,Qm_Sn,SN,SN,SN,SN
+Wpf,Qm_AddItem,添加检验项,Add Item,検査項目を追加,Adicionar item
+Wpf,Qm_RemoveItem,删除选中项,Remove Selected,選択項目を削除,Remover selecionado
+Wpf,Qm_MeasurementsHint,逗号分隔多个测量值,Comma-separated values,複数値はカンマ区切り,Valores separados por vírgula
+Wpf,Qm_NewInspection,新建检验单,New Inspection,新規検査票,Nova inspeção
+Wpf,Qm_EditInspection,编辑检验单,Edit Inspection,検査票を編集,Editar inspeção
+Wpf,Qm_CloseInspection,关闭检验单,Close Inspection,検査票を閉じる,Fechar inspeção
+Wpf,Qm_ConfirmCloseInspection,确认关闭检验单 {0}？,Close inspection {0}?,検査票 {0} を閉じますか？,Fechar a inspeção {0}?
+Wpf,Qm_ConfirmDeleteInspection,确认删除检验单 {0}？,Delete inspection {0}?,検査票 {0} を削除しますか？,Excluir a inspeção {0}?
+Wpf,Qm_NewNcr,新建不良处置单,New NCR,新規不適合処置票,Novo NCR
+Wpf,Qm_EditNcr,编辑不良处置单,Edit NCR,不適合処置票を編集,Editar NCR
+Wpf,Qm_StartNcr,开始处理,Start Processing,対応開始,Iniciar tratamento
+Wpf,Qm_CloseNcr,关闭处置单,Close NCR,処置票を閉じる,Fechar NCR
+Wpf,Qm_ConfirmCloseNcr,确认关闭处置单 {0}？,Close NCR {0}?,処置票 {0} を閉じますか？,Fechar o NCR {0}?
+Wpf,Qm_Tab_Overview,质量概览,Quality Overview,品質概要,Visão geral da qualidade
+Wpf,Qm_PageHint,检验单、测量值与不良处置闭环,"Inspections, measurements and NCR workflow",検査票・測定値・不適合処置のクローズドループ,"Inspeções, medições e fluxo de não conformidade"
+Wpf,Qm_NoSelection,请选择一行查看详情,Select a row to view details,行を選択して詳細を表示,Selecione uma linha para ver detalhes
+Wpf,Qm_ValidationDevice,请选择设备,Select a device,設備を選択してください,Selecione um equipamento
+Wpf,Qm_ValidationItemName,检验项名称不能为空,Item name is required,検査項目名は必須です,O nome do item é obrigatório
+Wpf,Qm_ValidationMeasurements,测量值须为数字，用逗号分隔：{0},Measurements must be numeric and comma-separated: {0},測定値は数値でカンマ区切りにしてください：{0},As medições devem ser numéricas e separadas por vírgula: {0}
+Wpf,Qm_ValidationDefect,缺陷名称不能为空,Defect name is required,不具合名は必須です,O nome do defeito é obrigatório
+Wpf,Qm_ValidationQty,数量须为正整数,Quantity must be a positive integer,数量は正の整数で入力してください,A quantidade deve ser um número inteiro positivo
+Wpf,Qm_SavedInspection,检验单已保存,Inspection saved,検査票を保存しました,Inspeção salva
+Wpf,Qm_SavedNcr,处置单已保存,NCR saved,処置票を保存しました,NCR salvo
+Wpf,Qm_DeletedInspection,检验单已删除,Inspection deleted,検査票を削除しました,Inspeção excluída
+Wpf,Qm_StatusUpdated,状态已更新,Status updated,状態を更新しました,Status atualizado
+Wpf,Qm_OperationFailed,操作失败：{0},Operation failed: {0},操作に失敗しました：{0},Falha na operação: {0}
+Wpf,Qm_InspectionNoOptional,留空自动生成,Leave blank to auto-generate,空欄で自動採番,Deixe em branco para gerar automaticamente
+Wpf,Qm_LowerShort,下限,LSL,下限,LIE
+Wpf,Qm_UpperShort,上限,USL,上限,LSE
+Wpf,Qm_LiveSimulation,持续仿真,Live Simulation,ライブシミュレーション,Simulação contínua
+Wpf,Msg_GenerateSampleQualityData,生成近 30 天仿真质量数据（检验单与不良处置单，含历史时间戳）？,"Generate ~30 days of simulated quality data (inspections and NCRs with historical timestamps)?",過去30日分のシミュレーション品質データ（検査票・不適合処置票、履歴タイムスタンプ付き）を生成しますか？,"Gerar dados de qualidade simulados dos últimos ~30 dias (inspeções e NCRs com timestamps históricos)?"
+Wpf,Prompt_SampleQualityDataGenerated,已生成仿真质量数据：检验单 {0} 条、处置单 {1} 条,Simulated quality data generated: {0} inspections and {1} NCRs,シミュレーション品質データを生成しました：検査票 {0} 件、処置票 {1} 件,Dados simulados gerados: {0} inspeções e {1} NCRs

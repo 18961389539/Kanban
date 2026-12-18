@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:materialIcons="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
     xmlns:controls="clr-namespace:MainAPP.Controls"
@@ -12,106 +13,415 @@
     d:DesignHeight="700"
     d:DesignWidth="1100"
     Loaded="OnLoaded"
+    Unloaded="OnUnloaded"
     IsVisibleChanged="OnVisibleChanged"
     mc:Ignorable="d">
-    <Grid Margin="20">
+    <UserControl.Resources>
+        <!--  快捷提问芯片：与主操作"发送"区分层级的轻量按钮  -->
+        <Style x:Key="PresetChip" TargetType="Button" BasedOn="{StaticResource ButtonDefault}">
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="Margin" Value="0,0,8,8" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeHint}" />
+        </Style>
+        <!--  气泡内轻量操作按钮（复制）：平时低透明，悬停/聚焦时点亮  -->
+        <Style x:Key="BubbleActionButton" TargetType="Button" BasedOn="{StaticResource ButtonDefault}">
+            <Setter Property="MinWidth" Value="22" />
+            <Setter Property="MinHeight" Value="22" />
+            <Setter Property="Padding" Value="3" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Opacity" Value="0.45" />
+            <Setter Property="ToolTip" Value="{x:Static resources:Strings.Assistant_Copy}" />
+            <Setter Property="AutomationProperties.Name" Value="{x:Static resources:Strings.Assistant_Copy}" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource TouchFocusVisual}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Border}}" Value="True">
+                    <Setter Property="Opacity" Value="1" />
+                </DataTrigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="Opacity" Value="1" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <!--  气泡正文排印：14px / 行高 22 / 整行高度策略，长回答逐行对齐更易读  -->
+        <Style x:Key="BubbleText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+            <Setter Property="LineHeight" Value="22" />
+            <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </UserControl.Resources>
+    <Grid Margin="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Margin="0,0,0,16" Padding="20" Style="{StaticResource MainCard}">
-            <StackPanel>
-                <StackPanel Orientation="Horizontal">
+        <!--  单行工具栏：标题 + 帮助 + 上下文芯片 + 清空对话，把纵向空间让给消息区  -->
+        <Border Grid.Row="0" Margin="0,0,0,12" Padding="16,10" Style="{StaticResource MainCard}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                     <materialIcons:MaterialIcon Style="{StaticResource PageTitleIcon}" Kind="MessageTextOutline" />
                     <TextBlock Style="{StaticResource PageTitleText}" Margin="10,0,0,0" Text="{x:Static resources:Strings.Assistant_Title}" />
                     <controls:PageHelpButton Margin="8,0,0,0" PageKey="assistant" />
                 </StackPanel>
-                <TextBlock
-                    Margin="0,12,0,0"
-                    Foreground="{StaticResource PrimaryTextBrush}"
-                    Text="{Binding ContextLine}"
-                    TextWrapping="Wrap" />
-            </StackPanel>
-        </Border>
-
-        <Border Grid.Row="1" Margin="0,0,0,16" Padding="20" Style="{StaticResource MainCard}">
-            <ScrollViewer x:Name="Transcript" VerticalScrollBarVisibility="Auto">
-                <ItemsControl ItemsSource="{Binding Messages}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Border Margin="0,0,0,10" Padding="12" MaxWidth="640" CornerRadius="6">
-                                <Border.Style>
-                                    <Style TargetType="Border">
-                                        <Setter Property="HorizontalAlignment" Value="Left" />
-                                        <Setter Property="Background" Value="{StaticResource HoverBrush}" />
+                <!--  上下文芯片：来源页 / 设备 / 查询时间，缺失项弱化显示  -->
+                <WrapPanel
+                    Grid.Column="1"
+                    Margin="16,0,12,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center">
+                    <Border Style="{StaticResource PillBadge}" Margin="0,2,6,2" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <materialIcons:MaterialIcon Width="13" Height="13" VerticalAlignment="Center" Foreground="{StaticResource SecondaryTextBrush}" Kind="History" />
+                            <TextBlock
+                                Margin="6,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="{DynamicResource FontSizeHint}"
+                                Foreground="{StaticResource SecondaryTextBrush}"
+                                Text="{Binding ContextPageChip}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource PillBadge}" Margin="0,2,6,2" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <materialIcons:MaterialIcon Width="13" Height="13" VerticalAlignment="Center" Kind="Devices">
+                                <materialIcons:MaterialIcon.Style>
+                                    <Style TargetType="materialIcons:MaterialIcon">
+                                        <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
                                         <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsUser}" Value="True">
-                                                <Setter Property="HorizontalAlignment" Value="Right" />
-                                                <Setter Property="Background" Value="{StaticResource PrimarySoftBrush}" />
+                                            <DataTrigger Binding="{Binding HasDeviceContext}" Value="False">
+                                                <Setter Property="Foreground" Value="{StaticResource DisabledTextBrush}" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </Border.Style>
-                                <StackPanel>
-                                    <TextBlock
-                                        Foreground="{StaticResource PrimaryTextBrush}"
-                                        Text="{Binding Text}"
-                                        TextWrapping="Wrap" />
-                                    <TextBlock
-                                        Margin="0,6,0,0"
-                                        FontSize="{DynamicResource FontSizeHint}"
-                                        Foreground="{StaticResource WarningBrush}"
-                                        Text="{Binding Notice}"
-                                        TextWrapping="Wrap"
-                                        Visibility="{Binding HasNotice, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                </StackPanel>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
+                                </materialIcons:MaterialIcon.Style>
+                            </materialIcons:MaterialIcon>
+                            <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}" Text="{Binding ContextDeviceChip}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding HasDeviceContext}" Value="False">
+                                                <Setter Property="Foreground" Value="{StaticResource DisabledTextBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource PillBadge}" Margin="0,2,6,2" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <materialIcons:MaterialIcon Width="13" Height="13" VerticalAlignment="Center" Kind="Schedule">
+                                <materialIcons:MaterialIcon.Style>
+                                    <Style TargetType="materialIcons:MaterialIcon">
+                                        <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding HasRangeContext}" Value="False">
+                                                <Setter Property="Foreground" Value="{StaticResource DisabledTextBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </materialIcons:MaterialIcon.Style>
+                            </materialIcons:MaterialIcon>
+                            <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}" Text="{Binding ContextRangeChip}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding HasRangeContext}" Value="False">
+                                                <Setter Property="Foreground" Value="{StaticResource DisabledTextBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </WrapPanel>
+                <Button
+                    Grid.Column="2"
+                    MinHeight="28"
+                    Padding="10,0"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="{x:Static resources:Strings.Assistant_Clear}"
+                    Command="{Binding ClearCommand}"
+                    Content="{x:Static resources:Strings.Assistant_Clear}"
+                    Style="{StaticResource ButtonDefault}" />
+            </Grid>
         </Border>
 
-        <Border Grid.Row="2" Padding="20" Style="{StaticResource MainCard}">
+        <Border Grid.Row="1" Margin="0,0,0,12" Padding="16" Style="{StaticResource MainCard}">
+            <Grid>
+                <ScrollViewer
+                    x:Name="Transcript"
+                    AutomationProperties.Name="{x:Static resources:Strings.Assistant_Transcript}"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto"
+                    ScrollChanged="OnTranscriptScrollChanged">
+                    <StackPanel>
+                        <ItemsControl ItemsSource="{Binding Messages}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <!--  三列比例 28/57/15：助手气泡占左 85%，用户气泡占右 72%，随窗口宽度自适应  -->
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="28*" />
+                                            <ColumnDefinition Width="57*" />
+                                            <ColumnDefinition Width="15*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Padding="12" CornerRadius="6" BorderThickness="1" SnapsToDevicePixels="True">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Grid.Column" Value="0" />
+                                                    <Setter Property="Grid.ColumnSpan" Value="2" />
+                                                    <Setter Property="HorizontalAlignment" Value="Left" />
+                                                    <Setter Property="Background" Value="{StaticResource SecondaryRegionBrush}" />
+                                                    <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsUser}" Value="True">
+                                                            <Setter Property="Grid.Column" Value="1" />
+                                                            <Setter Property="Grid.ColumnSpan" Value="2" />
+                                                            <Setter Property="HorizontalAlignment" Value="Right" />
+                                                            <Setter Property="Background" Value="{StaticResource PrimarySoftBrush}" />
+                                                            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <StackPanel>
+                                                <!--  角色标识行：图标 + 角色名 + 时间 + 复制  -->
+                                                <Grid Margin="0,0,0,6">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                                        <materialIcons:MaterialIcon Width="14" Height="14" VerticalAlignment="Center">
+                                                            <materialIcons:MaterialIcon.Style>
+                                                                <Style TargetType="materialIcons:MaterialIcon">
+                                                                    <Setter Property="Kind" Value="RobotOutline" />
+                                                                    <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsUser}" Value="True">
+                                                                            <Setter Property="Kind" Value="AccountOutline" />
+                                                                            <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </materialIcons:MaterialIcon.Style>
+                                                        </materialIcons:MaterialIcon>
+                                                        <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}" FontWeight="SemiBold">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Text" Value="{x:Static resources:Strings.Assistant_RoleAi}" />
+                                                                    <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsUser}" Value="True">
+                                                                            <Setter Property="Text" Value="{x:Static resources:Strings.Assistant_RoleUser}" />
+                                                                            <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                    </StackPanel>
+                                                    <TextBlock
+                                                        Grid.Column="1"
+                                                        VerticalAlignment="Center"
+                                                        FontSize="{DynamicResource FontSizeHint}"
+                                                        Foreground="{StaticResource DisabledTextBrush}"
+                                                        Text="{Binding Time}" />
+                                                    <Button
+                                                        Grid.Column="2"
+                                                        Margin="4,0,0,0"
+                                                        Style="{StaticResource BubbleActionButton}"
+                                                        Command="{Binding DataContext.CopyCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"
+                                                        Visibility="{Binding IsUser, Converter={StaticResource InvertedBooleanToVisibilityConverter}}">
+                                                        <materialIcons:MaterialIcon Width="13" Height="13" Kind="ContentCopy" Foreground="{StaticResource SecondaryTextBrush}" />
+                                                    </Button>
+                                                </Grid>
+                                                <TextBlock
+                                                    AutomationProperties.LiveSetting="Polite"
+                                                    Style="{StaticResource BubbleText}"
+                                                    Text="{Binding Text}" />
+                                                <!--  查询轨迹：回答底部的小标签（已查询：产量）  -->
+                                                <Border
+                                                    Margin="0,6,0,0"
+                                                    Padding="6,1"
+                                                    HorizontalAlignment="Left"
+                                                    Background="{StaticResource HoverBrush}"
+                                                    CornerRadius="4"
+                                                    Visibility="{Binding HasQueryTrace, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <materialIcons:MaterialIcon Width="12" Height="12" VerticalAlignment="Center" Foreground="{StaticResource SecondaryTextBrush}" Kind="Magnify" />
+                                                        <TextBlock
+                                                            Margin="4,0,0,0"
+                                                            FontSize="{DynamicResource FontSizeHint}"
+                                                            Foreground="{StaticResource SecondaryTextBrush}"
+                                                            Text="{Binding QueryTrace}" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <!--  未核对提示：图标 + 说明悬停  -->
+                                                <Grid Margin="0,6,0,0" Visibility="{Binding HasNotice, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <materialIcons:MaterialIcon
+                                                        Grid.Column="0"
+                                                        Width="14"
+                                                        Height="14"
+                                                        Margin="0,1,6,0"
+                                                        VerticalAlignment="Top"
+                                                        Foreground="{StaticResource WarningBrush}"
+                                                        Kind="AlertOutline"
+                                                        ToolTip="{x:Static resources:Strings.Assistant_NoticeTip}" />
+                                                    <TextBlock
+                                                        Grid.Column="1"
+                                                        FontSize="{DynamicResource FontSizeHint}"
+                                                        Foreground="{StaticResource WarningBrush}"
+                                                        Text="{Binding Notice}"
+                                                        TextWrapping="Wrap"
+                                                        ToolTip="{x:Static resources:Strings.Assistant_NoticeTip}" />
+                                                </Grid>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <!--  思考中占位气泡：流式正文到达前的等待反馈  -->
+                        <Border
+                            Margin="0,0,0,10"
+                            Padding="12"
+                            HorizontalAlignment="Left"
+                            Background="{StaticResource SecondaryRegionBrush}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            SnapsToDevicePixels="True"
+                            Visibility="{Binding IsThinking, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel Orientation="Horizontal">
+                                <hc:LoadingCircle Width="16" Height="16" VerticalAlignment="Center" Style="{StaticResource LoadingDefault}" />
+                                <TextBlock
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeBody}"
+                                    Foreground="{StaticResource SecondaryTextBrush}"
+                                    LineHeight="22"
+                                    LineStackingStrategy="BlockLineHeight"
+                                    Text="{Binding Status}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+                <!--  空态引导：尚无对话时给出能力说明与提问示例  -->
+                <controls:EmptyState
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IconKind="RobotOutline"
+                    Message="{x:Static resources:Strings.Assistant_Intro}"
+                    Hint="{x:Static resources:Strings.Assistant_InputHint}"
+                    Visibility="{Binding IsEmpty, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                <!--  上翻历史后出现：一键回到底部  -->
+                <Button
+                    x:Name="ScrollToBottomButton"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    MinHeight="30"
+                    Margin="0,0,6,6"
+                    Padding="10,0"
+                    AutomationProperties.Name="{x:Static resources:Strings.Assistant_ScrollBottom}"
+                    Click="OnScrollToBottomClick"
+                    Content="{x:Static resources:Strings.Assistant_ScrollBottom}"
+                    Style="{StaticResource ButtonDefault}"
+                    Visibility="Collapsed" />
+            </Grid>
+        </Border>
+
+        <!--  贴底圆角输入条：与消息区用同一卡片视觉语言连续，错误/快捷提问/输入/状态收在同一条内  -->
+        <Border
+            Grid.Row="2"
+            Padding="14,12"
+            CornerRadius="8"
+            Style="{StaticResource MainCard}">
             <StackPanel>
+                <!--  错误条：与普通状态文案分开呈现，提供去设置 / 重试出路  -->
+                <Border
+                    Margin="0,0,0,10"
+                    Padding="12,8"
+                    Background="{StaticResource StatusAlarmSoftBrush}"
+                    BorderBrush="{StaticResource DangerBrush}"
+                    BorderThickness="1"
+                    CornerRadius="4"
+                    Visibility="{Binding HasError, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button
+                                MinHeight="28"
+                                Margin="8,0,0,0"
+                                Padding="10,0"
+                                Command="{Binding RetryCommand}"
+                                Content="{x:Static resources:Strings.Assistant_Retry}"
+                                Style="{StaticResource ButtonDefault}"
+                                Visibility="{Binding ShowRetry, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            <Button
+                                MinHeight="28"
+                                Margin="8,0,0,0"
+                                Padding="10,0"
+                                Command="{Binding GoToSettingsCommand}"
+                                Content="{x:Static resources:Strings.Assistant_GoToSettings}"
+                                Style="{StaticResource ButtonPrimary}"
+                                Visibility="{Binding RequiresSettings, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        </StackPanel>
+                        <materialIcons:MaterialIcon
+                            Width="16"
+                            Height="16"
+                            Margin="0,2,8,0"
+                            VerticalAlignment="Top"
+                            Foreground="{StaticResource DangerBrush}"
+                            Kind="AlertCircleOutline" />
+                        <TextBlock VerticalAlignment="Center" Foreground="{StaticResource DangerBrush}" Text="{Binding Status}" TextWrapping="Wrap" />
+                    </DockPanel>
+                </Border>
+                <TextBlock
+                    Margin="0,0,0,6"
+                    FontSize="{DynamicResource FontSizeHint}"
+                    Foreground="{StaticResource SecondaryTextBrush}"
+                    Text="{x:Static resources:Strings.Assistant_QuickAsks}" />
                 <WrapPanel Margin="0,0,0,4">
                     <Button
-                        MinHeight="36"
-                        Margin="0,0,8,8"
-                        Padding="12,0"
                         Command="{Binding CompareCommand}"
                         Content="{x:Static resources:Strings.Assistant_Compare}"
-                        Style="{StaticResource ButtonDefault}" />
+                        Style="{StaticResource PresetChip}" />
                     <Button
-                        MinHeight="36"
-                        Margin="0,0,8,8"
-                        Padding="12,0"
                         Command="{Binding HandoverCommand}"
                         Content="{x:Static resources:Strings.Assistant_Handover}"
-                        Style="{StaticResource ButtonDefault}" />
+                        Style="{StaticResource PresetChip}" />
                     <Button
-                        MinHeight="36"
-                        Margin="0,0,8,8"
-                        Padding="12,0"
                         Command="{Binding LagCommand}"
                         Content="{x:Static resources:Strings.Assistant_Lag}"
-                        Style="{StaticResource ButtonDefault}" />
+                        Style="{StaticResource PresetChip}" />
                     <Button
-                        MinHeight="36"
-                        Margin="0,0,8,8"
-                        Padding="12,0"
                         Command="{Binding YesterdayCommand}"
                         Content="{x:Static resources:Strings.Assistant_Yesterday}"
-                        Style="{StaticResource ButtonDefault}" />
+                        Style="{StaticResource PresetChip}" />
                     <Button
-                        MinHeight="36"
-                        Margin="0,0,8,8"
-                        Padding="12,0"
                         Command="{Binding OrderBehindCommand}"
                         Content="{x:Static resources:Strings.Assistant_OrderBehind}"
-                        Style="{StaticResource ButtonDefault}" />
+                        Style="{StaticResource PresetChip}" />
                 </WrapPanel>
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -119,36 +429,48 @@
                         <ColumnDefinition Width="12" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBox
+                    <!--  多行输入：Enter 发送、Shift+Enter 换行，高度随内容增长（上限 120）  -->
+                    <hc:TextBox
+                        x:Name="InputBox"
                         Grid.Column="0"
                         MinHeight="40"
-                        VerticalContentAlignment="Center"
-                        IsEnabled="{Binding CanType}"
+                        MaxHeight="120"
+                        Padding="10,8"
+                        AcceptsReturn="True"
+                        AutomationProperties.Name="{x:Static resources:Strings.Assistant_InputLabel}"
+                        TextWrapping="Wrap"
+                        VerticalContentAlignment="Top"
+                        ScrollViewer.VerticalScrollBarVisibility="Auto"
+                        Style="{StaticResource TextBoxExtend}"
+                        hc:InfoElement.Placeholder="{x:Static resources:Strings.Assistant_InputHint}"
                         KeyDown="OnInputKeyDown"
-                        Text="{Binding Draft, UpdateSourceTrigger=PropertyChanged}"
-                        ToolTip="{x:Static resources:Strings.Assistant_InputHint}" />
-                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                        TextChanged="OnInputTextChanged"
+                        Text="{Binding Draft, UpdateSourceTrigger=PropertyChanged}" />
+                    <!--  发送 / 停止占用同一位置，仅按忙碌态切换可见按钮，避免按钮插入导致布局跳动  -->
+                    <Grid Grid.Column="2" MinWidth="88">
                         <Button
-                            MinWidth="88"
                             MinHeight="40"
-                            Margin="0,0,8,0"
+                            Command="{Binding SendCommand}"
+                            Content="{x:Static resources:Strings.Assistant_Send}"
+                            Style="{StaticResource ButtonPrimary}"
+                            Visibility="{Binding IsBusy, Converter={StaticResource InvertedBooleanToVisibilityConverter}}" />
+                        <Button
+                            MinHeight="40"
                             Command="{Binding StopCommand}"
                             Content="{x:Static resources:Strings.Assistant_Stop}"
                             Style="{StaticResource ButtonDefault}"
                             Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                        <Button
-                            MinWidth="88"
-                            MinHeight="40"
-                            Command="{Binding SendCommand}"
-                            Content="{x:Static resources:Strings.Assistant_Send}"
-                            Style="{StaticResource ButtonDefault}" />
-                    </StackPanel>
+                    </Grid>
                 </Grid>
-                <TextBlock
-                    Margin="0,8,0,0"
-                    Foreground="{StaticResource SecondaryTextBrush}"
-                    Text="{Binding Status}"
-                    TextWrapping="Wrap" />
+                <!--  状态行固定占位，避免出现/消失时输入卡片高度抖动  -->
+                <Grid Margin="0,8,0,0" MinHeight="20">
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{Binding Status}"
+                        TextWrapping="Wrap"
+                        Visibility="{Binding HasError, Converter={StaticResource InvertedBooleanToVisibilityConverter}}" />
+                </Grid>
             </StackPanel>
         </Border>
     </Grid>

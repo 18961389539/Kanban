@@ -1,0 +1,227 @@
+<Window
+    x:Class="MainAPP.Views.QualityInspectionDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resources="clr-namespace:MainAPP.Resources;assembly=Kanban.Localization"
+    Title="{x:Static resources:Strings.Qm_NewInspection}"
+    Width="920"
+    Height="720"
+    MinWidth="820"
+    MinHeight="600"
+    Background="{StaticResource RegionBrush}"
+    WindowStartupLocation="CenterOwner"
+    mc:Ignorable="d">
+    <Grid Margin="24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  头部：单号 / 类型  -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="1.6*" />
+            </Grid.ColumnDefinitions>
+            <hc:TextBox
+                x:Name="InspectionNoBox"
+                Grid.Column="0"
+                hc:InfoElement.Title="{x:Static resources:Strings.Qm_InspectionNo}"
+                hc:InfoElement.Placeholder="{x:Static resources:Strings.Qm_InspectionNoOptional}"
+                hc:InfoElement.TitlePlacement="Top"
+                FontSize="{DynamicResource FontSizeKpiLabel}"
+                Style="{StaticResource TextBoxExtend}"
+                Text="{Binding InspectionNo, UpdateSourceTrigger=PropertyChanged}" />
+            <hc:ComboBox
+                Grid.Column="2"
+                hc:InfoElement.Title="{x:Static resources:Strings.Qm_Type}"
+                hc:InfoElement.TitlePlacement="Top"
+                DisplayMemberPath="Label"
+                FontSize="{DynamicResource FontSizeKpiLabel}"
+                ItemsSource="{Binding TypeOptions}"
+                SelectedValue="{Binding SelectedType, Mode=TwoWay}"
+                SelectedValuePath="Value"
+                Style="{StaticResource ComboBoxExtend}" />
+            <hc:ComboBox
+                x:Name="DeviceComboBox"
+                Grid.Column="4"
+                hc:InfoElement.Title="{x:Static resources:Strings.Lbl_Device}"
+                hc:InfoElement.TitlePlacement="Top"
+                DisplayMemberPath="Name"
+                FontSize="{DynamicResource FontSizeKpiLabel}"
+                ItemsSource="{Binding AvailableDevices}"
+                SelectedValue="{Binding SelectedDeviceId, Mode=TwoWay}"
+                SelectedValuePath="Id"
+                Style="{StaticResource ComboBoxExtend}" />
+        </Grid>
+
+        <!--  头部：产品 / 批次 / SN  -->
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <hc:TextBox
+                Grid.Column="0"
+                hc:InfoElement.Title="{x:Static resources:Strings.Qm_Product}"
+                hc:InfoElement.TitlePlacement="Top"
+                FontSize="{DynamicResource FontSizeKpiLabel}"
+                Style="{StaticResource TextBoxExtend}"
+                Text="{Binding ProductCode, UpdateSourceTrigger=PropertyChanged}" />
+            <hc:TextBox
+                Grid.Column="2"
+                hc:InfoElement.Title="{x:Static resources:Strings.Qm_Batch}"
+                hc:InfoElement.TitlePlacement="Top"
+                FontSize="{DynamicResource FontSizeKpiLabel}"
+                Style="{StaticResource TextBoxExtend}"
+                Text="{Binding BatchNo, UpdateSourceTrigger=PropertyChanged}" />
+            <hc:TextBox
+                Grid.Column="4"
+                hc:InfoElement.Title="{x:Static resources:Strings.Qm_Sn}"
+                hc:InfoElement.TitlePlacement="Top"
+                FontSize="{DynamicResource FontSizeKpiLabel}"
+                Style="{StaticResource TextBoxExtend}"
+                Text="{Binding Sn, UpdateSourceTrigger=PropertyChanged}" />
+            <hc:TextBox
+                Grid.Column="6"
+                hc:InfoElement.Title="{x:Static resources:Strings.Qm_Inspector}"
+                hc:InfoElement.TitlePlacement="Top"
+                FontSize="{DynamicResource FontSizeKpiLabel}"
+                Style="{StaticResource TextBoxExtend}"
+                Text="{Binding Inspector, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+
+        <!--  备注  -->
+        <hc:TextBox
+            Grid.Row="2"
+            Margin="0,0,0,12"
+            hc:InfoElement.Title="{x:Static resources:Strings.Lbl_Remark}"
+            hc:InfoElement.TitlePlacement="Top"
+            FontSize="{DynamicResource FontSizeKpiLabel}"
+            Style="{StaticResource TextBoxExtend}"
+            Text="{Binding Remark, UpdateSourceTrigger=PropertyChanged}" />
+
+        <!--  检验项工具栏  -->
+        <DockPanel Grid.Row="3" Margin="0,0,0,6">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button
+                    Padding="12,4"
+                    Click="AddItem_Click"
+                    Content="{x:Static resources:Strings.Qm_AddItem}"
+                    Style="{StaticResource ButtonDefault}" />
+                <Button
+                    Margin="8,0,0,0"
+                    Padding="12,4"
+                    Click="RemoveItem_Click"
+                    Content="{x:Static resources:Strings.Qm_RemoveItem}"
+                    Style="{StaticResource ButtonDefault}" />
+            </StackPanel>
+            <TextBlock
+                VerticalAlignment="Center"
+                FontSize="{DynamicResource FontSizeHint}"
+                Foreground="{StaticResource SecondaryTextBrush}"
+                Text="{x:Static resources:Strings.Qm_MeasurementsHint}" />
+        </DockPanel>
+
+        <!--  检验项表格  -->
+        <DataGrid
+            x:Name="ItemsGrid"
+            Grid.Row="4"
+            AutoGenerateColumns="False"
+            CanUserAddRows="False"
+            CanUserDeleteRows="False"
+            CellStyle="{StaticResource KanbanDataGridCell}"
+            ColumnHeaderStyle="{StaticResource KanbanDataGridColumnHeader}"
+            GridLinesVisibility="Horizontal"
+            HeadersVisibility="Column"
+            HorizontalGridLinesBrush="{StaticResource DividerBrush}"
+            ItemsSource="{Binding Items}"
+            SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+            Style="{StaticResource KanbanDataGrid}">
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="1.4*"
+                    Binding="{Binding ItemName, UpdateSourceTrigger=PropertyChanged}"
+                    FontSize="{DynamicResource FontSizeHint}"
+                    Header="{x:Static resources:Strings.Qm_ItemName}" />
+                <DataGridTextColumn
+                    Width="0.6*"
+                    Binding="{Binding Unit, UpdateSourceTrigger=PropertyChanged}"
+                    FontSize="{DynamicResource FontSizeHint}"
+                    Header="{x:Static resources:Strings.Qm_Unit}" />
+                <DataGridTextColumn
+                    Width="0.8*"
+                    Binding="{Binding NominalText, UpdateSourceTrigger=PropertyChanged}"
+                    FontSize="{DynamicResource FontSizeHint}"
+                    Header="{x:Static resources:Strings.Qm_Nominal}" />
+                <DataGridTextColumn
+                    Width="0.8*"
+                    Binding="{Binding LowerLimitText, UpdateSourceTrigger=PropertyChanged}"
+                    FontSize="{DynamicResource FontSizeHint}"
+                    Header="{x:Static resources:Strings.Qm_LowerLimit}" />
+                <DataGridTextColumn
+                    Width="0.8*"
+                    Binding="{Binding UpperLimitText, UpdateSourceTrigger=PropertyChanged}"
+                    FontSize="{DynamicResource FontSizeHint}"
+                    Header="{x:Static resources:Strings.Qm_UpperLimit}" />
+                <DataGridTextColumn
+                    Width="2*"
+                    Binding="{Binding MeasurementsText, UpdateSourceTrigger=PropertyChanged}"
+                    FontSize="{DynamicResource FontSizeHint}"
+                    Header="{x:Static resources:Strings.Qm_Measurements}" />
+                <DataGridTextColumn
+                    Width="1*"
+                    Binding="{Binding RemarkText, UpdateSourceTrigger=PropertyChanged}"
+                    FontSize="{DynamicResource FontSizeHint}"
+                    Header="{x:Static resources:Strings.Lbl_Remark}" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!--  错误提示  -->
+        <TextBlock
+            x:Name="ErrorText"
+            Grid.Row="5"
+            Margin="0,8,0,0"
+            FontSize="{DynamicResource FontSizeHint}"
+            Foreground="{StaticResource DangerBrush}"
+            TextWrapping="Wrap"
+            Visibility="Collapsed" />
+
+        <!--  操作按钮  -->
+        <StackPanel
+            Grid.Row="6"
+            Margin="0,12,0,0"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                Width="80"
+                Click="Cancel_Click"
+                Content="{x:Static resources:Strings.Lbl_Cancel}"
+                IsCancel="True"
+                Style="{StaticResource ButtonDefault}" />
+            <Button
+                Margin="8,0,0,0"
+                Width="80"
+                Click="Confirm_Click"
+                Content="{x:Static resources:Strings.Lbl_OK}"
+                IsDefault="True"
+                Style="{StaticResource ButtonPrimary}" />
+        </StackPanel>
+    </Grid>
+</Window>

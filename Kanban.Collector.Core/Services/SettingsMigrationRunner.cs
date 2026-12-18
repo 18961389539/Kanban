@@ -11,7 +11,7 @@ internal interface ISettingsMigration
 
 internal sealed class SettingsMigrationRunner
 {
-    public const int CurrentVersion = 10;
+    public const int CurrentVersion = 11;
 
     private readonly IReadOnlyList<ISettingsMigration> _migrations =
     [
@@ -25,6 +25,7 @@ internal sealed class SettingsMigrationRunner
         new Version7To8Migration(),
         new Version8To9Migration(),
         new Version9To10Migration(),
+        new Version10To11Migration(),
     ];
 
     public string Migrate(string json)
@@ -263,6 +264,23 @@ internal sealed class SettingsMigrationRunner
             allenBradley["Slot"] ??= 0;
             allenBradley["UseConnectedCip"] ??= false;
             plc["AllenBradley"] = allenBradley;
+        }
+    }
+
+    private sealed class Version10To11Migration : ISettingsMigration
+    {
+        public int FromVersion => 10;
+
+        public JsonObject Migrate(JsonObject settings)
+        {
+            // 新增 AiModel 节（AI 问答远程模型配置）：缺失时补默认值——未启用远程，问答页会提示去设置中配置。
+            var aiModel = settings["AiModel"] as JsonObject ?? new JsonObject();
+            aiModel["Enabled"] ??= false;
+            aiModel["EndpointUrl"] ??= "";
+            aiModel["ApiKey"] ??= "";
+            aiModel["ModelName"] ??= "";
+            settings["AiModel"] = aiModel;
+            return settings;
         }
     }
 }

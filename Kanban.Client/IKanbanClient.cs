@@ -61,6 +61,18 @@ public interface IKanbanMonitoringClient
 
     /// <summary>查询当前活跃报警状态快照（活跃报警墙直查真源）。</summary>
     Task<IReadOnlyList<ActiveAlarmStateDto>> QueryActiveAlarmStatesAsync(string? deviceId = null, CancellationToken ct = default);
+
+    /// <summary>质量检验单分页查询（服务端分页 + 过滤）。</summary>
+    Task<QualityInspectionQueryResponse> QueryQualityInspectionsAsync(QualityInspectionQueryRequest request, CancellationToken ct = default);
+
+    /// <summary>单张质量检验单明细（含检验项与测量值）。</summary>
+    Task<QualityInspectionDto?> GetQualityInspectionAsync(int id, CancellationToken ct = default);
+
+    /// <summary>质量概览（检验合格率、NCR 分布、过程能力 Cp/Cpk、每日趋势）。</summary>
+    Task<QualityOverviewDto> GetQualityOverviewAsync(QualityOverviewRequest request, CancellationToken ct = default);
+
+    /// <summary>不良处置单（NCR）分页查询。</summary>
+    Task<NonconformanceQueryResponse> QueryNonconformancesAsync(NonconformanceQueryRequest request, CancellationToken ct = default);
 }
 
 /// <summary>
@@ -85,4 +97,25 @@ public interface IKanbanAdminClient
     /// PLC 清零触发位与软件侧产量/时间/报警累计均由持有 PLC 连接的 Collector 执行。
     /// </summary>
     Task<OeeResetAllResultDto> ResetAllOeeAsync(CancellationToken ct = default);
+
+    /// <summary>新增/更新质量检验单（判定结果由服务端按规格限重算）。</summary>
+    Task<QualityInspectionDto> UpsertQualityInspectionAsync(QualityInspectionDto inspection, CancellationToken ct = default);
+
+    /// <summary>关闭质量检验单（置 Closed 并写 ClosedAt）。</summary>
+    Task<QualityInspectionDto?> CloseQualityInspectionAsync(int id, CancellationToken ct = default);
+
+    /// <summary>删除质量检验单（级联删除检验项与测量值）。</summary>
+    Task DeleteQualityInspectionAsync(int id, CancellationToken ct = default);
+
+    /// <summary>新增/更新不良处置单（NCR）。</summary>
+    Task<NonconformanceDto> UpsertNonconformanceAsync(NonconformanceDto nonconformance, CancellationToken ct = default);
+
+    /// <summary>更新不良处置单状态/处置方式/原因分析与纠正措施。</summary>
+    Task<NonconformanceDto?> UpdateNonconformanceStatusAsync(
+        int id,
+        Kanban.Contracts.Enums.NonconformanceStatus status,
+        Kanban.Contracts.Enums.NonconformanceDisposition? disposition,
+        string? rootCause,
+        string? action,
+        CancellationToken ct = default);
 }

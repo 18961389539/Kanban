@@ -36,6 +36,7 @@ public class DatabaseProvider(AppSettings appSettings)
         "audit_logs.db",
         "datasource_snapshots.db",
         "sn_events.db",
+        "quality.db",
     ];
 
     public AppSettings AppSettings => _appSettings;
@@ -48,6 +49,7 @@ public class DatabaseProvider(AppSettings appSettings)
     public AuditDbContext CreateAuditContext() => new(_appSettings);
     public DataSourceSnapshotDbContext CreateDataSourceSnapshotContext() => new(_appSettings);
     public SnEventDbContext CreateSnEventContext() => new(_appSettings);
+    public QualityDbContext CreateQualityContext() => new(_appSettings);
 
     /// <summary>
     /// 启动期数据库 schema 初始化。
@@ -97,6 +99,9 @@ public class DatabaseProvider(AppSettings appSettings)
         // （sn_events.db 为本次新增，不存在"旧版表升级"路径；将来加列走 legacy patch 幂等补列）。
         using (var snContext = CreateSnEventContext())
             snContext.Database.EnsureCreated();
+        // 质量体系库：全新数据库无历史版本，直接 EnsureCreated 建表（同 sn_events.db 模式）。
+        using (var qualityContext = CreateQualityContext())
+            qualityContext.Database.EnsureCreated();
     }
 
     private void MigrateContext<TContext>(

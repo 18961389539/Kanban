@@ -42,6 +42,9 @@ public static class KanbanDataServiceCollectionExtensions
         // 序列号事件：sn_events.db（SN 触发采集 → 逐件追溯事件流）
         services.AddSingleton<SnEventStore>();
         services.AddSingleton<ISnEventStore>(sp => sp.GetRequiredService<SnEventStore>());
+        // 质量体系：quality.db（检验单/测量值/NCR + SPC 过程能力统计）
+        services.AddSingleton<QualityRepository>();
+        services.AddSingleton<IQualityRepository>(sp => sp.GetRequiredService<QualityRepository>());
         // 配方库：recipes.json 存储 + 下发执行（写 PLC/读回校验/回滚）
         services.AddSingleton<RecipeStore>();
         services.AddSingleton<IRecipeStore>(sp => sp.GetRequiredService<RecipeStore>());

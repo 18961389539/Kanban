@@ -585,6 +585,24 @@ public sealed class DashboardState : IAsyncDisposable
     public Task<SnEventQueryResponse> QuerySnEventsAsync(SnEventQueryRequest request, CancellationToken ct = default)
         => InvokeWithGuardAsync((client, token) => client.QuerySnEventsAsync(request, token), ct);
 
+    /// <summary>质量概览（合格率、NCR 分布、过程能力、每日趋势）。</summary>
+    public Task<QualityOverviewDto> GetQualityOverviewAsync(QualityOverviewRequest request, CancellationToken ct = default)
+        => InvokeWithGuardAsync((client, token) => client.GetQualityOverviewAsync(request, token), ct);
+
+    /// <summary>质量检验单分页查询。</summary>
+    public Task<QualityInspectionQueryResponse> QueryQualityInspectionsAsync(
+        QualityInspectionQueryRequest request, CancellationToken ct = default)
+        => InvokeWithGuardAsync((client, token) => client.QueryQualityInspectionsAsync(request, token), ct);
+
+    /// <summary>单张质量检验单明细（检验项 + 测量值）。</summary>
+    public Task<QualityInspectionDto?> GetQualityInspectionAsync(int id, CancellationToken ct = default)
+        => InvokeWithGuardAsync((client, token) => client.GetQualityInspectionAsync(id, token), ct);
+
+    /// <summary>不良处置单（NCR）分页查询。</summary>
+    public Task<NonconformanceQueryResponse> QueryNonconformancesAsync(
+        NonconformanceQueryRequest request, CancellationToken ct = default)
+        => InvokeWithGuardAsync((client, token) => client.QueryNonconformancesAsync(request, token), ct);
+
     /// <summary>配方列表（只读配方页数据源）。</summary>
     public Task<IReadOnlyList<RecipeDto>> QueryRecipesAsync(CancellationToken ct = default)
         => InvokeWithGuardAsync((client, token) => client.GetRecipesAsync(token), ct);

@@ -316,8 +316,8 @@ public class NavigationFlowTests
 
     /// <summary>
     /// 默认（未登录=Operator）视角下，管理页不应出现在侧边栏导航项中（NavigationPageCatalog.RequiredRole）：
-    /// 设备管理/配方管理（Engineer）、设置/运行监控/用户管理/审计日志（Admin）均被 RebuildSidebarItems 过滤。
-    /// Operator 仅可见 8 个无角色限制的展示页（Index 0/1/2/3/4/5/6/13）。
+    /// 设备管理/配方管理（Engineer）、设置/运行监控/用户管理（Admin）均被 RebuildSidebarItems 过滤。
+    /// 审计日志已对所有角色开放读取，不再属于受限页；Operator 可见 10 个无角色限制页（Index 0/1/2/3/4/5/6/12/13/14）。
     /// </summary>
     [Fact]
     public void OperatorRole_HidesGatedPages()
@@ -329,10 +329,11 @@ public class NavigationFlowTests
         {
             var vm = _host.GetMainWindowViewModel();
 
-            // 未登录（Operator）：NavItems 只含无角色限制的 8 项（0/1/2/3/4/5/6/13）
-            Assert.Equal(8, vm.NavItems.Count);
+            // 未登录（Operator）：NavItems 含全部无角色限制页（0/1/2/3/4/5/6/12/13/14），审计日志可读
+            Assert.Equal(10, vm.NavItems.Count);
             var visibleIndexes = vm.NavItems.Select(n => n.Index).ToHashSet();
             Assert.Contains(NavigationPageCatalog.Assistant.Index, visibleIndexes);
+            Assert.Contains(NavigationPageCatalog.Audit.Index, visibleIndexes);
             foreach (var gated in new[]
             {
                 NavigationPageCatalog.DeviceManager.Index,
@@ -340,7 +341,6 @@ public class NavigationFlowTests
                 NavigationPageCatalog.Settings.Index,
                 NavigationPageCatalog.RuntimeMonitoring.Index,
                 NavigationPageCatalog.UserManager.Index,
-                NavigationPageCatalog.Audit.Index,
             })
                 Assert.False(visibleIndexes.Contains(gated), $"Operator 视角下不应出现导航项 Index={gated}");
         });

@@ -3,6 +3,8 @@ using Kanban.Collector.Core.Entities;
 using Kanban.Collector.Core.Models;
 using Kanban.Collector.Core.Services;
 using Kanban.Contracts.Metrics;
+using LicenseManager.Models;
+using LicenseManager.Services;
 using MainAPP.Models;
 using OfflineCause = Kanban.Contracts.Enums.OfflineCause;
 using MainAPP.ViewModels;
@@ -34,6 +36,8 @@ public sealed class AssistantFactSheet : IAssistantFactSheet
     private readonly ISnEventStore? _serials;
     private readonly UserStore? _users;
     private readonly IAuditService? _audit;
+    private readonly IRecipeStore? _recipes;
+    private readonly LicenseGate? _license;
 
     public AssistantFactSheet(
         IProductionHistoryReader production,
@@ -47,7 +51,9 @@ public sealed class AssistantFactSheet : IAssistantFactSheet
         ILogger<AssistantFactSheet> logger,
         ISnEventStore? serials = null,
         UserStore? users = null,
-        IAuditService? audit = null)
+        IAuditService? audit = null,
+        IRecipeStore? recipes = null,
+        LicenseGate? license = null)
     {
         _production = production;
         _alarmHistory = alarmHistory;
@@ -61,6 +67,8 @@ public sealed class AssistantFactSheet : IAssistantFactSheet
         _serials = serials;
         _users = users;
         _audit = audit;
+        _recipes = recipes;
+        _license = license;
     }
 
 
@@ -81,10 +89,15 @@ public sealed class AssistantFactSheet : IAssistantFactSheet
                 "list_defects" => DefectSection(devices, from, to, period),
                 "list_work_orders" => OrderSection(now, devices, ids),
                 "list_runtime" => RuntimeSection(now, devices),
+                "query_oee" => OeeSection(now, devices, ids, from, to, period),
+                "query_downtime" => DowntimeSection(now, devices, ids, from, to, period),
                 "list_barcodes" => BarcodeSection(from, to, period),
                 "list_accounts" => AccountSection(),
                 "list_audit" => AuditSection(from, to, period),
                 "list_addresses" => string.Join("\n", AddressLines(devices)),
+                "list_config" => ConfigSection(),
+                "list_device_config" => DeviceConfigSection(devices),
+                "list_recipes" => RecipeSection(devices, WantsOneDevice(deviceName)),
                 _ => "没有这个查询。",
             };
             return string.IsNullOrWhiteSpace(lines) ? "这次没有查到。" : lines;
@@ -236,6 +249,159 @@ public sealed class AssistantFactSheet : IAssistantFactSheet
         var wanted = devices.Select(device => device.Id).ToHashSet(StringComparer.Ordinal);
         var rows = runtimes.Where(runtime => wanted.Contains(runtime.DeviceId)).ToList();
         return string.Join("\n", ShiftLines(now, devices, rows.ToDictionary(runtime => runtime.DeviceId), _settings.GetShiftsSnapshot()));
+    }
+
+    /// <summary>按时间窗计算每台设备的 OEE，口径与 OEE 历史查询页（OeeQueryViewModel）一致。</summary>
+    private string OeeSection(
+        DateTime now,
+        IReadOnlyList<Device> devices,
+        IReadOnlyList<string> ids,
+        DateTime from,
+        DateTime to,
+        string period)
+    {
+        var effectiveTo = to > now ? now : to;
+        Dictionary<string, List<ProductionLog>>? production = null;
+        Dictionary<string, List<StatusTransitionRecord>>? transitions = null;
+        if (ids.Count > 0)
+        {
+            production = _production.QueryProductionLogsBatchStrict(from.AddDays(-1), to, ids);
+            transitions = _status.QueryStatusTransitionsBatchStrict(from, to, ids);
+        }
+
+        var lines = new List<string> { $"{period} 的 OEE（窗口差分 + 状态时长，和 OEE 历史查询同一套口径）：" };
+        var listed = 0;
+        foreach (var device in devices.OrderBy(item => item.Name, StringComparer.Ordinal))
+        {
+            if (string.IsNullOrWhiteSpace(device.Name))
+                continue;
+            List<ProductionLog> fullWindow = [];
+            if (production != null && production.TryGetValue(device.Id, out var deviceLogs))
+                fullWindow = deviceLogs;
+            var inRange = fullWindow.Where(log => log.Timestamp >= from && log.Timestamp <= to).ToList();
+            var baseline = fullWindow.Where(log => log.Timestamp <= from).ToList();
+            var (ok, ng) = HistoryQueryHelper.SumWindowProduction(inRange, baseline, from);
+
+            List<StatusTransitionRecord> deviceTransitions = [];
+            if (transitions != null && transitions.TryGetValue(device.Id, out var deviceStatuses))
+                deviceTransitions = deviceStatuses;
+            // 与 OEE 历史查询一致：窗口前最近一条状态作为起点，缺省按运行。
+            var initialState = 1;
+            var lastBefore = _status.GetLatestStatusBefore(device.Id, from);
+            if (lastBefore != null)
+                initialState = lastBefore.CurrentState;
+            var durations = OeeCalculator.CalculateStateDurations(deviceTransitions, from, effectiveTo, initialState);
+
+            var quality = OeeCalculator.CalculateQualityRate(ok, ng);
+            var performance = OeeCalculator.CalculatePerformanceRate(ok, ng, device.TargetCycle, durations.RunTime);
+            var availability = OeeCalculator.CalculateAvailabilityRate(durations.RunTime, durations.AlarmTime);
+            var oee = OeeCalculator.CalculateOee(quality, performance, availability);
+            var target = device.TargetCycle > 0 ? $"{device.TargetCycle} 件/小时" : "未设";
+            lines.Add($"{device.Name.Trim()}：综合 OEE {Percent(oee)}（{OeeBand(oee)}），良品率 {Percent(quality)}（{QualityBand(quality)}），性能率 {Percent(performance)}，开动率 {Percent(availability)}，合格 {ok} 件，不良 {ng} 件，运行 {Hours(durations.RunTime)} 小时，报警 {Hours(durations.AlarmTime)} 小时，目标产能 {target}。");
+            listed++;
+        }
+
+        if (listed == 0)
+            return $"{period} 没有可算 OEE 的设备。";
+        lines.Add("综合 OEE = 良品率 × 性能率 × 开动率；开动率 = 运行 ÷（运行 + 报警），不含待机和离线；性能率按目标产能和运行小时折算；这里不汇总全厂 OEE。");
+        return string.Join("\n", lines);
+    }
+
+    /// <summary>按时间窗汇总停机：停机时长 = 报警时长 + 待机时长（不含离线），口径与概览页停机分析一致。</summary>
+    private string DowntimeSection(
+        DateTime now,
+        IReadOnlyList<Device> devices,
+        IReadOnlyList<string> ids,
+        DateTime from,
+        DateTime to,
+        string period)
+    {
+        var effectiveTo = to > now ? now : to;
+        Dictionary<string, List<StatusTransitionRecord>>? transitions = null;
+        Dictionary<string, List<AlarmEventRecord>>? alarms = null;
+        if (ids.Count > 0)
+        {
+            transitions = _status.QueryStatusTransitionsBatchStrict(from, effectiveTo, ids);
+            alarms = _alarmHistory.QueryAlarmEventsBatchStrict(from, effectiveTo, ids);
+        }
+
+        var lines = new List<string> { $"{period} 的停机（停机时长 = 报警时长 + 待机时长，不含离线；和概览页停机分析同一套状态段口径）：" };
+        double totalRun = 0, totalAlarm = 0, totalPaused = 0, totalOffline = 0;
+        var listed = 0;
+        foreach (var device in devices.OrderBy(item => item.Name, StringComparer.Ordinal))
+        {
+            if (string.IsNullOrWhiteSpace(device.Name))
+                continue;
+            List<StatusTransitionRecord> deviceTransitions = [];
+            if (transitions != null && transitions.TryGetValue(device.Id, out var deviceStatuses))
+                deviceTransitions = deviceStatuses;
+            var initial = _status.GetLatestStatusBefore(device.Id, from)?.CurrentState ?? (int)DeviceStatus.Offline;
+            var (run, alarm, paused, offline) = OeeCalculator.CalculateStateDurations(deviceTransitions, from, effectiveTo, initial);
+            totalRun += run;
+            totalAlarm += alarm;
+            totalPaused += paused;
+            totalOffline += offline;
+            lines.Add($"{device.Name.Trim()}：停机 {Hours(alarm + paused)} 小时（报警 {Hours(alarm)} 小时，待机 {Hours(paused)} 小时），运行 {Hours(run)} 小时，离线 {Hours(offline)} 小时。");
+            listed++;
+        }
+
+        if (listed == 0)
+            return $"{period} 没有可查停机的设备。";
+        if (listed > 1)
+            lines.Add($"合计：停机 {Hours(totalAlarm + totalPaused)} 小时（报警 {Hours(totalAlarm)} 小时，待机 {Hours(totalPaused)} 小时），运行 {Hours(totalRun)} 小时，离线 {Hours(totalOffline)} 小时。");
+        var longest = LongestDowntimeAlarm(alarms, effectiveTo);
+        lines.Add(longest is { Seconds: > 0 } top
+            ? $"最长停机报警：{(top.Device.Length > 0 ? top.Device + " " : "")}{top.Alarm}，累计 {Hours(top.Seconds)} 小时（同一条报警触发到恢复配对求和，未恢复算到查询结束）。"
+            : "这段时间没有可配对的停机报警记录。");
+        return string.Join("\n", lines);
+    }
+
+    /// <summary>最长的停机报警：按设备+报警配对触发与恢复并累计时长，未恢复的算到窗口终点；口径对齐概览页最长停机。</summary>
+    private static (string Device, string Alarm, double Seconds)? LongestDowntimeAlarm(
+        IReadOnlyDictionary<string, List<AlarmEventRecord>>? alarms,
+        DateTime windowTo)
+    {
+        if (alarms == null)
+            return null;
+        (string Device, string Alarm, double Seconds)? best = null;
+        var groups = alarms.Values
+            .SelectMany(list => list)
+            .Where(alarm => alarm.EventType is AlarmEventType.Triggered or AlarmEventType.Recovered
+                && !string.IsNullOrWhiteSpace(alarm.AlarmName))
+            .GroupBy(alarm => $"{alarm.DeviceId}|{(string.IsNullOrWhiteSpace(alarm.AlarmId) ? alarm.AlarmName.Trim() : alarm.AlarmId.Trim())}");
+        foreach (var group in groups)
+        {
+            double total = 0;
+            DateTime? open = null;
+            var device = "";
+            var alarmName = "";
+            foreach (var alarm in group.OrderBy(item => item.EventTime).ThenBy(item => item.Id))
+            {
+                if (alarm.EventType == AlarmEventType.Triggered)
+                {
+                    if (open == null)
+                    {
+                        open = alarm.EventTime;
+                        device = (alarm.DeviceName ?? "").Trim();
+                        alarmName = alarm.AlarmName.Trim();
+                    }
+                }
+                else if (open is DateTime started)
+                {
+                    var end = alarm.EventTime <= windowTo ? alarm.EventTime : windowTo;
+                    if (end > started)
+                        total += (end - started).TotalSeconds;
+                    open = null;
+                }
+            }
+
+            if (open is DateTime still && windowTo > still)
+                total += (windowTo - still).TotalSeconds;
+            if (alarmName.Length > 0 && total > (best?.Seconds ?? 0))
+                best = (device, alarmName, total);
+        }
+
+        return best;
     }
 
     private string BarcodeSection(DateTime from, DateTime to, string period)
@@ -734,6 +900,160 @@ public sealed class AssistantFactSheet : IAssistantFactSheet
             }
         }
     }
+
+    private string ConfigSection()
+    {
+        var settings = _settings;
+        var shifts = settings.GetShiftsSnapshot();
+        var shiftText = shifts.Count == 0
+            ? "未配置"
+            : string.Join("；", shifts.Select(shift => $"{Blank(shift.Name)} {Clock(shift.StartTime)} 至 {Clock(shift.EndTime)}"));
+        var lines = new List<string>
+        {
+            $"采集：轮询间隔 {settings.PollingIntervalMs} 毫秒，历史写入每 {settings.HistoryWriteIntervalScans} 次扫描，批量读上限 {settings.PlcBatchReadMaxLength} 个值、可跨 {settings.PlcBatchReadMaxGapSlots} 个空洞，PLC 品牌 {BrandText(settings.PlcConfig.Brand)}，超时 {settings.PlcConfig.TimeoutMs} 毫秒。",
+            $"运行：{RunModeText(settings.RunMode)}，{DataModeText(settings.DataMode)}，看板刷新间隔 {settings.DashboardRefreshIntervalMs} 毫秒，采集服务地址 {Blank(settings.CollectorHubUrl)}。",
+            $"显示：语言 {Blank(settings.EffectiveLanguageCode)}，标题 {Blank(settings.AppTitle)}，{(settings.IsDarkTheme ? "暗色主题" : "浅色主题")}，界面缩放 {settings.UiScale * 100:0}%，轮播{(settings.IsDisplayCarouselActive ? "开启" : "关闭")}，报警声音{(settings.EnableAlarmSound ? "开启" : "关闭")}。",
+            $"日报：自动日报{(settings.EnableAutomaticDailyReport ? "开启" : "关闭")}，生成时刻 {Clock(settings.AutomaticDailyReportTime)}，{(settings.AutomaticDailyReportIsMaster ? "主节点" : "非主节点")}。",
+            $"班次：{shiftText}。",
+            $"阈值：综合 OEE {Percent(KpiThresholds.OeeGood)} 绿、{Percent(KpiThresholds.OeeWarning)} 黄；达成率 {Percent(KpiThresholds.AchievementGood)} 绿、{Percent(KpiThresholds.AchievementWarning)} 黄；良品率 {Percent(KpiThresholds.QualityGood)} 绿、{Percent(KpiThresholds.QualityWarning)} 黄；不良率 {Percent(KpiThresholds.NgRateWarning)} 警告、{Percent(KpiThresholds.NgRateDanger)} 严重。",
+            $"授权：{LicenseText()}。",
+            $"AI 模型：{AiModelText()}",
+        };
+        return string.Join("\n", lines);
+    }
+
+    private string LicenseText()
+        => _license == null
+            ? "未获取"
+            : LicenseStatusText(_license.CurrentStatus, _license.CurrentLicense, _license.MachineCode, _license.RemainingTrialDays);
+
+    internal static string LicenseStatusText(LicenseStatus status, LicenseInfo? license, string? machineCode, int? remainingTrialDays)
+    {
+        var state = status switch
+        {
+            LicenseStatus.Active when license?.IsPermanent == true => "已激活，永久授权",
+            LicenseStatus.Active => $"已激活，到期 {license?.ExpireDate?.ToLocalTime():yyyy-MM-dd}",
+            LicenseStatus.Trial => $"试用中，剩余 {remainingTrialDays ?? 0} 天",
+            LicenseStatus.TrialExpired => "试用已过期，未激活",
+            LicenseStatus.TrialManipulated => "试用失效（检测到时间回拨），未激活",
+            LicenseStatus.Expired => $"已激活但已过期（到期 {license?.ExpireDate?.ToLocalTime():yyyy-MM-dd}）",
+            LicenseStatus.MachineMismatch => "激活码与本机机器码不匹配",
+            _ => "未激活",
+        };
+        var machine = string.IsNullOrWhiteSpace(machineCode) ? "未知" : machineCode.Trim();
+        return $"{state}，机器码 {machine}";
+    }
+
+    private string AiModelText()
+    {
+        var model = _settings.AiModel;
+        if (model == null || !model.Enabled)
+            return "远程模型未开启，使用内置本地模型。";
+        var key = string.IsNullOrWhiteSpace(model.ApiKey) ? "未配置" : "已配置";
+        return $"远程模型已开启，地址 {Blank(model.EndpointUrl)}，模型 {Blank(model.ModelName)}，密钥{key}。";
+    }
+
+    private string DeviceConfigSection(IReadOnlyList<Device> devices)
+    {
+        var lines = new List<string>();
+        foreach (var device in devices.OrderBy(device => device.Name, StringComparer.Ordinal))
+        {
+            if (string.IsNullOrWhiteSpace(device.Name))
+                continue;
+            var profile = _settings.FindConnectionProfile(device.ConnectionProfileId);
+            var profileName = profile == null ? Blank(device.ConnectionProfileId) : Blank(profile.Name);
+            var parts = new List<string> { $"机型 {Blank(device.MachineType)}", $"连接档案 {profileName}" };
+            parts.Add(device.TargetCycle > 0 ? $"目标产能 {device.TargetCycle} 件/小时" : "目标产能 未设");
+            if (!string.IsNullOrWhiteSpace(device.ProductionResetAddress))
+                parts.Add($"复位地址 {device.ProductionResetAddress.Trim()}");
+            if (!string.IsNullOrWhiteSpace(device.RecipeAddress))
+                parts.Add($"配方地址 {device.RecipeAddress.Trim()}");
+            parts.Add($"报警 {device.Alarms.Count} 个、缺陷 {device.Defects.Count} 个、计数报警 {device.CounterAlarms.Count} 个、数据源 {device.Sources.Count} 个");
+            lines.Add($"{device.Name.Trim()}：{string.Join("，", parts)}。");
+        }
+        if (lines.Count == 0)
+            lines.Add("没有设备配置。");
+
+        foreach (var profile in _settings.CreateConnectionProfilesSnapshot())
+        {
+            var config = profile.Config;
+            if (config == null)
+                continue;
+            lines.Add($"PLC 连接 {Blank(profile.Name)}：{BrandText(config.Brand)}，{Blank(config.IpAddress)}:{config.Port}，超时 {config.TimeoutMs} 毫秒。");
+        }
+        return string.Join("\n", lines);
+    }
+
+    private string RecipeSection(IReadOnlyList<Device> devices, bool oneDevice)
+    {
+        if (_recipes == null)
+            return "配方库这次没有查到。";
+        var all = _recipes.Recipes.ToList();
+        if (all.Count == 0)
+            return "配方库是空的。";
+        var recipes = all;
+        if (oneDevice && devices.Count > 0)
+        {
+            var types = devices
+                .Select(device => device.MachineType?.Trim() ?? "")
+                .Where(type => type.Length > 0)
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            recipes = recipes
+                .Where(recipe => string.IsNullOrWhiteSpace(recipe.MachineType) || types.Contains(recipe.MachineType.Trim()))
+                .ToList();
+            if (recipes.Count == 0)
+                return "没有适合这台设备机型的配方。";
+        }
+
+        var lines = new List<string> { $"配方库共 {recipes.Count} 个。" };
+        foreach (var recipe in recipes.OrderBy(recipe => recipe.Name, StringComparer.Ordinal))
+        {
+            var machine = string.IsNullOrWhiteSpace(recipe.MachineType) ? "通用" : recipe.MachineType.Trim();
+            var items = recipe.Items.ToList();
+            var itemText = items.Count == 0
+                ? "没有参数"
+                : string.Join("、", items.Select(item =>
+                {
+                    var unit = string.IsNullOrWhiteSpace(item.Unit) ? "" : $" {item.Unit.Trim()}";
+                    var range = item.Min.HasValue || item.Max.HasValue
+                        ? $"，范围 {BoundText(item.Min)}~{BoundText(item.Max)}"
+                        : "";
+                    return $"{Blank(item.ParamName)}={Blank(item.Value)}{unit}{range}";
+                }));
+            var error = string.IsNullOrWhiteSpace(recipe.LoadErrorSummary) ? "" : $"，校验未通过（{recipe.LoadErrorSummary}）";
+            lines.Add($"配方 {Blank(recipe.Name)}（机型 {machine}{error}）：{itemText}。");
+        }
+        return string.Join("\n", lines);
+    }
+
+    private static bool WantsOneDevice(string? deviceName)
+    {
+        var name = deviceName?.Trim() ?? "";
+        return name.Length > 0 && name is not ("全厂" or "whole plant");
+    }
+
+    private static string BrandText(PlcBrand brand) => brand switch
+    {
+        PlcBrand.Siemens => "西门子",
+        PlcBrand.ModbusTcp => "Modbus TCP",
+        PlcBrand.Omron => "欧姆龙",
+        PlcBrand.Keyence => "基恩士",
+        PlcBrand.Inovance => "汇川",
+        PlcBrand.AllenBradley => "罗克韦尔",
+        _ => "三菱",
+    };
+
+    private static string RunModeText(KanbanRunMode mode)
+        => mode == KanbanRunMode.Viewer ? "展示模式" : "完整模式";
+
+    private static string DataModeText(KanbanDataMode mode)
+        => mode == KanbanDataMode.Remote ? "远程采集模式" : "本地采集模式";
+
+    private static string Clock(TimeSpan time)
+        => time.TotalHours >= 24 ? "24:00" : $"{time.Hours:00}:{time.Minutes:00}";
+
+    private static string BoundText(double? value)
+        => value.HasValue ? value.Value.ToString("0.###") : "不限";
 
     private static IEnumerable<string> RecordLines(
         IReadOnlyList<Device> devices,

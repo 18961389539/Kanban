@@ -1726,3 +1726,25 @@ body {
     .app-body { padding: 0 24px 24px; }
     .dashboard { padding: 20px 24px; }
 }
+
+/* ──────────── 质量管理页 ──────────── */
+
+.qm-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.qm-kpi-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.qm-kpi-grid .kpi-value { font-size: 22px; font-weight: 700; }
+
+.qm-warn { color: var(--yellow); }

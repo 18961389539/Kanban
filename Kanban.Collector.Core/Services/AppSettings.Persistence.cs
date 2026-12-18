@@ -100,6 +100,8 @@ public partial class AppSettings
                 // 旧配置没有该字段时保持默认开启，避免升级后主页静默不转。
                 DisplayCarouselEnabled = JsonCarouselEnabledOrDefault(json);
                 HasCompletedFirstRunGuide = settings.HasCompletedFirstRunGuide;
+                // 旧配置没有该字段时保持默认（关闭，用内置本地模型），避免升级后问答静默改走远程。
+                AiModel = settings.AiModel?.CreateSnapshot() ?? new AiModelConfig();
                 // 保证至少一个班次：若加载到空集合或 null，回退到默认两个班次
                 Shifts = (settings.Shifts is { Count: > 0 } shifts)
                     ? shifts

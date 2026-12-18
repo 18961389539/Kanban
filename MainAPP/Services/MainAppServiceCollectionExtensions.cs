@@ -47,6 +47,7 @@ public static class MainAppServiceCollectionExtensions
 
         // ──────────── 工单 / 复盘 / 报表（MainAPP 侧业务服务） ────────────
         services.AddSingleton<IWorkOrderService, WorkOrderService>();
+        services.AddSingleton<IQualityService, QualityService>();
         services.AddSingleton<IProductionReviewDataService, ProductionReviewDataService>();
         services.AddSingleton<IProductionReviewMetricsService, ProductionReviewMetricsService>();
         services.AddSingleton<IProductionReviewAlarmAnalysisService, ProductionReviewAlarmAnalysisService>();
@@ -124,6 +125,10 @@ public static class MainAppServiceCollectionExtensions
         services.AddSingleton<IAssistantQueryEngine>(sp => sp.GetRequiredService<AssistantQueryEngine>());
         services.AddSingleton<AssistantToolBroker>();
         services.AddSingleton<IAssistantToolBroker>(sp => sp.GetRequiredService<AssistantToolBroker>());
+        services.AddSingleton<AssistantSqlExecutor>();
+        services.AddSingleton<IAssistantSqlExecutor>(sp => sp.GetRequiredService<AssistantSqlExecutor>());
+        services.AddSingleton<AssistantFileReader>();
+        services.AddSingleton<IAssistantFileReader>(sp => sp.GetRequiredService<AssistantFileReader>());
         services.AddSingleton<AssistantContextStore>();
         services.AddSingleton<IAssistantQuestionTally, AssistantQuestionTally>();
         services.AddSingleton<ILocalLlamaChatClient, LocalLlamaChatClient>();

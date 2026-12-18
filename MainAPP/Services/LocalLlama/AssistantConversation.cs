@@ -25,6 +25,7 @@ public sealed class AssistantConversation
     private readonly ILocalLlamaChatClient _chat;
     private readonly IAssistantToolBroker? _tools;
     private readonly List<AssistantChatMessage> _transcript = [];
+    private int _maxInputTokens = AssistantPrompt.MaxInputTokens;
 
     public AssistantConversation(ILocalLlamaChatClient chat, IAssistantToolBroker? tools)
     {
@@ -33,7 +34,7 @@ public sealed class AssistantConversation
     }
 
     public async Task AskAsync(
-        Uri endpoint,
+        LlmEndpoint endpoint,
         string question,
         string? contextLine,
         string? selectedDeviceName,
@@ -44,14 +45,16 @@ public sealed class AssistantConversation
         var current = new List<AssistantChatMessage> { AssistantPrompt.UserMessage(question, contextLine) };
         var specs = _tools?.Tools ?? [];
         var overhead = AssistantPrompt.EstimateTokens(AssistantPrompt.System) + AssistantPrompt.EstimateTools(specs);
+        var maxInputTokens = AssistantPrompt.InputBudget(endpoint);
+        _maxInputTokens = maxInputTokens;
         var rounds = 0;
         var reply = new StringBuilder();
         while (true)
         {
             cancellationToken.ThrowIfCancellationRequested();
             var allowTools = _tools != null && rounds < MaxToolRounds;
-            AssistantPrompt.ShrinkTools(current, overhead);
-            var prompt = WithSystem(AssistantPrompt.Fit([.._transcript, ..current], overhead));
+            AssistantPrompt.ShrinkTools(current, overhead, maxInputTokens);
+            var prompt = WithSystem(AssistantPrompt.Fit([.._transcript, ..current], overhead, maxInputTokens));
             emit(new AssistantStreamEvent(AssistantStreamKind.Answering));
             IReadOnlyList<AssistantToolCall>? calls = null;
             var appended = 0;
@@ -80,7 +83,7 @@ public sealed class AssistantConversation
             if (calls is not { Count: > 0 } || _tools == null || !allowTools)
                 break;
             rounds++;
-            emit(new AssistantStreamEvent(AssistantStreamKind.Querying));
+            emit(new AssistantStreamEvent(AssistantStreamKind.Querying, string.Join(",", calls.Select(call => call.Name))));
             current.Add(new AssistantChatMessage("assistant", "", calls));
             foreach (var call in calls)
             {
@@ -99,8 +102,11 @@ public sealed class AssistantConversation
             emit(new AssistantStreamEvent(AssistantStreamKind.Notice, Strings.Assistant_Ungrounded));
         current.Add(new AssistantChatMessage("assistant", text));
         _transcript.AddRange(current);
-        Replace(AssistantPrompt.Fit(_transcript, overhead));
+        Replace(AssistantPrompt.Fit(_transcript, overhead, maxInputTokens));
     }
+
+    /// <summary>清空对话页时一并清掉多轮上下文，避免下一问仍带上旧历史。</summary>
+    public void Clear() => _transcript.Clear();
 
     /// <summary>这一问没有正常结束时，把已经显示出来的问题和回答记进下一问的历史。</summary>
     public void Remember(string question, string? contextLine, string? answer)
@@ -108,7 +114,7 @@ public sealed class AssistantConversation
         _transcript.Add(AssistantPrompt.UserMessage(question, contextLine));
         if (!string.IsNullOrWhiteSpace(answer))
             _transcript.Add(new AssistantChatMessage("assistant", answer.Trim()));
-        Replace(AssistantPrompt.Fit(_transcript, 0));
+        Replace(AssistantPrompt.Fit(_transcript, 0, _maxInputTokens));
     }
 
     private void Replace(List<AssistantChatMessage> messages)

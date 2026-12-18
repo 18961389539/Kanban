@@ -110,7 +110,8 @@ public sealed class KanbanHubQueriesTests : IDisposable
             _settings,
             new AuditService(_db, NullLogger<AuditService>.Instance),
             _snStore,
-            Substitute.For<IActiveAlarmStateService>());
+            Substitute.For<IActiveAlarmStateService>(),
+            new QualityRepository(_db, NullLogger<QualityRepository>.Instance));
         _hub.Context = new FakeHubCallerContext(); // 读取路径依赖 Context.ConnectionAborted
     }
 

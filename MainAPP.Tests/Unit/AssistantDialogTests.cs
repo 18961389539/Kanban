@@ -5,6 +5,7 @@ using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Text;
 using Kanban.Collector.Core.Models;
+using Kanban.Collector.Core.Services;
 using MainAPP.Resources;
 using MainAPP.Models;
 using MainAPP.Services;
@@ -57,7 +58,7 @@ public class AssistantDialogTests
         var handler = new RecordingHandler("""{"choices":[{"message":{"content":"沿用页面上的良品率"}}]}""");
         var client = new LocalLlamaChatClient(handler);
 
-        var reply = await client.CompleteAsync(new Uri("http://127.0.0.1:9/"), AssistantPrompt.System, "问题：看一下");
+        var reply = await client.CompleteAsync(new LlmEndpoint(new Uri("http://127.0.0.1:9/")), AssistantPrompt.System, "问题：看一下");
 
         Assert.Equal("沿用页面上的良品率", reply);
         Assert.DoesNotContain("\"max_tokens\"", handler.Body, StringComparison.Ordinal);
@@ -66,19 +67,46 @@ public class AssistantDialogTests
     }
 
     [Fact]
-    public async Task Send_UsesTheCarriedFacts_AndDoesNotStartUntilAsked()
+    public async Task ChatClient_SendsBearerKeyAndModelName()
+    {
+        var handler = new RecordingHandler("""{"choices":[{"message":{"content":"好的"}}]}""");
+        var client = new LocalLlamaChatClient(handler);
+
+        var reply = await client.CompleteAsync(
+            new LlmEndpoint(new Uri("http://127.0.0.1:9/"), "sk-test", "Qwen4-35B-A3B"),
+            AssistantPrompt.System,
+            "问题：看一下");
+
+        Assert.Equal("好的", reply);
+        Assert.Equal(new Uri("http://127.0.0.1:9/v1/chat/completions"), handler.Request!.RequestUri);
+        Assert.Equal("Bearer", handler.Request.Headers.Authorization!.Scheme);
+        Assert.Equal("sk-test", handler.Request.Headers.Authorization.Parameter);
+        Assert.Contains("\"model\":\"Qwen4-35B-A3B\"", handler.Body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ChatClient_OmitsModelAndKeyForLocalEndpoint()
+    {
+        var handler = new RecordingHandler("""{"choices":[{"message":{"content":"好的"}}]}""");
+        var client = new LocalLlamaChatClient(handler);
+
+        await client.CompleteAsync(new LlmEndpoint(new Uri("http://127.0.0.1:9/")), AssistantPrompt.System, "问题：看一下");
+
+        Assert.Null(handler.Request!.Headers.Authorization);
+        Assert.DoesNotContain("\"model\"", handler.Body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Send_UsesTheCarriedFacts()
     {
         var store = new AssistantContextStore(() => "3号机");
         store.NotePage(NavigationPageCatalog.HistoryQuery.Key);
-        var host = new FakeHost();
         var chat = new FakeChat();
-        var vm = new AssistantViewModel(host, chat, store);
+        var vm = new AssistantViewModel(chat, store, settings: RemoteSettings());
 
-        Assert.False(host.Started);
         vm.Draft = "早上是不是又停过";
         await vm.SendCommand.ExecuteAsync(null);
 
-        Assert.True(host.Started);
         Assert.Equal(2, vm.Messages.Count);
         Assert.Equal("早上是不是又停过", vm.Messages[0].Text);
         Assert.Contains("问题：早上是不是又停过", chat.User, StringComparison.Ordinal);
@@ -89,16 +117,26 @@ public class AssistantDialogTests
     }
 
     [Fact]
+    public async Task Send_WithoutRemoteConfig_PromptsToConfigure()
+    {
+        var vm = new AssistantViewModel(new FakeChat(), new AssistantContextStore(() => null));
+        vm.Draft = "今天有哪些报警";
+        await vm.SendCommand.ExecuteAsync(null);
+
+        Assert.Contains(Strings.Assistant_RemoteNotConfigured, vm.Status, StringComparison.Ordinal);
+        Assert.False(vm.IsBusy);
+        Assert.Equal(1, vm.Messages.Count);
+    }
+
+    [Fact]
     public async Task Send_CallsTheOutputTool_AndKeepsTheCalculatedSentenceThere()
     {
-        var host = new FakeHost();
         var chat = new ToolThenTextChat("query_output", "沿用页面上的数");
         var broker = new ScriptBroker("已经算好。数字只采用这一句，不要改合计：合格 10 件，不良 2 件，合计 12 件。");
-        var vm = new AssistantViewModel(host, chat, new AssistantContextStore(() => null), tools: broker);
+        var vm = new AssistantViewModel(chat, new AssistantContextStore(() => null), tools: broker, settings: RemoteSettings());
         vm.Draft = "昨天的合格率";
         await vm.SendCommand.ExecuteAsync(null);
 
-        Assert.True(host.Started);
         Assert.Equal("query_output", broker.Names[0]);
         Assert.Contains("合格 10 件", chat.ToolResult, StringComparison.Ordinal);
         Assert.DoesNotContain("合格 10 件", chat.User, StringComparison.Ordinal);
@@ -109,7 +147,7 @@ public class AssistantDialogTests
     [Fact]
     public async Task Send_StreamsTheReplyIntoTheTurn()
     {
-        var vm = new AssistantViewModel(new FakeHost(), new ChunkChat(), new AssistantContextStore(() => null));
+        var vm = new AssistantViewModel(new ChunkChat(), new AssistantContextStore(() => null), settings: RemoteSettings());
         vm.Draft = "看一下";
         await vm.SendCommand.ExecuteAsync(null);
 
@@ -120,7 +158,7 @@ public class AssistantDialogTests
     public async Task Send_CarriesTheWholeConversation()
     {
         var chat = new FakeChat();
-        var vm = new AssistantViewModel(new FakeHost(), chat, new AssistantContextStore(() => null));
+        var vm = new AssistantViewModel(chat, new AssistantContextStore(() => null), settings: RemoteSettings());
         vm.Draft = "今天几件";
         await vm.SendCommand.ExecuteAsync(null);
         vm.Draft = "说短一点";
@@ -179,7 +217,7 @@ public class AssistantDialogTests
         var handler = new RecordingHandler(sse);
         var client = new LocalLlamaChatClient(handler);
         var parts = new List<string>();
-        await foreach (var part in client.StreamAsync(new Uri("http://127.0.0.1:9/"), "系统", "问题"))
+        await foreach (var part in client.StreamAsync(new LlmEndpoint(new Uri("http://127.0.0.1:9/")), "系统", "问题"))
             parts.Add(part);
 
         Assert.Equal(["沿", "用"], parts);
@@ -199,9 +237,9 @@ public class AssistantDialogTests
     public async Task Send_MarksANumberThatIsNotInTheFacts()
     {
         var vm = new AssistantViewModel(
-            new FakeHost(),
             new FixedReplyChat("合格 99 件"),
-            new AssistantContextStore(() => null));
+            new AssistantContextStore(() => null),
+            settings: RemoteSettings());
         vm.Draft = "今天有哪些报警";
         await vm.SendCommand.ExecuteAsync(null);
 
@@ -214,7 +252,7 @@ public class AssistantDialogTests
     {
         var chat = new ToolThenTextChat("list_alarms", "温度过高还没恢复");
         var broker = new ScriptBroker("报警记录 注塑机A1 温度过高。");
-        var vm = new AssistantViewModel(new FakeHost(), chat, new AssistantContextStore(() => "甲"), tools: broker);
+        var vm = new AssistantViewModel(chat, new AssistantContextStore(() => "甲"), tools: broker, settings: RemoteSettings());
         vm.Draft = "今天有哪些报警";
         await vm.SendCommand.ExecuteAsync(null);
 
@@ -254,7 +292,7 @@ public class AssistantDialogTests
         var client = new LocalLlamaChatClient(handler);
         var deltas = new List<AssistantChatDelta>();
         await foreach (var delta in client.StreamRoundAsync(
-            new Uri("http://127.0.0.1:9/"),
+            new LlmEndpoint(new Uri("http://127.0.0.1:9/")),
             [new AssistantChatMessage("system", "系统"), new AssistantChatMessage("user", "今天有哪些报警")],
             AssistantToolCatalog.All,
             true))
@@ -273,7 +311,7 @@ public class AssistantDialogTests
     {
         var chat = new AlwaysToolChat();
         var broker = new ScriptBroker("报警记录 注塑机A1 温度过高。");
-        var vm = new AssistantViewModel(new FakeHost(), chat, new AssistantContextStore(() => null), tools: broker);
+        var vm = new AssistantViewModel(chat, new AssistantContextStore(() => null), tools: broker, settings: RemoteSettings());
         vm.Draft = "今天有哪些报警";
         await vm.SendCommand.ExecuteAsync(null);
 
@@ -287,7 +325,7 @@ public class AssistantDialogTests
     public async Task Send_StopKeepsThePartialAnswer()
     {
         var chat = new HoldChat();
-        var vm = new AssistantViewModel(new FakeHost(), chat, new AssistantContextStore(() => null));
+        var vm = new AssistantViewModel(chat, new AssistantContextStore(() => null), settings: RemoteSettings());
         vm.Draft = "看一下";
         var send = vm.SendCommand.ExecuteAsync(null);
         var until = DateTime.UtcNow.AddSeconds(3);
@@ -312,7 +350,7 @@ public class AssistantDialogTests
         var broker = new ScriptBroker("合格 10 件");
         var store = new AssistantContextStore(() => "3号机");
         store.NotePage(NavigationPageCatalog.HistoryQuery.Key);
-        var vm = new AssistantViewModel(new FakeHost(), chat, store, tools: broker);
+        var vm = new AssistantViewModel(chat, store, tools: broker, settings: RemoteSettings());
         vm.Draft = "昨天的产量";
         await vm.SendCommand.ExecuteAsync(null);
         vm.Draft = "那今天呢";
@@ -333,11 +371,84 @@ public class AssistantDialogTests
     {
         var broker = new AssistantToolBroker(null!, null!, new RoleAuth(role));
         Assert.Equal(accounts, broker.Tools.Any(tool => tool.Name == "list_accounts"));
-        Assert.Equal(accounts, broker.Tools.Any(tool => tool.Name == "list_audit"));
+        // 审计记录所有角色都可读；账号仍仅管理员，点位地址工程师及以上
+        Assert.Contains(broker.Tools, tool => tool.Name == "list_audit");
         Assert.Equal(addresses, broker.Tools.Any(tool => tool.Name == "list_addresses"));
         Assert.Contains(broker.Tools, tool => tool.Name == "query_output");
         if (!accounts)
             Assert.Equal("没有权限查询这项。", broker.Execute("list_accounts", "{}", DateTime.Now, null, "账号", CancellationToken.None));
+    }
+
+    [Theory]
+    [InlineData(UserRole.Operator, false, false)]
+    [InlineData(UserRole.Engineer, true, false)]
+    [InlineData(UserRole.Admin, true, true)]
+    public void ConfigTools_FollowTheirPageRoles(UserRole role, bool engineerTools, bool adminConfig)
+    {
+        var broker = new AssistantToolBroker(null!, null!, new RoleAuth(role));
+        Assert.Equal(adminConfig, broker.Tools.Any(tool => tool.Name == "list_config"));
+        Assert.Equal(engineerTools, broker.Tools.Any(tool => tool.Name == "list_device_config"));
+        Assert.Equal(engineerTools, broker.Tools.Any(tool => tool.Name == "list_recipes"));
+        Assert.Equal(engineerTools, broker.Tools.Any(tool => tool.Name == "list_addresses"));
+        if (!adminConfig)
+            Assert.Equal("没有权限查询这项。", broker.Execute("list_config", "{}", DateTime.Now, null, "配置", CancellationToken.None));
+        if (!engineerTools)
+        {
+            Assert.Equal("没有权限查询这项。", broker.Execute("list_device_config", "{}", DateTime.Now, null, "设备配置", CancellationToken.None));
+            Assert.Equal("没有权限查询这项。", broker.Execute("list_recipes", "{}", DateTime.Now, null, "配方", CancellationToken.None));
+        }
+    }
+
+    [Theory]
+    [InlineData(UserRole.Operator, false, false)]
+    [InlineData(UserRole.Engineer, false, true)]
+    [InlineData(UserRole.Admin, true, true)]
+    public void FileTools_FollowTheirRoles(UserRole role, bool logs, bool exports)
+    {
+        var broker = new AssistantToolBroker(null!, null!, new RoleAuth(role));
+        Assert.Equal(logs, broker.Tools.Any(tool => tool.Name == "read_log"));
+        Assert.Equal(exports, broker.Tools.Any(tool => tool.Name == "list_exports"));
+        Assert.Equal(exports, broker.Tools.Any(tool => tool.Name == "read_export"));
+        Assert.Contains(broker.Tools, tool => tool.Name == "read_manual");
+        if (!logs)
+            Assert.Equal("没有权限查询这项。", broker.Execute("read_log", "{}", DateTime.Now, null, "日志", CancellationToken.None));
+        if (!exports)
+        {
+            Assert.Equal("没有权限查询这项。", broker.Execute("list_exports", "{}", DateTime.Now, null, "导出文件", CancellationToken.None));
+            Assert.Equal("没有权限查询这项。", broker.Execute("read_export", "{\"name\":\"a.csv\"}", DateTime.Now, null, "导出文件", CancellationToken.None));
+        }
+    }
+
+    [Fact]
+    public void FileTools_RouteArgumentsToTheReader()
+    {
+        var files = new RecordingFiles();
+        var broker = new AssistantToolBroker(null!, null!, new RoleAuth(UserRole.Admin), files: files);
+
+        Assert.Equal("log|昨天|错误|温度", broker.Execute("read_log", "{\"date\":\"昨天\",\"level\":\"错误\",\"keyword\":\"温度\"}", DateTime.Now, null, "日志", CancellationToken.None));
+        Assert.Equal("list", broker.Execute("list_exports", "{}", DateTime.Now, null, "导出文件", CancellationToken.None));
+        Assert.Equal("export|Exports/a.csv|温度", broker.Execute("read_export", "{\"name\":\"Exports/a.csv\",\"keyword\":\"温度\"}", DateTime.Now, null, "导出文件", CancellationToken.None));
+        Assert.Equal("manual|导出", broker.Execute("read_manual", "{\"topic\":\"导出\"}", DateTime.Now, null, "手册", CancellationToken.None));
+        Assert.Equal("manual|", broker.Execute("read_manual", "{}", DateTime.Now, null, "手册", CancellationToken.None));
+    }
+
+    [Fact]
+    public void SqlTools_AreAdminOnly_AndRouteToTheExecutor()
+    {
+        const string queryArgs = "{\"database\":\"work_orders\",\"sql\":\"SELECT 1\"}";
+        foreach (var role in new[] { UserRole.Operator, UserRole.Engineer })
+        {
+            var denied = new AssistantToolBroker(null!, null!, new RoleAuth(role), new EchoSql());
+            Assert.DoesNotContain(denied.Tools, tool => tool.Name is "query_sql" or "execute_sql");
+            Assert.Equal("没有权限查询这项。", denied.Execute("query_sql", queryArgs, DateTime.Now, null, "查", CancellationToken.None));
+            Assert.Equal("没有权限查询这项。", denied.Execute("execute_sql", queryArgs, DateTime.Now, null, "改", CancellationToken.None));
+        }
+
+        var admin = new AssistantToolBroker(null!, null!, new RoleAuth(UserRole.Admin), new EchoSql());
+        Assert.Contains(admin.Tools, tool => tool.Name == "query_sql");
+        Assert.Contains(admin.Tools, tool => tool.Name == "execute_sql");
+        Assert.Equal("db=work_orders;sql=SELECT 1", admin.Execute("query_sql", queryArgs, DateTime.Now, null, "查", CancellationToken.None));
+        Assert.Equal("db=work_orders;sql=SELECT 1", admin.Execute("execute_sql", queryArgs, DateTime.Now, null, "改", CancellationToken.None));
     }
 
     [Fact]
@@ -372,6 +483,66 @@ public class AssistantDialogTests
         }
     }
 
+    [Fact]
+    public void RemoteEndpoint_Uses128KContextBudget()
+    {
+        var remote = new LlmEndpoint(
+            new Uri("https://controlworks.cn/v1"),
+            "sk-test",
+            "qwen4-35b-a3b-public",
+            AssistantPrompt.RemoteContextTokens);
+        Assert.Equal(128 * 1024, remote.ContextTokens);
+        Assert.Equal(128 * 1024 - AssistantPrompt.ReservedReplyTokens, AssistantPrompt.InputBudget(remote));
+        Assert.Equal(AssistantPrompt.MaxInputTokens, AssistantPrompt.InputBudget(new LlmEndpoint(new Uri("http://127.0.0.1:9/"))));
+
+        // 2 万字符的早期对话放不进本地 16K，但能放进远程 128K 预算。
+        var bulky = new string('早', 20_000);
+        var remoteHistory = AssistantPrompt.History(
+            [(true, bulky), (false, "旧回答"), (true, "昨天几件"), (false, "合格 3 件")],
+            "今天呢",
+            maxInputTokens: AssistantPrompt.InputBudget(remote));
+        Assert.Contains(remoteHistory, message => message.Content == "问题：" + bulky);
+
+        var localHistory = AssistantPrompt.History(
+            [(true, bulky), (false, "旧回答"), (true, "昨天几件"), (false, "合格 3 件")],
+            "今天呢");
+        Assert.DoesNotContain(localHistory, message => message.Content is not null && message.Content.Contains(bulky, StringComparison.Ordinal));
+        Assert.Contains(localHistory, message => message.Content == "问题：昨天几件");
+        Assert.Equal("问题：今天呢", localHistory[^1].Content);
+    }
+
+    [Fact]
+    public async Task Clear_EmptiesTranscriptAndHistory()
+    {
+        var chat = new FakeChat();
+        var vm = new AssistantViewModel(chat, new AssistantContextStore(() => null), settings: RemoteSettings());
+        vm.Draft = "今天几件";
+        await vm.SendCommand.ExecuteAsync(null);
+        Assert.False(vm.IsEmpty);
+
+        vm.ClearCommand.Execute(null);
+
+        Assert.True(vm.IsEmpty);
+        Assert.Empty(vm.Messages);
+        Assert.Equal("", vm.Status);
+        vm.Draft = "再来一次";
+        await vm.SendCommand.ExecuteAsync(null);
+        Assert.DoesNotContain(chat.Sent, message => message.Content != null && message.Content.Contains("今天几件", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task Send_CarriesQueryTraceOnTheReply()
+    {
+        var chat = new ToolThenTextChat("query_output", "沿用页面上的数");
+        var broker = new ScriptBroker("合格 10 件");
+        var vm = new AssistantViewModel(chat, new AssistantContextStore(() => null), tools: broker, settings: RemoteSettings());
+        vm.Draft = "昨天的产量";
+        await vm.SendCommand.ExecuteAsync(null);
+
+        Assert.Equal(string.Format(Strings.Assistant_QueriedTools, "产量"), vm.Messages[1].QueryTrace);
+        Assert.True(vm.Messages[1].HasQueryTrace);
+    }
+
     private sealed class RecordingHandler : HttpMessageHandler
     {
         private readonly string _response;
@@ -380,8 +551,11 @@ public class AssistantDialogTests
 
         public string Body { get; private set; } = "";
 
+        public HttpRequestMessage? Request { get; private set; }
+
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            Request = request;
             Body = request.Content == null ? "" : await request.Content.ReadAsStringAsync(cancellationToken);
             return new HttpResponseMessage(HttpStatusCode.OK)
             {
@@ -390,19 +564,15 @@ public class AssistantDialogTests
         }
     }
 
-    private sealed class FakeHost : ILocalLlamaHost
+    /// <summary>已配置可用的远程模型端点；问答不再使用本地模型。</summary>
+    private static AppSettings RemoteSettings()
     {
-        public bool Started { get; private set; }
-
-        public Task<Uri> EnsureStartedAsync(CancellationToken cancellationToken = default)
-        {
-            Started = true;
-            return Task.FromResult(new Uri("http://127.0.0.1:9/"));
-        }
-
-        public void Dispose()
-        {
-        }
+        var settings = new AppSettings();
+        settings.AiModel.Enabled = true;
+        settings.AiModel.EndpointUrl = "http://127.0.0.1:9/";
+        settings.AiModel.ApiKey = "test-key";
+        settings.AiModel.ModelName = "test-model";
+        return settings;
     }
 
     private sealed class ScriptBroker : IAssistantToolBroker
@@ -422,15 +592,33 @@ public class AssistantDialogTests
         }
     }
 
+    private sealed class EchoSql : IAssistantSqlExecutor
+    {
+        public string Execute(string tool, string database, string sql, CancellationToken cancellationToken)
+            => $"db={database};sql={sql}";
+    }
+
+    private sealed class RecordingFiles : IAssistantFileReader
+    {
+        public string ReadLog(string dateText, string level, string keyword)
+            => $"log|{dateText}|{level}|{keyword}";
+
+        public string ListExports() => "list";
+
+        public string ReadExport(string name, string keyword) => $"export|{name}|{keyword}";
+
+        public string ReadManual(string topic) => $"manual|{topic}";
+    }
+
     private sealed class AlwaysToolChat : ILocalLlamaChatClient
     {
         public bool AskedToAnswer { get; private set; }
 
-        public Task<string> CompleteAsync(Uri endpoint, string system, string user, CancellationToken cancellationToken = default)
+        public Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
             => Task.FromResult("查完了");
 
         public async IAsyncEnumerable<string> StreamAsync(
-            Uri endpoint,
+            LlmEndpoint endpoint,
             string system,
             string user,
             [EnumeratorCancellation] CancellationToken cancellationToken = default)
@@ -440,7 +628,7 @@ public class AssistantDialogTests
         }
 
         public async IAsyncEnumerable<AssistantChatDelta> StreamRoundAsync(
-            Uri endpoint,
+            LlmEndpoint endpoint,
             IReadOnlyList<AssistantChatMessage> messages,
             IReadOnlyList<AssistantToolSpec> tools,
             bool allowTools,
@@ -474,11 +662,11 @@ public class AssistantDialogTests
 
         public string ToolResult { get; private set; } = "";
 
-        public Task<string> CompleteAsync(Uri endpoint, string system, string user, CancellationToken cancellationToken = default)
+        public Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
             => Task.FromResult(_reply);
 
         public async IAsyncEnumerable<string> StreamAsync(
-            Uri endpoint,
+            LlmEndpoint endpoint,
             string system,
             string user,
             [EnumeratorCancellation] CancellationToken cancellationToken = default)
@@ -488,7 +676,7 @@ public class AssistantDialogTests
         }
 
         public async IAsyncEnumerable<AssistantChatDelta> StreamRoundAsync(
-            Uri endpoint,
+            LlmEndpoint endpoint,
             IReadOnlyList<AssistantChatMessage> messages,
             IReadOnlyList<AssistantToolSpec> tools,
             bool allowTools,
@@ -513,14 +701,14 @@ public class AssistantDialogTests
 
         public IReadOnlyList<AssistantChatMessage> Sent { get; private set; } = [];
 
-        public Task<string> CompleteAsync(Uri endpoint, string system, string user, CancellationToken cancellationToken = default)
+        public Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
         {
             User = user;
             return Task.FromResult("沿用页面上的数");
         }
 
         public async IAsyncEnumerable<string> StreamAsync(
-            Uri endpoint,
+            LlmEndpoint endpoint,
             string system,
             string user,
             [EnumeratorCancellation] CancellationToken cancellationToken = default)
@@ -531,7 +719,7 @@ public class AssistantDialogTests
         }
 
         public async IAsyncEnumerable<AssistantChatDelta> StreamRoundAsync(
-            Uri endpoint,
+            LlmEndpoint endpoint,
             IReadOnlyList<AssistantChatMessage> messages,
             IReadOnlyList<AssistantToolSpec> tools,
             bool allowTools,
@@ -550,11 +738,11 @@ public class AssistantDialogTests
 
         public FixedReplyChat(string reply) => _reply = reply;
 
-        public Task<string> CompleteAsync(Uri endpoint, string system, string user, CancellationToken cancellationToken = default)
+        public Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
             => Task.FromResult(_reply);
 
         public async IAsyncEnumerable<string> StreamAsync(
-            Uri endpoint,
+            LlmEndpoint endpoint,
             string system,
             string user,
             [EnumeratorCancellation] CancellationToken cancellationToken = default)
@@ -564,7 +752,7 @@ public class AssistantDialogTests
         }
 
         public async IAsyncEnumerable<AssistantChatDelta> StreamRoundAsync(
-            Uri endpoint,
+            LlmEndpoint endpoint,
             IReadOnlyList<AssistantChatMessage> messages,
             IReadOnlyList<AssistantToolSpec> tools,
             bool allowTools,
@@ -577,11 +765,11 @@ public class AssistantDialogTests
 
     private sealed class HoldChat : ILocalLlamaChatClient
     {
-        public Task<string> CompleteAsync(Uri endpoint, string system, string user, CancellationToken cancellationToken = default)
+        public Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
             => Task.FromResult("已经");
 
         public async IAsyncEnumerable<string> StreamAsync(
-            Uri endpoint,
+            LlmEndpoint endpoint,
             string system,
             string user,
             [EnumeratorCancellation] CancellationToken cancellationToken = default)
@@ -591,7 +779,7 @@ public class AssistantDialogTests
         }
 
         public async IAsyncEnumerable<AssistantChatDelta> StreamRoundAsync(
-            Uri endpoint,
+            LlmEndpoint endpoint,
             IReadOnlyList<AssistantChatMessage> messages,
             IReadOnlyList<AssistantToolSpec> tools,
             bool allowTools,
@@ -604,11 +792,11 @@ public class AssistantDialogTests
 
     private sealed class ChunkChat : ILocalLlamaChatClient
     {
-        public Task<string> CompleteAsync(Uri endpoint, string system, string user, CancellationToken cancellationToken = default)
+        public Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
             => Task.FromResult("沿用");
 
         public async IAsyncEnumerable<string> StreamAsync(
-            Uri endpoint,
+            LlmEndpoint endpoint,
             string system,
             string user,
             [EnumeratorCancellation] CancellationToken cancellationToken = default)
@@ -619,7 +807,7 @@ public class AssistantDialogTests
         }
 
         public async IAsyncEnumerable<AssistantChatDelta> StreamRoundAsync(
-            Uri endpoint,
+            LlmEndpoint endpoint,
             IReadOnlyList<AssistantChatMessage> messages,
             IReadOnlyList<AssistantToolSpec> tools,
             bool allowTools,
@@ -637,11 +825,11 @@ public class AssistantDialogTests
 
         public List<IReadOnlyList<AssistantChatMessage>> Rounds { get; } = [];
 
-        public Task<string> CompleteAsync(Uri endpoint, string system, string user, CancellationToken cancellationToken = default)
+        public Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
             => Task.FromResult("合格 10 件");
 
         public async IAsyncEnumerable<string> StreamAsync(
-            Uri endpoint,
+            LlmEndpoint endpoint,
             string system,
             string user,
             [EnumeratorCancellation] CancellationToken cancellationToken = default)
@@ -651,7 +839,7 @@ public class AssistantDialogTests
         }
 
         public async IAsyncEnumerable<AssistantChatDelta> StreamRoundAsync(
-            Uri endpoint,
+            LlmEndpoint endpoint,
             IReadOnlyList<AssistantChatMessage> messages,
             IReadOnlyList<AssistantToolSpec> tools,
             bool allowTools,

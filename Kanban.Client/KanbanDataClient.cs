@@ -361,6 +361,40 @@ public sealed class KanbanDataClient : IAsyncDisposable, IKanbanMonitoringClient
             nameof(IKanbanHubServer.QuerySnEventsAsync), request, ct);
     }
 
+    /// <summary>质量检验单分页查询（服务端分页 + 过滤）。</summary>
+    public async Task<QualityInspectionQueryResponse> QueryQualityInspectionsAsync(
+        QualityInspectionQueryRequest request, CancellationToken ct = default)
+    {
+        EnsureConnected();
+        return await _connection!.InvokeAsync<QualityInspectionQueryResponse>(
+            nameof(IKanbanHubServer.QueryQualityInspectionsAsync), request, ct);
+    }
+
+    /// <summary>单张质量检验单明细（含检验项与测量值）。</summary>
+    public async Task<QualityInspectionDto?> GetQualityInspectionAsync(int id, CancellationToken ct = default)
+    {
+        EnsureConnected();
+        return await _connection!.InvokeAsync<QualityInspectionDto?>(
+            nameof(IKanbanHubServer.GetQualityInspectionAsync), id, ct);
+    }
+
+    /// <summary>质量概览（检验合格率、NCR 分布、过程能力 Cp/Cpk、每日趋势）。</summary>
+    public async Task<QualityOverviewDto> GetQualityOverviewAsync(QualityOverviewRequest request, CancellationToken ct = default)
+    {
+        EnsureConnected();
+        return await _connection!.InvokeAsync<QualityOverviewDto>(
+            nameof(IKanbanHubServer.GetQualityOverviewAsync), request, ct);
+    }
+
+    /// <summary>不良处置单（NCR）分页查询。</summary>
+    public async Task<NonconformanceQueryResponse> QueryNonconformancesAsync(
+        NonconformanceQueryRequest request, CancellationToken ct = default)
+    {
+        EnsureConnected();
+        return await _connection!.InvokeAsync<NonconformanceQueryResponse>(
+            nameof(IKanbanHubServer.QueryNonconformancesAsync), request, ct);
+    }
+
     /// <summary>批量历史查询：多个子查询一次往返（服务端全量翻页聚合），供生产复盘页多设备批查使用。</summary>
     public async Task<BatchHistoryQueryResponse> QueryHistoryBatchAsync(
         BatchHistoryQueryRequest request, CancellationToken ct = default)
@@ -433,6 +467,54 @@ public sealed class KanbanDataClient : IAsyncDisposable, IKanbanMonitoringClient
     {
         EnsureConnected();
         return await _connection!.InvokeAsync<RecipeApplyResultDto>(nameof(IKanbanAdminServer.ApplyRecipeAsync), deviceId, recipeId, ct);
+    }
+
+    /// <summary>新增/更新质量检验单（判定结果由服务端按规格限重算）。</summary>
+    public async Task<QualityInspectionDto> UpsertQualityInspectionAsync(
+        QualityInspectionDto inspection, CancellationToken ct = default)
+    {
+        EnsureConnected();
+        return await _connection!.InvokeAsync<QualityInspectionDto>(
+            nameof(IKanbanAdminServer.UpsertQualityInspectionAsync), inspection, ct);
+    }
+
+    /// <summary>关闭质量检验单。</summary>
+    public async Task<QualityInspectionDto?> CloseQualityInspectionAsync(int id, CancellationToken ct = default)
+    {
+        EnsureConnected();
+        return await _connection!.InvokeAsync<QualityInspectionDto?>(
+            nameof(IKanbanAdminServer.CloseQualityInspectionAsync), id, ct);
+    }
+
+    /// <summary>删除质量检验单（级联删除检验项与测量值）。</summary>
+    public async Task DeleteQualityInspectionAsync(int id, CancellationToken ct = default)
+    {
+        EnsureConnected();
+        await _connection!.InvokeAsync(nameof(IKanbanAdminServer.DeleteQualityInspectionAsync), id, ct);
+    }
+
+    /// <summary>新增/更新不良处置单（NCR）。</summary>
+    public async Task<NonconformanceDto> UpsertNonconformanceAsync(
+        NonconformanceDto nonconformance, CancellationToken ct = default)
+    {
+        EnsureConnected();
+        return await _connection!.InvokeAsync<NonconformanceDto>(
+            nameof(IKanbanAdminServer.UpsertNonconformanceAsync), nonconformance, ct);
+    }
+
+    /// <summary>更新不良处置单状态/处置方式/原因分析与纠正措施。</summary>
+    public async Task<NonconformanceDto?> UpdateNonconformanceStatusAsync(
+        int id,
+        Kanban.Contracts.Enums.NonconformanceStatus status,
+        Kanban.Contracts.Enums.NonconformanceDisposition? disposition,
+        string? rootCause,
+        string? action,
+        CancellationToken ct = default)
+    {
+        EnsureConnected();
+        return await _connection!.InvokeAsync<NonconformanceDto?>(
+            nameof(IKanbanAdminServer.UpdateNonconformanceStatusAsync),
+            id, status, disposition, rootCause, action, ct);
     }
 
     /// <summary>一键清零全部设备 OEE（Remote 模式：PLC 触发位与软件侧累计均由 Collector 清零）。</summary>

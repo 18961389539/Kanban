@@ -1,0 +1,784 @@
+@page "/quality"
+@inject DashboardState Dashboard
+@using System.Globalization
+@using Kanban.Contracts.Dtos
+@using Kanban.Contracts.Enums
+@using Kanban.Contracts.Metrics
+@using Kanban.Web.Services
+
+<div class="query-page">
+    <div class="line-header">
+        <div class="brand">
+            <span class="brand-title">@L.T("Qm_Title")</span>
+            <span class="brand-sub">@L.T("Dv_ReadOnly")</span>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <label class="filter-item">
+            <span class="filter-label">@L.T("Hq_From")</span>
+            <input class="filter-input" type="datetime-local" lang="en-GB" value="@FromText" @onchange="OnFromChanged" />
+        </label>
+        <label class="filter-item">
+            <span class="filter-label">@L.T("Hq_To")</span>
+            <input class="filter-input" type="datetime-local" lang="en-GB" value="@ToText" @onchange="OnToChanged" />
+        </label>
+        <label class="filter-item">
+            <span class="filter-label">@L.T("Ac_Device")</span>
+            <select class="filter-input" value="@DeviceId" @onchange="OnDeviceChanged">
+                <option value="">@L.T("Qm_AllDevices")</option>
+                @foreach (var dev in DeviceOptions)
+                {
+                    <option value="@dev.Id">@dev.Name</option>
+                }
+            </select>
+        </label>
+        <div class="filter-actions">
+            <button class="btn btn-primary" disabled="@IsLoading" @onclick="SearchAsync">@L.T("Hq_Search")</button>
+            <button class="btn" disabled="@IsLoading" @onclick="ResetAsync">@L.T("Hq_Reset")</button>
+        </div>
+    </div>
+
+    @if (Error is not null)
+    {
+        <div class="msg-banner msg-error">@Error</div>
+    }
+
+    @if (IsLoading && !Loaded)
+    {
+        <div class="loading-row">@L.T("Hq_Loading")…</div>
+    }
+    else if (Loaded && Overview is { } ov)
+    {
+        <section class="card">
+            <div class="qm-kpi-grid">
+                <div>
+                    <span class="kpi-label">@L.T("Qm_Kpi_Inspections")</span>
+                    <span class="kpi-value">@ov.InspectionCount.ToString("N0")</span>
+                    <span class="kpi-sub">@L.T("Qm_Kpi_Pending") @ov.PendingCount</span>
+                </div>
+                <div>
+                    <span class="kpi-label">@L.T("Qm_Kpi_PassRate")</span>
+                    <span class="kpi-value @PassRateClass(ov)">@(ov.PassCount + ov.FailCount > 0 ? UiPalette.Pct(ov.PassRate) : "—")</span>
+                    <span class="kpi-sub">@L.T("Qm_Kpi_Fail") @ov.FailCount</span>
+                </div>
+                <div>
+                    <span class="kpi-label">@L.T("Qm_Kpi_OpenNcr")</span>
+                    <span class="kpi-value @(ov.OpenNonconformanceCount > 0 ? "kpi-ng" : "")">@ov.OpenNonconformanceCount.ToString("N0")</span>
+                    <span class="kpi-sub">@L.T("Qm_Kpi_NcrTotal") @ov.NonconformanceCount</span>
+                </div>
+                <div>
+                    <span class="kpi-label">@L.T("Qm_Kpi_NcrQty")</span>
+                    <span class="kpi-value">@ov.NonconformanceQty.ToString("N0")</span>
+                    <span class="kpi-sub">@L.T("Qm_Kpi_Pending") @ov.OpenInspectionCount</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-title">@L.T("Qm_TrendTitle")</div>
+            @if (TrendOption is not null)
+            {
+                <EChart Option="@TrendOption" Height="300px" />
+            }
+            else
+            {
+                <div class="no-data">@L.T("Val_WaitData")</div>
+            }
+        </section>
+
+        <div class="chart-grid two">
+            <section class="card">
+                <div class="card-title">@L.T("Qm_DispositionTitle")</div>
+                @if (ov.DispositionStats.Count == 0)
+                {
+                    <div class="no-data">@L.T("Qm_NoDispositions")</div>
+                }
+                else
+                {
+                    <div class="table-scroll">
+                        <table class="hq-table">
+                            <thead>
+                                <tr>
+                                    <th>@L.T("Qm_Disposition")</th>
+                                    <th class="num">@L.T("Qm_Qty")</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var stat in ov.DispositionStats)
+                                {
+                                    <tr>
+                                        <td>@DispositionText(stat.Name)</td>
+                                        <td class="num">@stat.Count.ToString("N0")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </section>
+            <section class="card">
+                <div class="card-title">@L.T("Qm_TopDefectsTitle")</div>
+                @if (ov.TopDefects.Count == 0)
+                {
+                    <div class="no-data">@L.T("Qm_NoDefects")</div>
+                }
+                else
+                {
+                    <div class="table-scroll">
+                        <table class="hq-table">
+                            <thead>
+                                <tr>
+                                    <th>@L.T("Qm_Defect")</th>
+                                    <th class="num">@L.T("Qm_Qty")</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var stat in ov.TopDefects)
+                                {
+                                    <tr>
+                                        <td>@stat.Name</td>
+                                        <td class="num">@stat.Count.ToString("N0")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </section>
+        </div>
+
+        <section class="card">
+            <div class="card-title">@L.T("Qm_CapabilityTitle")</div>
+            @if (ov.Capabilities.Count == 0)
+            {
+                <div class="no-data">@L.T("Qm_Cap_Empty")</div>
+            }
+            else
+            {
+                <div class="table-scroll">
+                    <table class="hq-table">
+                        <thead>
+                            <tr>
+                                <th>@L.T("Ac_Device")</th>
+                                <th>@L.T("Qm_Cap_Item")</th>
+                                <th class="num">@L.T("Qm_Cap_Samples")</th>
+                                <th class="num">@L.T("Qm_Cap_Mean")</th>
+                                <th class="num">@L.T("Qm_Cap_StdDev")</th>
+                                <th class="num">@L.T("Qm_Cap_Cp")</th>
+                                <th class="num">@L.T("Qm_Cap_Cpk")</th>
+                                <th class="num">@L.T("Qm_Cap_Oos")</th>
+                                <th class="num">@L.T("Qm_Cap_Ppm")</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var cap in ov.Capabilities)
+                            {
+                                <tr>
+                                    <td>@cap.DeviceName</td>
+                                    <td>@cap.ItemName @(string.IsNullOrWhiteSpace(cap.Unit) ? "" : $"({cap.Unit})")</td>
+                                    <td class="num">@cap.SampleCount</td>
+                                    <td class="num">@FormatNumber(cap.Mean, "0.###")</td>
+                                    <td class="num">@FormatNumber(cap.StdDev, "0.###")</td>
+                                    <td class="num">@FormatNumber(cap.Cp, "0.00")</td>
+                                    <td class="num @CpkClass(cap.Cpk)">@FormatNumber(cap.Cpk, "0.00")</td>
+                                    <td class="num @(cap.OutOfSpecCount > 0 ? "kpi-ng" : "")">@cap.OutOfSpecCount</td>
+                                    <td class="num">@cap.EstimatedPpm.ToString("N0")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+
+        <section class="card">
+            <div class="card-title">@L.T("Qm_InspectionsTitle") <span class="badge-soft">@InspectionSummary</span></div>
+            @if (InspRows.Count == 0)
+            {
+                <div class="no-data">@L.T("Qm_NoInspections")</div>
+            }
+            else
+            {
+                <div class="table-scroll">
+                    <table class="hq-table">
+                        <thead>
+                            <tr>
+                                <th>@L.T("Qm_InspectionNo")</th>
+                                <th>@L.T("Qm_Type")</th>
+                                <th>@L.T("Ac_Device")</th>
+                                <th>@L.T("Qm_Product")</th>
+                                <th>@L.T("Qm_BatchSn")</th>
+                                <th>@L.T("Qm_Inspector")</th>
+                                <th class="num">@L.T("Qm_SampleSize")</th>
+                                <th>@L.T("Qm_Result")</th>
+                                <th>@L.T("Qm_Status")</th>
+                                <th>@L.T("Hq_Time")</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var row in InspRows)
+                            {
+                                <tr class="row-click @(SelectedInspectionId == row.Id ? "selected" : "")" @onclick="() => SelectInspectionAsync(row.Id)">
+                                    <td class="mono">@row.InspectionNo</td>
+                                    <td>@TypeText(row.Type)</td>
+                                    <td>@row.DeviceName</td>
+                                    <td>@row.ProductCode</td>
+                                    <td>@BatchSnText(row.BatchNo, row.Sn)</td>
+                                    <td>@row.Inspector</td>
+                                    <td class="num">@row.SampleSize</td>
+                                    <td><span class="status-badge @ResultClass(row.Result)">@ResultText(row.Result)</span></td>
+                                    <td><span class="status-badge @InspStatusClass(row.Status)">@InspStatusText(row.Status)</span></td>
+                                    <td>@row.CreatedAt.ToString("MM-dd HH:mm")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pager">
+                    <button class="btn" disabled="@(InspPage <= 1 || IsLoading)" @onclick="InspPrevAsync">@L.T("Hq_PrevPage")</button>
+                    <span class="pager-info">@InspectionSummary</span>
+                    <button class="btn" disabled="@(InspPage >= InspTotalPages || IsLoading)" @onclick="InspNextAsync">@L.T("Hq_NextPage")</button>
+                </div>
+            }
+        </section>
+
+        @if (DetailLoading)
+        {
+            <div class="loading-row">@L.T("Hq_Loading")…</div>
+        }
+        else if (SelectedInspection is { } insp)
+        {
+            <section class="card">
+                <div class="card-title">@L.T("Qm_DetailTitle") · @insp.InspectionNo <span class="badge-soft @ResultClass(insp.Result)">@ResultText(insp.Result)</span></div>
+                <div class="metric-grid wo-kpi-grid">
+                    <div><span class="kpi-label">@L.T("Qm_Type")</span><span class="kpi-value">@TypeText(insp.Type)</span></div>
+                    <div><span class="kpi-label">@L.T("Ac_Device")</span><span class="kpi-value">@insp.DeviceName</span></div>
+                    <div><span class="kpi-label">@L.T("Qm_Product")</span><span class="kpi-value">@insp.ProductCode</span></div>
+                    <div><span class="kpi-label">@L.T("Qm_Inspector")</span><span class="kpi-value">@insp.Inspector</span></div>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(insp.Remark))
+                {
+                    <div class="meta-line">@L.T("Lbl_Remark") · @insp.Remark</div>
+                }
+                @if (insp.Items.Count == 0)
+                {
+                    <div class="no-data">@L.T("Qm_NoItems")</div>
+                }
+                else
+                {
+                    <div class="table-scroll">
+                        <table class="hq-table">
+                            <thead>
+                                <tr>
+                                    <th>@L.T("Qm_ItemName")</th>
+                                    <th>@L.T("Qm_Unit")</th>
+                                    <th class="num">@L.T("Qm_Nominal")</th>
+                                    <th class="num">@L.T("Qm_LowerLimit")</th>
+                                    <th class="num">@L.T("Qm_UpperLimit")</th>
+                                    <th>@L.T("Qm_Measurements")</th>
+                                    <th>@L.T("Qm_Result")</th>
+                                    <th>@L.T("Lbl_Remark")</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in insp.Items)
+                                {
+                                    <tr>
+                                        <td>@item.ItemName</td>
+                                        <td>@item.Unit</td>
+                                        <td class="num">@FormatNumber(item.Nominal, "0.###")</td>
+                                        <td class="num">@FormatNumber(item.LowerLimit, "0.###")</td>
+                                        <td class="num">@FormatNumber(item.UpperLimit, "0.###")</td>
+                                        <td class="mono">@MeasurementsText(item.Measurements)</td>
+                                        <td><span class="status-badge @ResultClass(item.Result)">@ResultText(item.Result)</span></td>
+                                        <td>@item.Remark</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </section>
+        }
+
+        <section class="card">
+            <div class="card-title">@L.T("Qm_NcrTitle") <span class="badge-soft">@NcrSummary</span></div>
+            @if (NcrRows.Count == 0)
+            {
+                <div class="no-data">@L.T("Qm_NoNcr")</div>
+            }
+            else
+            {
+                <div class="table-scroll">
+                    <table class="hq-table">
+                        <thead>
+                            <tr>
+                                <th>@L.T("Qm_NcrNo")</th>
+                                <th>@L.T("Ac_Device")</th>
+                                <th>@L.T("Qm_Defect")</th>
+                                <th>@L.T("Qm_Severity")</th>
+                                <th class="num">@L.T("Qm_Qty")</th>
+                                <th>@L.T("Qm_Disposition")</th>
+                                <th>@L.T("Qm_Status")</th>
+                                <th>@L.T("Qm_Owner")</th>
+                                <th>@L.T("Hq_Time")</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in NcrRows)
+                            {
+                                <tr class="row-click @(SelectedNcr?.Id == item.Id ? "selected" : "")" @onclick="() => SelectedNcr = item">
+                                    <td class="mono">@item.NcrNo</td>
+                                    <td>@item.DeviceName</td>
+                                    <td>@item.DefectName</td>
+                                    <td><span class="status-badge @SeverityClass(item.Severity)">@SeverityText(item.Severity)</span></td>
+                                    <td class="num">@item.Qty</td>
+                                    <td>@DispositionTextOf(item.Disposition)</td>
+                                    <td><span class="status-badge @NcrStatusClass(item.Status)">@NcrStatusText(item.Status)</span></td>
+                                    <td>@item.Owner</td>
+                                    <td>@item.CreatedAt.ToString("MM-dd HH:mm")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pager">
+                    <button class="btn" disabled="@(NcrPage <= 1 || IsLoading)" @onclick="NcrPrevAsync">@L.T("Hq_PrevPage")</button>
+                    <span class="pager-info">@NcrSummary</span>
+                    <button class="btn" disabled="@(NcrPage >= NcrTotalPages || IsLoading)" @onclick="NcrNextAsync">@L.T("Hq_NextPage")</button>
+                </div>
+            }
+        </section>
+
+        @if (SelectedNcr is { } ncr)
+        {
+            <section class="card">
+                <div class="card-title">@L.T("Qm_NcrDetailTitle") · @ncr.NcrNo</div>
+                <div class="metric-grid wo-kpi-grid">
+                    <div><span class="kpi-label">@L.T("Qm_Defect")</span><span class="kpi-value">@ncr.DefectName</span></div>
+                    <div><span class="kpi-label">@L.T("Qm_Severity")</span><span class="kpi-value">@SeverityText(ncr.Severity)</span></div>
+                    <div><span class="kpi-label">@L.T("Qm_Disposition")</span><span class="kpi-value">@DispositionTextOf(ncr.Disposition)</span></div>
+                    <div><span class="kpi-label">@L.T("Qm_Owner")</span><span class="kpi-value">@(ncr.Owner ?? "—")</span></div>
+                </div>
+                <div class="meta-line">@L.T("Qm_BatchSn") · @BatchSnText(ncr.BatchNo, ncr.Sn)</div>
+                @if (!string.IsNullOrWhiteSpace(ncr.Description))
+                {
+                    <div class="meta-line">@L.T("Qm_Description") · @ncr.Description</div>
+                }
+                @if (!string.IsNullOrWhiteSpace(ncr.RootCause))
+                {
+                    <div class="meta-line">@L.T("Qm_RootCause") · @ncr.RootCause</div>
+                }
+                @if (!string.IsNullOrWhiteSpace(ncr.Action))
+                {
+                    <div class="meta-line">@L.T("Qm_Action") · @ncr.Action</div>
+                }
+            </section>
+        }
+    }
+    else if (Loaded)
+    {
+        <EmptyState Title="@L.T("Hq_QueryFailed")" Hint="@L.T("Dv_LoadFailedHint")" Icon="⚠️" />
+    }
+</div>
+
+@code {
+    private const int PageSize = 20;
+    private const string TimeFormat = "yyyy-MM-ddTHH:mm";
+
+    private List<(string Id, string Name)> DeviceOptions { get; set; } = [];
+    private string DeviceId { get; set; } = "";
+    private string FromText { get; set; } = "";
+    private string ToText { get; set; } = "";
+
+    private bool IsLoading { get; set; }
+    private bool Loaded { get; set; }
+    private string? Error { get; set; }
+
+    private DateTime _from;
+    private DateTime _to;
+
+    private QualityOverviewDto? Overview { get; set; }
+    private object? TrendOption { get; set; }
+
+    private List<QualityInspectionDto> InspRows { get; set; } = [];
+    private int InspPage { get; set; } = 1;
+    private int InspTotal { get; set; }
+    private int InspTotalPages { get; set; } = 1;
+
+    private List<NonconformanceDto> NcrRows { get; set; } = [];
+    private int NcrPage { get; set; } = 1;
+    private int NcrTotal { get; set; }
+    private int NcrTotalPages { get; set; } = 1;
+
+    private int? SelectedInspectionId { get; set; }
+    private QualityInspectionDto? SelectedInspection { get; set; }
+    private bool DetailLoading { get; set; }
+    private NonconformanceDto? SelectedNcr { get; set; }
+
+    private string InspectionSummary => L.T("Hq_PageInfo", InspPage, InspTotalPages, InspTotal);
+    private string NcrSummary => L.T("Hq_PageInfo", NcrPage, NcrTotalPages, NcrTotal);
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Dashboard.InitializeAsync();
+        var now = Dashboard.ServerNow;
+        FromText = now.Date.AddDays(-29).ToString(TimeFormat);
+        ToText = now.ToString(TimeFormat);
+        await LoadDevicesAsync();
+        await SearchAsync();
+    }
+
+    private async Task LoadDevicesAsync()
+    {
+        if (Dashboard.Snapshots.Count > 0)
+            DeviceOptions = Dashboard.Snapshots.Select(s => (s.DeviceId, s.DeviceName)).ToList();
+        try
+        {
+            var devices = await Dashboard.QueryDevicesAsync();
+            if (DeviceOptions.Count == 0)
+                DeviceOptions = devices.Select(d => (d.Id, d.Name)).ToList();
+        }
+        catch (Exception)
+        {
+            // Collector 未就绪：保留"全部设备"选项，查询时错误横幅提示
+        }
+    }
+
+    private void OnFromChanged(ChangeEventArgs e) => FromText = e.Value?.ToString() ?? "";
+    private void OnToChanged(ChangeEventArgs e) => ToText = e.Value?.ToString() ?? "";
+    private void OnDeviceChanged(ChangeEventArgs e) => DeviceId = e.Value?.ToString() ?? "";
+
+    private async Task SearchAsync()
+    {
+        InspPage = 1;
+        NcrPage = 1;
+        await LoadAllAsync();
+    }
+
+    private async Task ResetAsync()
+    {
+        DeviceId = "";
+        var now = Dashboard.ServerNow;
+        FromText = now.Date.AddDays(-29).ToString(TimeFormat);
+        ToText = now.ToString(TimeFormat);
+        await SearchAsync();
+    }
+
+    private async Task LoadAllAsync()
+    {
+        Error = null;
+        if (!DateTime.TryParseExact(FromText, TimeFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var from)
+            || !DateTime.TryParseExact(ToText, TimeFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var to)
+            || from > to)
+        {
+            Error = L.T("Hq_ValidationRange");
+            return;
+        }
+
+        IsLoading = true;
+        _from = from;
+        _to = to;
+        var deviceId = string.IsNullOrWhiteSpace(DeviceId) ? null : DeviceId.Trim();
+        SelectedInspectionId = null;
+        SelectedInspection = null;
+        SelectedNcr = null;
+        try
+        {
+            var overviewTask = Dashboard.GetQualityOverviewAsync(new QualityOverviewRequest
+            {
+                From = _from,
+                To = _to,
+                DeviceId = deviceId,
+            });
+            var inspTask = Dashboard.QueryQualityInspectionsAsync(new QualityInspectionQueryRequest
+            {
+                From = _from,
+                To = _to,
+                DeviceId = deviceId,
+                Page = InspPage,
+                PageSize = PageSize,
+            });
+            var ncrTask = Dashboard.QueryNonconformancesAsync(new NonconformanceQueryRequest
+            {
+                From = _from,
+                To = _to,
+                DeviceId = deviceId,
+                Page = NcrPage,
+                PageSize = PageSize,
+            });
+            await Task.WhenAll(overviewTask, inspTask, ncrTask);
+
+            Overview = overviewTask.Result;
+            TrendOption = BuildTrendOption(Overview.Trend);
+            ApplyInspections(inspTask.Result);
+            ApplyNcrs(ncrTask.Result);
+            Loaded = true;
+        }
+        catch (Exception)
+        {
+            Error = L.T("Hq_QueryFailed");
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+
+    private async Task LoadInspectionsAsync()
+    {
+        try
+        {
+            var resp = await Dashboard.QueryQualityInspectionsAsync(new QualityInspectionQueryRequest
+            {
+                From = _from,
+                To = _to,
+                DeviceId = string.IsNullOrWhiteSpace(DeviceId) ? null : DeviceId.Trim(),
+                Page = InspPage,
+                PageSize = PageSize,
+            });
+            ApplyInspections(resp);
+        }
+        catch (Exception)
+        {
+            Error = L.T("Hq_QueryFailed");
+        }
+    }
+
+    private async Task LoadNcrsAsync()
+    {
+        try
+        {
+            var resp = await Dashboard.QueryNonconformancesAsync(new NonconformanceQueryRequest
+            {
+                From = _from,
+                To = _to,
+                DeviceId = string.IsNullOrWhiteSpace(DeviceId) ? null : DeviceId.Trim(),
+                Page = NcrPage,
+                PageSize = PageSize,
+            });
+            ApplyNcrs(resp);
+        }
+        catch (Exception)
+        {
+            Error = L.T("Hq_QueryFailed");
+        }
+    }
+
+    private void ApplyInspections(QualityInspectionQueryResponse resp)
+    {
+        InspRows = resp.Items.ToList();
+        InspTotal = resp.Total;
+        InspTotalPages = Math.Max(1, ProductionAnalysis.CalcTotalPages(resp.Total, PageSize));
+    }
+
+    private void ApplyNcrs(NonconformanceQueryResponse resp)
+    {
+        NcrRows = resp.Items.ToList();
+        NcrTotal = resp.Total;
+        NcrTotalPages = Math.Max(1, ProductionAnalysis.CalcTotalPages(resp.Total, PageSize));
+    }
+
+    private async Task InspPrevAsync()
+    {
+        if (InspPage <= 1) return;
+        InspPage--;
+        IsLoading = true;
+        await LoadInspectionsAsync();
+        IsLoading = false;
+    }
+
+    private async Task InspNextAsync()
+    {
+        if (InspPage >= InspTotalPages) return;
+        InspPage++;
+        IsLoading = true;
+        await LoadInspectionsAsync();
+        IsLoading = false;
+    }
+
+    private async Task NcrPrevAsync()
+    {
+        if (NcrPage <= 1) return;
+        NcrPage--;
+        IsLoading = true;
+        await LoadNcrsAsync();
+        IsLoading = false;
+    }
+
+    private async Task NcrNextAsync()
+    {
+        if (NcrPage >= NcrTotalPages) return;
+        NcrPage++;
+        IsLoading = true;
+        await LoadNcrsAsync();
+        IsLoading = false;
+    }
+
+    private async Task SelectInspectionAsync(int id)
+    {
+        if (SelectedInspectionId == id)
+        {
+            SelectedInspectionId = null;
+            SelectedInspection = null;
+            return;
+        }
+        SelectedInspectionId = id;
+        DetailLoading = true;
+        try
+        {
+            SelectedInspection = await Dashboard.GetQualityInspectionAsync(id)
+                ?? InspRows.FirstOrDefault(x => x.Id == id);
+        }
+        catch (Exception)
+        {
+            SelectedInspection = InspRows.FirstOrDefault(x => x.Id == id);
+        }
+        finally
+        {
+            DetailLoading = false;
+        }
+    }
+
+    private object? BuildTrendOption(List<QualityTrendPointDto> trend)
+    {
+        if (trend.Count == 0) return null;
+        var dates = trend.Select(p => p.Date.ToString("MM-dd")).ToList();
+        var series = new object[]
+        {
+            LineSeries(L.T("Qm_TrendInspections"), trend.Select(p => p.Inspections).ToList(), UiPalette.Primary),
+            LineSeries(L.T("Qm_TrendPassed"), trend.Select(p => p.Passed).ToList(), UiPalette.Run),
+            LineSeries(L.T("Qm_TrendFailed"), trend.Select(p => p.Failed).ToList(), UiPalette.Alarm),
+            LineSeries(L.T("Qm_TrendNcr"), trend.Select(p => p.Nonconformances).ToList(), UiPalette.QualitySeries),
+        };
+        return new Dictionary<string, object?>
+        {
+            ["backgroundColor"] = "transparent",
+            ["tooltip"] = EChartTheme.TooltipAxis(),
+            ["legend"] = EChartTheme.Legend([L.T("Qm_TrendInspections"), L.T("Qm_TrendPassed"), L.T("Qm_TrendFailed"), L.T("Qm_TrendNcr")]),
+            ["grid"] = EChartTheme.GridBar(),
+            ["xAxis"] = new Dictionary<string, object?>
+            {
+                ["type"] = "category",
+                ["data"] = dates,
+                ["axisLabel"] = EChartTheme.AxisLabel(),
+                ["axisLine"] = EChartTheme.AxisLine(),
+            },
+            ["yAxis"] = EChartTheme.ValueAxis(),
+            ["series"] = series,
+        };
+    }
+
+    private static Dictionary<string, object?> LineSeries(string name, List<int> data, string color) => new()
+    {
+        ["name"] = name,
+        ["type"] = "line",
+        ["data"] = data,
+        ["symbolSize"] = 4,
+        ["lineStyle"] = new Dictionary<string, object?> { ["color"] = color, ["width"] = 2 },
+        ["itemStyle"] = new Dictionary<string, object?> { ["color"] = color },
+    };
+
+    private static string FormatNumber(double? value, string format)
+        => value.HasValue ? value.Value.ToString(format, CultureInfo.InvariantCulture) : "—";
+
+    private static string MeasurementsText(List<double> values)
+        => values.Count == 0 ? "—" : string.Join(", ", values.Select(v => v.ToString("0.####", CultureInfo.InvariantCulture)));
+
+    private static string BatchSnText(string? batch, string? sn)
+    {
+        var parts = new List<string>();
+        if (!string.IsNullOrWhiteSpace(batch)) parts.Add(batch);
+        if (!string.IsNullOrWhiteSpace(sn)) parts.Add(sn);
+        return parts.Count == 0 ? "—" : string.Join(" / ", parts);
+    }
+
+    private static string PassRateClass(QualityOverviewDto ov)
+        => ov.PassCount + ov.FailCount == 0 ? "" : ov.PassRate >= 0.98 ? "kpi-ok" : ov.PassRate >= 0.95 ? "qm-warn" : "kpi-ng";
+
+    private static string CpkClass(double? cpk)
+        => cpk is null ? "" : cpk.Value >= 1.33 ? "kpi-ok" : cpk.Value >= 1.0 ? "qm-warn" : "kpi-ng";
+
+    private static string TypeText(QualityInspectionType type) => type switch
+    {
+        QualityInspectionType.IQC => L.T("Qm_Type_IQC"),
+        QualityInspectionType.IPQC => L.T("Qm_Type_IPQC"),
+        QualityInspectionType.FQC => L.T("Qm_Type_FQC"),
+        QualityInspectionType.OQC => L.T("Qm_Type_OQC"),
+        QualityInspectionType.FirstArticle => L.T("Qm_Type_FirstArticle"),
+        _ => type.ToString(),
+    };
+
+    private static string InspStatusText(QualityInspectionStatus status) => status switch
+    {
+        QualityInspectionStatus.Open => L.T("Qm_Status_Open"),
+        QualityInspectionStatus.Closed => L.T("Qm_Status_Closed"),
+        QualityInspectionStatus.Void => L.T("Qm_Status_Void"),
+        _ => status.ToString(),
+    };
+
+    private static string InspStatusClass(QualityInspectionStatus status) => status switch
+    {
+        QualityInspectionStatus.Open => "run",
+        QualityInspectionStatus.Closed => "offline",
+        QualityInspectionStatus.Void => "idle",
+        _ => "idle",
+    };
+
+    private static string ResultText(QualityInspectionResult result) => result switch
+    {
+        QualityInspectionResult.Pass => L.T("Qm_Result_Pass"),
+        QualityInspectionResult.Fail => L.T("Qm_Result_Fail"),
+        _ => L.T("Qm_Result_Pending"),
+    };
+
+    private static string ResultClass(QualityInspectionResult result) => result switch
+    {
+        QualityInspectionResult.Pass => "run",
+        QualityInspectionResult.Fail => "alarm",
+        _ => "paused",
+    };
+
+    private static string NcrStatusText(NonconformanceStatus status) => status switch
+    {
+        NonconformanceStatus.Open => L.T("Qm_NcrStatus_Open"),
+        NonconformanceStatus.InProgress => L.T("Qm_NcrStatus_InProgress"),
+        _ => L.T("Qm_NcrStatus_Closed"),
+    };
+
+    private static string NcrStatusClass(NonconformanceStatus status) => status switch
+    {
+        NonconformanceStatus.Open => "alarm",
+        NonconformanceStatus.InProgress => "paused",
+        _ => "offline",
+    };
+
+    private static string SeverityText(NonconformanceSeverity severity) => severity switch
+    {
+        NonconformanceSeverity.Minor => L.T("Qm_Sev_Minor"),
+        NonconformanceSeverity.Major => L.T("Qm_Sev_Major"),
+        _ => L.T("Qm_Sev_Critical"),
+    };
+
+    private static string SeverityClass(NonconformanceSeverity severity) => severity switch
+    {
+        NonconformanceSeverity.Minor => "paused",
+        NonconformanceSeverity.Major => "paused",
+        _ => "alarm",
+    };
+
+    private static string DispositionTextOf(NonconformanceDisposition disposition) => disposition switch
+    {
+        NonconformanceDisposition.Rework => L.T("Qm_Disp_Rework"),
+        NonconformanceDisposition.Scrap => L.T("Qm_Disp_Scrap"),
+        NonconformanceDisposition.Concession => L.T("Qm_Disp_Concession"),
+        NonconformanceDisposition.Return => L.T("Qm_Disp_Return"),
+        _ => L.T("Qm_Disp_Pending"),
+    };
+
+    private static string DispositionText(string name)
+        => Enum.TryParse<NonconformanceDisposition>(name, out var disposition)
+            ? DispositionTextOf(disposition)
+            : name;
+}
