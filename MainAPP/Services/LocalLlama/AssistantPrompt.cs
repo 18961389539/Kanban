@@ -32,6 +32,14 @@ public static class AssistantPrompt
     public const string System = "你是这块生产看板的问答助手。需要数据时自己调用工具。";
 
     /// <summary>
+    /// 回答排版约定：气泡正文按 Markdown 渲染。只放开排版语法，数值来源与工具约束不变。
+    /// </summary>
+    public const string Format = "回答用简洁的 Markdown 排版：可用标题、列表、表格、**加粗**、`行内代码` 和代码块；不要输出 HTML 或内联样式。数值只能取自工具查询结果；趋势对比适合用表格，需要成图时调用 render_chart 工具，不要用字符画图。";
+
+    /// <summary>实际发给模型的系统提示词：基础约束 + 排版约定。</summary>
+    public static string FullSystem => System + "\n" + Format;
+
+    /// <summary>
     /// 按字符计 token。中文、数字和 JSON 标点在这块模型上接近一字一词，英文会估多。
     /// 估多只会更早丢掉旧对话，不会把请求撑过上下文。
     /// </summary>

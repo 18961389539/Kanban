@@ -1,3 +1,33 @@
+AssistantChartFactory.cs	labels 不能为空。
+AssistantChartFactory.cs	labels 最多 {MaxPoints} 个类目，现在有 {labels.Count} 个，请先汇总。
+AssistantChartFactory.cs	labels 里有空类目。
+AssistantChartFactory.cs	series 不能为空。
+AssistantChartFactory.cs	series 最多 {MaxSeries} 个序列。
+AssistantChartFactory.cs	series 的每一项都要是 {\
+AssistantChartFactory.cs	series 需要 JSON 数组，每项形如 {\
+AssistantChartFactory.cs	type 只能是 line、bar 或 pie。
+AssistantChartFactory.cs	参数不是有效的 JSON。
+AssistantChartFactory.cs	参数必须是 JSON 对象。
+AssistantChartFactory.cs	图表没有生成：
+AssistantChartFactory.cs	已生成{kindName}{title}：{spec.Labels.Count} 个类目，{spec.Series.Count} 个序列。
+AssistantChartFactory.cs	序列
+AssistantChartFactory.cs	序列「{name}」有 {values.Count} 个数值，和 {labelCount} 个类目对不上。
+AssistantChartFactory.cs	序列「{name}」缺少 values。
+AssistantChartFactory.cs	序列「{seriesName}」的 values 不是有效的数值数组。
+AssistantChartFactory.cs	序列「{seriesName}」的 values 需要是数值数组。
+AssistantChartFactory.cs	序列「{seriesName}」里有不是数字的值。
+AssistantChartFactory.cs	序列「{seriesName}」里有无效的数值。
+AssistantChartFactory.cs	折线图
+AssistantChartFactory.cs	条形图
+AssistantChartFactory.cs	柱状图
+AssistantChartFactory.cs	没有收到图表参数。
+AssistantChartFactory.cs	环形图
+AssistantChartFactory.cs	缺少 labels。
+AssistantChartFactory.cs	缺少 series。
+AssistantChartFactory.cs	饼图
+AssistantChartFactory.cs	饼图只支持一个序列。
+AssistantChartFactory.cs	饼图的数值不能是负数。
+AssistantChartFactory.cs	饼图的数值合计要大于 0。
 AssistantFactSheet.cs	)}{top.Alarm}，累计 {Hours(top.Seconds)} 小时（同一条报警触发到恢复配对求和，未恢复算到查询结束）。
 AssistantFactSheet.cs	)}，报警声音{(settings.EnableAlarmSound ?
 AssistantFactSheet.cs	)}，生成时刻 {Clock(settings.AutomaticDailyReportTime)}，{(settings.AutomaticDailyReportIsMaster ?
@@ -248,6 +278,7 @@ AssistantFileReader.cs	错误
 AssistantFileReader.cs	需要文件名，例如 Exports/xxx.csv。
 AssistantPrompt.cs	\n（已截断）
 AssistantPrompt.cs	你是这块生产看板的问答助手。需要数据时自己调用工具。
+AssistantPrompt.cs	回答用简洁的 Markdown 排版：可用标题、列表、表格、**加粗**、`行内代码` 和代码块；不要输出 HTML 或内联样式。数值只能取自工具查询结果；趋势对比适合用表格，需要成图时调用 rend
 AssistantPrompt.cs	这次结果太长，没有全部带上。
 AssistantPrompt.cs	问题：
 AssistantQuery.cs	, names)}，{Percent(lowest)}。只在有产量的设备里比。
@@ -351,10 +382,14 @@ AssistantSqlExecutor.cs	查询语句不允许包含 {token.ToUpperInvariant()}�
 AssistantSqlExecutor.cs	没有这个数据库。可选：
 AssistantSqlExecutor.cs	（共 {rows} 行）
 AssistantSqlExecutor.cs	（只列前 {MaxReadRows} 行，结果还没跑完）
+AssistantTools.cs	:[数值...]}，values 与 labels 等长，最多 6 个序列。数值必须来自本次查询结果，不得编造。
+AssistantTools.cs	JSON 字符串数组（或 JSON 数组），横轴类目或饼图分片名，如 [\
+AssistantTools.cs	JSON 数组，每项 {\
 AssistantTools.cs	SQL 写入
 AssistantTools.cs	SQL 工具没有配置。
 AssistantTools.cs	SQL 查询
 AssistantTools.cs	\n（后面还有，这次只带了前面一段。）
+AssistantTools.cs	]，最多 60 项。
 AssistantTools.cs	产量
 AssistantTools.cs	产量快照
 AssistantTools.cs	今天的
@@ -368,6 +403,9 @@ AssistantTools.cs	列出运行、报警、暂停、离线的状态切换。
 AssistantTools.cs	单条 SQL 语句。
 AssistantTools.cs	只保留包含这个词的行。
 AssistantTools.cs	合格率
+AssistantTools.cs	图表
+AssistantTools.cs	图表标题，可留空。
+AssistantTools.cs	图表类型：line 折线图、bar 柱状图、pie 饼图。
 AssistantTools.cs	在指定 SQLite 数据库上执行一条写入语句，只支持 INSERT / UPDATE / DELETE / REPLACE；UPDATE 和 DELETE 必须带 WHERE，单次最多影响 500 
 AssistantTools.cs	在指定 SQLite 数据库上执行一条只读 SELECT / WITH 查询，最多返回 200 行。需要先看表名和字段时，查该库的 sqlite_master（如 SELECT name, sql F
 AssistantTools.cs	审计
@@ -376,6 +414,7 @@ AssistantTools.cs	导出文件名，可带 Exports/ 或 Reports/ 前缀；只写
 AssistantTools.cs	工单
 AssistantTools.cs	当前运行
 AssistantTools.cs	手册章节标题或正文关键词；留空列出手册目录。
+AssistantTools.cs	把查到的数据画成图表显示在回答气泡里。用户要求画图、看趋势、对比或占比时调用；labels 和 values 必须取自本次查询工具的结果，按原顺序填。
 AssistantTools.cs	报警时长
 AssistantTools.cs	报警记录
 AssistantTools.cs	按时间窗查询停机：停机时长（报警加待机）、运行、报警、待机、离线时长，以及最长的停机报警。

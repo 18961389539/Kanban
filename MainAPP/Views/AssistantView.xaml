@@ -7,6 +7,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:materialIcons="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
     xmlns:controls="clr-namespace:MainAPP.Controls"
+    xmlns:oxy="http://oxyplot.org/wpf"
     xmlns:resources="clr-namespace:MainAPP.Resources;assembly=Kanban.Localization"
     xmlns:vm="clr-namespace:MainAPP.ViewModels"
     d:DataContext="{d:DesignInstance Type=vm:AssistantViewModel}"
@@ -251,10 +252,30 @@
                                                         <materialIcons:MaterialIcon Width="13" Height="13" Kind="ContentCopy" Foreground="{StaticResource SecondaryTextBrush}" />
                                                     </Button>
                                                 </Grid>
+                                                <!--  用户提问保持原样纯文本；助手回答按 Markdown 渲染（标题/列表/表格/代码等）  -->
                                                 <TextBlock
                                                     AutomationProperties.LiveSetting="Polite"
                                                     Style="{StaticResource BubbleText}"
-                                                    Text="{Binding Text}" />
+                                                    Text="{Binding Text}"
+                                                    Visibility="{Binding IsUser, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                <controls:MarkdownTextBlock
+                                                    FontSize="{DynamicResource FontSizeBody}"
+                                                    Foreground="{StaticResource PrimaryTextBrush}"
+                                                    Markdown="{Binding Text}"
+                                                    Visibility="{Binding IsUser, Converter={StaticResource InvertedBooleanToVisibilityConverter}}" />
+                                                <!--  回答里附带的图表（render_chart 工具产出）：无图时整块折叠，宽度随气泡收缩到 480  -->
+                                                <Viewbox
+                                                    MaxWidth="480"
+                                                    Margin="0,6,0,0"
+                                                    HorizontalAlignment="Left"
+                                                    Stretch="Uniform"
+                                                    Visibility="{Binding HasChart, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                    <oxy:PlotView
+                                                        Width="480"
+                                                        Height="260"
+                                                        Background="Transparent"
+                                                        Model="{Binding Chart}" />
+                                                </Viewbox>
                                                 <!--  查询轨迹：回答底部的小标签（已查询：产量）  -->
                                                 <Border
                                                     Margin="0,6,0,0"

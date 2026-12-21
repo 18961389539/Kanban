@@ -1,5 +1,6 @@
 using System.Text;
 using MainAPP.Resources;
+using OxyPlot;
 
 namespace MainAPP.Services;
 
@@ -8,11 +9,16 @@ public enum AssistantStreamKind
     Answering,
     Querying,
     Text,
+    Chart,
     Rewind,
     Notice,
 }
 
-public readonly record struct AssistantStreamEvent(AssistantStreamKind Kind, string? Text = null, int Chars = 0);
+public readonly record struct AssistantStreamEvent(
+    AssistantStreamKind Kind,
+    string? Text = null,
+    int Chars = 0,
+    PlotModel? Chart = null);
 
 /// <summary>
 /// 一次问答里的多轮工具调用，以及跨问题保留的对话。
@@ -44,7 +50,7 @@ public sealed class AssistantConversation
     {
         var current = new List<AssistantChatMessage> { AssistantPrompt.UserMessage(question, contextLine) };
         var specs = _tools?.Tools ?? [];
-        var overhead = AssistantPrompt.EstimateTokens(AssistantPrompt.System) + AssistantPrompt.EstimateTools(specs);
+        var overhead = AssistantPrompt.EstimateTokens(AssistantPrompt.FullSystem) + AssistantPrompt.EstimateTools(specs);
         var maxInputTokens = AssistantPrompt.InputBudget(endpoint);
         _maxInputTokens = maxInputTokens;
         var rounds = 0;
@@ -92,6 +98,9 @@ public sealed class AssistantConversation
                     () => _tools.Execute(call.Name, call.ArgumentsJson, DateTime.Now, selectedDeviceName, question, cancellationToken),
                     cancellationToken).ConfigureAwait(true);
                 current.Add(new AssistantChatMessage("tool", result, ToolCallId: call.Id, Name: call.Name));
+                if (string.Equals(call.Name, AssistantChartFactory.ToolName, StringComparison.Ordinal)
+                    && AssistantChartFactory.TryBuild(call.ArgumentsJson, out var chart, out _))
+                    emit(new AssistantStreamEvent(AssistantStreamKind.Chart, Chart: chart));
             }
         }
 
@@ -125,7 +134,7 @@ public sealed class AssistantConversation
 
     private static List<AssistantChatMessage> WithSystem(IReadOnlyList<AssistantChatMessage> messages)
     {
-        var prompt = new List<AssistantChatMessage> { new("system", AssistantPrompt.System) };
+        var prompt = new List<AssistantChatMessage> { new("system", AssistantPrompt.FullSystem) };
         prompt.AddRange(messages);
         return prompt;
     }

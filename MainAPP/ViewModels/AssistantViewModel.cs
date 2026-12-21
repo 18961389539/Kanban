@@ -7,6 +7,7 @@ using Kanban.Collector.Core.Services;
 using MainAPP.Models;
 using MainAPP.Resources;
 using MainAPP.Services;
+using OxyPlot;
 
 namespace MainAPP.ViewModels;
 
@@ -34,13 +35,21 @@ public sealed partial class AssistantTurn : ObservableObject
     [ObservableProperty]
     private string _queryTrace = "";
 
+    /// <summary>回答气泡里附带的图表（由 render_chart 工具产出，没有则为空）。</summary>
+    [ObservableProperty]
+    private PlotModel? _chart;
+
     public bool HasNotice => Notice.Length > 0;
 
     public bool HasQueryTrace => QueryTrace.Length > 0;
 
+    public bool HasChart => Chart != null;
+
     partial void OnNoticeChanged(string value) => OnPropertyChanged(nameof(HasNotice));
 
     partial void OnQueryTraceChanged(string value) => OnPropertyChanged(nameof(HasQueryTrace));
+
+    partial void OnChartChanged(PlotModel? value) => OnPropertyChanged(nameof(HasChart));
 }
 
 /// <summary>
@@ -328,21 +337,24 @@ public partial class AssistantViewModel : ObservableObject
                 break;
             case AssistantStreamKind.Text:
                 IsReplying = true;
-                if (reply is null)
-                {
-                    reply = new AssistantTurn(false, "");
-                    if (_queriedTools.Count > 0)
-                        reply.QueryTrace = string.Format(Strings.Assistant_QueriedTools, string.Join(", ", _queriedTools));
-                }
+                reply ??= NewReplyTurn();
                 if (!Messages.Contains(reply))
                     Messages.Add(reply);
                 reply.Text += step.Text;
+                break;
+            case AssistantStreamKind.Chart:
+                // 图表工具执行完就把图挂到当前回答气泡上；正文随后流式到达时沿用同一个气泡
+                IsReplying = true;
+                reply ??= NewReplyTurn();
+                if (!Messages.Contains(reply))
+                    Messages.Add(reply);
+                reply.Chart = step.Chart;
                 break;
             case AssistantStreamKind.Rewind:
                 if (reply != null && step.Chars > 0 && reply.Text.Length >= step.Chars)
                 {
                     reply.Text = reply.Text[..^step.Chars];
-                    if (reply.Text.Length == 0)
+                    if (reply.Text.Length == 0 && reply.Chart == null)
                     {
                         Messages.Remove(reply);
                         reply = null;
@@ -420,8 +432,17 @@ public partial class AssistantViewModel : ObservableObject
 
     private void DropEmptyReply(AssistantTurn? reply)
     {
-        if (reply != null && reply.Text.Length == 0)
+        if (reply != null && reply.Text.Length == 0 && reply.Chart == null)
             Messages.Remove(reply);
+    }
+
+    /// <summary>新建一条助手回答气泡，并把已经查过的数据项记到气泡底部。</summary>
+    private AssistantTurn NewReplyTurn()
+    {
+        var turn = new AssistantTurn(false, "");
+        if (_queriedTools.Count > 0)
+            turn.QueryTrace = string.Format(Strings.Assistant_QueriedTools, string.Join(", ", _queriedTools));
+        return turn;
     }
 
     private static void Audit(AssistantPromptContext context, IReadOnlyList<string> tools, bool succeeded)

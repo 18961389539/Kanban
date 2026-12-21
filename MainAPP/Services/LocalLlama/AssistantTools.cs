@@ -70,8 +70,29 @@ public static class AssistantToolCatalog
         "手册章节标题或正文关键词；留空列出手册目录。",
         false);
 
+    private static AssistantToolParam ChartType { get; } = new(
+        "type",
+        "图表类型：line 折线图、bar 柱状图、pie 饼图。",
+        true);
+
+    private static AssistantToolParam ChartTitle { get; } = new(
+        "title",
+        "图表标题，可留空。",
+        false);
+
+    private static AssistantToolParam ChartLabels { get; } = new(
+        "labels",
+        "JSON 字符串数组（或 JSON 数组），横轴类目或饼图分片名，如 [\"08:00\",\"09:00\"]，最多 60 项。",
+        true);
+
+    private static AssistantToolParam ChartSeries { get; } = new(
+        "series",
+        "JSON 数组，每项 {\"name\":\"序列名\",\"values\":[数值...]}，values 与 labels 等长，最多 6 个序列。数值必须来自本次查询结果，不得编造。",
+        true);
+
     public static IReadOnlyList<AssistantToolSpec> All { get; } =
     [
+        Tool("render_chart", "图表", "把查到的数据画成图表显示在回答气泡里。用户要求画图、看趋势、对比或占比时调用；labels 和 values 必须取自本次查询工具的结果，按原顺序填。", ChartType, ChartTitle, ChartLabels, ChartSeries),
         Tool("query_output", "产量", "查询产量和合格率。", Period, Device),
         Tool("query_alarm_duration", "报警时长", "查询状态为报警的小时。", Period, Device),
         Tool("query_oee", "OEE", "按时间窗查询每台设备的 OEE：良品率、性能率、开动率、综合 OEE，以及合格和不良件数、运行和报警时长。", Period, Device),
@@ -236,6 +257,7 @@ public sealed class AssistantToolBroker : IAssistantToolBroker
                 "query_output" or "query_alarm_duration" => Metric(name, period, device, userQuestion, now, selectedDeviceName, cancellationToken),
                 "query_sql" or "execute_sql" => ExecuteSql(name, argumentsJson, cancellationToken),
                 "read_log" or "list_exports" or "read_export" or "read_manual" => ReadFile(name, argumentsJson),
+                "render_chart" => AssistantChartFactory.Describe(argumentsJson),
                 _ => _facts.ReadSection(name, now, selectedDeviceName, period, device),
             };
             return Limit(text);
