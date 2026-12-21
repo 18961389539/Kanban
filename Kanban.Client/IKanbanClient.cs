@@ -73,6 +73,9 @@ public interface IKanbanMonitoringClient
 
     /// <summary>不良处置单（NCR）分页查询。</summary>
     Task<NonconformanceQueryResponse> QueryNonconformancesAsync(NonconformanceQueryRequest request, CancellationToken ct = default);
+
+    /// <summary>SPC I-MR 控制图数据；无数据返回 null。</summary>
+    Task<QualitySpcChartResponse?> GetQualitySpcChartAsync(QualitySpcChartRequest request, CancellationToken ct = default);
 }
 
 /// <summary>
@@ -104,18 +107,22 @@ public interface IKanbanAdminClient
     /// <summary>关闭质量检验单（置 Closed 并写 ClosedAt）。</summary>
     Task<QualityInspectionDto?> CloseQualityInspectionAsync(int id, CancellationToken ct = default);
 
-    /// <summary>删除质量检验单（级联删除检验项与测量值）。</summary>
+    /// <summary>作废质量检验单（置 Void 并写 ClosedAt）。</summary>
+    Task<QualityInspectionDto?> VoidQualityInspectionAsync(int id, CancellationToken ct = default);
+
+    /// <summary>删除质量检验单（仅允许 Open 草稿；级联删除检验项与测量值）。</summary>
     Task DeleteQualityInspectionAsync(int id, CancellationToken ct = default);
 
     /// <summary>新增/更新不良处置单（NCR）。</summary>
     Task<NonconformanceDto> UpsertNonconformanceAsync(NonconformanceDto nonconformance, CancellationToken ct = default);
 
-    /// <summary>更新不良处置单状态/处置方式/原因分析与纠正措施。</summary>
+    /// <summary>更新不良处置单状态/处置方式/原因分析/纠正措施/负责人。</summary>
     Task<NonconformanceDto?> UpdateNonconformanceStatusAsync(
         int id,
         Kanban.Contracts.Enums.NonconformanceStatus status,
         Kanban.Contracts.Enums.NonconformanceDisposition? disposition,
         string? rootCause,
         string? action,
+        string? owner = null,
         CancellationToken ct = default);
 }

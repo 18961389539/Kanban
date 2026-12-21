@@ -85,6 +85,9 @@ public sealed class KanbanAdminClient : IKanbanAdminClient, IAsyncDisposable
     public Task<QualityInspectionDto?> CloseQualityInspectionAsync(int id, CancellationToken ct = default)
         => _client.CloseQualityInspectionAsync(id, ct);
 
+    public Task<QualityInspectionDto?> VoidQualityInspectionAsync(int id, CancellationToken ct = default)
+        => _client.VoidQualityInspectionAsync(id, ct);
+
     public Task DeleteQualityInspectionAsync(int id, CancellationToken ct = default)
         => _client.DeleteQualityInspectionAsync(id, ct);
 
@@ -97,8 +100,9 @@ public sealed class KanbanAdminClient : IKanbanAdminClient, IAsyncDisposable
         Kanban.Contracts.Enums.NonconformanceDisposition? disposition,
         string? rootCause,
         string? action,
+        string? owner = null,
         CancellationToken ct = default)
-        => _client.UpdateNonconformanceStatusAsync(id, status, disposition, rootCause, action, ct);
+        => _client.UpdateNonconformanceStatusAsync(id, status, disposition, rootCause, action, owner, ct);
 
     public Task RecordAuditAsync(AuditLogRecordRequest request, CancellationToken ct = default)
         => _client.RecordAuditAsync(request, ct);

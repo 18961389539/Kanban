@@ -33,7 +33,7 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
     public async Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
     {
         using var client = CreateClient();
-        using var httpRequest = CreateRequestMessage(endpoint, CreateRequest(system, user, endpoint.ModelName, stream: false));
+        using var httpRequest = CreateRequestMessage(endpoint, CreateRequest(system, user, endpoint.ModelName, stream: false, endpoint.ReasoningEffort));
         using var response = await client
             .SendAsync(httpRequest, cancellationToken)
             .ConfigureAwait(false);
@@ -54,7 +54,7 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         using var client = CreateClient();
-        using var httpRequest = CreateRequestMessage(endpoint, CreateRequest(system, user, endpoint.ModelName, stream: true));
+        using var httpRequest = CreateRequestMessage(endpoint, CreateRequest(system, user, endpoint.ModelName, stream: true, endpoint.ReasoningEffort));
         using var response = await client
             .SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
             .ConfigureAwait(false);
@@ -89,7 +89,10 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
         using var client = CreateClient();
         using var httpRequest = new HttpRequestMessage(HttpMethod.Post, new Uri(endpoint.BaseUrl, "v1/chat/completions"))
         {
-            Content = new StringContent(CreateRoundRequest(messages, tools, allowTools, endpoint.ModelName), Encoding.UTF8, "application/json"),
+            Content = new StringContent(
+                CreateRoundRequest(messages, tools, allowTools, endpoint.ModelName, endpoint.ReasoningEffort),
+                Encoding.UTF8,
+                "application/json"),
         };
         ApplyAuth(httpRequest, endpoint);
         using var response = await client
@@ -158,7 +161,8 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
         IReadOnlyList<AssistantChatMessage> messages,
         IReadOnlyList<AssistantToolSpec> tools,
         bool allowTools,
-        string? modelName = null)
+        string? modelName = null,
+        string? reasoningEffort = null)
     {
         var payload = new JsonObject
         {
@@ -167,6 +171,8 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
         };
         if (!string.IsNullOrWhiteSpace(modelName))
             payload["model"] = modelName.Trim();
+        if (!string.IsNullOrWhiteSpace(reasoningEffort))
+            payload["reasoning_effort"] = reasoningEffort.Trim();
         if (tools.Count > 0)
         {
             payload["tools"] = ToolJson(tools);
@@ -307,7 +313,7 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
         public StringBuilder Arguments { get; } = new();
     }
 
-    private static ChatRequest CreateRequest(string system, string user, string? modelName, bool stream) => new(
+    private static ChatRequest CreateRequest(string system, string user, string? modelName, bool stream, string? reasoningEffort = null) => new(
     [
         new ChatMessage("system", system),
         new ChatMessage("user", user),
@@ -315,6 +321,7 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
     {
         Stream = stream,
         Model = string.IsNullOrWhiteSpace(modelName) ? null : modelName.Trim(),
+        ReasoningEffort = string.IsNullOrWhiteSpace(reasoningEffort) ? null : reasoningEffort.Trim(),
     };
 
     /// <summary>组装带鉴权的请求：远程服务需要 Bearer 密钥；本地 llama-server 无密钥。</summary>
@@ -361,6 +368,11 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
         [JsonPropertyName("model")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? Model { get; init; }
+
+        /// <summary>思考强度（none/low/medium/high/max）；本地 llama-server 为 null，不发送。</summary>
+        [JsonPropertyName("reasoning_effort")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? ReasoningEffort { get; init; }
     }
 
     private sealed record ChatMessage(

@@ -149,7 +149,7 @@
         </div>
 
         <section class="card">
-            <div class="card-title">@L.T("Qm_CapabilityTitle")</div>
+            <div class="card-title">@L.T("Qm_CapabilityTitle") <span class="badge-soft">@CapabilitySummary(ov)</span></div>
             @if (ov.Capabilities.Count == 0)
             {
                 <div class="no-data">@L.T("Qm_Cap_Empty")</div>
@@ -194,6 +194,39 @@
 
         <section class="card">
             <div class="card-title">@L.T("Qm_InspectionsTitle") <span class="badge-soft">@InspectionSummary</span></div>
+            <div class="filter-bar">
+                <label class="filter-item">
+                    <span class="filter-label">@L.T("Qm_Type")</span>
+                    <select class="filter-input" value="@InspType" @onchange="OnInspTypeChanged">
+                        <option value="">@L.T("Qm_FilterAll")</option>
+                        <option value="IQC">@L.T("Qm_Type_IQC")</option>
+                        <option value="IPQC">@L.T("Qm_Type_IPQC")</option>
+                        <option value="FQC">@L.T("Qm_Type_FQC")</option>
+                        <option value="OQC">@L.T("Qm_Type_OQC")</option>
+                        <option value="FirstArticle">@L.T("Qm_Type_FirstArticle")</option>
+                    </select>
+                </label>
+                <label class="filter-item">
+                    <span class="filter-label">@L.T("Qm_Status")</span>
+                    <select class="filter-input" value="@InspStatus" @onchange="OnInspStatusChanged">
+                        <option value="">@L.T("Qm_FilterAll")</option>
+                        <option value="Open">@L.T("Qm_Status_Open")</option>
+                        <option value="Closed">@L.T("Qm_Status_Closed")</option>
+                        <option value="Void">@L.T("Qm_Status_Void")</option>
+                    </select>
+                </label>
+                <label class="filter-item">
+                    <span class="filter-label">@L.T("Qm_Keyword")</span>
+                    <input class="filter-input" type="text" value="@InspKeyword" placeholder="@L.T("Qm_KeywordPlaceholder")" @onchange="OnInspKeywordChanged" />
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" checked="@InspUnclosedOnly" @onchange="OnInspUnclosedChanged" />
+                    <span class="filter-label">@L.T("Qm_UnclosedOnly")</span>
+                </label>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" disabled="@IsLoading" @onclick="SearchInspectionsAsync">@L.T("Hq_Search")</button>
+                </div>
+            </div>
             @if (InspRows.Count == 0)
             {
                 <div class="no-data">@L.T("Qm_NoInspections")</div>
@@ -250,7 +283,10 @@
         else if (SelectedInspection is { } insp)
         {
             <section class="card">
-                <div class="card-title">@L.T("Qm_DetailTitle") · @insp.InspectionNo <span class="badge-soft @ResultClass(insp.Result)">@ResultText(insp.Result)</span></div>
+                <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                    <span>@L.T("Qm_DetailTitle") · @insp.InspectionNo <span class="badge-soft @ResultClass(insp.Result)">@ResultText(insp.Result)</span></span>
+                    <button class="btn" disabled="@IsLoading" @onclick="() => ViewLinkedNcrsAsync(insp)">@L.T("Qm_ViewLinkedNcr")</button>
+                </div>
                 <div class="metric-grid wo-kpi-grid">
                     <div><span class="kpi-label">@L.T("Qm_Type")</span><span class="kpi-value">@TypeText(insp.Type)</span></div>
                     <div><span class="kpi-label">@L.T("Ac_Device")</span><span class="kpi-value">@insp.DeviceName</span></div>
@@ -304,6 +340,46 @@
 
         <section class="card">
             <div class="card-title">@L.T("Qm_NcrTitle") <span class="badge-soft">@NcrSummary</span></div>
+            <div class="filter-bar">
+                <label class="filter-item">
+                    <span class="filter-label">@L.T("Qm_Status")</span>
+                    <select class="filter-input" value="@NcrStatus" @onchange="OnNcrStatusChanged">
+                        <option value="">@L.T("Qm_FilterAll")</option>
+                        <option value="Open">@L.T("Qm_NcrStatus_Open")</option>
+                        <option value="InProgress">@L.T("Qm_NcrStatus_InProgress")</option>
+                        <option value="Closed">@L.T("Qm_NcrStatus_Closed")</option>
+                    </select>
+                </label>
+                <label class="filter-item">
+                    <span class="filter-label">@L.T("Qm_Disposition")</span>
+                    <select class="filter-input" value="@NcrDisposition" @onchange="OnNcrDispositionChanged">
+                        <option value="">@L.T("Qm_FilterAll")</option>
+                        <option value="Pending">@L.T("Qm_Disp_Pending")</option>
+                        <option value="Rework">@L.T("Qm_Disp_Rework")</option>
+                        <option value="Scrap">@L.T("Qm_Disp_Scrap")</option>
+                        <option value="Concession">@L.T("Qm_Disp_Concession")</option>
+                        <option value="Return">@L.T("Qm_Disp_Return")</option>
+                    </select>
+                </label>
+                <label class="filter-item">
+                    <span class="filter-label">@L.T("Qm_Keyword")</span>
+                    <input class="filter-input" type="text" value="@NcrKeyword" placeholder="@L.T("Qm_KeywordNcrPlaceholder")" @onchange="OnNcrKeywordChanged" />
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" checked="@NcrUnclosedOnly" @onchange="OnNcrUnclosedChanged" />
+                    <span class="filter-label">@L.T("Qm_UnclosedOnly")</span>
+                </label>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" disabled="@IsLoading" @onclick="SearchNcrsAsync">@L.T("Hq_Search")</button>
+                </div>
+            </div>
+            @if (NcrInspectionId is not null)
+            {
+                <div class="meta-line">
+                    <span class="badge-soft">@NcrInspectionFilterLabel</span>
+                    <button class="btn" disabled="@IsLoading" @onclick="ClearNcrInspectionFilterAsync">@L.T("Qm_ClearFilter")</button>
+                </div>
+            }
             @if (NcrRows.Count == 0)
             {
                 <div class="no-data">@L.T("Qm_NoNcr")</div>
@@ -361,6 +437,17 @@
                     <div><span class="kpi-label">@L.T("Qm_Disposition")</span><span class="kpi-value">@DispositionTextOf(ncr.Disposition)</span></div>
                     <div><span class="kpi-label">@L.T("Qm_Owner")</span><span class="kpi-value">@(ncr.Owner ?? "—")</span></div>
                 </div>
+                @if (ncr.InspectionId is not null)
+                {
+                    <div class="meta-line">
+                        <span>@L.T("Qm_NcrSourceInspection", ncr.InspectionId)</span>
+                        @if (!string.IsNullOrWhiteSpace(ncr.ItemName))
+                        {
+                            <span> · @L.T("Qm_ItemName") @ncr.ItemName</span>
+                        }
+                        <button class="btn" disabled="@IsLoading" @onclick="() => ViewSourceInspectionAsync(ncr.InspectionId.Value)">@L.T("Qm_ViewInspection")</button>
+                    </div>
+                }
                 <div class="meta-line">@L.T("Qm_BatchSn") · @BatchSnText(ncr.BatchNo, ncr.Sn)</div>
                 @if (!string.IsNullOrWhiteSpace(ncr.Description))
                 {
@@ -406,11 +493,21 @@
     private int InspPage { get; set; } = 1;
     private int InspTotal { get; set; }
     private int InspTotalPages { get; set; } = 1;
+    private string InspType { get; set; } = "";
+    private string InspStatus { get; set; } = "";
+    private string InspKeyword { get; set; } = "";
+    private bool InspUnclosedOnly { get; set; }
 
     private List<NonconformanceDto> NcrRows { get; set; } = [];
     private int NcrPage { get; set; } = 1;
     private int NcrTotal { get; set; }
     private int NcrTotalPages { get; set; } = 1;
+    private string NcrStatus { get; set; } = "";
+    private string NcrDisposition { get; set; } = "";
+    private string NcrKeyword { get; set; } = "";
+    private bool NcrUnclosedOnly { get; set; }
+    private int? NcrInspectionId { get; set; }
+    private string NcrInspectionFilterLabel { get; set; } = "";
 
     private int? SelectedInspectionId { get; set; }
     private QualityInspectionDto? SelectedInspection { get; set; }
@@ -449,6 +546,14 @@
     private void OnFromChanged(ChangeEventArgs e) => FromText = e.Value?.ToString() ?? "";
     private void OnToChanged(ChangeEventArgs e) => ToText = e.Value?.ToString() ?? "";
     private void OnDeviceChanged(ChangeEventArgs e) => DeviceId = e.Value?.ToString() ?? "";
+    private void OnInspTypeChanged(ChangeEventArgs e) => InspType = e.Value?.ToString() ?? "";
+    private void OnInspStatusChanged(ChangeEventArgs e) => InspStatus = e.Value?.ToString() ?? "";
+    private void OnInspKeywordChanged(ChangeEventArgs e) => InspKeyword = e.Value?.ToString() ?? "";
+    private void OnInspUnclosedChanged(ChangeEventArgs e) => InspUnclosedOnly = e.Value is true;
+    private void OnNcrStatusChanged(ChangeEventArgs e) => NcrStatus = e.Value?.ToString() ?? "";
+    private void OnNcrDispositionChanged(ChangeEventArgs e) => NcrDisposition = e.Value?.ToString() ?? "";
+    private void OnNcrKeywordChanged(ChangeEventArgs e) => NcrKeyword = e.Value?.ToString() ?? "";
+    private void OnNcrUnclosedChanged(ChangeEventArgs e) => NcrUnclosedOnly = e.Value is true;
 
     private async Task SearchAsync()
     {
@@ -460,11 +565,48 @@
     private async Task ResetAsync()
     {
         DeviceId = "";
+        InspType = "";
+        InspStatus = "";
+        InspKeyword = "";
+        InspUnclosedOnly = false;
+        NcrStatus = "";
+        NcrDisposition = "";
+        NcrKeyword = "";
+        NcrUnclosedOnly = false;
+        NcrInspectionId = null;
+        NcrInspectionFilterLabel = "";
         var now = Dashboard.ServerNow;
         FromText = now.Date.AddDays(-29).ToString(TimeFormat);
         ToText = now.ToString(TimeFormat);
         await SearchAsync();
     }
+
+    private QualityInspectionQueryRequest BuildInspectionQuery() => new()
+    {
+        From = _from,
+        To = _to,
+        DeviceId = string.IsNullOrWhiteSpace(DeviceId) ? null : DeviceId.Trim(),
+        Type = Enum.TryParse<QualityInspectionType>(InspType, out var type) ? type : null,
+        Status = Enum.TryParse<QualityInspectionStatus>(InspStatus, out var status) ? status : null,
+        Keyword = string.IsNullOrWhiteSpace(InspKeyword) ? null : InspKeyword.Trim(),
+        UnclosedOnly = InspUnclosedOnly,
+        Page = InspPage,
+        PageSize = PageSize,
+    };
+
+    private NonconformanceQueryRequest BuildNcrQuery() => new()
+    {
+        From = _from,
+        To = _to,
+        DeviceId = string.IsNullOrWhiteSpace(DeviceId) ? null : DeviceId.Trim(),
+        InspectionId = NcrInspectionId,
+        Status = Enum.TryParse<NonconformanceStatus>(NcrStatus, out var status) ? status : null,
+        Disposition = Enum.TryParse<NonconformanceDisposition>(NcrDisposition, out var disposition) ? disposition : null,
+        Keyword = string.IsNullOrWhiteSpace(NcrKeyword) ? null : NcrKeyword.Trim(),
+        UnclosedOnly = NcrUnclosedOnly,
+        Page = NcrPage,
+        PageSize = PageSize,
+    };
 
     private async Task LoadAllAsync()
     {
@@ -492,22 +634,8 @@
                 To = _to,
                 DeviceId = deviceId,
             });
-            var inspTask = Dashboard.QueryQualityInspectionsAsync(new QualityInspectionQueryRequest
-            {
-                From = _from,
-                To = _to,
-                DeviceId = deviceId,
-                Page = InspPage,
-                PageSize = PageSize,
-            });
-            var ncrTask = Dashboard.QueryNonconformancesAsync(new NonconformanceQueryRequest
-            {
-                From = _from,
-                To = _to,
-                DeviceId = deviceId,
-                Page = NcrPage,
-                PageSize = PageSize,
-            });
+            var inspTask = Dashboard.QueryQualityInspectionsAsync(BuildInspectionQuery());
+            var ncrTask = Dashboard.QueryNonconformancesAsync(BuildNcrQuery());
             await Task.WhenAll(overviewTask, inspTask, ncrTask);
 
             Overview = overviewTask.Result;
@@ -526,18 +654,68 @@
         }
     }
 
+    private async Task SearchInspectionsAsync()
+    {
+        InspPage = 1;
+        IsLoading = true;
+        await LoadInspectionsAsync();
+        IsLoading = false;
+    }
+
+    private async Task SearchNcrsAsync()
+    {
+        NcrPage = 1;
+        IsLoading = true;
+        await LoadNcrsAsync();
+        IsLoading = false;
+    }
+
+    private async Task ViewLinkedNcrsAsync(QualityInspectionDto inspection)
+    {
+        NcrInspectionId = inspection.Id;
+        NcrInspectionFilterLabel = L.T("Qm_LinkedInspectionFilter", inspection.InspectionNo);
+        NcrStatus = "";
+        NcrDisposition = "";
+        NcrKeyword = "";
+        NcrUnclosedOnly = false;
+        await SearchNcrsAsync();
+    }
+
+    private async Task ClearNcrInspectionFilterAsync()
+    {
+        NcrInspectionId = null;
+        NcrInspectionFilterLabel = "";
+        await SearchNcrsAsync();
+    }
+
+    private async Task ViewSourceInspectionAsync(int inspectionId)
+    {
+        SelectedInspectionId = inspectionId;
+        DetailLoading = true;
+        try
+        {
+            SelectedInspection = await Dashboard.GetQualityInspectionAsync(inspectionId);
+        }
+        catch (Exception)
+        {
+            SelectedInspection = null;
+        }
+        finally
+        {
+            DetailLoading = false;
+        }
+    }
+
+    private string CapabilitySummary(QualityOverviewDto ov)
+        => ov.CapabilityTotal > ov.Capabilities.Count
+            ? L.T("Qm_CapabilityTruncated", ov.Capabilities.Count, ov.CapabilityTotal)
+            : L.T("Qm_CapabilityTotal", ov.CapabilityTotal);
+
     private async Task LoadInspectionsAsync()
     {
         try
         {
-            var resp = await Dashboard.QueryQualityInspectionsAsync(new QualityInspectionQueryRequest
-            {
-                From = _from,
-                To = _to,
-                DeviceId = string.IsNullOrWhiteSpace(DeviceId) ? null : DeviceId.Trim(),
-                Page = InspPage,
-                PageSize = PageSize,
-            });
+            var resp = await Dashboard.QueryQualityInspectionsAsync(BuildInspectionQuery());
             ApplyInspections(resp);
         }
         catch (Exception)
@@ -550,14 +728,7 @@
     {
         try
         {
-            var resp = await Dashboard.QueryNonconformancesAsync(new NonconformanceQueryRequest
-            {
-                From = _from,
-                To = _to,
-                DeviceId = string.IsNullOrWhiteSpace(DeviceId) ? null : DeviceId.Trim(),
-                Page = NcrPage,
-                PageSize = PageSize,
-            });
+            var resp = await Dashboard.QueryNonconformancesAsync(BuildNcrQuery());
             ApplyNcrs(resp);
         }
         catch (Exception)
@@ -695,10 +866,18 @@
     }
 
     private static string PassRateClass(QualityOverviewDto ov)
-        => ov.PassCount + ov.FailCount == 0 ? "" : ov.PassRate >= 0.98 ? "kpi-ok" : ov.PassRate >= 0.95 ? "qm-warn" : "kpi-ng";
+        => ov.PassCount + ov.FailCount == 0
+            ? ""
+            : ov.PassRate >= QualityThresholds.InspectionPassRateGood
+                ? "kpi-ok"
+                : ov.PassRate >= QualityThresholds.InspectionPassRateWarning ? "qm-warn" : "kpi-ng";
 
     private static string CpkClass(double? cpk)
-        => cpk is null ? "" : cpk.Value >= 1.33 ? "kpi-ok" : cpk.Value >= 1.0 ? "qm-warn" : "kpi-ng";
+        => cpk is null
+            ? ""
+            : cpk.Value >= QualityThresholds.CpkGood
+                ? "kpi-ok"
+                : cpk.Value >= QualityThresholds.CpkWarning ? "qm-warn" : "kpi-ng";
 
     private static string TypeText(QualityInspectionType type) => type switch
     {

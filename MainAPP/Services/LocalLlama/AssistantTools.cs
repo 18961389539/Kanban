@@ -90,6 +90,16 @@ public static class AssistantToolCatalog
         "JSON 数组，每项 {\"name\":\"序列名\",\"values\":[数值...]}，values 与 labels 等长，最多 6 个序列。数值必须来自本次查询结果，不得编造。",
         true);
 
+    private static AssistantToolParam WebQuery { get; } = new(
+        "query",
+        "搜索关键词，尽量具体。",
+        true);
+
+    private static AssistantToolParam WebUrl { get; } = new(
+        "url",
+        "要打开的完整网页地址，以 http:// 或 https:// 开头。",
+        true);
+
     public static IReadOnlyList<AssistantToolSpec> All { get; } =
     [
         Tool("render_chart", "图表", "把查到的数据画成图表显示在回答气泡里。用户要求画图、看趋势、对比或占比时调用；labels 和 values 必须取自本次查询工具的结果，按原顺序填。", ChartType, ChartTitle, ChartLabels, ChartSeries),
@@ -116,12 +126,14 @@ public static class AssistantToolCatalog
         Tool("read_manual", "使用手册", "读取内置用户使用手册：留空列出手册目录；带 topic 按章节标题或正文关键词返回匹配的章节内容。所有角色可读。", ManualTopic),
         Tool("query_sql", "SQL 查询", "在指定 SQLite 数据库上执行一条只读 SELECT / WITH 查询，最多返回 200 行。需要先看表名和字段时，查该库的 sqlite_master（如 SELECT name, sql FROM sqlite_master WHERE type='table'）。", Database, Sql),
         Tool("execute_sql", "SQL 写入", "在指定 SQLite 数据库上执行一条写入语句，只支持 INSERT / UPDATE / DELETE / REPLACE；UPDATE 和 DELETE 必须带 WHERE，单次最多影响 500 行，超过会回滚。", Database, Sql),
+        Tool("web_search", "联网搜索", "联网搜索公开资料，返回若干条结果的标题、链接和摘要。用户问到本机看板数据之外的信息（新闻、标准规范、技术资料、常识等）时调用；摘要只是线索，需要细节时再用 web_fetch 打开链接。", WebQuery),
+        Tool("web_fetch", "网页读取", "打开一个公网网页并读取正文文本（只带前面一段）。用于读取用户给出的链接或 web_search 结果里的链接；只能访问公网 http/https 地址。", WebUrl),
     ];
 
     private static AssistantToolSpec Tool(string name, string title, string description, params AssistantToolParam[] parameters)
         => new(name, title, description, parameters);
 
-    /// <summary>审计和手册所有角色都能读；账号、系统配置、运行日志和直连 SQL 只给管理员，点位地址、设备配置、配方和导出文件只给工程师及以上。其余查询所有角色都能用。</summary>
+    /// <summary>审计、手册和联网搜索所有角色都能读；账号、系统配置、运行日志和直连 SQL 只给管理员，点位地址、设备配置、配方和导出文件只给工程师及以上。其余查询所有角色都能用。</summary>
     public static UserRole? RequiredRole(string name) => name switch
     {
         "list_accounts" or "list_config" or "read_log" or "query_sql" or "execute_sql" => UserRole.Admin,
@@ -216,24 +228,30 @@ public sealed class AssistantToolBroker : IAssistantToolBroker
     /// <summary>单次工具结果的字符上限。再长就截断，避免一轮查询把上下文撑满。</summary>
     public const int MaxResultChars = 1500;
 
+    /// <summary>联网工具（搜索摘要 / 网页正文）的字符上限，比本机查询结果放宽一些。</summary>
+    public const int MaxWebResultChars = 4200;
+
     private readonly IAssistantQueryEngine _engine;
     private readonly IAssistantFactSheet _facts;
     private readonly IAuthorizationService _authorization;
     private readonly IAssistantSqlExecutor? _sql;
     private readonly IAssistantFileReader? _files;
+    private readonly IAssistantWebTools? _web;
 
     public AssistantToolBroker(
         IAssistantQueryEngine engine,
         IAssistantFactSheet facts,
         IAuthorizationService authorization,
         IAssistantSqlExecutor? sql = null,
-        IAssistantFileReader? files = null)
+        IAssistantFileReader? files = null,
+        IAssistantWebTools? web = null)
     {
         _engine = engine;
         _facts = facts;
         _authorization = authorization;
         _sql = sql;
         _files = files;
+        _web = web;
     }
 
     public IReadOnlyList<AssistantToolSpec> Tools => AssistantToolCatalog.ForRole(CurrentRole);
@@ -257,10 +275,11 @@ public sealed class AssistantToolBroker : IAssistantToolBroker
                 "query_output" or "query_alarm_duration" => Metric(name, period, device, userQuestion, now, selectedDeviceName, cancellationToken),
                 "query_sql" or "execute_sql" => ExecuteSql(name, argumentsJson, cancellationToken),
                 "read_log" or "list_exports" or "read_export" or "read_manual" => ReadFile(name, argumentsJson),
+                "web_search" or "web_fetch" => ExecuteWeb(name, argumentsJson, cancellationToken),
                 "render_chart" => AssistantChartFactory.Describe(argumentsJson),
                 _ => _facts.ReadSection(name, now, selectedDeviceName, period, device),
             };
-            return Limit(text);
+            return Limit(text, name is "web_search" or "web_fetch" ? MaxWebResultChars : MaxResultChars);
         }
         catch (OperationCanceledException)
         {
@@ -297,6 +316,16 @@ public sealed class AssistantToolBroker : IAssistantToolBroker
             return "SQL 工具没有配置。";
         var (database, sql) = ReadSqlArgs(argumentsJson);
         return _sql.Execute(name, database, sql, cancellationToken);
+    }
+
+    private string ExecuteWeb(string name, string argumentsJson, CancellationToken cancellationToken)
+    {
+        if (_web == null)
+            return "联网工具没有配置。";
+        var task = name == "web_search"
+            ? _web.SearchAsync(Arg(argumentsJson, "query"), cancellationToken)
+            : _web.FetchAsync(Arg(argumentsJson, "url"), cancellationToken);
+        return task.GetAwaiter().GetResult();
     }
 
     private string ReadFile(string name, string argumentsJson)
@@ -368,14 +397,14 @@ public sealed class AssistantToolBroker : IAssistantToolBroker
             ? value.GetString() ?? ""
             : "";
 
-    internal static string Limit(string? text)
+    internal static string Limit(string? text, int maxChars = MaxResultChars)
     {
         var lines = (text ?? "").Split('\n').Select(AssistantPrompt.CleanFact).OfType<string>().ToList();
         var joined = string.Join("\n", lines);
         if (joined.Length == 0)
             return "这次没有查到。";
-        if (joined.Length <= MaxResultChars)
+        if (joined.Length <= maxChars)
             return joined;
-        return joined[..MaxResultChars] + "\n（后面还有，这次只带了前面一段。）";
+        return joined[..maxChars] + "\n（后面还有，这次只带了前面一段。）";
     }
 }

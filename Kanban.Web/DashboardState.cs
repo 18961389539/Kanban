@@ -603,6 +603,11 @@ public sealed class DashboardState : IAsyncDisposable
         NonconformanceQueryRequest request, CancellationToken ct = default)
         => InvokeWithGuardAsync((client, token) => client.QueryNonconformancesAsync(request, token), ct);
 
+    /// <summary>SPC I-MR 控制图数据（按设备 + 检验项）。</summary>
+    public Task<QualitySpcChartResponse?> GetQualitySpcChartAsync(
+        QualitySpcChartRequest request, CancellationToken ct = default)
+        => InvokeWithGuardAsync((client, token) => client.GetQualitySpcChartAsync(request, token), ct);
+
     /// <summary>配方列表（只读配方页数据源）。</summary>
     public Task<IReadOnlyList<RecipeDto>> QueryRecipesAsync(CancellationToken ct = default)
         => InvokeWithGuardAsync((client, token) => client.GetRecipesAsync(token), ct);

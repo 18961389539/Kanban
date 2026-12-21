@@ -341,7 +341,7 @@ public static class SampleDataSeeder
                 ProductCode = product,
                 BatchNo = $"B{created:yyMMdd}-{1 + _rng.Next(3)}",
                 Sn = sn,
-                SampleSize = itemDtos.FirstOrDefault()?.Measurements.Count ?? 0,
+                SampleSize = itemDtos.Count == 0 ? 0 : itemDtos.Max(x => x.Measurements.Count),
                 Status = status,
                 Result = overall,
                 Inspector = Inspectors[_rng.Next(Inspectors.Length)],

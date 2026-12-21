@@ -28,6 +28,7 @@ AssistantChartFactory.cs	饼图
 AssistantChartFactory.cs	饼图只支持一个序列。
 AssistantChartFactory.cs	饼图的数值不能是负数。
 AssistantChartFactory.cs	饼图的数值合计要大于 0。
+AssistantConversation.cs	本次问答的 SQL 查询次数已达上限（{limit} 次）。请基于上面已经查到的数据回答，或改用产量、OEE、停机等专用工具；不要再调用 query_sql 或 execute_sql。
 AssistantFactSheet.cs	)}{top.Alarm}，累计 {Hours(top.Seconds)} 小时（同一条报警触发到恢复配对求和，未恢复算到查询结束）。
 AssistantFactSheet.cs	)}，报警声音{(settings.EnableAlarmSound ?
 AssistantFactSheet.cs	)}，生成时刻 {Clock(settings.AutomaticDailyReportTime)}，{(settings.AutomaticDailyReportIsMaster ?
@@ -70,6 +71,7 @@ AssistantFactSheet.cs	不良
 AssistantFactSheet.cs	不良计数
 AssistantFactSheet.cs	不限
 AssistantFactSheet.cs	严重
+AssistantFactSheet.cs	中
 AssistantFactSheet.cs	产量快照 {shown.Trim()} {log.Timestamp:yyyy-MM-dd HH:mm} {Blank(log.ShiftName)} 班次累计合格 {log.OkProduction
 AssistantFactSheet.cs	产量快照这次没有查到。
 AssistantFactSheet.cs	今天
@@ -81,9 +83,11 @@ AssistantFactSheet.cs	今天没有已结束的工单。
 AssistantFactSheet.cs	今天的报警次数这次没有查到。
 AssistantFactSheet.cs	今天触发过的报警：{string.Join(
 AssistantFactSheet.cs	今天还没有触发过报警。
+AssistantFactSheet.cs	低
 AssistantFactSheet.cs	停用
 AssistantFactSheet.cs	全厂
 AssistantFactSheet.cs	全厂不汇总综合 OEE。综合 OEE 只按单台给出。
+AssistantFactSheet.cs	关闭
 AssistantFactSheet.cs	合格
 AssistantFactSheet.cs	合格计数
 AssistantFactSheet.cs	合计：停机 {Hours(totalAlarm + totalPaused)} 小时（报警 {Hours(totalAlarm)} 小时，待机 {Hours(totalPaused)} 小时），运行 
@@ -131,6 +135,7 @@ AssistantFactSheet.cs	授权：{LicenseText()}。
 AssistantFactSheet.cs	操作员
 AssistantFactSheet.cs	日报：自动日报{(settings.EnableAutomaticDailyReport ?
 AssistantFactSheet.cs	显示：语言 {Blank(settings.EffectiveLanguageCode)}，标题 {Blank(settings.AppTitle)}，{(settings.IsDarkTheme ?
+AssistantFactSheet.cs	最大
 AssistantFactSheet.cs	最长停机报警：{(top.Device.Length > 0 ? top.Device +
 AssistantFactSheet.cs	未填
 AssistantFactSheet.cs	未激活
@@ -190,7 +195,7 @@ AssistantFactSheet.cs	这段时间没有产量快照。
 AssistantFactSheet.cs	这段时间没有可配对的停机报警记录。
 AssistantFactSheet.cs	进度落后
 AssistantFactSheet.cs	进行中工单 {order.OrderNo}，{order.DeviceName}，产品 {Blank(order.ProductName)}，目标 {order.TargetQuantity} 件{p
-AssistantFactSheet.cs	远程模型已开启，地址 {Blank(model.EndpointUrl)}，模型 {Blank(model.ModelName)}，密钥{key}。
+AssistantFactSheet.cs	远程模型已开启，地址 {Blank(model.EndpointUrl)}，模型 {Blank(model.ModelName)}，思考强度 {EffortText(model.EffectiveRe
 AssistantFactSheet.cs	远程模型未开启，使用内置本地模型。
 AssistantFactSheet.cs	远程采集模式
 AssistantFactSheet.cs	连接档案 {profileName}
@@ -205,6 +210,7 @@ AssistantFactSheet.cs	配方库这次没有查到。
 AssistantFactSheet.cs	采集：轮询间隔 {settings.PollingIntervalMs} 毫秒，历史写入每 {settings.HistoryWriteIntervalScans} 次扫描，批量读上限 {settin
 AssistantFactSheet.cs	阈值：综合 OEE {Percent(KpiThresholds.OeeGood)} 绿、{Percent(KpiThresholds.OeeWarning)} 黄；达成率 {Percent(KpiT
 AssistantFactSheet.cs	颜色档和看板相同：良品率达到 {KpiThresholds.QualityGood * 100:0}% 为绿、达到 {KpiThresholds.QualityWarning * 100:0}% 为黄
+AssistantFactSheet.cs	高
 AssistantFactSheet.cs	黄
 AssistantFactSheet.cs	，从 {started:yyyy-MM-dd HH:mm} 到现在窗口合格 {orderOk} 件，不良 {orderNg} 件
 AssistantFactSheet.cs	，合格 {ok} 件，不良 {ng} 件
@@ -414,11 +420,13 @@ AssistantTools.cs	导出文件名，可带 Exports/ 或 Reports/ 前缀；只写
 AssistantTools.cs	工单
 AssistantTools.cs	当前运行
 AssistantTools.cs	手册章节标题或正文关键词；留空列出手册目录。
+AssistantTools.cs	打开一个公网网页并读取正文文本（只带前面一段）。用于读取用户给出的链接或 web_search 结果里的链接；只能访问公网 http/https 地址。
 AssistantTools.cs	把查到的数据画成图表显示在回答气泡里。用户要求画图、看趋势、对比或占比时调用；labels 和 values 必须取自本次查询工具的结果，按原顺序填。
 AssistantTools.cs	报警时长
 AssistantTools.cs	报警记录
 AssistantTools.cs	按时间窗查询停机：停机时长（报警加待机）、运行、报警、待机、离线时长，以及最长的停机报警。
 AssistantTools.cs	按时间窗查询每台设备的 OEE：良品率、性能率、开动率、综合 OEE，以及合格和不良件数、运行和报警时长。
+AssistantTools.cs	搜索关键词，尽量具体。
 AssistantTools.cs	数据库名：
 AssistantTools.cs	整个厂
 AssistantTools.cs	文件读取工具没有配置。
@@ -442,6 +450,11 @@ AssistantTools.cs	状态记录
 AssistantTools.cs	的
 AssistantTools.cs	系统配置
 AssistantTools.cs	缺陷
+AssistantTools.cs	网页读取
+AssistantTools.cs	联网工具没有配置。
+AssistantTools.cs	联网搜索
+AssistantTools.cs	联网搜索公开资料，返回若干条结果的标题、链接和摘要。用户问到本机看板数据之外的信息（新闻、标准规范、技术资料、常识等）时调用；摘要只是线索，需要细节时再用 web_fetch 打开链接。
+AssistantTools.cs	要打开的完整网页地址，以 http:// 或 https:// 开头。
 AssistantTools.cs	设备名。这台表示当前选中的设备。
 AssistantTools.cs	设备地址
 AssistantTools.cs	设备配置
@@ -454,6 +467,21 @@ AssistantTools.cs	运行日志
 AssistantTools.cs	这次没有查到。
 AssistantTools.cs	配方
 AssistantTools.cs	问句里的时间，例如昨天、当前班次、近7天。
+AssistantWebTools.cs	\n（网页较长，只带了前面一段。）
+AssistantWebTools.cs	只支持 http 或 https 开头的完整网址。
+AssistantWebTools.cs	只支持 http 或 https 网页。
+AssistantWebTools.cs	只能访问公网地址。
+AssistantWebTools.cs	打开网页失败，稍后再试。
+AssistantWebTools.cs	打开网页失败：HTTP {(int)response.StatusCode}。
+AssistantWebTools.cs	搜索失败：HTTP {(int)response.StatusCode}。
+AssistantWebTools.cs	搜索：
+AssistantWebTools.cs	没有搜到相关结果。
+AssistantWebTools.cs	网页重定向次数过多。
+AssistantWebTools.cs	网页：{uri}
+AssistantWebTools.cs	网页：{uri}\n标题：{title}
+AssistantWebTools.cs	联网搜索失败，稍后再试。
+AssistantWebTools.cs	请提供搜索关键词。
+AssistantWebTools.cs	（网页没有可读取的正文。）
 ChartService.cs	停机时长(分钟)
 MainWindowViewModel.cs	初始
 MarkdownHelpRenderer.cs	减小字号

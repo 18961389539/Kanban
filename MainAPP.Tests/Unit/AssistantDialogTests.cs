@@ -484,18 +484,20 @@ public class AssistantDialogTests
     }
 
     [Fact]
-    public void RemoteEndpoint_Uses128KContextBudget()
+    public void RemoteEndpoint_Uses256KContextBudget_AndMaxThinking()
     {
         var remote = new LlmEndpoint(
             new Uri("https://controlworks.cn/v1"),
             "sk-test",
             "qwen4-35b-a3b-public",
-            AssistantPrompt.RemoteContextTokens);
-        Assert.Equal(128 * 1024, remote.ContextTokens);
-        Assert.Equal(128 * 1024 - AssistantPrompt.ReservedReplyTokens, AssistantPrompt.InputBudget(remote));
+            AssistantPrompt.RemoteContextTokens,
+            AiModelConfig.DefaultReasoningEffort);
+        Assert.Equal(256 * 1024, remote.ContextTokens);
+        Assert.Equal(256 * 1024 - AssistantPrompt.ReservedReplyTokens, AssistantPrompt.InputBudget(remote));
+        Assert.Equal("max", remote.ReasoningEffort);
         Assert.Equal(AssistantPrompt.MaxInputTokens, AssistantPrompt.InputBudget(new LlmEndpoint(new Uri("http://127.0.0.1:9/"))));
 
-        // 2 万字符的早期对话放不进本地 16K，但能放进远程 128K 预算。
+        // 2 万字符的早期对话放不进本地 16K，但能放进远程 256K 预算。
         var bulky = new string('早', 20_000);
         var remoteHistory = AssistantPrompt.History(
             [(true, bulky), (false, "旧回答"), (true, "昨天几件"), (false, "合格 3 件")],

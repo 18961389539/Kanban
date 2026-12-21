@@ -468,11 +468,13 @@ When one rate is clearly low: quality sends you to Output Query for OK and NG; a
 ## 9.1 AI Q&A
 
 <!-- page-help:assistant -->
-AI Q&A answers production questions with the local model. After you click Send, the model chooses what to look up, the program runs the query and returns the result, and the model writes the answer. One turn looks up at most four times, then answers from what it already has. Stop keeps the text already written. Opening this page does not start the model. The first send prepares the model, and downloads the weights when they are not on this computer. Operators, engineers, and administrators can open the page. Viewer mode does not show it.
+AI Q&A answers production questions with the remote model configured under Settings → AI Assistant. After you click Send, the model chooses what to look up, the program runs the query and returns the result, and the model writes the answer. One question allows at most 50 tool rounds, of which direct SQL queries and writes together are capped at 12; once the cap is reached the model answers from what it already has. Stop keeps the text already written. Operators, engineers, and administrators can open the page. Viewer mode does not show it.
 
 Configuration can be queried too, by role: administrators can ask for system settings (acquisition parameters, run and display settings, daily report settings, shifts, KPI thresholds, license status, and AI model configuration; the key only reports whether it is set and never shows its value); engineers and above can also ask for device configuration (machine type, connection profile, target output, PLC brand, address, and port) and recipe parameter values. These lookups are read-only and change no configuration.
 
 Run logs, export files, and the built-in manual can be read too, also by role: administrators can read this computer’s run log (one file by date, filtered by level and keyword, newest entries first); engineers and above can list and read export files under Exports and Reports in the local data directory (CSV, JSON, TXT, and MD text files show the beginning, while PDF and other non-text files return only the name, size, and modified time, with no text); every role can read the built-in manual (no topic lists the contents, and a topic returns matching sections by heading or body keyword). These lookups are read-only and cannot read files outside the export directories.
+
+The assistant can go online as well, for every role: it can search public sources (web_search, up to five results with title, link, and summary) or open a public web page and read its text (web_fetch, only the opening part of the body). Only public http/https addresses are allowed; intranet, loopback, and link-local addresses are refused. The remote model settings also offer a thinking effort level (max by default), and the context window is 256K.
 
 ### How to ask
 

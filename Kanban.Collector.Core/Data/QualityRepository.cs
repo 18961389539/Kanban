@@ -1,8 +1,9 @@
-using Kanban.Collector.Core.Entities;
+﻿using Kanban.Collector.Core.Entities;
 using Kanban.Collector.Core.Services;
 using Kanban.Contracts.Dtos;
 using Kanban.Contracts.Enums;
 using Kanban.Contracts.Metrics;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -19,6 +20,11 @@ public interface IQualityRepository
     QualityInspectionDto? GetInspection(int id);
     QualityInspectionDto UpsertInspection(QualityInspectionDto inspection);
     QualityInspectionDto? CloseInspection(int id);
+
+    /// <summary>作废检验单（置 Void 并写 ClosedAt/UpdatedAt）：保留记录但不再计入统计；Open/Closed 均可作废；不存在返回 null。</summary>
+    QualityInspectionDto? VoidInspection(int id);
+
+    /// <summary>删除检验单（仅允许 Open 草稿；级联删除检验项与测量值，并解除关联 NCR 的 InspectionId）。</summary>
     bool DeleteInspection(int id);
 
     NonconformanceQueryResponse QueryNonconformances(NonconformanceQueryRequest request);
@@ -28,9 +34,13 @@ public interface IQualityRepository
         NonconformanceStatus status,
         NonconformanceDisposition? disposition,
         string? rootCause,
-        string? action);
+        string? action,
+        string? owner = null);
 
     QualityOverviewDto GetOverview(QualityOverviewRequest request);
+
+    /// <summary>SPC I-MR 控制图数据（按设备 + 检验项收集非作废检验的测量值，服务端单源计算）；无匹配数据返回 null。</summary>
+    QualitySpcChartResponse? GetSpcChart(QualitySpcChartRequest request);
 }
 
 /// <summary>
@@ -72,6 +82,8 @@ public sealed class QualityRepository : IQualityRepository
         }
         if (request.Type.HasValue)
             query = query.Where(x => x.Type == request.Type.Value);
+        if (request.UnclosedOnly)
+            query = query.Where(x => x.Status == QualityInspectionStatus.Open);
         if (request.Status.HasValue)
             query = query.Where(x => x.Status == request.Status.Value);
         if (request.From.HasValue)
@@ -121,8 +133,8 @@ public sealed class QualityRepository : IQualityRepository
     public QualityInspectionDto UpsertInspection(QualityInspectionDto inspection)
     {
         ArgumentNullException.ThrowIfNull(inspection);
-        if (string.IsNullOrWhiteSpace(inspection.DeviceId))
-            throw new ArgumentException("DeviceId is required.", nameof(inspection));
+        // 设备/追溯/规格限/数量上限等录入规则单源校验（与对话框同口径）。
+        QualityValidation.ValidateInspection(inspection);
 
         lock (_writeLock)
         {
@@ -137,9 +149,24 @@ public sealed class QualityRepository : IQualityRepository
                     .FirstOrDefault(x => x.Id == inspection.Id)
                     ?? throw new KeyNotFoundException($"Quality inspection {inspection.Id} not found.");
 
+                // 已关闭 / 已作废为终态：禁止通过通用保存改写已判定归档的检验单（数据完整性要求）。
+                if (entity.Status != QualityInspectionStatus.Open)
+                    throw new InvalidOperationException(
+                        $"Quality inspection {entity.Id} is {entity.Status} and cannot be edited.");
+
+                // 乐观并发：客户端携带的 UpdatedAt 与库内当前值不一致，说明期间被他人修改，拒绝静默覆盖。
+                if (inspection.UpdatedAt != default && inspection.UpdatedAt != entity.UpdatedAt)
+                    throw new InvalidOperationException(
+                        $"Quality inspection {entity.Id} was modified by another user; reload and retry.");
+
                 entity.UpdatedAt = now;
                 if (!string.IsNullOrWhiteSpace(inspection.InspectionNo))
-                    entity.InspectionNo = inspection.InspectionNo.Trim();
+                {
+                    var newInspectionNo = inspection.InspectionNo.Trim();
+                    if (!string.Equals(newInspectionNo, entity.InspectionNo, StringComparison.Ordinal))
+                        EnsureInspectionNoAvailable(ctx, newInspectionNo, entity.Id);
+                    entity.InspectionNo = newInspectionNo;
+                }
                 entity.Status = inspection.Status;
                 entity.ClosedAt = inspection.Status == QualityInspectionStatus.Closed
                     ? entity.ClosedAt ?? now
@@ -150,11 +177,13 @@ public sealed class QualityRepository : IQualityRepository
                 // 仿真/回填场景可携带历史时间戳（CreatedAt 非 default 时按其落库并按该日期编号）；
                 // 正常录入不传时间戳，行为不变（now）。
                 var created = inspection.CreatedAt == default ? now : inspection.CreatedAt;
+                var inspectionNo = string.IsNullOrWhiteSpace(inspection.InspectionNo)
+                    ? GenerateDailyNo(ctx.Inspections.Select(x => x.InspectionNo), $"QI-{created:yyyyMMdd}-")
+                    : inspection.InspectionNo.Trim();
+                EnsureInspectionNoAvailable(ctx, inspectionNo, 0);
                 entity = new QualityInspection
                 {
-                    InspectionNo = string.IsNullOrWhiteSpace(inspection.InspectionNo)
-                        ? GenerateDailyNo(ctx.Inspections.Select(x => x.InspectionNo), $"QI-{created:yyyyMMdd}-")
-                        : inspection.InspectionNo.Trim(),
+                    InspectionNo = inspectionNo,
                     CreatedAt = created,
                     UpdatedAt = inspection.UpdatedAt == default ? created : inspection.UpdatedAt,
                     Status = inspection.Status,
@@ -196,9 +225,23 @@ public sealed class QualityRepository : IQualityRepository
                 entity.Items.Select(x => x.Result).ToList());
             entity.SampleSize = inspection.SampleSize > 0
                 ? inspection.SampleSize
-                : entity.Items.FirstOrDefault(x => x.Measurements.Count > 0)?.Measurements.Count ?? 0;
+                : newItems.Count == 0
+                    ? 0
+                    : newItems.Max(x => x.Measurements.Count);
+            entity.LotSize = inspection.LotSize;
+            entity.Aql = inspection.Aql;
+            entity.AcceptanceNumber = inspection.AcceptanceNumber;
+            entity.RejectionNumber = inspection.RejectionNumber;
 
-            ctx.SaveChanges();
+            try
+            {
+                ctx.SaveChanges();
+            }
+            catch (DbUpdateException ex) when (IsUniqueConstraint(ex))
+            {
+                throw new InvalidOperationException(
+                    $"Inspection number '{entity.InspectionNo}' already exists.", ex);
+            }
             var saved = ctx.Inspections.AsNoTracking()
                 .Include(x => x.Items).ThenInclude(x => x.Measurements)
                 .First(x => x.Id == entity.Id);
@@ -216,9 +259,39 @@ public sealed class QualityRepository : IQualityRepository
                 .FirstOrDefault(x => x.Id == id);
             if (entity is null)
                 return null;
+            if (entity.Status == QualityInspectionStatus.Void)
+                throw new InvalidOperationException($"Quality inspection {id} is Void and cannot be closed.");
+            if (entity.Status == QualityInspectionStatus.Closed)
+                return ToDto(entity);
+            // 待判定（无有效测量值）不允许关单，避免"无结论即归档"。
+            if (entity.Result == QualityInspectionResult.Pending)
+                throw new InvalidOperationException(
+                    $"Quality inspection {id} is Pending (no measurements) and cannot be closed.");
 
             var now = DateTime.Now;
             entity.Status = QualityInspectionStatus.Closed;
+            entity.ClosedAt ??= now;
+            entity.UpdatedAt = now;
+            ctx.SaveChanges();
+            return ToDto(entity);
+        }
+    }
+
+    public QualityInspectionDto? VoidInspection(int id)
+    {
+        lock (_writeLock)
+        {
+            using var ctx = _dbProvider.CreateQualityContext();
+            var entity = ctx.Inspections
+                .Include(x => x.Items).ThenInclude(x => x.Measurements)
+                .FirstOrDefault(x => x.Id == id);
+            if (entity is null)
+                return null;
+            if (entity.Status == QualityInspectionStatus.Void)
+                return ToDto(entity); // 幂等：重复作废不报错、不改时间戳
+
+            var now = DateTime.Now;
+            entity.Status = QualityInspectionStatus.Void;
             entity.ClosedAt ??= now;
             entity.UpdatedAt = now;
             ctx.SaveChanges();
@@ -236,6 +309,14 @@ public sealed class QualityRepository : IQualityRepository
                 .FirstOrDefault(x => x.Id == id);
             if (entity is null)
                 return false;
+            // 仅允许物理删除未关闭的草稿；已关闭 / 已作废记录须保留可追溯，改走作废或保留。
+            if (entity.Status != QualityInspectionStatus.Open)
+                throw new InvalidOperationException(
+                    $"Quality inspection {id} is {entity.Status} and cannot be deleted; void it instead.");
+
+            // 解除引用该检验单的 NCR 关联，避免留下悬空 InspectionId。
+            foreach (var ncr in ctx.Nonconformances.Where(x => x.InspectionId == id))
+                ncr.InspectionId = null;
 
             ctx.Measurements.RemoveRange(entity.Items.SelectMany(x => x.Measurements));
             ctx.InspectionItems.RemoveRange(entity.Items);
@@ -260,6 +341,10 @@ public sealed class QualityRepository : IQualityRepository
             var deviceId = request.DeviceId.Trim();
             query = query.Where(x => x.DeviceId == deviceId);
         }
+        if (request.InspectionId.HasValue)
+            query = query.Where(x => x.InspectionId == request.InspectionId.Value);
+        if (request.UnclosedOnly)
+            query = query.Where(x => x.Status != NonconformanceStatus.Closed);
         if (request.Status.HasValue)
             query = query.Where(x => x.Status == request.Status.Value);
         if (request.Disposition.HasValue)
@@ -276,7 +361,8 @@ public sealed class QualityRepository : IQualityRepository
                 || x.DefectName.Contains(keyword)
                 || x.DeviceName.Contains(keyword)
                 || (x.BatchNo != null && x.BatchNo.Contains(keyword))
-                || (x.Sn != null && x.Sn.Contains(keyword)));
+                || (x.Sn != null && x.Sn.Contains(keyword))
+                || (x.ItemName != null && x.ItemName.Contains(keyword)));
         }
 
         var total = query.Count();
@@ -314,9 +400,27 @@ public sealed class QualityRepository : IQualityRepository
             {
                 entity = ctx.Nonconformances.FirstOrDefault(x => x.Id == nonconformance.Id)
                     ?? throw new KeyNotFoundException($"Nonconformance {nonconformance.Id} not found.");
+                // 已关闭的 NCR 锁定：需先重新打开（UpdateNonconformanceStatus → Open）再编辑。
+                if (entity.Status == NonconformanceStatus.Closed)
+                    throw new InvalidOperationException(
+                        $"Nonconformance {entity.Id} is Closed and cannot be edited; reopen it first.");
+                // 乐观并发：UpdatedAt 不一致说明期间被他人修改。
+                if (nonconformance.UpdatedAt != default && nonconformance.UpdatedAt != entity.UpdatedAt)
+                    throw new InvalidOperationException(
+                        $"Nonconformance {entity.Id} was modified by another user; reload and retry.");
+                // 编辑路径若同时置为 Closed，同样走关闭必填校验（不因走保存入口而绕过）。
+                if (nonconformance.Status == NonconformanceStatus.Closed)
+                    EnsureClosable(
+                        nonconformance.Disposition, nonconformance.RootCause,
+                        nonconformance.Action, nonconformance.Owner);
                 entity.UpdatedAt = now;
                 if (!string.IsNullOrWhiteSpace(nonconformance.NcrNo))
-                    entity.NcrNo = nonconformance.NcrNo.Trim();
+                {
+                    var newNcrNo = nonconformance.NcrNo.Trim();
+                    if (!string.Equals(newNcrNo, entity.NcrNo, StringComparison.Ordinal))
+                        EnsureNcrNoAvailable(ctx, newNcrNo, entity.Id);
+                    entity.NcrNo = newNcrNo;
+                }
                 if (nonconformance.Status == NonconformanceStatus.Closed)
                     entity.ClosedAt ??= now;
                 else
@@ -325,12 +429,16 @@ public sealed class QualityRepository : IQualityRepository
             else
             {
                 // 与检验单一致：支持仿真/回填携带历史时间戳。
+                // 说明：新增入口允许直接落 Closed/Void 记录（历史数据回填/仿真样本），关闭必填校验仅约束
+                // 存量记录的关闭流转（UpdateNonconformanceStatus 与编辑入口置 Closed）。
                 var created = nonconformance.CreatedAt == default ? now : nonconformance.CreatedAt;
+                var ncrNo = string.IsNullOrWhiteSpace(nonconformance.NcrNo)
+                    ? GenerateDailyNo(ctx.Nonconformances.Select(x => x.NcrNo), $"NCR-{created:yyyyMMdd}-")
+                    : nonconformance.NcrNo.Trim();
+                EnsureNcrNoAvailable(ctx, ncrNo, 0);
                 entity = new NonconformanceRecord
                 {
-                    NcrNo = string.IsNullOrWhiteSpace(nonconformance.NcrNo)
-                        ? GenerateDailyNo(ctx.Nonconformances.Select(x => x.NcrNo), $"NCR-{created:yyyyMMdd}-")
-                        : nonconformance.NcrNo.Trim(),
+                    NcrNo = ncrNo,
                     CreatedAt = created,
                     UpdatedAt = nonconformance.UpdatedAt == default ? created : nonconformance.UpdatedAt,
                     CreatedBy = TrimToNull(nonconformance.CreatedBy),
@@ -358,7 +466,14 @@ public sealed class QualityRepository : IQualityRepository
             entity.RootCause = TrimToNull(nonconformance.RootCause);
             entity.Action = TrimToNull(nonconformance.Action);
 
-            ctx.SaveChanges();
+            try
+            {
+                ctx.SaveChanges();
+            }
+            catch (DbUpdateException ex) when (IsUniqueConstraint(ex))
+            {
+                throw new InvalidOperationException($"NCR number '{entity.NcrNo}' already exists.", ex);
+            }
             return ToDto(entity);
         }
     }
@@ -368,7 +483,8 @@ public sealed class QualityRepository : IQualityRepository
         NonconformanceStatus status,
         NonconformanceDisposition? disposition,
         string? rootCause,
-        string? action)
+        string? action,
+        string? owner = null)
     {
         lock (_writeLock)
         {
@@ -377,14 +493,25 @@ public sealed class QualityRepository : IQualityRepository
             if (entity is null)
                 return null;
 
+            // 先按"目标值"校验，再落库，避免部分字段被提前修改。
+            var targetDisposition = disposition ?? entity.Disposition;
+            var targetRootCause = rootCause is not null ? TrimToNull(rootCause) : entity.RootCause;
+            var targetAction = action is not null ? TrimToNull(action) : entity.Action;
+            var targetOwner = owner is not null ? TrimToNull(owner) : entity.Owner;
+
+            // 状态机守卫：已关闭单不可直接转处理中（须先重新打开为 Open）；关闭须满足必填校验。
+            if (entity.Status == NonconformanceStatus.Closed && status == NonconformanceStatus.InProgress)
+                throw new InvalidOperationException(
+                    "Closed nonconformance must be reopened to Open before it can be set to InProgress.");
+            if (status == NonconformanceStatus.Closed)
+                EnsureClosable(targetDisposition, targetRootCause, targetAction, targetOwner);
+
             var now = DateTime.Now;
             entity.Status = status;
-            if (disposition.HasValue)
-                entity.Disposition = disposition.Value;
-            if (rootCause is not null)
-                entity.RootCause = TrimToNull(rootCause);
-            if (action is not null)
-                entity.Action = TrimToNull(action);
+            entity.Disposition = targetDisposition;
+            entity.RootCause = targetRootCause;
+            entity.Action = targetAction;
+            entity.Owner = targetOwner;
             entity.ClosedAt = status == NonconformanceStatus.Closed ? entity.ClosedAt ?? now : null;
             entity.UpdatedAt = now;
 
@@ -393,36 +520,65 @@ public sealed class QualityRepository : IQualityRepository
         }
     }
 
+    /// <summary>NCR 关闭前置校验（单源）：处置方式不得为待定，且原因分析、纠正措施、负责人必填。</summary>
+    private static void EnsureClosable(
+        NonconformanceDisposition disposition,
+        string? rootCause,
+        string? action,
+        string? owner)
+    {
+        if (disposition == NonconformanceDisposition.Pending)
+            throw new InvalidOperationException("Cannot close nonconformance: disposition must not be Pending.");
+        if (string.IsNullOrWhiteSpace(rootCause))
+            throw new InvalidOperationException("Cannot close nonconformance: root cause is required.");
+        if (string.IsNullOrWhiteSpace(action))
+            throw new InvalidOperationException("Cannot close nonconformance: corrective action is required.");
+        if (string.IsNullOrWhiteSpace(owner))
+            throw new InvalidOperationException("Cannot close nonconformance: owner is required.");
+    }
+
     // ──────────── 概览统计 ────────────
 
     public QualityOverviewDto GetOverview(QualityOverviewRequest request)
     {
         var to = request.To ?? DateTime.Now;
-        var from = request.From ?? to.Date.AddDays(-29);
+        var rangeStart = request.From ?? to.Date.AddDays(-29);
         var deviceId = string.IsNullOrWhiteSpace(request.DeviceId) ? null : request.DeviceId.Trim();
 
         using var ctx = _dbProvider.CreateQualityContext();
+        // 基础统计与趋势：仅投影轻量列，不再加载检验项/测量值实体图（窗口较大时内存不再随测量值数量膨胀）。
         var inspectionQuery = ctx.Inspections.AsNoTracking()
-            .Include(x => x.Items).ThenInclude(x => x.Measurements)
-            .Where(x => x.CreatedAt >= from && x.CreatedAt <= to && x.Status != QualityInspectionStatus.Void);
+            .Where(x => x.CreatedAt >= rangeStart && x.CreatedAt <= to && x.Status != QualityInspectionStatus.Void);
         var ncrQuery = ctx.Nonconformances.AsNoTracking()
-            .Where(x => x.CreatedAt >= from && x.CreatedAt <= to);
+            .Where(x => x.CreatedAt >= rangeStart && x.CreatedAt <= to);
         if (deviceId is not null)
         {
             inspectionQuery = inspectionQuery.Where(x => x.DeviceId == deviceId);
             ncrQuery = ncrQuery.Where(x => x.DeviceId == deviceId);
         }
 
-        var inspections = inspectionQuery.ToList();
-        var ncrs = ncrQuery.ToList();
+        var inspections = inspectionQuery
+            .Select(x => new InspectionHeadRow(x.CreatedAt, x.Result, x.Status))
+            .ToList();
+        var ncrs = ncrQuery
+            .Select(x => new NcrStatRow(x.CreatedAt, x.Status, x.Disposition, x.DefectName, x.Qty))
+            .ToList();
 
         var pass = inspections.Count(x => x.Result == QualityInspectionResult.Pass);
         var fail = inspections.Count(x => x.Result == QualityInspectionResult.Fail);
         var pending = inspections.Count(x => x.Result == QualityInspectionResult.Pending);
 
-        // 过程能力：按 设备 + 检验项 + 规格限 分组聚合全部测量值。
-        var capabilityRows = inspections
-            .SelectMany(insp => insp.Items.SelectMany(item => item.Measurements.Select(m => new
+        // 过程能力：只读取计算所需的测量值列，按 设备 + 检验项 + 规格限 流式分组，
+        // 内存中仅保留各组测量值（仍由 SpcCalculator.ComputeCapability 单源计算，口径不变）。
+        var capabilityGroups = new Dictionary<CapabilityKey, List<double>>();
+        var measurementQuery =
+            from insp in ctx.Inspections.AsNoTracking()
+            join item in ctx.InspectionItems.AsNoTracking() on insp.Id equals item.InspectionId
+            join m in ctx.Measurements.AsNoTracking() on item.Id equals m.ItemId
+            where insp.CreatedAt >= rangeStart && insp.CreatedAt <= to
+                  && insp.Status != QualityInspectionStatus.Void
+                  && (deviceId == null || insp.DeviceId == deviceId)
+            select new
             {
                 insp.DeviceId,
                 insp.DeviceName,
@@ -431,12 +587,23 @@ public sealed class QualityRepository : IQualityRepository
                 item.LowerLimit,
                 item.UpperLimit,
                 m.Value,
-            })))
-            .GroupBy(x => new { x.DeviceId, x.DeviceName, x.ItemName, x.Unit, x.LowerLimit, x.UpperLimit })
+            };
+        foreach (var row in measurementQuery.AsEnumerable())
+        {
+            var key = new CapabilityKey(
+                row.DeviceId, row.DeviceName, row.ItemName, row.Unit, row.LowerLimit, row.UpperLimit);
+            if (!capabilityGroups.TryGetValue(key, out var values))
+            {
+                values = new List<double>();
+                capabilityGroups.Add(key, values);
+            }
+            values.Add(row.Value);
+        }
+        var capabilityRowsAll = capabilityGroups
             .Select(g =>
             {
                 var capability = SpcCalculator.ComputeCapability(
-                    g.Select(x => x.Value).ToList(), g.Key.LowerLimit, g.Key.UpperLimit);
+                    g.Value, g.Key.LowerLimit, g.Key.UpperLimit);
                 return new QualityCapabilityRowDto
                 {
                     DeviceId = g.Key.DeviceId,
@@ -458,8 +625,9 @@ public sealed class QualityRepository : IQualityRepository
             .ThenBy(x => x.Cpk ?? double.MaxValue)
             .ThenByDescending(x => x.SampleCount)
             .ThenBy(x => x.ItemName, StringComparer.Ordinal)
-            .Take(MaxCapabilityRows)
             .ToList();
+        var capabilityTotal = capabilityRowsAll.Count;
+        var capabilityRows = capabilityRowsAll.Take(MaxCapabilityRows).ToList();
 
         // 每日趋势：短窗口补零成连续日期；长窗口只输出有数据的日期（防稀疏窗口生成巨大数组）。
         var byDay = inspections.GroupBy(x => x.CreatedAt.Date).ToDictionary(
@@ -471,10 +639,10 @@ public sealed class QualityRepository : IQualityRepository
         var ncrByDay = ncrs.GroupBy(x => x.CreatedAt.Date)
             .ToDictionary(g => g.Key, g => g.Count());
         var trend = new List<QualityTrendPointDto>();
-        var dayCount = (to.Date - from.Date).Days + 1;
+        var dayCount = (to.Date - rangeStart.Date).Days + 1;
         if (dayCount is > 0 and <= 92)
         {
-            for (var day = from.Date; day <= to.Date; day = day.AddDays(1))
+            for (var day = rangeStart.Date; day <= to.Date; day = day.AddDays(1))
             {
                 byDay.TryGetValue(day, out var stats);
                 ncrByDay.TryGetValue(day, out var ncrCount);
@@ -507,7 +675,7 @@ public sealed class QualityRepository : IQualityRepository
 
         return new QualityOverviewDto
         {
-            From = from,
+            From = rangeStart,
             To = to,
             InspectionCount = inspections.Count,
             PassCount = pass,
@@ -532,11 +700,122 @@ public sealed class QualityRepository : IQualityRepository
                 .Take(5)
                 .ToList(),
             Capabilities = capabilityRows,
+            CapabilityTotal = capabilityTotal,
             Trend = trend,
         };
     }
 
+    public QualitySpcChartResponse? GetSpcChart(QualitySpcChartRequest request)
+    {
+        if (request is null || string.IsNullOrWhiteSpace(request.DeviceId) || string.IsNullOrWhiteSpace(request.ItemName))
+            return null;
+        var deviceId = request.DeviceId.Trim();
+        var itemName = request.ItemName.Trim();
+
+        using var ctx = _dbProvider.CreateQualityContext();
+        var query = ctx.Inspections.AsNoTracking()
+            .Include(x => x.Items).ThenInclude(x => x.Measurements)
+            .Where(x => x.DeviceId == deviceId
+                        && x.Status != QualityInspectionStatus.Void
+                        && x.Items.Any(item => item.ItemName == itemName));
+        if (request.From.HasValue)
+            query = query.Where(x => x.CreatedAt >= request.From.Value);
+        if (request.To.HasValue)
+            query = query.Where(x => x.CreatedAt <= request.To.Value);
+
+        var inspections = query
+            .OrderBy(x => x.CreatedAt)
+            .ThenBy(x => x.Id)
+            .ToList();
+        if (inspections.Count == 0)
+            return null;
+
+        var values = new List<double>();
+        QualityInspectionItem? latestItem = null;
+        string? deviceName = null;
+        foreach (var inspection in inspections)
+        {
+            var matched = inspection.Items
+                .Where(item => item.ItemName == itemName)
+                .OrderBy(item => item.SortOrder)
+                .ToList();
+            foreach (var item in matched)
+            {
+                latestItem = item;
+                deviceName ??= inspection.DeviceName;
+                foreach (var measurement in item.Measurements.OrderBy(m => m.Seq))
+                {
+                    if (double.IsFinite(measurement.Value))
+                        values.Add(measurement.Value);
+                }
+            }
+        }
+        if (values.Count == 0 || latestItem is null)
+            return null;
+
+        var chart = SpcCalculator.BuildControlChart(values);
+        return new QualitySpcChartResponse
+        {
+            DeviceId = deviceId,
+            DeviceName = string.IsNullOrWhiteSpace(deviceName) ? deviceId : deviceName!,
+            ItemName = itemName,
+            Unit = latestItem.Unit,
+            LowerLimit = latestItem.LowerLimit,
+            UpperLimit = latestItem.UpperLimit,
+            SampleCount = chart.SampleCount,
+            CenterLine = chart.CenterLine,
+            UpperControlLimit = chart.UpperControlLimit,
+            LowerControlLimit = chart.LowerControlLimit,
+            MovingRangeAverage = chart.MovingRangeAverage,
+            MovingRangeUpperControlLimit = chart.MovingRangeUpperControlLimit,
+            Values = values,
+            Points = chart.Points.Select(p => new QualitySpcPointDto
+            {
+                Index = p.Index,
+                Value = p.Value,
+                IsOutOfControl = p.IsOutOfControl,
+            }).ToList(),
+            Violations = chart.Violations.Select(v => new QualitySpcViolationDto
+            {
+                Rule = (int)v.Rule,
+                Index = v.Index,
+            }).ToList(),
+        };
+    }
+
     // ──────────── 内部辅助 ────────────
+
+    private readonly record struct InspectionHeadRow(
+        DateTime CreatedAt, QualityInspectionResult Result, QualityInspectionStatus Status);
+
+    private readonly record struct NcrStatRow(
+        DateTime CreatedAt, NonconformanceStatus Status, NonconformanceDisposition Disposition, string DefectName, int Qty);
+
+    private readonly record struct CapabilityKey(
+        string DeviceId, string DeviceName, string ItemName, string Unit, double? LowerLimit, double? UpperLimit);
+
+    private static void EnsureInspectionNoAvailable(QualityDbContext ctx, string inspectionNo, int excludeId)
+    {
+        if (ctx.Inspections.Any(x => x.InspectionNo == inspectionNo && x.Id != excludeId))
+            throw new InvalidOperationException($"Inspection number '{inspectionNo}' already exists.");
+    }
+
+    private static void EnsureNcrNoAvailable(QualityDbContext ctx, string ncrNo, int excludeId)
+    {
+        if (ctx.Nonconformances.Any(x => x.NcrNo == ncrNo && x.Id != excludeId))
+            throw new InvalidOperationException($"NCR number '{ncrNo}' already exists.");
+    }
+
+    /// <summary>是否是 SQLite 唯一/主键约束失败（跨进程并发写兜底由数据库唯一索引拦截）。</summary>
+    private static bool IsUniqueConstraint(Exception exception)
+    {
+        for (var current = exception; current is not null; current = current.InnerException)
+        {
+            if (current is SqliteException { SqliteErrorCode: 19 })
+                return true;
+        }
+        return false;
+    }
 
     private static List<QualityInspectionItem> BuildItems(IReadOnlyList<QualityInspectionItemDto>? items)
     {
@@ -596,6 +875,10 @@ public sealed class QualityRepository : IQualityRepository
         BatchNo = entity.BatchNo,
         Sn = entity.Sn,
         SampleSize = entity.SampleSize,
+        LotSize = entity.LotSize,
+        Aql = entity.Aql,
+        AcceptanceNumber = entity.AcceptanceNumber,
+        RejectionNumber = entity.RejectionNumber,
         Status = entity.Status,
         Result = entity.Result,
         Inspector = entity.Inspector,

@@ -20,9 +20,11 @@ public interface IQualityService
     Task<QualityInspectionDto?> GetInspectionAsync(int id, CancellationToken ct = default);
     Task<QualityInspectionDto> SaveInspectionAsync(QualityInspectionDto inspection, CancellationToken ct = default);
     Task<QualityInspectionDto?> CloseInspectionAsync(int id, CancellationToken ct = default);
+    Task<QualityInspectionDto?> VoidInspectionAsync(int id, CancellationToken ct = default);
     Task DeleteInspectionAsync(int id, CancellationToken ct = default);
 
     Task<NonconformanceQueryResponse> QueryNonconformancesAsync(NonconformanceQueryRequest request, CancellationToken ct = default);
+    Task<QualitySpcChartResponse?> GetSpcChartAsync(QualitySpcChartRequest request, CancellationToken ct = default);
     Task<NonconformanceDto> SaveNonconformanceAsync(NonconformanceDto nonconformance, CancellationToken ct = default);
     Task<NonconformanceDto?> UpdateNonconformanceStatusAsync(
         int id,
@@ -30,6 +32,7 @@ public interface IQualityService
         NonconformanceDisposition? disposition,
         string? rootCause,
         string? action,
+        string? owner = null,
         CancellationToken ct = default);
 }
 
@@ -92,6 +95,13 @@ public sealed class QualityService : IQualityService
         return await _adminClient!.CloseQualityInspectionAsync(id, ct);
     }
 
+    public async Task<QualityInspectionDto?> VoidInspectionAsync(int id, CancellationToken ct = default)
+    {
+        if (!IsRemote) return _repository.VoidInspection(id);
+        await EnsureAdminConnectedAsync(ct);
+        return await _adminClient!.VoidQualityInspectionAsync(id, ct);
+    }
+
     public async Task DeleteInspectionAsync(int id, CancellationToken ct = default)
     {
         if (!IsRemote)
@@ -111,6 +121,14 @@ public sealed class QualityService : IQualityService
         return await _monitorClient!.QueryNonconformancesAsync(request, ct);
     }
 
+    public async Task<QualitySpcChartResponse?> GetSpcChartAsync(
+        QualitySpcChartRequest request, CancellationToken ct = default)
+    {
+        if (!IsRemote) return _repository.GetSpcChart(request);
+        await EnsureMonitorConnectedAsync(ct);
+        return await _monitorClient!.GetQualitySpcChartAsync(request, ct);
+    }
+
     public async Task<NonconformanceDto> SaveNonconformanceAsync(
         NonconformanceDto nonconformance, CancellationToken ct = default)
     {
@@ -125,12 +143,13 @@ public sealed class QualityService : IQualityService
         NonconformanceDisposition? disposition,
         string? rootCause,
         string? action,
+        string? owner = null,
         CancellationToken ct = default)
     {
         if (!IsRemote)
-            return _repository.UpdateNonconformanceStatus(id, status, disposition, rootCause, action);
+            return _repository.UpdateNonconformanceStatus(id, status, disposition, rootCause, action, owner);
         await EnsureAdminConnectedAsync(ct);
-        return await _adminClient!.UpdateNonconformanceStatusAsync(id, status, disposition, rootCause, action, ct);
+        return await _adminClient!.UpdateNonconformanceStatusAsync(id, status, disposition, rootCause, action, owner, ct);
     }
 
     private async Task EnsureMonitorConnectedAsync(CancellationToken ct)

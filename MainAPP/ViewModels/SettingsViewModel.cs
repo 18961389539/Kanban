@@ -62,6 +62,18 @@ public partial class SettingsViewModel : CommunityToolkit.Mvvm.ComponentModel.Ob
 
     public sealed record LanguageOption(string Code, string DisplayName);
 
+    /// <summary>AI 思考强度档位（reasoning_effort）；值取自 AiModelConfig.SupportedEfforts，显示文案按当前界面语言。</summary>
+    public IReadOnlyList<ReasoningEffortOption> ReasoningEffortOptions { get; } =
+    [
+        new("none", Strings.Settings_AiThinkingNone),
+        new("low", Strings.Settings_AiThinkingLow),
+        new("medium", Strings.Settings_AiThinkingMedium),
+        new("high", Strings.Settings_AiThinkingHigh),
+        new("max", Strings.Settings_AiThinkingMax),
+    ];
+
+    public sealed record ReasoningEffortOption(string Code, string DisplayName);
+
     private static string GetLanguageDisplayName(string code)
     {
         var displayCulture = CultureInfo.CurrentUICulture.Name;

@@ -7,10 +7,10 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:resources="clr-namespace:MainAPP.Resources;assembly=Kanban.Localization"
     Title="{x:Static resources:Strings.Qm_NewInspection}"
-    Width="920"
-    Height="720"
-    MinWidth="820"
-    MinHeight="600"
+    Width="960"
+    Height="800"
+    MinWidth="860"
+    MinHeight="680"
     Background="{StaticResource RegionBrush}"
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">
@@ -20,12 +20,13 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!--  头部：单号 / 类型  -->
+        <!--  头部：单号 / 类型 / 设备  -->
         <Grid Grid.Row="0" Margin="0,0,0,12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="2*" />
@@ -66,7 +67,7 @@
                 Style="{StaticResource ComboBoxExtend}" />
         </Grid>
 
-        <!--  头部：产品 / 批次 / SN  -->
+        <!--  头部：产品 / 批次 / SN / 检验员  -->
         <Grid Grid.Row="1" Margin="0,0,0,12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -107,18 +108,154 @@
                 Text="{Binding Inspector, UpdateSourceTrigger=PropertyChanged}" />
         </Grid>
 
-        <!--  备注  -->
-        <hc:TextBox
-            Grid.Row="2"
-            Margin="0,0,0,12"
-            hc:InfoElement.Title="{x:Static resources:Strings.Lbl_Remark}"
-            hc:InfoElement.TitlePlacement="Top"
-            FontSize="{DynamicResource FontSizeKpiLabel}"
-            Style="{StaticResource TextBoxExtend}"
-            Text="{Binding Remark, UpdateSourceTrigger=PropertyChanged}" />
+        <!--  备注 / 样本数 / 关联工单  -->
+        <Grid Grid.Row="2" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <hc:TextBox
+                Grid.Column="0"
+                hc:InfoElement.Title="{x:Static resources:Strings.Lbl_Remark}"
+                hc:InfoElement.TitlePlacement="Top"
+                FontSize="{DynamicResource FontSizeKpiLabel}"
+                Style="{StaticResource TextBoxExtend}"
+                Text="{Binding Remark, UpdateSourceTrigger=PropertyChanged}" />
+            <hc:TextBox
+                Grid.Column="2"
+                hc:InfoElement.Title="{x:Static resources:Strings.Qm_SampleSize}"
+                hc:InfoElement.Placeholder="{x:Static resources:Strings.Qm_SampleSizeHint}"
+                hc:InfoElement.TitlePlacement="Top"
+                FontSize="{DynamicResource FontSizeKpiLabel}"
+                Style="{StaticResource TextBoxExtend}"
+                Text="{Binding SampleSizeText, UpdateSourceTrigger=PropertyChanged}" />
+            <hc:TextBox
+                Grid.Column="4"
+                hc:InfoElement.Title="{x:Static resources:Strings.Qm_WorkOrder}"
+                hc:InfoElement.TitlePlacement="Top"
+                FontSize="{DynamicResource FontSizeKpiLabel}"
+                IsReadOnly="True"
+                Style="{StaticResource TextBoxExtend}"
+                Text="{Binding WorkOrderText}" />
+        </Grid>
+
+        <!--  规格模板 + 抽样方案  -->
+        <Border Grid.Row="3" Margin="0,0,0,10" Padding="10,8" Style="{StaticResource PageCard}">
+            <StackPanel>
+                <WrapPanel Margin="0,0,0,6" Orientation="Horizontal">
+                    <TextBlock
+                        Margin="0,0,6,0"
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{x:Static resources:Strings.Qm_SpecTemplate}" />
+                    <ComboBox
+                        Width="170"
+                        DisplayMemberPath="Name"
+                        FontSize="{DynamicResource FontSizeKpiLabel}"
+                        ItemsSource="{Binding AvailableTemplates}"
+                        SelectedItem="{Binding SelectedTemplate, Mode=TwoWay}"
+                        Style="{StaticResource ComboBoxExtend}" />
+                    <Button
+                        Margin="6,0,0,0"
+                        Padding="12,4"
+                        Click="LoadTemplate_Click"
+                        Content="{x:Static resources:Strings.Qm_LoadTemplate}"
+                        Style="{StaticResource ButtonDefault}" />
+                    <hc:TextBox
+                        Width="160"
+                        Margin="12,0,0,0"
+                        hc:InfoElement.Placeholder="{x:Static resources:Strings.Qm_SpecTemplateName}"
+                        FontSize="{DynamicResource FontSizeKpiLabel}"
+                        Style="{StaticResource TextBoxExtend}"
+                        Text="{Binding TemplateName, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button
+                        Margin="6,0,0,0"
+                        Padding="12,4"
+                        Click="SaveTemplate_Click"
+                        Content="{x:Static resources:Strings.Qm_SaveTemplate}"
+                        Style="{StaticResource ButtonDefault}" />
+                    <Button
+                        Margin="6,0,0,0"
+                        Padding="12,4"
+                        Click="DeleteTemplate_Click"
+                        Content="{x:Static resources:Strings.Qm_DeleteTemplate}"
+                        Style="{StaticResource ButtonDefault}" />
+                </WrapPanel>
+                <WrapPanel Orientation="Horizontal">
+                    <TextBlock
+                        Margin="0,0,6,0"
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{x:Static resources:Strings.Qm_SamplingTitle}" />
+                    <TextBlock
+                        Margin="8,0,4,0"
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{x:Static resources:Strings.Qm_LotSize}" />
+                    <hc:TextBox
+                        Width="90"
+                        FontSize="{DynamicResource FontSizeKpiLabel}"
+                        Style="{StaticResource TextBoxExtend}"
+                        Text="{Binding LotSizeText, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock
+                        Margin="10,0,4,0"
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{x:Static resources:Strings.Qm_Aql}" />
+                    <ComboBox
+                        Width="76"
+                        FontSize="{DynamicResource FontSizeKpiLabel}"
+                        ItemsSource="{Binding AqlOptions}"
+                        SelectedItem="{Binding SelectedAql, Mode=TwoWay}"
+                        Style="{StaticResource ComboBoxExtend}" />
+                    <Button
+                        Margin="8,0,0,0"
+                        Padding="12,4"
+                        Click="CalculateSampling_Click"
+                        Content="{x:Static resources:Strings.Qm_SamplingCalculate}"
+                        Style="{StaticResource ButtonDefault}" />
+                    <TextBlock
+                        Margin="12,0,4,0"
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{x:Static resources:Strings.Qm_Ac}" />
+                    <hc:TextBox
+                        Width="60"
+                        FontSize="{DynamicResource FontSizeKpiLabel}"
+                        Style="{StaticResource TextBoxExtend}"
+                        Text="{Binding AcceptanceText, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock
+                        Margin="10,0,4,0"
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{x:Static resources:Strings.Qm_Re}" />
+                    <hc:TextBox
+                        Width="60"
+                        FontSize="{DynamicResource FontSizeKpiLabel}"
+                        Style="{StaticResource TextBoxExtend}"
+                        Text="{Binding RejectionText, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{Binding StatusText}"
+                        TextWrapping="Wrap" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
 
         <!--  检验项工具栏  -->
-        <DockPanel Grid.Row="3" Margin="0,0,0,6">
+        <DockPanel Grid.Row="4" Margin="0,0,0,6">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                 <Button
                     Padding="12,4"
@@ -142,7 +279,7 @@
         <!--  检验项表格  -->
         <DataGrid
             x:Name="ItemsGrid"
-            Grid.Row="4"
+            Grid.Row="5"
             AutoGenerateColumns="False"
             CanUserAddRows="False"
             CanUserDeleteRows="False"
@@ -196,7 +333,7 @@
         <!--  错误提示  -->
         <TextBlock
             x:Name="ErrorText"
-            Grid.Row="5"
+            Grid.Row="6"
             Margin="0,8,0,0"
             FontSize="{DynamicResource FontSizeHint}"
             Foreground="{StaticResource DangerBrush}"
@@ -205,7 +342,7 @@
 
         <!--  操作按钮  -->
         <StackPanel
-            Grid.Row="6"
+            Grid.Row="7"
             Margin="0,12,0,0"
             HorizontalAlignment="Right"
             Orientation="Horizontal">

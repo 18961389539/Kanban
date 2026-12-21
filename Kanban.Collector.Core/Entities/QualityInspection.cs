@@ -26,8 +26,20 @@ public class QualityInspection
     public string? BatchNo { get; set; }
     public string? Sn { get; set; }
 
-    /// <summary>抽样数量（未填时取首个检验项的测量次数）。</summary>
+    /// <summary>抽样数量（未填时取各检验项测量次数的最大值）。</summary>
     public int SampleSize { get; set; }
+
+    /// <summary>批量大小（抽样方案输入，可空）。</summary>
+    public int? LotSize { get; set; }
+
+    /// <summary>接收质量限 AQL（百分比，可空）。</summary>
+    public double? Aql { get; set; }
+
+    /// <summary>接收数 Ac（可空）。</summary>
+    public int? AcceptanceNumber { get; set; }
+
+    /// <summary>拒收数 Re（可空）。</summary>
+    public int? RejectionNumber { get; set; }
 
     public QualityInspectionStatus Status { get; set; } = QualityInspectionStatus.Open;
     public QualityInspectionResult Result { get; set; } = QualityInspectionResult.Pending;

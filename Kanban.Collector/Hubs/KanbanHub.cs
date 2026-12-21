@@ -263,6 +263,21 @@ public sealed class KanbanHub : Hub<IKanbanHubClient>, IKanbanHubServer
         }
     }
 
+    /// <inheritdoc />
+    public Task<QualitySpcChartResponse?> GetQualitySpcChartAsync(QualitySpcChartRequest request)
+    {
+        try
+        {
+            return Task.FromResult(_qualityRepository.GetSpcChart(request ?? new QualitySpcChartRequest()));
+        }
+        catch (Exception ex)
+        {
+            _logger?.LogError(ex, "SPC 控制图查询失败 DeviceId={DeviceId} Item={Item}",
+                request?.DeviceId, request?.ItemName);
+            return Task.FromResult<QualitySpcChartResponse?>(null);
+        }
+    }
+
     private static SnEventRecordDto ToDto(SnEventRecord record) => new()
     {
         Id = record.Id,

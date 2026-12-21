@@ -484,6 +484,18 @@
                                             IsEnabled="{Binding DraftSettings.AiModel.Enabled}"
                                             Text="{Binding DraftSettings.AiModel.ModelName, UpdateSourceTrigger=PropertyChanged}"
                                             ToolTip="{x:Static resources:Strings.Settings_AiModelNameHint}" />
+                                        <hc:ComboBox
+                                            Margin="0,10,0,0"
+                                            hc:InfoElement.Title="{x:Static resources:Strings.Settings_AiThinking}"
+                                            hc:InfoElement.TitlePlacement="Top"
+                                            AutomationProperties.Name="{x:Static resources:Strings.Settings_AiThinking}"
+                                            Style="{StaticResource SettingsComboBox}"
+                                            DisplayMemberPath="DisplayName"
+                                            IsEnabled="{Binding DraftSettings.AiModel.Enabled}"
+                                            ItemsSource="{Binding ReasoningEffortOptions}"
+                                            SelectedValue="{Binding DraftSettings.AiModel.ReasoningEffort, UpdateSourceTrigger=PropertyChanged}"
+                                            SelectedValuePath="Code"
+                                            ToolTip="{x:Static resources:Strings.Settings_AiThinkingHint}" />
                                     </StackPanel>
                                 </Border>
                             </StackPanel>

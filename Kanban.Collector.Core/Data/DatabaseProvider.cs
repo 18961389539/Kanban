@@ -99,9 +99,41 @@ public class DatabaseProvider(AppSettings appSettings)
         // （sn_events.db 为本次新增，不存在"旧版表升级"路径；将来加列走 legacy patch 幂等补列）。
         using (var snContext = CreateSnEventContext())
             snContext.Database.EnsureCreated();
-        // 质量体系库：全新数据库无历史版本，直接 EnsureCreated 建表（同 sn_events.db 模式）。
+        // 质量体系库：全新数据库无历史版本，直接 EnsureCreated 建表（同 sn_events.db 模式）；
+        // 已存在的旧库通过幂等补列升级（抽样方案字段）。
         using (var qualityContext = CreateQualityContext())
+        {
             qualityContext.Database.EnsureCreated();
+            ApplyQualityLegacyPatch(qualityContext);
+        }
+    }
+
+    /// <summary>quality.db 旧库幂等补列（只有 EnsureCreated，无 EF 迁移历史）。</summary>
+    private static void ApplyQualityLegacyPatch(QualityDbContext context)
+    {
+        var connection = (SqliteConnection)context.Database.GetDbConnection();
+        var shouldClose = connection.State != System.Data.ConnectionState.Open;
+        if (shouldClose)
+            connection.Open();
+        try
+        {
+            using var transaction = connection.BeginTransaction();
+            EnsureColumn(connection, transaction, "Inspections", "LotSize", "INTEGER");
+            EnsureColumn(connection, transaction, "Inspections", "Aql", "REAL");
+            EnsureColumn(connection, transaction, "Inspections", "AcceptanceNumber", "INTEGER");
+            EnsureColumn(connection, transaction, "Inspections", "RejectionNumber", "INTEGER");
+            // 编号唯一约束：旧库索引为普通索引且可能存在历史重复号，先对重复项重新编号再建唯一索引。
+            EnsureUniqueNumberIndex(
+                connection, transaction, "Inspections", "InspectionNo", "IX_Inspections_InspectionNo", "QI-");
+            EnsureUniqueNumberIndex(
+                connection, transaction, "Nonconformances", "NcrNo", "IX_Nonconformances_NcrNo", "NCR-");
+            transaction.Commit();
+        }
+        finally
+        {
+            if (shouldClose)
+                connection.Close();
+        }
     }
 
     private void MigrateContext<TContext>(
@@ -419,6 +451,113 @@ public class DatabaseProvider(AppSettings appSettings)
         index.Transaction = transaction;
         index.CommandText = $"CREATE UNIQUE INDEX IF NOT EXISTS \"{indexName}\" ON \"{tableName}\" (\"{columnName}\")";
         index.ExecuteNonQuery();
+    }
+
+    /// <summary>确保指定编号列存在唯一索引：若已有唯一索引则跳过；否则先修复历史重复号再重建唯一索引。</summary>
+    private static void EnsureUniqueNumberIndex(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        string tableName,
+        string columnName,
+        string indexName,
+        string numberPrefix)
+    {
+        if (IsUniqueIndex(connection, transaction, indexName))
+            return;
+
+        var repaired = DedupeNumberColumn(connection, transaction, tableName, columnName, numberPrefix);
+        if (repaired > 0)
+        {
+            Log.Warning(
+                "quality.db 表 {Table} 的 {Column} 存在重复编号，已为 {Count} 条记录重新编号以建立唯一约束",
+                tableName, columnName, repaired);
+        }
+
+        using (var drop = connection.CreateCommand())
+        {
+            drop.Transaction = transaction;
+            drop.CommandText = $"DROP INDEX IF EXISTS \"{indexName}\"";
+            drop.ExecuteNonQuery();
+        }
+        EnsureUniqueIndex(connection, transaction, indexName, tableName, columnName);
+    }
+
+    private static bool IsUniqueIndex(SqliteConnection connection, SqliteTransaction transaction, string indexName)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = "SELECT sql FROM sqlite_master WHERE type = 'index' AND name = $name LIMIT 1";
+        command.Parameters.AddWithValue("$name", indexName);
+        return command.ExecuteScalar() is string sql
+               && sql.Contains("UNIQUE", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>对重复编号仅保留 Id 最小的一条，其余改为 "{原编号}-{Id}"（必要时追加序号避开已有编号）。</summary>
+    private static int DedupeNumberColumn(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        string tableName,
+        string columnName,
+        string numberPrefix)
+    {
+        var rows = new List<(long Id, string Number)>();
+        using (var duplicates = connection.CreateCommand())
+        {
+            duplicates.Transaction = transaction;
+            duplicates.CommandText =
+                $"SELECT \"Id\", \"{columnName}\" FROM \"{tableName}\" " +
+                $"WHERE \"{columnName}\" IN (SELECT \"{columnName}\" FROM \"{tableName}\" " +
+                $"GROUP BY \"{columnName}\" HAVING COUNT(*) > 1) ORDER BY \"Id\"";
+            using var reader = duplicates.ExecuteReader();
+            while (reader.Read())
+                rows.Add((reader.GetInt64(0), reader.IsDBNull(1) ? string.Empty : reader.GetString(1)));
+        }
+        if (rows.Count == 0)
+            return 0;
+
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var repaired = 0;
+        foreach (var (id, number) in rows)
+        {
+            if (seen.Add(number))
+                continue; // 重复组内保留首条（Id 最小）
+
+            var replacement = MakeUniqueNumber(
+                connection, transaction, tableName, columnName, number, numberPrefix, id);
+            using var update = connection.CreateCommand();
+            update.Transaction = transaction;
+            update.CommandText = $"UPDATE \"{tableName}\" SET \"{columnName}\" = $value WHERE \"Id\" = $id";
+            update.Parameters.AddWithValue("$value", replacement);
+            update.Parameters.AddWithValue("$id", id);
+            update.ExecuteNonQuery();
+            seen.Add(replacement);
+            repaired++;
+        }
+        return repaired;
+    }
+
+    private static string MakeUniqueNumber(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        string tableName,
+        string columnName,
+        string number,
+        string numberPrefix,
+        long id)
+    {
+        var baseNumber = string.IsNullOrWhiteSpace(number) ? numberPrefix : number.Trim();
+        for (var attempt = 0; ; attempt++)
+        {
+            var suffix = attempt == 0 ? $"-{id}" : $"-{id}-{attempt}";
+            var maxBaseLength = Math.Max(1, 64 - suffix.Length);
+            var candidate = (baseNumber.Length > maxBaseLength ? baseNumber[..maxBaseLength] : baseNumber) + suffix;
+            using var check = connection.CreateCommand();
+            check.Transaction = transaction;
+            check.CommandText = $"SELECT 1 FROM \"{tableName}\" WHERE \"{columnName}\" = $value LIMIT 1";
+            check.Parameters.AddWithValue("$value", candidate);
+            if (check.ExecuteScalar() is null)
+                return candidate;
+        }
     }
 
     private static void EnsureCompositeIndex(SqliteConnection connection, SqliteTransaction transaction, string indexName, string tableName, string column1, string column2)

@@ -94,8 +94,11 @@ public interface IKanbanHubServer
     /// <summary>质量概览（检验合格率、NCR 分布、过程能力 Cp/Cpk、每日趋势）。</summary>
     Task<QualityOverviewDto> GetQualityOverviewAsync(QualityOverviewRequest request);
 
-    /// <summary>不良处置单（NCR）分页查询（Unary）。</summary>
+    /// <summary>不良处置单（NCR）分页查询（Unary）：支持设备/状态/处置/关联检验单/未关闭/关键字过滤。</summary>
     Task<NonconformanceQueryResponse> QueryNonconformancesAsync(NonconformanceQueryRequest request);
+
+    /// <summary>SPC I-MR 控制图数据（按设备 + 检验项 + 时间窗收集测量值，服务端单源计算）；无数据返回 null。</summary>
+    Task<QualitySpcChartResponse?> GetQualitySpcChartAsync(QualitySpcChartRequest request);
 
     /// <summary>拉取设备配置（Remote 模式屏端零配置：设备列表从此获取，不依赖本地 devices.json）</summary>
     Task<IReadOnlyList<DeviceConfigDto>> GetDevicesAsync();
@@ -227,23 +230,27 @@ public interface IKanbanAdminServer
     /// </summary>
     Task<QualityInspectionDto> UpsertQualityInspectionAsync(QualityInspectionDto inspection);
 
-    /// <summary>关闭质量检验单（置 Closed 并写 ClosedAt）；不存在返回 null。</summary>
+    /// <summary>关闭质量检验单（置 Closed 并写 ClosedAt）；不存在返回 null；待判定/已作废单拒绝关闭。</summary>
     Task<QualityInspectionDto?> CloseQualityInspectionAsync(int id);
 
-    /// <summary>删除质量检验单（级联删除检验项与测量值）。</summary>
+    /// <summary>作废质量检验单（置 Void 并写 ClosedAt）；不存在返回 null。</summary>
+    Task<QualityInspectionDto?> VoidQualityInspectionAsync(int id);
+
+    /// <summary>删除质量检验单（仅允许 Open 草稿；级联删除检验项与测量值）。</summary>
     Task DeleteQualityInspectionAsync(int id);
 
-    /// <summary>新增/更新不良处置单（NCR）。空白单号由服务端按日期生成。</summary>
+    /// <summary>新增/更新不良处置单（NCR）。空白单号由服务端按日期生成；已关闭单不可编辑。</summary>
     Task<NonconformanceDto> UpsertNonconformanceAsync(NonconformanceDto nonconformance);
 
     /// <summary>
-    /// 更新不良处置单状态/处置方式/原因分析与纠正措施。
-    /// status=Closed 时写 ClosedAt；不存在返回 null。
+    /// 更新不良处置单状态/处置方式/原因分析/纠正措施/负责人。
+    /// status=Closed 时校验处置非待定且原因/措施/负责人齐全，并写 ClosedAt；不存在返回 null。
     /// </summary>
     Task<NonconformanceDto?> UpdateNonconformanceStatusAsync(
         int id,
         NonconformanceStatus status,
         NonconformanceDisposition? disposition,
         string? rootCause,
-        string? action);
+        string? action,
+        string? owner);
 }

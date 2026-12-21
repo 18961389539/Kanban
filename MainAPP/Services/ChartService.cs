@@ -1,5 +1,6 @@
 ﻿using Kanban.Collector.Core.Services;
 using Kanban.Collector.Core.Data;
+using Kanban.Contracts.Dtos;
 using Kanban.Contracts.Metrics;
 using Kanban.Collector.Core.Models;
 using MainAPP.Resources;
@@ -1774,6 +1775,176 @@ public static class ChartService
         var ngBase = AccumulateStackBase(okSeries, null);
         AddBarLabels(model, ngSeries, BarOrientation.Vertical, "hourCat", "hourVal", ngBase, "F0");
 
+        return model;
+    }
+
+    // ════════════════════ 质量：每日趋势与 SPC 控制图 ════════════════════
+
+    /// <summary>质量概览每日趋势折线图（检验数 / 合格 / 不合格 / NCR）。</summary>
+    public static PlotModel BuildQualityTrendChart(IReadOnlyList<QualityTrendPointDto> trend)
+    {
+        var model = CreateBaseModel(Strings.Qm_TrendTitle);
+        model.Axes.Add(CreateDateTimeAxis("", "MM-dd"));
+        var yAxis = CreateLinearAxis(Strings.Qm_Qty, AxisPosition.Left, "0");
+        yAxis.Minimum = 0;
+        yAxis.MinimumPadding = 0;
+        model.Axes.Add(yAxis);
+
+        if (trend is null || trend.Count == 0)
+            return model;
+
+        model.Series.Add(BuildTrendLine(Strings.Qm_TrendInspections, trend.Select(p => (p.Date, (double)p.Inspections)), _primaryColor));
+        model.Series.Add(BuildTrendLine(Strings.Qm_TrendPassed, trend.Select(p => (p.Date, (double)p.Passed)), _runColor));
+        model.Series.Add(BuildTrendLine(Strings.Qm_TrendFailed, trend.Select(p => (p.Date, (double)p.Failed)), _alarmColor));
+        model.Series.Add(BuildTrendLine(Strings.Qm_TrendNcr, trend.Select(p => (p.Date, (double)p.Nonconformances)), _secondaryColor));
+        return model;
+    }
+
+    private static LineSeries BuildTrendLine(
+        string title, IEnumerable<(DateTime Date, double Value)> points, OxyColor color)
+    {
+        var series = new LineSeries
+        {
+            Title = title,
+            Color = color,
+            StrokeThickness = 2,
+            MarkerType = MarkerType.Circle,
+            MarkerSize = 4,
+            MarkerFill = color,
+            MarkerStroke = color,
+        };
+        foreach (var (date, value) in points)
+            series.Points.Add(DateTimeAxis.CreateDataPoint(date, value));
+        return series;
+    }
+
+    private static void AddHorizontalLine(
+        PlotModel model, string title, double y, OxyColor color, LineStyle style, double xMin, double xMax)
+    {
+        var line = new LineSeries
+        {
+            Title = title,
+            Color = color,
+            StrokeThickness = 1.5,
+            LineStyle = style,
+        };
+        line.Points.Add(new DataPoint(xMin, y));
+        line.Points.Add(new DataPoint(xMax, y));
+        model.Series.Add(line);
+    }
+
+    private static PlotModel CreateSpcBaseModel(string title, int pointCount, string xTitle, string yTitle)
+    {
+        var model = CreateBaseModel(title);
+        var xAxis = CreateLinearAxis(xTitle, AxisPosition.Bottom, "0");
+        xAxis.Minimum = 0.5;
+        xAxis.Maximum = Math.Max(1.5, pointCount + 0.5);
+        xAxis.MinimumPadding = 0;
+        xAxis.MaximumPadding = 0;
+        model.Axes.Add(xAxis);
+        model.Axes.Add(CreateLinearAxis(yTitle, AxisPosition.Left, "0.###"));
+        return model;
+    }
+
+    /// <summary>SPC 单值（I）控制图：中心线 + 上下控制限 + 超控制限红点。</summary>
+    public static PlotModel BuildSpcIndividualsChart(QualitySpcChartResponse data)
+    {
+        var count = data?.Points?.Count ?? 0;
+        var title = $"{Strings.Qm_SpcIChart} · {data?.DeviceName} / {data?.ItemName}";
+        var model = CreateSpcBaseModel(title, count, Strings.Qm_SpcSampleIndex, string.IsNullOrWhiteSpace(data?.Unit) ? Strings.Qm_SpcValue : data!.Unit!);
+        if (data is null || count == 0)
+            return model;
+
+        var maxX = Math.Max(1.5, count + 0.5);
+        var line = new LineSeries
+        {
+            Title = Strings.Qm_SpcValue,
+            Color = _primaryColor,
+            StrokeThickness = 2,
+            MarkerType = MarkerType.Circle,
+            MarkerSize = 4,
+            MarkerFill = _primaryColor,
+            MarkerStroke = _primaryColor,
+        };
+        foreach (var point in data.Points)
+            line.Points.Add(new DataPoint(point.Index + 1, point.Value));
+        model.Series.Add(line);
+
+        var outOfControl = data.Points.Where(p => p.IsOutOfControl).ToList();
+        if (outOfControl.Count > 0)
+        {
+            var scatter = new ScatterSeries
+            {
+                Title = Strings.Qm_SpcOutOfControl,
+                MarkerType = MarkerType.Circle,
+                MarkerSize = 7,
+                MarkerFill = _alarmColor,
+                MarkerStroke = _alarmColor,
+            };
+            foreach (var point in outOfControl)
+                scatter.Points.Add(new ScatterPoint(point.Index + 1, point.Value));
+            model.Series.Add(scatter);
+        }
+
+        AddHorizontalLine(model, $"{Strings.Qm_SpcCenterLine} {data.CenterLine:0.###}", data.CenterLine, _secondaryColor, LineStyle.Solid, 0.5, maxX);
+        AddHorizontalLine(model, $"{Strings.Qm_SpcUpperControlLimit} {data.UpperControlLimit:0.###}", data.UpperControlLimit, _alarmColor, LineStyle.Dash, 0.5, maxX);
+        AddHorizontalLine(model, $"{Strings.Qm_SpcLowerControlLimit} {data.LowerControlLimit:0.###}", data.LowerControlLimit, _alarmColor, LineStyle.Dash, 0.5, maxX);
+        if (data.UpperLimit is { } usl)
+            AddHorizontalLine(model, $"{Strings.Qm_UpperShort} {usl:0.###}", usl, _idleColor, LineStyle.Dot, 0.5, maxX);
+        if (data.LowerLimit is { } lsl)
+            AddHorizontalLine(model, $"{Strings.Qm_LowerShort} {lsl:0.###}", lsl, _idleColor, LineStyle.Dot, 0.5, maxX);
+
+        return model;
+    }
+
+    /// <summary>SPC 移动极差（MR）控制图：MR 序列 + MR-bar + MR 上控制限（UCL）。</summary>
+    public static PlotModel BuildSpcMovingRangeChart(QualitySpcChartResponse data)
+    {
+        var values = data?.Values ?? [];
+        var mrCount = Math.Max(0, values.Count - 1);
+        var title = $"{Strings.Qm_SpcMrChart} · {data?.DeviceName} / {data?.ItemName}";
+        var model = CreateSpcBaseModel(title, values.Count, Strings.Qm_SpcSampleIndex, Strings.Qm_SpcMovingRange);
+        if (data is null || mrCount == 0)
+            return model;
+
+        var maxX = Math.Max(1.5, values.Count + 0.5);
+        var line = new LineSeries
+        {
+            Title = Strings.Qm_SpcMovingRange,
+            Color = _primaryColor,
+            StrokeThickness = 2,
+            MarkerType = MarkerType.Circle,
+            MarkerSize = 4,
+            MarkerFill = _primaryColor,
+            MarkerStroke = _primaryColor,
+        };
+        var outliers = new List<DataPoint>();
+        for (var i = 1; i < values.Count; i++)
+        {
+            var mr = Math.Abs(values[i] - values[i - 1]);
+            line.Points.Add(new DataPoint(i + 1, mr));
+            if (mr > data.MovingRangeUpperControlLimit)
+                outliers.Add(new DataPoint(i + 1, mr));
+        }
+        model.Series.Add(line);
+
+        if (outliers.Count > 0)
+        {
+            var scatter = new ScatterSeries
+            {
+                Title = Strings.Qm_SpcOutOfControl,
+                MarkerType = MarkerType.Circle,
+                MarkerSize = 7,
+                MarkerFill = _alarmColor,
+                MarkerStroke = _alarmColor,
+            };
+            foreach (var point in outliers)
+                scatter.Points.Add(new ScatterPoint(point.X, point.Y));
+            model.Series.Add(scatter);
+        }
+
+        AddHorizontalLine(model, $"{Strings.Qm_SpcMovingRange} {data.MovingRangeAverage:0.###}", data.MovingRangeAverage, _secondaryColor, LineStyle.Solid, 1.5, maxX);
+        AddHorizontalLine(model, $"{Strings.Qm_SpcMrUpperLimit} {data.MovingRangeUpperControlLimit:0.###}", data.MovingRangeUpperControlLimit, _alarmColor, LineStyle.Dash, 1.5, maxX);
         return model;
     }
 }

@@ -26,7 +26,15 @@ public readonly record struct AssistantStreamEvent(
 /// </summary>
 public sealed class AssistantConversation
 {
-    public const int MaxToolRounds = 4;
+    /// <summary>单次问答允许的工具调用轮次。复杂查询（多表对比、跨月统计、联网检索）需要多轮取数。</summary>
+    public const int MaxToolRounds = 50;
+
+    /// <summary>单次问答中 query_sql / execute_sql 的累计上限，超过后只回提示、不再执行。</summary>
+    public const int MaxSqlCallsPerQuestion = 12;
+
+    /// <summary>SQL 次数用尽时回给模型的结果：必须作为 tool 消息返回，否则协议不完整。</summary>
+    private static string SqlLimitReached(int limit)
+        => $"本次问答的 SQL 查询次数已达上限（{limit} 次）。请基于上面已经查到的数据回答，或改用产量、OEE、停机等专用工具；不要再调用 query_sql 或 execute_sql。";
 
     private readonly ILocalLlamaChatClient _chat;
     private readonly IAssistantToolBroker? _tools;
@@ -54,6 +62,7 @@ public sealed class AssistantConversation
         var maxInputTokens = AssistantPrompt.InputBudget(endpoint);
         _maxInputTokens = maxInputTokens;
         var rounds = 0;
+        var sqlCalls = 0;
         var reply = new StringBuilder();
         while (true)
         {
@@ -94,9 +103,22 @@ public sealed class AssistantConversation
             foreach (var call in calls)
             {
                 toolNames.Add(call.Name);
-                var result = await Task.Run(
-                    () => _tools.Execute(call.Name, call.ArgumentsJson, DateTime.Now, selectedDeviceName, question, cancellationToken),
-                    cancellationToken).ConfigureAwait(true);
+                var isSql = IsSqlTool(call.Name);
+                string result;
+                if (isSql && sqlCalls >= MaxSqlCallsPerQuestion)
+                {
+                    // 已达上限：仍回一条 tool 消息保持协议完整，但不再碰数据库，
+                    // 并明确告诉模型用已有数据收尾，避免它继续逐表试探把轮次耗光。
+                    result = SqlLimitReached(MaxSqlCallsPerQuestion);
+                }
+                else
+                {
+                    if (isSql)
+                        sqlCalls++;
+                    result = await Task.Run(
+                        () => _tools.Execute(call.Name, call.ArgumentsJson, DateTime.Now, selectedDeviceName, question, cancellationToken),
+                        cancellationToken).ConfigureAwait(true);
+                }
                 current.Add(new AssistantChatMessage("tool", result, ToolCallId: call.Id, Name: call.Name));
                 if (string.Equals(call.Name, AssistantChartFactory.ToolName, StringComparison.Ordinal)
                     && AssistantChartFactory.TryBuild(call.ArgumentsJson, out var chart, out _))
@@ -113,6 +135,10 @@ public sealed class AssistantConversation
         _transcript.AddRange(current);
         Replace(AssistantPrompt.Fit(_transcript, overhead, maxInputTokens));
     }
+
+    private static bool IsSqlTool(string name)
+        => string.Equals(name, "query_sql", StringComparison.Ordinal)
+           || string.Equals(name, "execute_sql", StringComparison.Ordinal);
 
     /// <summary>清空对话页时一并清掉多轮上下文，避免下一问仍带上旧历史。</summary>
     public void Clear() => _transcript.Clear();

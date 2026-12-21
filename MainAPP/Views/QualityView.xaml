@@ -6,6 +6,7 @@
     xmlns:hc="https://handyorg.github.io/handycontrol"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:mi="clr-namespace:Material.Icons;assembly=Material.Icons"
+    xmlns:oxy="http://oxyplot.org/wpf"
     xmlns:resources="clr-namespace:MainAPP.Resources;assembly=Kanban.Localization"
     d:DesignHeight="720"
     d:DesignWidth="1200"
@@ -153,7 +154,7 @@
                             </Border>
                         </UniformGrid>
 
-                        <!--  过程能力  -->
+                        <!--  每日检验趋势  -->
                         <Border Margin="0,0,0,12" Style="{StaticResource PageCard}">
                             <StackPanel>
                                 <TextBlock
@@ -161,7 +162,41 @@
                                     FontSize="{DynamicResource FontSizeSectionTitle}"
                                     FontWeight="Bold"
                                     Foreground="{StaticResource PrimaryTextBrush}"
-                                    Text="{x:Static resources:Strings.Qm_CapabilityTitle}" />
+                                    Text="{x:Static resources:Strings.Qm_TrendTitle}" />
+                                <oxy:PlotView Height="260" Background="Transparent" Model="{Binding TrendChart}" />
+                            </StackPanel>
+                        </Border>
+
+                        <!--  过程能力  -->
+                        <Border Margin="0,0,0,12" Style="{StaticResource PageCard}">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,8">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <TextBlock
+                                            Margin="0,0,12,0"
+                                            VerticalAlignment="Center"
+                                            FontSize="{DynamicResource FontSizeHint}"
+                                            Foreground="{StaticResource SecondaryTextBrush}"
+                                            Text="{Binding CapabilitySummaryText}" />
+                                        <Button
+                                            Padding="12,4"
+                                            Command="{Binding ShowSpcChartCommand}"
+                                            Content="{x:Static resources:Strings.Qm_CapabilityChart}"
+                                            Style="{StaticResource ButtonDefault}" />
+                                        <Button
+                                            Margin="8,0,0,0"
+                                            Padding="12,4"
+                                            Command="{Binding ExportCapabilitiesCommand}"
+                                            Content="{x:Static resources:Strings.Lbl_Export}"
+                                            Style="{StaticResource ButtonDefault}" />
+                                    </StackPanel>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        FontSize="{DynamicResource FontSizeSectionTitle}"
+                                        FontWeight="Bold"
+                                        Foreground="{StaticResource PrimaryTextBrush}"
+                                        Text="{x:Static resources:Strings.Qm_CapabilityTitle}" />
+                                </DockPanel>
                                 <DataGrid
                                     MaxHeight="260"
                                     AutoGenerateColumns="False"
@@ -175,6 +210,8 @@
                                     HorizontalGridLinesBrush="{StaticResource DividerBrush}"
                                     IsReadOnly="True"
                                     ItemsSource="{Binding Capabilities}"
+                                    SelectedItem="{Binding SelectedCapability, Mode=TwoWay}"
+                                    SelectionMode="Single"
                                     Style="{StaticResource KanbanDataGrid}">
                                     <DataGrid.Columns>
                                         <DataGridTextColumn Width="1.2*" Binding="{Binding DeviceName}" FontSize="{DynamicResource FontSizeHint}" Header="{x:Static resources:Strings.Lbl_Device}" />
@@ -278,10 +315,10 @@
                 <Grid Margin="0,12,0,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                         <RowDefinition Height="12" />
                         <RowDefinition Height="Auto" />
-                        <RowDefinition Height="220" />
                     </Grid.RowDefinitions>
 
                     <!--  工具栏  -->
@@ -295,6 +332,7 @@
                             <Button Padding="14,5" Command="{Binding NewInspectionCommand}" Content="{x:Static resources:Strings.Qm_NewInspection}" Style="{StaticResource ButtonPrimary}" />
                             <Button Margin="8,0,0,0" Padding="14,5" Command="{Binding EditInspectionCommand}" Content="{x:Static resources:Strings.Qm_EditInspection}" Style="{StaticResource ButtonDefault}" />
                             <Button Margin="8,0,0,0" Padding="14,5" Command="{Binding CloseInspectionCommand}" Content="{x:Static resources:Strings.Qm_CloseInspection}" Style="{StaticResource ButtonDefault}" />
+                            <Button Margin="8,0,0,0" Padding="14,5" Command="{Binding VoidInspectionCommand}" Content="{x:Static resources:Strings.Qm_VoidInspection}" Style="{StaticResource ButtonDefault}" />
                             <Button Margin="8,0,0,0" Padding="14,5" Command="{Binding DeleteInspectionCommand}" Content="{x:Static resources:Strings.Lbl_Delete}" Style="{StaticResource ButtonDanger}" />
                             <Button
                                 Margin="8,0,0,0"
@@ -306,8 +344,68 @@
                         </StackPanel>
                     </DockPanel>
 
+                    <!--  检验单筛选 -->
+                    <Border Grid.Row="1" Margin="0,0,0,8" Padding="10,8" Style="{StaticResource PageCard}">
+                        <WrapPanel Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,6,0"
+                                VerticalAlignment="Center"
+                                FontSize="{DynamicResource FontSizeHint}"
+                                Foreground="{StaticResource SecondaryTextBrush}"
+                                Text="{x:Static resources:Strings.Qm_Type}" />
+                            <ComboBox
+                                Width="120"
+                                DisplayMemberPath="Label"
+                                FontSize="{DynamicResource FontSizeKpiLabel}"
+                                ItemsSource="{Binding InspectionTypeOptions}"
+                                SelectedValue="{Binding InspectionTypeFilter, Mode=TwoWay}"
+                                SelectedValuePath="Value"
+                                Style="{StaticResource ComboBoxExtend}" />
+                            <TextBlock
+                                Margin="14,0,6,0"
+                                VerticalAlignment="Center"
+                                FontSize="{DynamicResource FontSizeHint}"
+                                Foreground="{StaticResource SecondaryTextBrush}"
+                                Text="{x:Static resources:Strings.Qm_Status}" />
+                            <ComboBox
+                                Width="110"
+                                DisplayMemberPath="Label"
+                                FontSize="{DynamicResource FontSizeKpiLabel}"
+                                ItemsSource="{Binding InspectionStatusOptions}"
+                                SelectedValue="{Binding InspectionStatusFilter, Mode=TwoWay}"
+                                SelectedValuePath="Value"
+                                Style="{StaticResource ComboBoxExtend}" />
+                            <hc:TextBox
+                                Width="220"
+                                Margin="14,0,0,0"
+                                hc:InfoElement.Placeholder="{x:Static resources:Strings.Qm_KeywordPlaceholder}"
+                                FontSize="{DynamicResource FontSizeKpiLabel}"
+                                Style="{StaticResource TextBoxExtend}"
+                                Text="{Binding InspectionKeyword, UpdateSourceTrigger=PropertyChanged}" />
+                            <CheckBox
+                                Margin="14,0,0,0"
+                                VerticalAlignment="Center"
+                                Content="{x:Static resources:Strings.Qm_UnclosedOnly}"
+                                FontSize="{DynamicResource FontSizeHint}"
+                                Foreground="{StaticResource SecondaryTextBrush}"
+                                IsChecked="{Binding InspectionUnclosedOnly, Mode=TwoWay}" />
+                            <Button
+                                Margin="14,0,0,0"
+                                Padding="14,4"
+                                Command="{Binding SearchInspectionsCommand}"
+                                Content="{x:Static resources:Strings.Lbl_Query2}"
+                                Style="{StaticResource ButtonDefault}" />
+                            <Button
+                                Margin="8,0,0,0"
+                                Padding="14,4"
+                                Command="{Binding ExportInspectionsCommand}"
+                                Content="{x:Static resources:Strings.Qm_ExportInspections}"
+                                Style="{StaticResource ButtonDefault}" />
+                        </WrapPanel>
+                    </Border>
+
                     <!--  检验单列表  -->
-                    <Border Grid.Row="1" Style="{StaticResource PageCard}">
+                    <Border Grid.Row="2" Style="{StaticResource PageCard}">
                         <DataGrid
                             AutoGenerateColumns="False"
                             BorderThickness="0"
@@ -351,7 +449,7 @@
                     </Border>
 
                     <!--  选中检验单明细  -->
-                    <Border Grid.Row="3">
+                    <Border Grid.Row="4">
                         <Border.Style>
                             <Style TargetType="Border" BasedOn="{StaticResource PageCard}">
                                 <Style.Triggers>
@@ -362,11 +460,26 @@
                             </Style>
                         </Border.Style>
                         <StackPanel>
-                            <StackPanel Margin="0,0,0,8" Orientation="Horizontal">
-                                <TextBlock FontSize="{DynamicResource FontSizeSectionTitle}" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Text="{x:Static resources:Strings.Qm_DetailTitle}" />
-                                <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{Binding SelectedInspection.InspectionNo}" />
-                                <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{Binding SelectedInspection.RemarkText}" />
-                            </StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button
+                                        Padding="12,4"
+                                        Command="{Binding GenerateNcrCommand}"
+                                        Content="{x:Static resources:Strings.Qm_GenerateNcr}"
+                                        Style="{StaticResource ButtonPrimary}" />
+                                    <Button
+                                        Margin="8,0,0,0"
+                                        Padding="12,4"
+                                        Command="{Binding ViewLinkedNcrsCommand}"
+                                        Content="{x:Static resources:Strings.Qm_ViewLinkedNcr}"
+                                        Style="{StaticResource ButtonDefault}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSectionTitle}" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Text="{x:Static resources:Strings.Qm_DetailTitle}" />
+                                    <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{Binding SelectedInspection.InspectionNo}" />
+                                    <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{Binding SelectedInspection.RemarkText}" />
+                                </StackPanel>
+                            </DockPanel>
                             <DataGrid
                                 AutoGenerateColumns="False"
                                 BorderThickness="0"
@@ -379,6 +492,8 @@
                                 HorizontalGridLinesBrush="{StaticResource DividerBrush}"
                                 IsReadOnly="True"
                                 ItemsSource="{Binding SelectedInspectionItems}"
+                                SelectedItem="{Binding SelectedInspectionItem, Mode=TwoWay}"
+                                SelectionMode="Single"
                                 Style="{StaticResource KanbanDataGrid}">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Width="1.4*" Binding="{Binding ItemName}" FontSize="{DynamicResource FontSizeHint}" Header="{x:Static resources:Strings.Qm_ItemName}" />
@@ -407,6 +522,7 @@
                 <Grid Margin="0,12,0,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                         <RowDefinition Height="12" />
                         <RowDefinition Height="Auto" />
@@ -427,8 +543,84 @@
                         </StackPanel>
                     </DockPanel>
 
+                    <!--  NCR 筛选 -->
+                    <Border Grid.Row="1" Margin="0,0,0,8" Padding="10,8" Style="{StaticResource PageCard}">
+                        <WrapPanel Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,6,0"
+                                VerticalAlignment="Center"
+                                FontSize="{DynamicResource FontSizeHint}"
+                                Foreground="{StaticResource SecondaryTextBrush}"
+                                Text="{x:Static resources:Strings.Qm_Status}" />
+                            <ComboBox
+                                Width="110"
+                                DisplayMemberPath="Label"
+                                FontSize="{DynamicResource FontSizeKpiLabel}"
+                                ItemsSource="{Binding NcrStatusOptions}"
+                                SelectedValue="{Binding NcrStatusFilter, Mode=TwoWay}"
+                                SelectedValuePath="Value"
+                                Style="{StaticResource ComboBoxExtend}" />
+                            <TextBlock
+                                Margin="14,0,6,0"
+                                VerticalAlignment="Center"
+                                FontSize="{DynamicResource FontSizeHint}"
+                                Foreground="{StaticResource SecondaryTextBrush}"
+                                Text="{x:Static resources:Strings.Qm_Disposition}" />
+                            <ComboBox
+                                Width="120"
+                                DisplayMemberPath="Label"
+                                FontSize="{DynamicResource FontSizeKpiLabel}"
+                                ItemsSource="{Binding NcrDispositionOptions}"
+                                SelectedValue="{Binding NcrDispositionFilter, Mode=TwoWay}"
+                                SelectedValuePath="Value"
+                                Style="{StaticResource ComboBoxExtend}" />
+                            <hc:TextBox
+                                Width="220"
+                                Margin="14,0,0,0"
+                                hc:InfoElement.Placeholder="{x:Static resources:Strings.Qm_KeywordNcrPlaceholder}"
+                                FontSize="{DynamicResource FontSizeKpiLabel}"
+                                Style="{StaticResource TextBoxExtend}"
+                                Text="{Binding NcrKeyword, UpdateSourceTrigger=PropertyChanged}" />
+                            <CheckBox
+                                Margin="14,0,0,0"
+                                VerticalAlignment="Center"
+                                Content="{x:Static resources:Strings.Qm_UnclosedOnly}"
+                                FontSize="{DynamicResource FontSizeHint}"
+                                Foreground="{StaticResource SecondaryTextBrush}"
+                                IsChecked="{Binding NcrUnclosedOnly, Mode=TwoWay}" />
+                            <Button
+                                Margin="14,0,0,0"
+                                Padding="14,4"
+                                Command="{Binding SearchNcrsCommand}"
+                                Content="{x:Static resources:Strings.Lbl_Query2}"
+                                Style="{StaticResource ButtonDefault}" />
+                            <Button
+                                Margin="8,0,0,0"
+                                Padding="14,4"
+                                Command="{Binding ExportNcrsCommand}"
+                                Content="{x:Static resources:Strings.Qm_ExportNcrs}"
+                                Style="{StaticResource ButtonDefault}" />
+                            <StackPanel
+                                Margin="14,0,0,0"
+                                Orientation="Horizontal"
+                                Visibility="{Binding HasLinkedNcrFilter, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeHint}"
+                                    Foreground="{StaticResource SecondaryTextBrush}"
+                                    Text="{Binding NcrInspectionFilterText}" />
+                                <Button
+                                    Margin="6,0,0,0"
+                                    Padding="10,2"
+                                    Command="{Binding ClearLinkedNcrFilterCommand}"
+                                    Content="{x:Static resources:Strings.Qm_ClearFilter}"
+                                    Style="{StaticResource ButtonDefault}" />
+                            </StackPanel>
+                        </WrapPanel>
+                    </Border>
+
                     <!--  不良处置单列表  -->
-                    <Border Grid.Row="1" Style="{StaticResource PageCard}">
+                    <Border Grid.Row="2" Style="{StaticResource PageCard}">
                         <DataGrid
                             AutoGenerateColumns="False"
                             BorderThickness="0"
@@ -471,7 +663,7 @@
                     </Border>
 
                     <!--  选中 NCR 详情  -->
-                    <Border Grid.Row="3">
+                    <Border Grid.Row="4">
                         <Border.Style>
                             <Style TargetType="Border" BasedOn="{StaticResource PageCard}">
                                 <Style.Triggers>
@@ -482,11 +674,21 @@
                             </Style>
                         </Border.Style>
                         <StackPanel>
-                            <StackPanel Margin="0,0,0,8" Orientation="Horizontal">
-                                <TextBlock FontSize="{DynamicResource FontSizeSectionTitle}" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Text="{x:Static resources:Strings.Qm_NcrDetailTitle}" />
-                                <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{Binding SelectedNcr.NcrNo}" />
-                                <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{Binding SelectedNcr.BatchSnText}" />
-                            </StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <Button
+                                    DockPanel.Dock="Right"
+                                    Padding="12,4"
+                                    Command="{Binding NavigateToInspectionCommand}"
+                                    Content="{x:Static resources:Strings.Qm_ViewInspection}"
+                                    Style="{StaticResource ButtonDefault}"
+                                    Visibility="{Binding SelectedNcr.HasSourceInspection, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSectionTitle}" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Text="{x:Static resources:Strings.Qm_NcrDetailTitle}" />
+                                    <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{Binding SelectedNcr.NcrNo}" />
+                                    <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{Binding SelectedNcr.BatchSnText}" />
+                                    <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource SecondaryTextBrush}" Text="{Binding SelectedNcr.SourceText}" />
+                                </StackPanel>
+                            </DockPanel>
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />

@@ -40,6 +40,7 @@
                 hc:InfoElement.TitlePlacement="Top"
                 DisplayMemberPath="Name"
                 FontSize="{DynamicResource FontSizeKpiLabel}"
+                IsEnabled="{Binding IsEditable}"
                 ItemsSource="{Binding AvailableDevices}"
                 SelectedValue="{Binding SelectedDeviceId, Mode=TwoWay}"
                 SelectedValuePath="Id"
@@ -50,15 +51,14 @@
                 hc:InfoElement.Title="{x:Static resources:Strings.Qm_Defect}"
                 hc:InfoElement.TitlePlacement="Top"
                 FontSize="{DynamicResource FontSizeKpiLabel}"
+                IsEnabled="{Binding IsEditable}"
                 Style="{StaticResource TextBoxExtend}"
                 Text="{Binding DefectName, UpdateSourceTrigger=PropertyChanged}" />
         </Grid>
 
-        <!--  严重度 / 数量 / 处置 / 状态  -->
+        <!--  严重度 / 数量 / 处置（状态只经"开始处理 / 关闭"命令流转，不在此编辑）  -->
         <Grid Grid.Row="1" Margin="0,0,0,12">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="10" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="10" />
                 <ColumnDefinition Width="*" />
@@ -71,6 +71,7 @@
                 hc:InfoElement.TitlePlacement="Top"
                 DisplayMemberPath="Label"
                 FontSize="{DynamicResource FontSizeKpiLabel}"
+                IsEnabled="{Binding IsEditable}"
                 ItemsSource="{Binding SeverityOptions}"
                 SelectedValue="{Binding SelectedSeverity, Mode=TwoWay}"
                 SelectedValuePath="Value"
@@ -80,6 +81,7 @@
                 hc:InfoElement.Title="{x:Static resources:Strings.Qm_Qty}"
                 hc:InfoElement.TitlePlacement="Top"
                 FontSize="{DynamicResource FontSizeKpiLabel}"
+                IsEnabled="{Binding IsEditable}"
                 Style="{StaticResource TextBoxExtend}"
                 Text="{Binding QtyText, UpdateSourceTrigger=PropertyChanged}" />
             <hc:ComboBox
@@ -90,16 +92,6 @@
                 FontSize="{DynamicResource FontSizeKpiLabel}"
                 ItemsSource="{Binding DispositionOptions}"
                 SelectedValue="{Binding SelectedDisposition, Mode=TwoWay}"
-                SelectedValuePath="Value"
-                Style="{StaticResource ComboBoxExtend}" />
-            <hc:ComboBox
-                Grid.Column="6"
-                hc:InfoElement.Title="{x:Static resources:Strings.Qm_Status}"
-                hc:InfoElement.TitlePlacement="Top"
-                DisplayMemberPath="Label"
-                FontSize="{DynamicResource FontSizeKpiLabel}"
-                ItemsSource="{Binding StatusOptions}"
-                SelectedValue="{Binding SelectedStatus, Mode=TwoWay}"
                 SelectedValuePath="Value"
                 Style="{StaticResource ComboBoxExtend}" />
         </Grid>
@@ -118,6 +110,7 @@
                 hc:InfoElement.Title="{x:Static resources:Strings.Qm_Batch}"
                 hc:InfoElement.TitlePlacement="Top"
                 FontSize="{DynamicResource FontSizeKpiLabel}"
+                IsEnabled="{Binding IsEditable}"
                 Style="{StaticResource TextBoxExtend}"
                 Text="{Binding BatchNo, UpdateSourceTrigger=PropertyChanged}" />
             <hc:TextBox
@@ -125,6 +118,7 @@
                 hc:InfoElement.Title="{x:Static resources:Strings.Qm_Sn}"
                 hc:InfoElement.TitlePlacement="Top"
                 FontSize="{DynamicResource FontSizeKpiLabel}"
+                IsEnabled="{Binding IsEditable}"
                 Style="{StaticResource TextBoxExtend}"
                 Text="{Binding Sn, UpdateSourceTrigger=PropertyChanged}" />
             <hc:TextBox
@@ -145,6 +139,7 @@
             hc:InfoElement.TitlePlacement="Top"
             FontSize="{DynamicResource FontSizeKpiLabel}"
             Height="70"
+            IsEnabled="{Binding IsEditable}"
             TextWrapping="Wrap"
             Style="{StaticResource TextBoxExtend}"
             Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" />
@@ -174,6 +169,31 @@
             TextWrapping="Wrap"
             Style="{StaticResource TextBoxExtend}"
             Text="{Binding Action, UpdateSourceTrigger=PropertyChanged}" />
+
+        <!--  来源检验单（只读，由"NCR 生成"带入时显示）  -->
+        <Border
+            Grid.Row="6"
+            Margin="0,0,0,8"
+            Padding="12,8"
+            VerticalAlignment="Top"
+            Background="{DynamicResource RegionBrush}"
+            BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="4"
+            Visibility="{Binding SourceInspectionVisibility}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock
+                    FontSize="{DynamicResource FontSizeHint}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
+                    Text="{Binding SourceInspectionText}" />
+                <TextBlock
+                    Margin="16,0,0,0"
+                    FontSize="{DynamicResource FontSizeHint}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
+                    Text="{Binding SourceItemText}"
+                    Visibility="{Binding SourceItemVisibility}" />
+            </StackPanel>
+        </Border>
 
         <!--  错误提示  -->
         <TextBlock

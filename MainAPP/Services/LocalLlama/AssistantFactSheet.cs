@@ -950,8 +950,17 @@ public sealed class AssistantFactSheet : IAssistantFactSheet
         if (model == null || !model.Enabled)
             return "远程模型未开启，使用内置本地模型。";
         var key = string.IsNullOrWhiteSpace(model.ApiKey) ? "未配置" : "已配置";
-        return $"远程模型已开启，地址 {Blank(model.EndpointUrl)}，模型 {Blank(model.ModelName)}，密钥{key}。";
+        return $"远程模型已开启，地址 {Blank(model.EndpointUrl)}，模型 {Blank(model.ModelName)}，思考强度 {EffortText(model.EffectiveReasoningEffort)}，密钥{key}。";
     }
+
+    private static string EffortText(string effort) => effort switch
+    {
+        "none" => "关闭",
+        "low" => "低",
+        "medium" => "中",
+        "high" => "高",
+        _ => "最大",
+    };
 
     private string DeviceConfigSection(IReadOnlyList<Device> devices)
     {

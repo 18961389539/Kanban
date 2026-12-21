@@ -58,6 +58,13 @@ Wpf,Settings_AiEndpointUrlHint,OpenAI 兼容接口基地址，例如 https://exa
 Wpf,Settings_AiApiKey,API 密钥,API key,APIキー,Chave de API
 Wpf,Settings_AiModelName,模型名称,Model name,モデル名,Nome do modelo
 Wpf,Settings_AiModelNameHint,远程服务必填，例如 Qwen4-35B-A3B,"Required by remote services, e.g. Qwen4-35B-A3B",リモートサービスでは必須（例：Qwen4-35B-A3B）,"Obrigatório para serviços remotos, ex.: Qwen4-35B-A3B"
+Wpf,Settings_AiThinking,思考强度,Thinking effort,思考強度,Intensidade de raciocínio
+Wpf,Settings_AiThinkingHint,发给远程模型的 reasoning_effort 档位；最大档思考最充分，响应也最慢。,"reasoning_effort level sent to the remote model; max thinks most thoroughly and responds slowest.",リモートモデルに送る reasoning_effort の段階。最大は最も深く考え、応答も最も遅くなります。,"Nível de reasoning_effort enviado ao modelo remoto; máximo pensa mais e responde mais devagar."
+Wpf,Settings_AiThinkingNone,关闭,Off,オフ,Desligado
+Wpf,Settings_AiThinkingLow,低,Low,低,Baixo
+Wpf,Settings_AiThinkingMedium,中,Medium,中,Médio
+Wpf,Settings_AiThinkingHigh,高,High,高,Alto
+Wpf,Settings_AiThinkingMax,最大,Max,最大,Máximo
 Wpf,Assistant_Unrecognized,这次算不了。请写明时间和指标，例如某一天的产量或合格率。,This cannot be calculated. Name the period and the measure such as output or quality for a day.,今回は計算できません。期間と指標を書いてください。,Não dá para calcular desta vez. Indique o período e a medida.
 Wpf,Assistant_ContextPage,来源页：{0},Source page: {0},参照元のページ：{0},Página de origem: {0}
 Wpf,Assistant_ContextDevice,设备：{0},Device: {0},設備：{0},Dispositivo: {0}
@@ -2940,3 +2947,101 @@ Wpf,Qm_UpperShort,上限,USL,上限,LSE
 Wpf,Qm_LiveSimulation,持续仿真,Live Simulation,ライブシミュレーション,Simulação contínua
 Wpf,Msg_GenerateSampleQualityData,生成近 30 天仿真质量数据（检验单与不良处置单，含历史时间戳）？,"Generate ~30 days of simulated quality data (inspections and NCRs with historical timestamps)?",過去30日分のシミュレーション品質データ（検査票・不適合処置票、履歴タイムスタンプ付き）を生成しますか？,"Gerar dados de qualidade simulados dos últimos ~30 dias (inspeções e NCRs com timestamps históricos)?"
 Wpf,Prompt_SampleQualityDataGenerated,已生成仿真质量数据：检验单 {0} 条、处置单 {1} 条,Simulated quality data generated: {0} inspections and {1} NCRs,シミュレーション品質データを生成しました：検査票 {0} 件、処置票 {1} 件,Dados simulados gerados: {0} inspeções e {1} NCRs
+Wpf,Qm_VoidInspection,作废检验单,Void Inspection,検査票を無効化,Anular inspeção
+Wpf,Qm_ConfirmVoidInspection,确认作废检验单 {0}？作废后保留记录但不再计入统计，且不可再编辑。,Void inspection {0}? The record is kept but excluded from statistics and can no longer be edited.,検査票 {0} を無効にしますか？記録は保持されますが統計から除外され、編集できなくなります。,"Anular a inspeção {0}? O registro é mantido, mas excluído das estatísticas e não pode mais ser editado."
+Wpf,Qm_VoidedInspection,检验单已作废,Inspection voided,検査票を無効にしました,Inspeção anulada
+Wpf,Qm_LockedInspection,已关闭或已作废的检验单不可编辑或删除，仅可作废,Locked inspections (closed or voided) cannot be edited or deleted,クローズ済み・無効の検査票は編集・削除できません,Inspeções fechadas ou anuladas não podem ser editadas nem excluídas
+Wpf,Qm_ClosePendingBlocked,检验结果待判定（无测量值），请先补录测量值再关闭,Inspection is pending (no measurements); enter measurements before closing,判定待ち（測定値なし）のためクローズできません。測定値を入力してください,Inspeção pendente (sem medições); informe as medições antes de fechar
+Wpf,Qm_LockedNcr,已关闭的不良处置单不可编辑或开始处理,Closed nonconformances cannot be edited or started,クローズ済みの不適合処置票は編集・対応開始できません,NCRs fechados não podem ser editados nem iniciados
+Wpf,Qm_ValidationCloseNcr,关闭处置单前须填写处置方式（非待定）、原因分析、纠正措施与负责人,"Closing requires a disposition other than Pending, root cause, corrective action and owner",クローズ前に処置方法（未定以外）・原因分析・是正処置・担当者を入力してください,"O fechamento exige disposição diferente de Pendente, causa raiz, ação corretiva e responsável"
+Wpf,Audit_Detail_QualityInspectionAdd,新增质量检验单,Created quality inspection,品質検査票を作成,Inspeção de qualidade criada
+Wpf,Audit_Detail_QualityInspectionUpdate,更新质量检验单,Updated quality inspection,品質検査票を更新,Inspeção de qualidade atualizada
+Wpf,Audit_Detail_QualityInspectionClose,关闭质量检验单,Closed quality inspection,品質検査票をクローズ,Inspeção de qualidade fechada
+Wpf,Audit_Detail_QualityInspectionVoid,作废质量检验单,Voided quality inspection,品質検査票を無効化,Inspeção de qualidade anulada
+Wpf,Audit_Detail_QualityInspectionDelete,删除质量检验单,Deleted quality inspection,品質検査票を削除,Inspeção de qualidade excluída
+Wpf,Audit_Detail_QualityNcrAdd,新增不良处置单,Created nonconformance report,不適合処置票を作成,Relatório de não conformidade criado
+Wpf,Audit_Detail_QualityNcrUpdate,更新不良处置单,Updated nonconformance report,不適合処置票を更新,Relatório de não conformidade atualizado
+Wpf,Audit_Detail_QualityNcrStatus,更新不良处置单状态为 {0},Updated NCR status to {0},不適合処置票の状態を {0} に更新,Status do NCR atualizado para {0}
+Wpf,Qm_FilterAll,全部,All,すべて,Todos
+Wpf,Qm_Keyword,关键词,Keyword,キーワード,Palavra-chave
+Wpf,Qm_KeywordPlaceholder,检验单号/产品/批次/SN/检验员,Insp no./product/batch/SN/inspector,検査票番号・製品・ロット・SN・検査員,Nº inspeção/produto/lote/SN/inspetor
+Wpf,Qm_KeywordNcrPlaceholder,NCR 单号/缺陷/批次/SN/检验项,NCR no./defect/batch/SN/item,NCR番号・不具合・ロット・SN・検査項目,Nº NCR/defeito/lote/SN/item
+Wpf,Qm_UnclosedOnly,仅未关闭,Unclosed only,未クローズのみ,Somente abertos
+Wpf,Qm_ExportInspections,导出检验单,Export inspections,検査票をエクスポート,Exportar inspeções
+Wpf,Qm_ExportNcrs,导出处置单,Export NCRs,処置票をエクスポート,Exportar NCRs
+Wpf,Qm_ExportCapabilities,导出过程能力,Export capability,工程能力をエクスポート,Exportar capacidade
+Wpf,Qm_Exported,已导出：{0},Exported: {0},エクスポートしました：{0},Exportado: {0}
+Wpf,Qm_ExportEmpty,当前筛选下没有可导出的数据,No data to export for current filters,現在の絞り込み条件ではエクスポートできるデータがありません,Não há dados para exportar com os filtros atuais
+Wpf,Qm_CapabilityChart,控制图,Control chart,管理図,Carta de controle
+Wpf,Qm_CapabilityTruncated,显示前 {0} 项 / 共 {1} 项,Showing top {0} of {1},上位 {0} 件を表示（全 {1} 件）,Exibindo os {0} principais de {1}
+Wpf,Qm_CapabilityTotal,共 {0} 项,{0} items,全 {0} 件,{0} itens
+Wpf,Qm_GenerateNcr,生成 NCR,Create NCR,NCR を作成,Gerar NCR
+Wpf,Qm_GenerateNcrRequiresFailedItem,请先选中检验单中的不合格检验项,Select a failed inspection item first,まず検査票の不合格項目を選択してください,Selecione primeiro um item reprovado da inspeção
+Wpf,Qm_NcrGenerated,已生成 NCR,NCR created,NCR を作成しました,NCR gerado
+Wpf,Qm_NcrDefectAutoFormat,{0} 超差,{0} out of spec,{0} 規格外,{0} fora do especificado
+Wpf,Qm_NcrAutoDescription,检验项 {0} 规格下限 {1} / 上限 {2}；测量值：{3},"Item {0}, LSL {1}, USL {2}; measurements: {3}",検査項目 {0}、下限 {1}・上限 {2}；測定値：{3},"Item {0}, LIE {1}, LSE {2}; medições: {3}"
+Wpf,Qm_ViewLinkedNcr,查看关联 NCR,View linked NCRs,関連 NCR を表示,Ver NCRs vinculados
+Wpf,Qm_LinkedInspectionFilter,关联检验单：{0},Linked inspection: {0},関連検査票：{0},Inspeção vinculada: {0}
+Wpf,Qm_ClearFilter,清除筛选,Clear filter,絞り込みを解除,Limpar filtro
+Wpf,Qm_ViewInspection,查看检验单,View inspection,検査票を表示,Ver inspeção
+Wpf,Qm_LinkedInspectionNotFound,未找到关联的检验单，可能已被删除,Linked inspection not found; it may have been deleted,関連する検査票が見つかりません（削除された可能性があります）,Inspeção vinculada não encontrada; pode ter sido excluída
+Wpf,Qm_NcrSourceInspection,来源检验单 #{0},Source inspection #{0},元の検査票 #{0},Inspeção de origem #{0}
+Wpf,Qm_InspectionRef,来源检验单,Source Inspection,元の検査票,Inspeção de origem
+Wpf,Qm_SpcChart,I-MR 控制图,I-MR Control Chart,I-MR 管理図,Carta de controle I-MR
+Wpf,Qm_SpcIChart,单值控制图（I）,Individuals Chart (I),個別値管理図（I）,Carta de valores individuais (I)
+Wpf,Qm_SpcMrChart,移动极差控制图（MR）,Moving Range Chart (MR),移動範囲管理図（MR）,Carta de amplitude móvel (MR)
+Wpf,Qm_SpcSampleIndex,样本序号,Sample index,サンプル番号,Índice da amostra
+Wpf,Qm_SpcValue,测量值,Value,測定値,Valor
+Wpf,Qm_SpcOutOfControl,超出控制限,Out of control,管理限界外,Fora de controle
+Wpf,Qm_SpcCenterLine,中心线 CL,Center line,中心線 CL,Linha central
+Wpf,Qm_SpcUpperControlLimit,上控制限 UCL,Upper control limit UCL,上方管理限界 UCL,Limite superior de controle
+Wpf,Qm_SpcLowerControlLimit,下控制限 LCL,Lower control limit LCL,下方管理限界 LCL,Limite inferior de controle
+Wpf,Qm_SpcMovingRange,移动极差 MR,Moving range,移動範囲 MR,Amplitude móvel
+Wpf,Qm_SpcMrUpperLimit,移动极差上限 UCL,MR upper limit,移動範囲上限 UCL,Limite superior de MR
+Wpf,Qm_SpcViolationsTitle,判定规则违规,Rule violations,判定ルール違反,Violações de regras
+Wpf,Qm_SpcNoViolations,未发现控制规则违规,No control rule violations,管理ルール違反はありません,Nenhuma violação de regras de controle
+Wpf,Qm_SpcViolationFormat,第 {0} 点：规则 {1}（值 {2}）,Point {0}: Rule {1} (value {2}),第 {0} 点：ルール {1}（値 {2}）,Ponto {0}: regra {1} (valor {2})
+Wpf,Qm_SpcRule1,1：单点超出 3σ 控制限,1: single point beyond 3σ limits,1：3σ 管理限界外の点,1: ponto além dos limites 3σ
+Wpf,Qm_SpcRule2,2：连续 9 点位于中心线同侧,2: 9 consecutive points on same side,2：中心線の同じ側に 9 点連続,2: 9 pontos consecutivos do mesmo lado
+Wpf,Qm_SpcRule3,3：连续 6 点持续上升或下降,3: 6 consecutive points steadily increasing or decreasing,3：6 点連続で上昇または下降,3: 6 pontos consecutivos em ascensão ou queda
+Wpf,Qm_SpcRule4,4：连续 14 点交替上下,4: 14 consecutive points alternating up and down,4：14 点連続で交互に上下,4: 14 pontos consecutivos alternando
+Wpf,Qm_SpcSampleCount,样本数 {0},Samples {0},サンプル数 {0},Amostras {0}
+Wpf,Qm_SpcNoData,所选范围与检验项没有足够的测量数据,No measurement data for the selected scope and item,選択範囲と検査項目に十分な測定データがありません,Sem dados de medição para o escopo e item selecionados
+Wpf,Qm_SampleSizeHint,留空按检验项测量次数自动取值,Leave blank to derive from item measurements,空欄で検査項目の測定回数を使用,Deixe em branco para usar as medições do item
+Wpf,Qm_WorkOrder,工单,Work Order,作業指示,Ordem de trabalho
+Wpf,Qm_SpecTemplate,规格模板,Specification Template,規格テンプレート,Modelo de especificação
+Wpf,Qm_LoadTemplate,加载,Load,読み込み,Carregar
+Wpf,Qm_SaveTemplate,保存,Save,保存,Salvar
+Wpf,Qm_DeleteTemplate,删除,Delete,削除,Excluir
+Wpf,Qm_SpecTemplateName,模板名称,Template name,テンプレート名,Nome do modelo
+Wpf,Qm_TemplateLoaded,已加载模板：{0},Template loaded: {0},テンプレートを読み込みました：{0},Modelo carregado: {0}
+Wpf,Qm_TemplateSaved,模板已保存：{0},Template saved: {0},テンプレートを保存しました：{0},Modelo salvo: {0}
+Wpf,Qm_TemplateDeleted,模板已删除：{0},Template deleted: {0},テンプレートを削除しました：{0},Modelo excluído: {0}
+Wpf,Qm_TemplateNoItems,当前没有可保存的检验项,No inspection items to save,保存できる検査項目がありません,Nenhum item de inspeção para salvar
+Wpf,Qm_TemplateNameRequired,请输入模板名称,Enter a template name,テンプレート名を入力してください,Informe o nome do modelo
+Wpf,Qm_TemplateSaveFailed,模板保存失败,Failed to save template,テンプレートの保存に失敗しました,Falha ao salvar o modelo
+Wpf,Qm_TemplateNotFound,未找到该模板,Template not found,テンプレートが見つかりません,Modelo não encontrado
+Wpf,Qm_ValidationTemplateSelect,请先选择要加载的模板,Select a template to load,読み込むテンプレートを選択してください,Selecione um modelo para carregar
+Wpf,Qm_SamplingTitle,抽样方案（GB/T 2828.1 一般检验水平 II，仅供参考）,"Sampling plan (GB/T 2828.1 general level II, for reference)",抜取方案（GB/T 2828.1 一般検査水準 II、参考）,"Plano de amostragem (GB/T 2828.1 nível geral II, referência)"
+Wpf,Qm_LotSize,批量,Lot size,ロット数,Tamanho do lote
+Wpf,Qm_Aql,AQL (%),AQL (%),AQL (%),AQL (%)
+Wpf,Qm_Ac,Ac,Ac,Ac,Ac
+Wpf,Qm_Re,Re,Re,Re,Re
+Wpf,Qm_SamplingCalculate,计算抽样,Calculate,抜取を計算,Calcular
+Wpf,Qm_SamplingApplied,已应用抽样方案：n={0}，Ac={1}，Re={2},"Sampling applied: n={0}, Ac={1}, Re={2}",抜取方案を適用：n={0}、Ac={1}、Re={2},"Amostragem aplicada: n={0}, Ac={1}, Re={2}"
+Wpf,Qm_SamplingInvalidLot,请输入大于 0 的整数批量,Enter a positive integer lot size,1 以上の整数のロット数を入力してください,Informe um tamanho de lote inteiro positivo
+Wpf,Qm_ValidationAql,AQL 须在 0 到 100 之间,AQL must be between 0 and 100,AQL は 0 から 100 の間で入力してください,AQL deve estar entre 0 e 100
+Wpf,Qm_ValidationSampleSize,样本量须为非负整数且不超过上限,Sample size must be a non-negative integer within limits,サンプル数は上限内の 0 以上の整数で入力してください,O tamanho da amostra deve ser um inteiro não negativo dentro do limite
+Wpf,Qm_ValidationLotSize,批量须为正整数且不超过上限,Lot size must be a positive integer within limits,ロット数は上限内の正の整数で入力してください,O tamanho do lote deve ser um inteiro positivo dentro do limite
+Wpf,Qm_ValidationAcRe,Ac / Re 须成对填写且 Re = Ac + 1,Ac and Re must be filled together with Re = Ac + 1,Ac と Re は両方入力し、Re = Ac + 1 にしてください,Ac e Re devem ser preenchidos juntos com Re = Ac + 1
+Wpf,Qm_ValidationFqcOqcTraceability,FQC / OQC 须填写批次号或 SN,FQC and OQC require a batch number or SN,FQC・OQC はロット番号または SN が必要です,FQC e OQC exigem número de lote ou SN
+Wpf,Qm_ValidationLowerUpper,规格下限须小于规格上限,Lower limit must be less than upper limit,下限は上限より小さくしてください,O limite inferior deve ser menor que o superior
+Wpf,Qm_ValidationNominalRange,标称值须在规格上下限之间,Nominal must be within limits,公称値は規格上下限内にしてください,O valor nominal deve estar dentro dos limites
+Wpf,Qm_ValidationTooManyItems,检验项不能超过 {0} 项,At most {0} inspection items allowed,検査項目は最大 {0} 件です,Máximo de {0} itens de inspeção
+Wpf,Qm_ValidationTooManyMeasurements,单项测量值不能超过 {0} 个,At most {0} measurements per item,1 項目の測定値は最大 {0} 個です,Máximo de {0} medições por item
+Wpf,Qm_ValidationItemRow,第 {0} 行（{1}）,Row {0} ({1}),行 {0}（{1}）,Linha {0} ({1})
+Wpf,Qm_ValidationSampleSizeLessThanMeasurements,样本量不能小于检验项的测量次数,Sample size cannot be less than the item measurements,サンプル数は検査項目の測定回数以上にしてください,O tamanho da amostra não pode ser menor que as medições do item
+Wpf,Qm_ValidationSampleSizeExceedsLot,样本量不能大于批量,Sample size cannot exceed lot size,サンプル数はロット数を超えられません,O tamanho da amostra não pode exceder o tamanho do lote
+Wpf,Qm_CreatedAt,创建时间,Created At,作成日時,Criado em
+Wpf,Qm_ClosedAt,关闭时间,Closed At,クローズ日時,Fechado em
+Wpf,Qm_CreatedBy,创建人,Created By,作成者,Criado por

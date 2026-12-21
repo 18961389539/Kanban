@@ -311,7 +311,8 @@ public partial class AssistantViewModel : ObservableObject
                 new Uri(aiModel.EndpointUrl.Trim()),
                 string.IsNullOrWhiteSpace(aiModel.ApiKey) ? null : aiModel.ApiKey.Trim(),
                 string.IsNullOrWhiteSpace(aiModel.ModelName) ? null : aiModel.ModelName.Trim(),
-                AssistantPrompt.RemoteContextTokens);
+                AssistantPrompt.RemoteContextTokens,
+                aiModel.EffectiveReasoningEffort);
         }
 
         throw new InvalidOperationException(Strings.Assistant_RemoteNotConfigured);

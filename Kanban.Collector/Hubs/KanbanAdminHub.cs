@@ -252,6 +252,26 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
         }
     }
 
+    public async Task<QualityInspectionDto?> VoidQualityInspectionAsync(int id)
+    {
+        var repository = RequireQualityRepository();
+        try
+        {
+            var voided = repository.VoidInspection(id);
+            AuditLog.Record("Quality.Inspection.Void", "QualityInspection", id.ToString(),
+                detail: voided is null ? "作废质量检验单（不存在）" : "作废质量检验单",
+                after: voided is null ? null : new { voided.Status, voided.Result },
+                @operator: ResolveOperator());
+            return await Task.FromResult(voided);
+        }
+        catch (Exception ex)
+        {
+            AuditLog.Record("Quality.Inspection.Void", "QualityInspection", id.ToString(),
+                succeeded: false, detail: ex.Message, @operator: ResolveOperator());
+            throw;
+        }
+    }
+
     public async Task DeleteQualityInspectionAsync(int id)
     {
         var repository = RequireQualityRepository();
@@ -296,12 +316,13 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
         NonconformanceStatus status,
         NonconformanceDisposition? disposition,
         string? rootCause,
-        string? action)
+        string? action,
+        string? owner)
     {
         var repository = RequireQualityRepository();
         try
         {
-            var updated = repository.UpdateNonconformanceStatus(id, status, disposition, rootCause, action);
+            var updated = repository.UpdateNonconformanceStatus(id, status, disposition, rootCause, action, owner);
             AuditLog.Record("Quality.Ncr.UpdateStatus", "Nonconformance", id.ToString(),
                 detail: $"更新不良处置单状态为 {status}",
                 after: updated is null ? null : new { updated.Status, updated.Disposition },

@@ -44,6 +44,32 @@ public partial class AiModelConfig : ObservableObject
         set => SetProperty(ref _modelName, value);
     }
 
+    /// <summary>思考强度档位，默认最大。取值见 <see cref="SupportedEfforts"/>；未识别的值按最大档处理。</summary>
+    public static IReadOnlyList<string> SupportedEfforts { get; } = ["none", "low", "medium", "high", "max"];
+
+    public const string DefaultReasoningEffort = "max";
+
+    private string _reasoningEffort = DefaultReasoningEffort;
+
+    /// <summary>
+    /// 思考强度：none / low / medium / high / max，作为 reasoning_effort 发给远程模型。
+    /// 旧配置没有这个字段时保持默认（最大档），避免升级后思考被静默调低。
+    /// </summary>
+    public string ReasoningEffort
+    {
+        get => _reasoningEffort;
+        set => SetProperty(ref _reasoningEffort, NormalizeEffort(value));
+    }
+
+    /// <summary>发给模型的思考强度：空值或未识别的值回落到最大档。</summary>
+    public string EffectiveReasoningEffort => NormalizeEffort(_reasoningEffort);
+
+    public static string NormalizeEffort(string? value)
+    {
+        var trimmed = value?.Trim().ToLowerInvariant();
+        return trimmed != null && SupportedEfforts.Contains(trimmed) ? trimmed : DefaultReasoningEffort;
+    }
+
     /// <summary>远程端点是否可用：已启用且地址为合法的 http/https 绝对地址。</summary>
     public bool IsUsable
         => Enabled
@@ -57,5 +83,6 @@ public partial class AiModelConfig : ObservableObject
         EndpointUrl = EndpointUrl,
         ApiKey = ApiKey,
         ModelName = ModelName,
+        ReasoningEffort = EffectiveReasoningEffort,
     };
 }

@@ -249,6 +249,34 @@ public static class LocalizationCatalog
         {
             ["zh-CN"] = "远程服务必填，例如 Qwen4-35B-A3B", ["en-US"] = "Required by remote services, e.g. Qwen4-35B-A3B", ["ja-JP"] = "リモートサービスでは必須（例：Qwen4-35B-A3B）", ["pt-BR"] = "Obrigatório para serviços remotos, ex.: Qwen4-35B-A3B"
         },
+        ["Wpf|Settings_AiThinking"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "思考强度", ["en-US"] = "Thinking effort", ["ja-JP"] = "思考強度", ["pt-BR"] = "Intensidade de raciocínio"
+        },
+        ["Wpf|Settings_AiThinkingHint"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "发给远程模型的 reasoning_effort 档位；最大档思考最充分，响应也最慢。", ["en-US"] = "reasoning_effort level sent to the remote model; max thinks most thoroughly and responds slowest.", ["ja-JP"] = "リモートモデルに送る reasoning_effort の段階。最大は最も深く考え、応答も最も遅くなります。", ["pt-BR"] = "Nível de reasoning_effort enviado ao modelo remoto; máximo pensa mais e responde mais devagar."
+        },
+        ["Wpf|Settings_AiThinkingNone"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "关闭", ["en-US"] = "Off", ["ja-JP"] = "オフ", ["pt-BR"] = "Desligado"
+        },
+        ["Wpf|Settings_AiThinkingLow"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "低", ["en-US"] = "Low", ["ja-JP"] = "低", ["pt-BR"] = "Baixo"
+        },
+        ["Wpf|Settings_AiThinkingMedium"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "中", ["en-US"] = "Medium", ["ja-JP"] = "中", ["pt-BR"] = "Médio"
+        },
+        ["Wpf|Settings_AiThinkingHigh"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "高", ["en-US"] = "High", ["ja-JP"] = "高", ["pt-BR"] = "Alto"
+        },
+        ["Wpf|Settings_AiThinkingMax"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "最大", ["en-US"] = "Max", ["ja-JP"] = "最大", ["pt-BR"] = "Máximo"
+        },
         ["Wpf|Assistant_Unrecognized"] = new Dictionary<string, string>
         {
             ["zh-CN"] = "这次算不了。请写明时间和指标，例如某一天的产量或合格率。", ["en-US"] = "This cannot be calculated. Name the period and the measure such as output or quality for a day.", ["ja-JP"] = "今回は計算できません。期間と指標を書いてください。", ["pt-BR"] = "Não dá para calcular desta vez. Indique o período e a medida."
@@ -11169,6 +11197,398 @@ public static class LocalizationCatalog
         {
             ["zh-CN"] = "已生成仿真质量数据：检验单 {0} 条、处置单 {1} 条", ["en-US"] = "Simulated quality data generated: {0} inspections and {1} NCRs", ["ja-JP"] = "シミュレーション品質データを生成しました：検査票 {0} 件、処置票 {1} 件", ["pt-BR"] = "Dados simulados gerados: {0} inspeções e {1} NCRs"
         },
+        ["Wpf|Qm_VoidInspection"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "作废检验单", ["en-US"] = "Void Inspection", ["ja-JP"] = "検査票を無効化", ["pt-BR"] = "Anular inspeção"
+        },
+        ["Wpf|Qm_ConfirmVoidInspection"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "确认作废检验单 {0}？作废后保留记录但不再计入统计，且不可再编辑。", ["en-US"] = "Void inspection {0}? The record is kept but excluded from statistics and can no longer be edited.", ["ja-JP"] = "検査票 {0} を無効にしますか？記録は保持されますが統計から除外され、編集できなくなります。", ["pt-BR"] = "Anular a inspeção {0}? O registro é mantido, mas excluído das estatísticas e não pode mais ser editado."
+        },
+        ["Wpf|Qm_VoidedInspection"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检验单已作废", ["en-US"] = "Inspection voided", ["ja-JP"] = "検査票を無効にしました", ["pt-BR"] = "Inspeção anulada"
+        },
+        ["Wpf|Qm_LockedInspection"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已关闭或已作废的检验单不可编辑或删除，仅可作废", ["en-US"] = "Locked inspections (closed or voided) cannot be edited or deleted", ["ja-JP"] = "クローズ済み・無効の検査票は編集・削除できません", ["pt-BR"] = "Inspeções fechadas ou anuladas não podem ser editadas nem excluídas"
+        },
+        ["Wpf|Qm_ClosePendingBlocked"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检验结果待判定（无测量值），请先补录测量值再关闭", ["en-US"] = "Inspection is pending (no measurements); enter measurements before closing", ["ja-JP"] = "判定待ち（測定値なし）のためクローズできません。測定値を入力してください", ["pt-BR"] = "Inspeção pendente (sem medições); informe as medições antes de fechar"
+        },
+        ["Wpf|Qm_LockedNcr"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已关闭的不良处置单不可编辑或开始处理", ["en-US"] = "Closed nonconformances cannot be edited or started", ["ja-JP"] = "クローズ済みの不適合処置票は編集・対応開始できません", ["pt-BR"] = "NCRs fechados não podem ser editados nem iniciados"
+        },
+        ["Wpf|Qm_ValidationCloseNcr"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "关闭处置单前须填写处置方式（非待定）、原因分析、纠正措施与负责人", ["en-US"] = "Closing requires a disposition other than Pending, root cause, corrective action and owner", ["ja-JP"] = "クローズ前に処置方法（未定以外）・原因分析・是正処置・担当者を入力してください", ["pt-BR"] = "O fechamento exige disposição diferente de Pendente, causa raiz, ação corretiva e responsável"
+        },
+        ["Wpf|Audit_Detail_QualityInspectionAdd"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "新增质量检验单", ["en-US"] = "Created quality inspection", ["ja-JP"] = "品質検査票を作成", ["pt-BR"] = "Inspeção de qualidade criada"
+        },
+        ["Wpf|Audit_Detail_QualityInspectionUpdate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "更新质量检验单", ["en-US"] = "Updated quality inspection", ["ja-JP"] = "品質検査票を更新", ["pt-BR"] = "Inspeção de qualidade atualizada"
+        },
+        ["Wpf|Audit_Detail_QualityInspectionClose"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "关闭质量检验单", ["en-US"] = "Closed quality inspection", ["ja-JP"] = "品質検査票をクローズ", ["pt-BR"] = "Inspeção de qualidade fechada"
+        },
+        ["Wpf|Audit_Detail_QualityInspectionVoid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "作废质量检验单", ["en-US"] = "Voided quality inspection", ["ja-JP"] = "品質検査票を無効化", ["pt-BR"] = "Inspeção de qualidade anulada"
+        },
+        ["Wpf|Audit_Detail_QualityInspectionDelete"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "删除质量检验单", ["en-US"] = "Deleted quality inspection", ["ja-JP"] = "品質検査票を削除", ["pt-BR"] = "Inspeção de qualidade excluída"
+        },
+        ["Wpf|Audit_Detail_QualityNcrAdd"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "新增不良处置单", ["en-US"] = "Created nonconformance report", ["ja-JP"] = "不適合処置票を作成", ["pt-BR"] = "Relatório de não conformidade criado"
+        },
+        ["Wpf|Audit_Detail_QualityNcrUpdate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "更新不良处置单", ["en-US"] = "Updated nonconformance report", ["ja-JP"] = "不適合処置票を更新", ["pt-BR"] = "Relatório de não conformidade atualizado"
+        },
+        ["Wpf|Audit_Detail_QualityNcrStatus"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "更新不良处置单状态为 {0}", ["en-US"] = "Updated NCR status to {0}", ["ja-JP"] = "不適合処置票の状態を {0} に更新", ["pt-BR"] = "Status do NCR atualizado para {0}"
+        },
+        ["Wpf|Qm_FilterAll"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "全部", ["en-US"] = "All", ["ja-JP"] = "すべて", ["pt-BR"] = "Todos"
+        },
+        ["Wpf|Qm_Keyword"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "关键词", ["en-US"] = "Keyword", ["ja-JP"] = "キーワード", ["pt-BR"] = "Palavra-chave"
+        },
+        ["Wpf|Qm_KeywordPlaceholder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检验单号/产品/批次/SN/检验员", ["en-US"] = "Insp no./product/batch/SN/inspector", ["ja-JP"] = "検査票番号・製品・ロット・SN・検査員", ["pt-BR"] = "Nº inspeção/produto/lote/SN/inspetor"
+        },
+        ["Wpf|Qm_KeywordNcrPlaceholder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "NCR 单号/缺陷/批次/SN/检验项", ["en-US"] = "NCR no./defect/batch/SN/item", ["ja-JP"] = "NCR番号・不具合・ロット・SN・検査項目", ["pt-BR"] = "Nº NCR/defeito/lote/SN/item"
+        },
+        ["Wpf|Qm_UnclosedOnly"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "仅未关闭", ["en-US"] = "Unclosed only", ["ja-JP"] = "未クローズのみ", ["pt-BR"] = "Somente abertos"
+        },
+        ["Wpf|Qm_ExportInspections"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出检验单", ["en-US"] = "Export inspections", ["ja-JP"] = "検査票をエクスポート", ["pt-BR"] = "Exportar inspeções"
+        },
+        ["Wpf|Qm_ExportNcrs"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出处置单", ["en-US"] = "Export NCRs", ["ja-JP"] = "処置票をエクスポート", ["pt-BR"] = "Exportar NCRs"
+        },
+        ["Wpf|Qm_ExportCapabilities"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出过程能力", ["en-US"] = "Export capability", ["ja-JP"] = "工程能力をエクスポート", ["pt-BR"] = "Exportar capacidade"
+        },
+        ["Wpf|Qm_Exported"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已导出：{0}", ["en-US"] = "Exported: {0}", ["ja-JP"] = "エクスポートしました：{0}", ["pt-BR"] = "Exportado: {0}"
+        },
+        ["Wpf|Qm_ExportEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前筛选下没有可导出的数据", ["en-US"] = "No data to export for current filters", ["ja-JP"] = "現在の絞り込み条件ではエクスポートできるデータがありません", ["pt-BR"] = "Não há dados para exportar com os filtros atuais"
+        },
+        ["Wpf|Qm_CapabilityChart"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "控制图", ["en-US"] = "Control chart", ["ja-JP"] = "管理図", ["pt-BR"] = "Carta de controle"
+        },
+        ["Wpf|Qm_CapabilityTruncated"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "显示前 {0} 项 / 共 {1} 项", ["en-US"] = "Showing top {0} of {1}", ["ja-JP"] = "上位 {0} 件を表示（全 {1} 件）", ["pt-BR"] = "Exibindo os {0} principais de {1}"
+        },
+        ["Wpf|Qm_CapabilityTotal"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "共 {0} 项", ["en-US"] = "{0} items", ["ja-JP"] = "全 {0} 件", ["pt-BR"] = "{0} itens"
+        },
+        ["Wpf|Qm_GenerateNcr"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生成 NCR", ["en-US"] = "Create NCR", ["ja-JP"] = "NCR を作成", ["pt-BR"] = "Gerar NCR"
+        },
+        ["Wpf|Qm_GenerateNcrRequiresFailedItem"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请先选中检验单中的不合格检验项", ["en-US"] = "Select a failed inspection item first", ["ja-JP"] = "まず検査票の不合格項目を選択してください", ["pt-BR"] = "Selecione primeiro um item reprovado da inspeção"
+        },
+        ["Wpf|Qm_NcrGenerated"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已生成 NCR", ["en-US"] = "NCR created", ["ja-JP"] = "NCR を作成しました", ["pt-BR"] = "NCR gerado"
+        },
+        ["Wpf|Qm_NcrDefectAutoFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} 超差", ["en-US"] = "{0} out of spec", ["ja-JP"] = "{0} 規格外", ["pt-BR"] = "{0} fora do especificado"
+        },
+        ["Wpf|Qm_NcrAutoDescription"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检验项 {0} 规格下限 {1} / 上限 {2}；测量值：{3}", ["en-US"] = "Item {0}, LSL {1}, USL {2}; measurements: {3}", ["ja-JP"] = "検査項目 {0}、下限 {1}・上限 {2}；測定値：{3}", ["pt-BR"] = "Item {0}, LIE {1}, LSE {2}; medições: {3}"
+        },
+        ["Wpf|Qm_ViewLinkedNcr"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "查看关联 NCR", ["en-US"] = "View linked NCRs", ["ja-JP"] = "関連 NCR を表示", ["pt-BR"] = "Ver NCRs vinculados"
+        },
+        ["Wpf|Qm_LinkedInspectionFilter"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "关联检验单：{0}", ["en-US"] = "Linked inspection: {0}", ["ja-JP"] = "関連検査票：{0}", ["pt-BR"] = "Inspeção vinculada: {0}"
+        },
+        ["Wpf|Qm_ClearFilter"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "清除筛选", ["en-US"] = "Clear filter", ["ja-JP"] = "絞り込みを解除", ["pt-BR"] = "Limpar filtro"
+        },
+        ["Wpf|Qm_ViewInspection"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "查看检验单", ["en-US"] = "View inspection", ["ja-JP"] = "検査票を表示", ["pt-BR"] = "Ver inspeção"
+        },
+        ["Wpf|Qm_LinkedInspectionNotFound"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "未找到关联的检验单，可能已被删除", ["en-US"] = "Linked inspection not found; it may have been deleted", ["ja-JP"] = "関連する検査票が見つかりません（削除された可能性があります）", ["pt-BR"] = "Inspeção vinculada não encontrada; pode ter sido excluída"
+        },
+        ["Wpf|Qm_NcrSourceInspection"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "来源检验单 #{0}", ["en-US"] = "Source inspection #{0}", ["ja-JP"] = "元の検査票 #{0}", ["pt-BR"] = "Inspeção de origem #{0}"
+        },
+        ["Wpf|Qm_InspectionRef"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "来源检验单", ["en-US"] = "Source Inspection", ["ja-JP"] = "元の検査票", ["pt-BR"] = "Inspeção de origem"
+        },
+        ["Wpf|Qm_SpcChart"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "I-MR 控制图", ["en-US"] = "I-MR Control Chart", ["ja-JP"] = "I-MR 管理図", ["pt-BR"] = "Carta de controle I-MR"
+        },
+        ["Wpf|Qm_SpcIChart"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "单值控制图（I）", ["en-US"] = "Individuals Chart (I)", ["ja-JP"] = "個別値管理図（I）", ["pt-BR"] = "Carta de valores individuais (I)"
+        },
+        ["Wpf|Qm_SpcMrChart"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "移动极差控制图（MR）", ["en-US"] = "Moving Range Chart (MR)", ["ja-JP"] = "移動範囲管理図（MR）", ["pt-BR"] = "Carta de amplitude móvel (MR)"
+        },
+        ["Wpf|Qm_SpcSampleIndex"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "样本序号", ["en-US"] = "Sample index", ["ja-JP"] = "サンプル番号", ["pt-BR"] = "Índice da amostra"
+        },
+        ["Wpf|Qm_SpcValue"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "测量值", ["en-US"] = "Value", ["ja-JP"] = "測定値", ["pt-BR"] = "Valor"
+        },
+        ["Wpf|Qm_SpcOutOfControl"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "超出控制限", ["en-US"] = "Out of control", ["ja-JP"] = "管理限界外", ["pt-BR"] = "Fora de controle"
+        },
+        ["Wpf|Qm_SpcCenterLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "中心线 CL", ["en-US"] = "Center line", ["ja-JP"] = "中心線 CL", ["pt-BR"] = "Linha central"
+        },
+        ["Wpf|Qm_SpcUpperControlLimit"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "上控制限 UCL", ["en-US"] = "Upper control limit UCL", ["ja-JP"] = "上方管理限界 UCL", ["pt-BR"] = "Limite superior de controle"
+        },
+        ["Wpf|Qm_SpcLowerControlLimit"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "下控制限 LCL", ["en-US"] = "Lower control limit LCL", ["ja-JP"] = "下方管理限界 LCL", ["pt-BR"] = "Limite inferior de controle"
+        },
+        ["Wpf|Qm_SpcMovingRange"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "移动极差 MR", ["en-US"] = "Moving range", ["ja-JP"] = "移動範囲 MR", ["pt-BR"] = "Amplitude móvel"
+        },
+        ["Wpf|Qm_SpcMrUpperLimit"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "移动极差上限 UCL", ["en-US"] = "MR upper limit", ["ja-JP"] = "移動範囲上限 UCL", ["pt-BR"] = "Limite superior de MR"
+        },
+        ["Wpf|Qm_SpcViolationsTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "判定规则违规", ["en-US"] = "Rule violations", ["ja-JP"] = "判定ルール違反", ["pt-BR"] = "Violações de regras"
+        },
+        ["Wpf|Qm_SpcNoViolations"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "未发现控制规则违规", ["en-US"] = "No control rule violations", ["ja-JP"] = "管理ルール違反はありません", ["pt-BR"] = "Nenhuma violação de regras de controle"
+        },
+        ["Wpf|Qm_SpcViolationFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "第 {0} 点：规则 {1}（值 {2}）", ["en-US"] = "Point {0}: Rule {1} (value {2})", ["ja-JP"] = "第 {0} 点：ルール {1}（値 {2}）", ["pt-BR"] = "Ponto {0}: regra {1} (valor {2})"
+        },
+        ["Wpf|Qm_SpcRule1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "1：单点超出 3σ 控制限", ["en-US"] = "1: single point beyond 3σ limits", ["ja-JP"] = "1：3σ 管理限界外の点", ["pt-BR"] = "1: ponto além dos limites 3σ"
+        },
+        ["Wpf|Qm_SpcRule2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "2：连续 9 点位于中心线同侧", ["en-US"] = "2: 9 consecutive points on same side", ["ja-JP"] = "2：中心線の同じ側に 9 点連続", ["pt-BR"] = "2: 9 pontos consecutivos do mesmo lado"
+        },
+        ["Wpf|Qm_SpcRule3"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "3：连续 6 点持续上升或下降", ["en-US"] = "3: 6 consecutive points steadily increasing or decreasing", ["ja-JP"] = "3：6 点連続で上昇または下降", ["pt-BR"] = "3: 6 pontos consecutivos em ascensão ou queda"
+        },
+        ["Wpf|Qm_SpcRule4"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "4：连续 14 点交替上下", ["en-US"] = "4: 14 consecutive points alternating up and down", ["ja-JP"] = "4：14 点連続で交互に上下", ["pt-BR"] = "4: 14 pontos consecutivos alternando"
+        },
+        ["Wpf|Qm_SpcSampleCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "样本数 {0}", ["en-US"] = "Samples {0}", ["ja-JP"] = "サンプル数 {0}", ["pt-BR"] = "Amostras {0}"
+        },
+        ["Wpf|Qm_SpcNoData"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "所选范围与检验项没有足够的测量数据", ["en-US"] = "No measurement data for the selected scope and item", ["ja-JP"] = "選択範囲と検査項目に十分な測定データがありません", ["pt-BR"] = "Sem dados de medição para o escopo e item selecionados"
+        },
+        ["Wpf|Qm_SampleSizeHint"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "留空按检验项测量次数自动取值", ["en-US"] = "Leave blank to derive from item measurements", ["ja-JP"] = "空欄で検査項目の測定回数を使用", ["pt-BR"] = "Deixe em branco para usar as medições do item"
+        },
+        ["Wpf|Qm_WorkOrder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单", ["en-US"] = "Work Order", ["ja-JP"] = "作業指示", ["pt-BR"] = "Ordem de trabalho"
+        },
+        ["Wpf|Qm_SpecTemplate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "规格模板", ["en-US"] = "Specification Template", ["ja-JP"] = "規格テンプレート", ["pt-BR"] = "Modelo de especificação"
+        },
+        ["Wpf|Qm_LoadTemplate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "加载", ["en-US"] = "Load", ["ja-JP"] = "読み込み", ["pt-BR"] = "Carregar"
+        },
+        ["Wpf|Qm_SaveTemplate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "保存", ["en-US"] = "Save", ["ja-JP"] = "保存", ["pt-BR"] = "Salvar"
+        },
+        ["Wpf|Qm_DeleteTemplate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "删除", ["en-US"] = "Delete", ["ja-JP"] = "削除", ["pt-BR"] = "Excluir"
+        },
+        ["Wpf|Qm_SpecTemplateName"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "模板名称", ["en-US"] = "Template name", ["ja-JP"] = "テンプレート名", ["pt-BR"] = "Nome do modelo"
+        },
+        ["Wpf|Qm_TemplateLoaded"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已加载模板：{0}", ["en-US"] = "Template loaded: {0}", ["ja-JP"] = "テンプレートを読み込みました：{0}", ["pt-BR"] = "Modelo carregado: {0}"
+        },
+        ["Wpf|Qm_TemplateSaved"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "模板已保存：{0}", ["en-US"] = "Template saved: {0}", ["ja-JP"] = "テンプレートを保存しました：{0}", ["pt-BR"] = "Modelo salvo: {0}"
+        },
+        ["Wpf|Qm_TemplateDeleted"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "模板已删除：{0}", ["en-US"] = "Template deleted: {0}", ["ja-JP"] = "テンプレートを削除しました：{0}", ["pt-BR"] = "Modelo excluído: {0}"
+        },
+        ["Wpf|Qm_TemplateNoItems"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前没有可保存的检验项", ["en-US"] = "No inspection items to save", ["ja-JP"] = "保存できる検査項目がありません", ["pt-BR"] = "Nenhum item de inspeção para salvar"
+        },
+        ["Wpf|Qm_TemplateNameRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请输入模板名称", ["en-US"] = "Enter a template name", ["ja-JP"] = "テンプレート名を入力してください", ["pt-BR"] = "Informe o nome do modelo"
+        },
+        ["Wpf|Qm_TemplateSaveFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "模板保存失败", ["en-US"] = "Failed to save template", ["ja-JP"] = "テンプレートの保存に失敗しました", ["pt-BR"] = "Falha ao salvar o modelo"
+        },
+        ["Wpf|Qm_TemplateNotFound"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "未找到该模板", ["en-US"] = "Template not found", ["ja-JP"] = "テンプレートが見つかりません", ["pt-BR"] = "Modelo não encontrado"
+        },
+        ["Wpf|Qm_ValidationTemplateSelect"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请先选择要加载的模板", ["en-US"] = "Select a template to load", ["ja-JP"] = "読み込むテンプレートを選択してください", ["pt-BR"] = "Selecione um modelo para carregar"
+        },
+        ["Wpf|Qm_SamplingTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "抽样方案（GB/T 2828.1 一般检验水平 II，仅供参考）", ["en-US"] = "Sampling plan (GB/T 2828.1 general level II, for reference)", ["ja-JP"] = "抜取方案（GB/T 2828.1 一般検査水準 II、参考）", ["pt-BR"] = "Plano de amostragem (GB/T 2828.1 nível geral II, referência)"
+        },
+        ["Wpf|Qm_LotSize"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "批量", ["en-US"] = "Lot size", ["ja-JP"] = "ロット数", ["pt-BR"] = "Tamanho do lote"
+        },
+        ["Wpf|Qm_Aql"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "AQL (%)", ["en-US"] = "AQL (%)", ["ja-JP"] = "AQL (%)", ["pt-BR"] = "AQL (%)"
+        },
+        ["Wpf|Qm_Ac"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "Ac", ["en-US"] = "Ac", ["ja-JP"] = "Ac", ["pt-BR"] = "Ac"
+        },
+        ["Wpf|Qm_Re"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "Re", ["en-US"] = "Re", ["ja-JP"] = "Re", ["pt-BR"] = "Re"
+        },
+        ["Wpf|Qm_SamplingCalculate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "计算抽样", ["en-US"] = "Calculate", ["ja-JP"] = "抜取を計算", ["pt-BR"] = "Calcular"
+        },
+        ["Wpf|Qm_SamplingApplied"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已应用抽样方案：n={0}，Ac={1}，Re={2}", ["en-US"] = "Sampling applied: n={0}, Ac={1}, Re={2}", ["ja-JP"] = "抜取方案を適用：n={0}、Ac={1}、Re={2}", ["pt-BR"] = "Amostragem aplicada: n={0}, Ac={1}, Re={2}"
+        },
+        ["Wpf|Qm_SamplingInvalidLot"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请输入大于 0 的整数批量", ["en-US"] = "Enter a positive integer lot size", ["ja-JP"] = "1 以上の整数のロット数を入力してください", ["pt-BR"] = "Informe um tamanho de lote inteiro positivo"
+        },
+        ["Wpf|Qm_ValidationAql"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "AQL 须在 0 到 100 之间", ["en-US"] = "AQL must be between 0 and 100", ["ja-JP"] = "AQL は 0 から 100 の間で入力してください", ["pt-BR"] = "AQL deve estar entre 0 e 100"
+        },
+        ["Wpf|Qm_ValidationSampleSize"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "样本量须为非负整数且不超过上限", ["en-US"] = "Sample size must be a non-negative integer within limits", ["ja-JP"] = "サンプル数は上限内の 0 以上の整数で入力してください", ["pt-BR"] = "O tamanho da amostra deve ser um inteiro não negativo dentro do limite"
+        },
+        ["Wpf|Qm_ValidationLotSize"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "批量须为正整数且不超过上限", ["en-US"] = "Lot size must be a positive integer within limits", ["ja-JP"] = "ロット数は上限内の正の整数で入力してください", ["pt-BR"] = "O tamanho do lote deve ser um inteiro positivo dentro do limite"
+        },
+        ["Wpf|Qm_ValidationAcRe"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "Ac / Re 须成对填写且 Re = Ac + 1", ["en-US"] = "Ac and Re must be filled together with Re = Ac + 1", ["ja-JP"] = "Ac と Re は両方入力し、Re = Ac + 1 にしてください", ["pt-BR"] = "Ac e Re devem ser preenchidos juntos com Re = Ac + 1"
+        },
+        ["Wpf|Qm_ValidationFqcOqcTraceability"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "FQC / OQC 须填写批次号或 SN", ["en-US"] = "FQC and OQC require a batch number or SN", ["ja-JP"] = "FQC・OQC はロット番号または SN が必要です", ["pt-BR"] = "FQC e OQC exigem número de lote ou SN"
+        },
+        ["Wpf|Qm_ValidationLowerUpper"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "规格下限须小于规格上限", ["en-US"] = "Lower limit must be less than upper limit", ["ja-JP"] = "下限は上限より小さくしてください", ["pt-BR"] = "O limite inferior deve ser menor que o superior"
+        },
+        ["Wpf|Qm_ValidationNominalRange"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "标称值须在规格上下限之间", ["en-US"] = "Nominal must be within limits", ["ja-JP"] = "公称値は規格上下限内にしてください", ["pt-BR"] = "O valor nominal deve estar dentro dos limites"
+        },
+        ["Wpf|Qm_ValidationTooManyItems"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检验项不能超过 {0} 项", ["en-US"] = "At most {0} inspection items allowed", ["ja-JP"] = "検査項目は最大 {0} 件です", ["pt-BR"] = "Máximo de {0} itens de inspeção"
+        },
+        ["Wpf|Qm_ValidationTooManyMeasurements"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "单项测量值不能超过 {0} 个", ["en-US"] = "At most {0} measurements per item", ["ja-JP"] = "1 項目の測定値は最大 {0} 個です", ["pt-BR"] = "Máximo de {0} medições por item"
+        },
+        ["Wpf|Qm_ValidationItemRow"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "第 {0} 行（{1}）", ["en-US"] = "Row {0} ({1})", ["ja-JP"] = "行 {0}（{1}）", ["pt-BR"] = "Linha {0} ({1})"
+        },
+        ["Wpf|Qm_ValidationSampleSizeLessThanMeasurements"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "样本量不能小于检验项的测量次数", ["en-US"] = "Sample size cannot be less than the item measurements", ["ja-JP"] = "サンプル数は検査項目の測定回数以上にしてください", ["pt-BR"] = "O tamanho da amostra não pode ser menor que as medições do item"
+        },
+        ["Wpf|Qm_ValidationSampleSizeExceedsLot"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "样本量不能大于批量", ["en-US"] = "Sample size cannot exceed lot size", ["ja-JP"] = "サンプル数はロット数を超えられません", ["pt-BR"] = "O tamanho da amostra não pode exceder o tamanho do lote"
+        },
+        ["Wpf|Qm_CreatedAt"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "创建时间", ["en-US"] = "Created At", ["ja-JP"] = "作成日時", ["pt-BR"] = "Criado em"
+        },
+        ["Wpf|Qm_ClosedAt"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "关闭时间", ["en-US"] = "Closed At", ["ja-JP"] = "クローズ日時", ["pt-BR"] = "Fechado em"
+        },
+        ["Wpf|Qm_CreatedBy"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "创建人", ["en-US"] = "Created By", ["ja-JP"] = "作成者", ["pt-BR"] = "Criado por"
+        },
         };
 
     private static readonly Dictionary<string, Dictionary<string, string>> LanguageNames =
@@ -11267,7 +11687,7 @@ namespace MainAPP.Resources
 /// 多语言资源强类型访问。译文在 <see cref="Kanban.Localization.LocalizationCatalog"/>，
 /// 本类只保留当前文化和启动覆盖回调。
 /// WARNING: AUTO-GENERATED by ci/generate_localization.py. DO NOT EDIT MANUALLY.
-/// All 2696 Wpf keys come from MainAPP/Resources/Localization.csv.
+/// All 2801 Wpf keys come from MainAPP/Resources/Localization.csv.
 /// </summary>
 public static class Strings
 {
@@ -11359,6 +11779,14 @@ public static class Strings
     public static string Audit_Detail_AutoLoginFallback => S("Audit_Detail_AutoLoginFallback", "Audit_Detail_AutoLoginFallback");
     public static string Audit_Detail_HistoryQuery => S("Audit_Detail_HistoryQuery", "Audit_Detail_HistoryQuery");
     public static string Audit_Detail_PageExport => S("Audit_Detail_PageExport", "Audit_Detail_PageExport");
+    public static string Audit_Detail_QualityInspectionAdd => S("Audit_Detail_QualityInspectionAdd", "Audit_Detail_QualityInspectionAdd");
+    public static string Audit_Detail_QualityInspectionClose => S("Audit_Detail_QualityInspectionClose", "Audit_Detail_QualityInspectionClose");
+    public static string Audit_Detail_QualityInspectionDelete => S("Audit_Detail_QualityInspectionDelete", "Audit_Detail_QualityInspectionDelete");
+    public static string Audit_Detail_QualityInspectionUpdate => S("Audit_Detail_QualityInspectionUpdate", "Audit_Detail_QualityInspectionUpdate");
+    public static string Audit_Detail_QualityInspectionVoid => S("Audit_Detail_QualityInspectionVoid", "Audit_Detail_QualityInspectionVoid");
+    public static string Audit_Detail_QualityNcrAdd => S("Audit_Detail_QualityNcrAdd", "Audit_Detail_QualityNcrAdd");
+    public static string Audit_Detail_QualityNcrStatus => S("Audit_Detail_QualityNcrStatus", "Audit_Detail_QualityNcrStatus");
+    public static string Audit_Detail_QualityNcrUpdate => S("Audit_Detail_QualityNcrUpdate", "Audit_Detail_QualityNcrUpdate");
     public static string Audit_Detail_RecipeExport => S("Audit_Detail_RecipeExport", "Audit_Detail_RecipeExport");
     public static string Audit_Detail_RecipeImport => S("Audit_Detail_RecipeImport", "Audit_Detail_RecipeImport");
     public static string Audit_Detail_ReviewPdf => S("Audit_Detail_ReviewPdf", "Audit_Detail_ReviewPdf");
@@ -13205,9 +13633,11 @@ public static class Strings
     public static string Prompt_WriteError => S("Prompt_WriteError", "Prompt_WriteError");
     public static string Prompt_WriteFailed => S("Prompt_WriteFailed", "Prompt_WriteFailed");
     public static string Prompt_WriteOK => S("Prompt_WriteOK", "Prompt_WriteOK");
+    public static string Qm_Ac => S("Qm_Ac", "Qm_Ac");
     public static string Qm_Action => S("Qm_Action", "Qm_Action");
     public static string Qm_AddItem => S("Qm_AddItem", "Qm_AddItem");
     public static string Qm_AllDevices => S("Qm_AllDevices", "Qm_AllDevices");
+    public static string Qm_Aql => S("Qm_Aql", "Qm_Aql");
     public static string Qm_Batch => S("Qm_Batch", "Qm_Batch");
     public static string Qm_BatchSn => S("Qm_BatchSn", "Qm_BatchSn");
     public static string Qm_Cap_Cp => S("Qm_Cap_Cp", "Qm_Cap_Cp");
@@ -13219,13 +13649,23 @@ public static class Strings
     public static string Qm_Cap_Ppm => S("Qm_Cap_Ppm", "Qm_Cap_Ppm");
     public static string Qm_Cap_Samples => S("Qm_Cap_Samples", "Qm_Cap_Samples");
     public static string Qm_Cap_StdDev => S("Qm_Cap_StdDev", "Qm_Cap_StdDev");
+    public static string Qm_CapabilityChart => S("Qm_CapabilityChart", "Qm_CapabilityChart");
     public static string Qm_CapabilityTitle => S("Qm_CapabilityTitle", "Qm_CapabilityTitle");
+    public static string Qm_CapabilityTotal => S("Qm_CapabilityTotal", "Qm_CapabilityTotal");
+    public static string Qm_CapabilityTruncated => S("Qm_CapabilityTruncated", "Qm_CapabilityTruncated");
+    public static string Qm_ClearFilter => S("Qm_ClearFilter", "Qm_ClearFilter");
     public static string Qm_CloseInspection => S("Qm_CloseInspection", "Qm_CloseInspection");
     public static string Qm_CloseNcr => S("Qm_CloseNcr", "Qm_CloseNcr");
+    public static string Qm_ClosePendingBlocked => S("Qm_ClosePendingBlocked", "Qm_ClosePendingBlocked");
+    public static string Qm_ClosedAt => S("Qm_ClosedAt", "Qm_ClosedAt");
     public static string Qm_ConfirmCloseInspection => S("Qm_ConfirmCloseInspection", "Qm_ConfirmCloseInspection");
     public static string Qm_ConfirmCloseNcr => S("Qm_ConfirmCloseNcr", "Qm_ConfirmCloseNcr");
     public static string Qm_ConfirmDeleteInspection => S("Qm_ConfirmDeleteInspection", "Qm_ConfirmDeleteInspection");
+    public static string Qm_ConfirmVoidInspection => S("Qm_ConfirmVoidInspection", "Qm_ConfirmVoidInspection");
+    public static string Qm_CreatedAt => S("Qm_CreatedAt", "Qm_CreatedAt");
+    public static string Qm_CreatedBy => S("Qm_CreatedBy", "Qm_CreatedBy");
     public static string Qm_Defect => S("Qm_Defect", "Qm_Defect");
+    public static string Qm_DeleteTemplate => S("Qm_DeleteTemplate", "Qm_DeleteTemplate");
     public static string Qm_DeletedInspection => S("Qm_DeletedInspection", "Qm_DeletedInspection");
     public static string Qm_Description => S("Qm_Description", "Qm_Description");
     public static string Qm_DetailTitle => S("Qm_DetailTitle", "Qm_DetailTitle");
@@ -13238,11 +13678,23 @@ public static class Strings
     public static string Qm_DispositionTitle => S("Qm_DispositionTitle", "Qm_DispositionTitle");
     public static string Qm_EditInspection => S("Qm_EditInspection", "Qm_EditInspection");
     public static string Qm_EditNcr => S("Qm_EditNcr", "Qm_EditNcr");
+    public static string Qm_ExportCapabilities => S("Qm_ExportCapabilities", "Qm_ExportCapabilities");
+    public static string Qm_ExportEmpty => S("Qm_ExportEmpty", "Qm_ExportEmpty");
+    public static string Qm_ExportInspections => S("Qm_ExportInspections", "Qm_ExportInspections");
+    public static string Qm_ExportNcrs => S("Qm_ExportNcrs", "Qm_ExportNcrs");
+    public static string Qm_Exported => S("Qm_Exported", "Qm_Exported");
+    public static string Qm_FilterAll => S("Qm_FilterAll", "Qm_FilterAll");
+    public static string Qm_GenerateNcr => S("Qm_GenerateNcr", "Qm_GenerateNcr");
+    public static string Qm_GenerateNcrRequiresFailedItem => S("Qm_GenerateNcrRequiresFailedItem", "Qm_GenerateNcrRequiresFailedItem");
     public static string Qm_InspectionNo => S("Qm_InspectionNo", "Qm_InspectionNo");
     public static string Qm_InspectionNoOptional => S("Qm_InspectionNoOptional", "Qm_InspectionNoOptional");
+    public static string Qm_InspectionRef => S("Qm_InspectionRef", "Qm_InspectionRef");
     public static string Qm_InspectionsTitle => S("Qm_InspectionsTitle", "Qm_InspectionsTitle");
     public static string Qm_Inspector => S("Qm_Inspector", "Qm_Inspector");
     public static string Qm_ItemName => S("Qm_ItemName", "Qm_ItemName");
+    public static string Qm_Keyword => S("Qm_Keyword", "Qm_Keyword");
+    public static string Qm_KeywordNcrPlaceholder => S("Qm_KeywordNcrPlaceholder", "Qm_KeywordNcrPlaceholder");
+    public static string Qm_KeywordPlaceholder => S("Qm_KeywordPlaceholder", "Qm_KeywordPlaceholder");
     public static string Qm_Kpi_Fail => S("Qm_Kpi_Fail", "Qm_Kpi_Fail");
     public static string Qm_Kpi_Inspections => S("Qm_Kpi_Inspections", "Qm_Kpi_Inspections");
     public static string Qm_Kpi_NcrQty => S("Qm_Kpi_NcrQty", "Qm_Kpi_NcrQty");
@@ -13250,13 +13702,23 @@ public static class Strings
     public static string Qm_Kpi_OpenNcr => S("Qm_Kpi_OpenNcr", "Qm_Kpi_OpenNcr");
     public static string Qm_Kpi_PassRate => S("Qm_Kpi_PassRate", "Qm_Kpi_PassRate");
     public static string Qm_Kpi_Pending => S("Qm_Kpi_Pending", "Qm_Kpi_Pending");
+    public static string Qm_LinkedInspectionFilter => S("Qm_LinkedInspectionFilter", "Qm_LinkedInspectionFilter");
+    public static string Qm_LinkedInspectionNotFound => S("Qm_LinkedInspectionNotFound", "Qm_LinkedInspectionNotFound");
     public static string Qm_LiveSimulation => S("Qm_LiveSimulation", "Qm_LiveSimulation");
+    public static string Qm_LoadTemplate => S("Qm_LoadTemplate", "Qm_LoadTemplate");
+    public static string Qm_LockedInspection => S("Qm_LockedInspection", "Qm_LockedInspection");
+    public static string Qm_LockedNcr => S("Qm_LockedNcr", "Qm_LockedNcr");
+    public static string Qm_LotSize => S("Qm_LotSize", "Qm_LotSize");
     public static string Qm_LowerLimit => S("Qm_LowerLimit", "Qm_LowerLimit");
     public static string Qm_LowerShort => S("Qm_LowerShort", "Qm_LowerShort");
     public static string Qm_Measurements => S("Qm_Measurements", "Qm_Measurements");
     public static string Qm_MeasurementsHint => S("Qm_MeasurementsHint", "Qm_MeasurementsHint");
+    public static string Qm_NcrAutoDescription => S("Qm_NcrAutoDescription", "Qm_NcrAutoDescription");
+    public static string Qm_NcrDefectAutoFormat => S("Qm_NcrDefectAutoFormat", "Qm_NcrDefectAutoFormat");
     public static string Qm_NcrDetailTitle => S("Qm_NcrDetailTitle", "Qm_NcrDetailTitle");
+    public static string Qm_NcrGenerated => S("Qm_NcrGenerated", "Qm_NcrGenerated");
     public static string Qm_NcrNo => S("Qm_NcrNo", "Qm_NcrNo");
+    public static string Qm_NcrSourceInspection => S("Qm_NcrSourceInspection", "Qm_NcrSourceInspection");
     public static string Qm_NcrStatus_Closed => S("Qm_NcrStatus_Closed", "Qm_NcrStatus_Closed");
     public static string Qm_NcrStatus_InProgress => S("Qm_NcrStatus_InProgress", "Qm_NcrStatus_InProgress");
     public static string Qm_NcrStatus_Open => S("Qm_NcrStatus_Open", "Qm_NcrStatus_Open");
@@ -13275,6 +13737,7 @@ public static class Strings
     public static string Qm_PageHint => S("Qm_PageHint", "Qm_PageHint");
     public static string Qm_Product => S("Qm_Product", "Qm_Product");
     public static string Qm_Qty => S("Qm_Qty", "Qm_Qty");
+    public static string Qm_Re => S("Qm_Re", "Qm_Re");
     public static string Qm_RemoveItem => S("Qm_RemoveItem", "Qm_RemoveItem");
     public static string Qm_Result => S("Qm_Result", "Qm_Result");
     public static string Qm_Result_Fail => S("Qm_Result_Fail", "Qm_Result_Fail");
@@ -13282,6 +13745,12 @@ public static class Strings
     public static string Qm_Result_Pending => S("Qm_Result_Pending", "Qm_Result_Pending");
     public static string Qm_RootCause => S("Qm_RootCause", "Qm_RootCause");
     public static string Qm_SampleSize => S("Qm_SampleSize", "Qm_SampleSize");
+    public static string Qm_SampleSizeHint => S("Qm_SampleSizeHint", "Qm_SampleSizeHint");
+    public static string Qm_SamplingApplied => S("Qm_SamplingApplied", "Qm_SamplingApplied");
+    public static string Qm_SamplingCalculate => S("Qm_SamplingCalculate", "Qm_SamplingCalculate");
+    public static string Qm_SamplingInvalidLot => S("Qm_SamplingInvalidLot", "Qm_SamplingInvalidLot");
+    public static string Qm_SamplingTitle => S("Qm_SamplingTitle", "Qm_SamplingTitle");
+    public static string Qm_SaveTemplate => S("Qm_SaveTemplate", "Qm_SaveTemplate");
     public static string Qm_SavedInspection => S("Qm_SavedInspection", "Qm_SavedInspection");
     public static string Qm_SavedNcr => S("Qm_SavedNcr", "Qm_SavedNcr");
     public static string Qm_SelectHint => S("Qm_SelectHint", "Qm_SelectHint");
@@ -13290,6 +13759,28 @@ public static class Strings
     public static string Qm_Sev_Minor => S("Qm_Sev_Minor", "Qm_Sev_Minor");
     public static string Qm_Severity => S("Qm_Severity", "Qm_Severity");
     public static string Qm_Sn => S("Qm_Sn", "Qm_Sn");
+    public static string Qm_SpcCenterLine => S("Qm_SpcCenterLine", "Qm_SpcCenterLine");
+    public static string Qm_SpcChart => S("Qm_SpcChart", "Qm_SpcChart");
+    public static string Qm_SpcIChart => S("Qm_SpcIChart", "Qm_SpcIChart");
+    public static string Qm_SpcLowerControlLimit => S("Qm_SpcLowerControlLimit", "Qm_SpcLowerControlLimit");
+    public static string Qm_SpcMovingRange => S("Qm_SpcMovingRange", "Qm_SpcMovingRange");
+    public static string Qm_SpcMrChart => S("Qm_SpcMrChart", "Qm_SpcMrChart");
+    public static string Qm_SpcMrUpperLimit => S("Qm_SpcMrUpperLimit", "Qm_SpcMrUpperLimit");
+    public static string Qm_SpcNoData => S("Qm_SpcNoData", "Qm_SpcNoData");
+    public static string Qm_SpcNoViolations => S("Qm_SpcNoViolations", "Qm_SpcNoViolations");
+    public static string Qm_SpcOutOfControl => S("Qm_SpcOutOfControl", "Qm_SpcOutOfControl");
+    public static string Qm_SpcRule1 => S("Qm_SpcRule1", "Qm_SpcRule1");
+    public static string Qm_SpcRule2 => S("Qm_SpcRule2", "Qm_SpcRule2");
+    public static string Qm_SpcRule3 => S("Qm_SpcRule3", "Qm_SpcRule3");
+    public static string Qm_SpcRule4 => S("Qm_SpcRule4", "Qm_SpcRule4");
+    public static string Qm_SpcSampleCount => S("Qm_SpcSampleCount", "Qm_SpcSampleCount");
+    public static string Qm_SpcSampleIndex => S("Qm_SpcSampleIndex", "Qm_SpcSampleIndex");
+    public static string Qm_SpcUpperControlLimit => S("Qm_SpcUpperControlLimit", "Qm_SpcUpperControlLimit");
+    public static string Qm_SpcValue => S("Qm_SpcValue", "Qm_SpcValue");
+    public static string Qm_SpcViolationFormat => S("Qm_SpcViolationFormat", "Qm_SpcViolationFormat");
+    public static string Qm_SpcViolationsTitle => S("Qm_SpcViolationsTitle", "Qm_SpcViolationsTitle");
+    public static string Qm_SpecTemplate => S("Qm_SpecTemplate", "Qm_SpecTemplate");
+    public static string Qm_SpecTemplateName => S("Qm_SpecTemplateName", "Qm_SpecTemplateName");
     public static string Qm_StartNcr => S("Qm_StartNcr", "Qm_StartNcr");
     public static string Qm_Status => S("Qm_Status", "Qm_Status");
     public static string Qm_StatusUpdated => S("Qm_StatusUpdated", "Qm_StatusUpdated");
@@ -13297,6 +13788,13 @@ public static class Strings
     public static string Qm_Status_Open => S("Qm_Status_Open", "Qm_Status_Open");
     public static string Qm_Status_Void => S("Qm_Status_Void", "Qm_Status_Void");
     public static string Qm_Tab_Overview => S("Qm_Tab_Overview", "Qm_Tab_Overview");
+    public static string Qm_TemplateDeleted => S("Qm_TemplateDeleted", "Qm_TemplateDeleted");
+    public static string Qm_TemplateLoaded => S("Qm_TemplateLoaded", "Qm_TemplateLoaded");
+    public static string Qm_TemplateNameRequired => S("Qm_TemplateNameRequired", "Qm_TemplateNameRequired");
+    public static string Qm_TemplateNoItems => S("Qm_TemplateNoItems", "Qm_TemplateNoItems");
+    public static string Qm_TemplateNotFound => S("Qm_TemplateNotFound", "Qm_TemplateNotFound");
+    public static string Qm_TemplateSaveFailed => S("Qm_TemplateSaveFailed", "Qm_TemplateSaveFailed");
+    public static string Qm_TemplateSaved => S("Qm_TemplateSaved", "Qm_TemplateSaved");
     public static string Qm_Title => S("Qm_Title", "Qm_Title");
     public static string Qm_TopDefectsTitle => S("Qm_TopDefectsTitle", "Qm_TopDefectsTitle");
     public static string Qm_TrendFailed => S("Qm_TrendFailed", "Qm_TrendFailed");
@@ -13310,14 +13808,34 @@ public static class Strings
     public static string Qm_Type_IPQC => S("Qm_Type_IPQC", "Qm_Type_IPQC");
     public static string Qm_Type_IQC => S("Qm_Type_IQC", "Qm_Type_IQC");
     public static string Qm_Type_OQC => S("Qm_Type_OQC", "Qm_Type_OQC");
+    public static string Qm_UnclosedOnly => S("Qm_UnclosedOnly", "Qm_UnclosedOnly");
     public static string Qm_Unit => S("Qm_Unit", "Qm_Unit");
     public static string Qm_UpperLimit => S("Qm_UpperLimit", "Qm_UpperLimit");
     public static string Qm_UpperShort => S("Qm_UpperShort", "Qm_UpperShort");
+    public static string Qm_ValidationAcRe => S("Qm_ValidationAcRe", "Qm_ValidationAcRe");
+    public static string Qm_ValidationAql => S("Qm_ValidationAql", "Qm_ValidationAql");
+    public static string Qm_ValidationCloseNcr => S("Qm_ValidationCloseNcr", "Qm_ValidationCloseNcr");
     public static string Qm_ValidationDefect => S("Qm_ValidationDefect", "Qm_ValidationDefect");
     public static string Qm_ValidationDevice => S("Qm_ValidationDevice", "Qm_ValidationDevice");
+    public static string Qm_ValidationFqcOqcTraceability => S("Qm_ValidationFqcOqcTraceability", "Qm_ValidationFqcOqcTraceability");
     public static string Qm_ValidationItemName => S("Qm_ValidationItemName", "Qm_ValidationItemName");
+    public static string Qm_ValidationItemRow => S("Qm_ValidationItemRow", "Qm_ValidationItemRow");
+    public static string Qm_ValidationLotSize => S("Qm_ValidationLotSize", "Qm_ValidationLotSize");
+    public static string Qm_ValidationLowerUpper => S("Qm_ValidationLowerUpper", "Qm_ValidationLowerUpper");
     public static string Qm_ValidationMeasurements => S("Qm_ValidationMeasurements", "Qm_ValidationMeasurements");
+    public static string Qm_ValidationNominalRange => S("Qm_ValidationNominalRange", "Qm_ValidationNominalRange");
     public static string Qm_ValidationQty => S("Qm_ValidationQty", "Qm_ValidationQty");
+    public static string Qm_ValidationSampleSize => S("Qm_ValidationSampleSize", "Qm_ValidationSampleSize");
+    public static string Qm_ValidationSampleSizeExceedsLot => S("Qm_ValidationSampleSizeExceedsLot", "Qm_ValidationSampleSizeExceedsLot");
+    public static string Qm_ValidationSampleSizeLessThanMeasurements => S("Qm_ValidationSampleSizeLessThanMeasurements", "Qm_ValidationSampleSizeLessThanMeasurements");
+    public static string Qm_ValidationTemplateSelect => S("Qm_ValidationTemplateSelect", "Qm_ValidationTemplateSelect");
+    public static string Qm_ValidationTooManyItems => S("Qm_ValidationTooManyItems", "Qm_ValidationTooManyItems");
+    public static string Qm_ValidationTooManyMeasurements => S("Qm_ValidationTooManyMeasurements", "Qm_ValidationTooManyMeasurements");
+    public static string Qm_ViewInspection => S("Qm_ViewInspection", "Qm_ViewInspection");
+    public static string Qm_ViewLinkedNcr => S("Qm_ViewLinkedNcr", "Qm_ViewLinkedNcr");
+    public static string Qm_VoidInspection => S("Qm_VoidInspection", "Qm_VoidInspection");
+    public static string Qm_VoidedInspection => S("Qm_VoidedInspection", "Qm_VoidedInspection");
+    public static string Qm_WorkOrder => S("Qm_WorkOrder", "Qm_WorkOrder");
     public static string Recipe_ApplyUnsaved => S("Recipe_ApplyUnsaved", "Recipe_ApplyUnsaved");
     public static string Recipe_SwitchDiscardConfirm => S("Recipe_SwitchDiscardConfirm", "Recipe_SwitchDiscardConfirm");
     public static string Rtmon_AddressConflict => S("Rtmon_AddressConflict", "Rtmon_AddressConflict");
@@ -13359,6 +13877,13 @@ public static class Strings
     public static string Settings_AiModelDesc => S("Settings_AiModelDesc", "Settings_AiModelDesc");
     public static string Settings_AiModelName => S("Settings_AiModelName", "Settings_AiModelName");
     public static string Settings_AiModelNameHint => S("Settings_AiModelNameHint", "Settings_AiModelNameHint");
+    public static string Settings_AiThinking => S("Settings_AiThinking", "Settings_AiThinking");
+    public static string Settings_AiThinkingHigh => S("Settings_AiThinkingHigh", "Settings_AiThinkingHigh");
+    public static string Settings_AiThinkingHint => S("Settings_AiThinkingHint", "Settings_AiThinkingHint");
+    public static string Settings_AiThinkingLow => S("Settings_AiThinkingLow", "Settings_AiThinkingLow");
+    public static string Settings_AiThinkingMax => S("Settings_AiThinkingMax", "Settings_AiThinkingMax");
+    public static string Settings_AiThinkingMedium => S("Settings_AiThinkingMedium", "Settings_AiThinkingMedium");
+    public static string Settings_AiThinkingNone => S("Settings_AiThinkingNone", "Settings_AiThinkingNone");
     public static string Settings_AiUseRemote => S("Settings_AiUseRemote", "Settings_AiUseRemote");
     public static string Settings_CollapseDetails => S("Settings_CollapseDetails", "Settings_CollapseDetails");
     public static string Settings_CollectorConfirmed => S("Settings_CollectorConfirmed", "Settings_CollectorConfirmed");

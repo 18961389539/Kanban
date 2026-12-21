@@ -16,8 +16,8 @@ public static class AssistantPrompt
     /// <summary>本地 llama-server 的上下文窗口，与其启动参数 -c 一致。</summary>
     public const int LocalContextTokens = LocalLlamaHost.ContextTokens;
 
-    /// <summary>远程 OpenAI 兼容模型的上下文窗口：128K（输入+输出）。</summary>
-    public const int RemoteContextTokens = 128 * 1024;
+    /// <summary>远程 OpenAI 兼容模型的上下文窗口：256K（输入+输出）。</summary>
+    public const int RemoteContextTokens = 256 * 1024;
 
     /// <summary>留给这次生成的 token。</summary>
     public const int ReservedReplyTokens = 2048;

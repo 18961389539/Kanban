@@ -23,7 +23,7 @@ public class QualityDbContext : KanbanDbContextBase
         modelBuilder.Entity<QualityInspection>(e =>
         {
             e.HasKey(x => x.Id);
-            e.HasIndex(x => x.InspectionNo);
+            e.HasIndex(x => x.InspectionNo).IsUnique();
             e.HasIndex(x => new { x.DeviceId, x.CreatedAt });
             e.HasIndex(x => x.CreatedAt);
             e.HasIndex(x => x.Status);
@@ -70,7 +70,7 @@ public class QualityDbContext : KanbanDbContextBase
         modelBuilder.Entity<NonconformanceRecord>(e =>
         {
             e.HasKey(x => x.Id);
-            e.HasIndex(x => x.NcrNo);
+            e.HasIndex(x => x.NcrNo).IsUnique();
             e.HasIndex(x => new { x.DeviceId, x.CreatedAt });
             e.HasIndex(x => x.CreatedAt);
             e.HasIndex(x => x.Status);

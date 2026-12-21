@@ -38,6 +38,18 @@ public sealed record QualityInspectionDto
     public string? Sn { get; init; }
     public int SampleSize { get; init; }
 
+    /// <summary>批量（Lot）大小（抽样方案输入，可空）。</summary>
+    public int? LotSize { get; init; }
+
+    /// <summary>接收质量限 AQL（百分比，如 2.5 表示 2.5%，可空）。</summary>
+    public double? Aql { get; init; }
+
+    /// <summary>接收数 Ac（可空；填写时须与 Re 成对且 Re = Ac + 1）。</summary>
+    public int? AcceptanceNumber { get; init; }
+
+    /// <summary>拒收数 Re（可空）。</summary>
+    public int? RejectionNumber { get; init; }
+
     public QualityInspectionStatus Status { get; init; } = QualityInspectionStatus.Open;
 
     /// <summary>整单判定：任一检验项不合格则不合格；全部合格才合格；否则待判定。</summary>
@@ -52,6 +64,13 @@ public sealed record QualityInspectionDto
     public List<QualityInspectionItemDto> Items { get; init; } = [];
 }
 
+/// <summary>检验标准（规格）模板：可复用的一组检验项规格（不含测量值）。</summary>
+public sealed record QualitySpecTemplateDto
+{
+    public string Name { get; init; } = string.Empty;
+    public List<QualityInspectionItemDto> Items { get; init; } = [];
+}
+
 /// <summary>检验单分页查询请求。</summary>
 public sealed record QualityInspectionQueryRequest
 {
@@ -63,6 +82,9 @@ public sealed record QualityInspectionQueryRequest
 
     /// <summary>模糊匹配：检验单号 / 产品编码 / 批次 / SN / 检验员 / 设备名称。</summary>
     public string? Keyword { get; init; }
+
+    /// <summary>仅未关闭（Status = Open）；与 Status 同时提供时两者同时生效。</summary>
+    public bool UnclosedOnly { get; init; }
 
     public int Page { get; init; } = 1;
     public int PageSize { get; init; } = 20;
@@ -117,13 +139,20 @@ public sealed record NonconformanceDto
 public sealed record NonconformanceQueryRequest
 {
     public string? DeviceId { get; init; }
+
+    /// <summary>仅查询关联到指定检验单的 NCR（检验单 → NCR 互跳/追溯）。</summary>
+    public int? InspectionId { get; init; }
+
     public NonconformanceStatus? Status { get; init; }
     public NonconformanceDisposition? Disposition { get; init; }
     public DateTime? From { get; init; }
     public DateTime? To { get; init; }
 
-    /// <summary>模糊匹配：NCR 单号 / 缺陷名称 / 设备名称 / 批次 / SN。</summary>
+    /// <summary>模糊匹配：NCR 单号 / 缺陷名称 / 设备名称 / 批次 / SN / 检验项。</summary>
     public string? Keyword { get; init; }
+
+    /// <summary>仅未关闭（Status != Closed）。</summary>
+    public bool UnclosedOnly { get; init; }
 
     public int Page { get; init; } = 1;
     public int PageSize { get; init; } = 20;
@@ -200,8 +229,61 @@ public sealed record QualityOverviewDto
     public int OpenNonconformanceCount { get; init; }
     public int NonconformanceQty { get; init; }
 
+    /// <summary>截断前的过程能力分组总数（界面据此提示"仅显示前 N 项 / 共 M 项"）。</summary>
+    public int CapabilityTotal { get; init; }
+
     public List<QualityCountStatDto> DispositionStats { get; init; } = [];
     public List<QualityCountStatDto> TopDefects { get; init; } = [];
     public List<QualityCapabilityRowDto> Capabilities { get; init; } = [];
     public List<QualityTrendPointDto> Trend { get; init; } = [];
+}
+
+/// <summary>SPC 控制图查询请求：按设备 + 检验项在时间窗内收集全部测量值。</summary>
+public sealed record QualitySpcChartRequest
+{
+    public string DeviceId { get; init; } = string.Empty;
+    public string ItemName { get; init; } = string.Empty;
+    public DateTime? From { get; init; }
+    public DateTime? To { get; init; }
+}
+
+/// <summary>I 控制图数据点。</summary>
+public sealed record QualitySpcPointDto
+{
+    public int Index { get; init; }
+    public double Value { get; init; }
+    public bool IsOutOfControl { get; init; }
+}
+
+/// <summary>SPC 判异点（Rule 为 <see cref="Kanban.Contracts.Metrics.SpcViolationRule"/> 整数值）。</summary>
+public sealed record QualitySpcViolationDto
+{
+    public int Rule { get; init; }
+    public int Index { get; init; }
+}
+
+/// <summary>
+/// SPC I-MR 控制图结果（服务端按 <see cref="Kanban.Contracts.Metrics.SpcCalculator"/> 单源计算）。
+/// 不存在匹配检验单/测量值返回 null；样本不足 2 个时仅给出中心线与单点。
+/// </summary>
+public sealed record QualitySpcChartResponse
+{
+    public string DeviceId { get; init; } = string.Empty;
+    public string DeviceName { get; init; } = string.Empty;
+    public string ItemName { get; init; } = string.Empty;
+    public string Unit { get; init; } = string.Empty;
+    public double? LowerLimit { get; init; }
+    public double? UpperLimit { get; init; }
+
+    public int SampleCount { get; init; }
+    public double CenterLine { get; init; }
+    public double UpperControlLimit { get; init; }
+    public double LowerControlLimit { get; init; }
+    public double MovingRangeAverage { get; init; }
+    public double MovingRangeUpperControlLimit { get; init; }
+
+    /// <summary>按检验时间正序排列的原始测量值（用于绘制 I 图与移动极差图）。</summary>
+    public List<double> Values { get; init; } = [];
+    public List<QualitySpcPointDto> Points { get; init; } = [];
+    public List<QualitySpcViolationDto> Violations { get; init; } = [];
 }

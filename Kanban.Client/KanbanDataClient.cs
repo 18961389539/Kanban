@@ -395,6 +395,15 @@ public sealed class KanbanDataClient : IAsyncDisposable, IKanbanMonitoringClient
             nameof(IKanbanHubServer.QueryNonconformancesAsync), request, ct);
     }
 
+    /// <summary>SPC I-MR 控制图数据（按设备 + 检验项）。</summary>
+    public async Task<QualitySpcChartResponse?> GetQualitySpcChartAsync(
+        QualitySpcChartRequest request, CancellationToken ct = default)
+    {
+        EnsureConnected();
+        return await _connection!.InvokeAsync<QualitySpcChartResponse?>(
+            nameof(IKanbanHubServer.GetQualitySpcChartAsync), request, ct);
+    }
+
     /// <summary>批量历史查询：多个子查询一次往返（服务端全量翻页聚合），供生产复盘页多设备批查使用。</summary>
     public async Task<BatchHistoryQueryResponse> QueryHistoryBatchAsync(
         BatchHistoryQueryRequest request, CancellationToken ct = default)
@@ -486,6 +495,14 @@ public sealed class KanbanDataClient : IAsyncDisposable, IKanbanMonitoringClient
             nameof(IKanbanAdminServer.CloseQualityInspectionAsync), id, ct);
     }
 
+    /// <summary>作废质量检验单。</summary>
+    public async Task<QualityInspectionDto?> VoidQualityInspectionAsync(int id, CancellationToken ct = default)
+    {
+        EnsureConnected();
+        return await _connection!.InvokeAsync<QualityInspectionDto?>(
+            nameof(IKanbanAdminServer.VoidQualityInspectionAsync), id, ct);
+    }
+
     /// <summary>删除质量检验单（级联删除检验项与测量值）。</summary>
     public async Task DeleteQualityInspectionAsync(int id, CancellationToken ct = default)
     {
@@ -502,19 +519,20 @@ public sealed class KanbanDataClient : IAsyncDisposable, IKanbanMonitoringClient
             nameof(IKanbanAdminServer.UpsertNonconformanceAsync), nonconformance, ct);
     }
 
-    /// <summary>更新不良处置单状态/处置方式/原因分析与纠正措施。</summary>
+    /// <summary>更新不良处置单状态/处置方式/原因分析/纠正措施/负责人。</summary>
     public async Task<NonconformanceDto?> UpdateNonconformanceStatusAsync(
         int id,
         Kanban.Contracts.Enums.NonconformanceStatus status,
         Kanban.Contracts.Enums.NonconformanceDisposition? disposition,
         string? rootCause,
         string? action,
+        string? owner = null,
         CancellationToken ct = default)
     {
         EnsureConnected();
         return await _connection!.InvokeAsync<NonconformanceDto?>(
             nameof(IKanbanAdminServer.UpdateNonconformanceStatusAsync),
-            id, status, disposition, rootCause, action, ct);
+            id, status, disposition, rootCause, action, owner, ct);
     }
 
     /// <summary>一键清零全部设备 OEE（Remote 模式：PLC 触发位与软件侧累计均由 Collector 清零）。</summary>
