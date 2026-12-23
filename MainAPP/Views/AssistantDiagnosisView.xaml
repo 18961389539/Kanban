@@ -1,0 +1,318 @@
+<UserControl
+    x:Class="MainAPP.Views.AssistantDiagnosisView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:controls="clr-namespace:MainAPP.Controls"
+    xmlns:appres="clr-namespace:MainAPP.Resources"
+    xmlns:vm="clr-namespace:MainAPP.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:AssistantDiagnosisViewModel}"
+    d:DesignHeight="600"
+    d:DesignWidth="1000"
+    mc:Ignorable="d">
+    <Grid Margin="0,12,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Margin="0,0,0,10" Padding="14,10" Style="{StaticResource MainCard}">
+            <StackPanel>
+                <TextBlock
+                    FontSize="{DynamicResource FontSizeSubtitle}"
+                    FontWeight="SemiBold"
+                    Foreground="{StaticResource PrimaryTextBrush}"
+                    Text="{x:Static appres:AssistantUiVocabulary.DiagnosisHint}" />
+                <WrapPanel Margin="0,10,0,0" VerticalAlignment="Center">
+                    <TextBlock
+                        Margin="0,0,6,0"
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{x:Static appres:AssistantUiVocabulary.DiagnosisDeviceLabel}" />
+                    <ComboBox
+                        MinWidth="150"
+                        Margin="0,0,16,0"
+                        ItemsSource="{Binding DeviceOptions}"
+                        SelectedItem="{Binding SelectedDeviceOption}"
+                        Style="{StaticResource ComboBoxExtend}" />
+                    <TextBlock
+                        Margin="0,0,6,0"
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{x:Static appres:AssistantUiVocabulary.DiagnosisPeriodLabel}" />
+                    <ComboBox
+                        MinWidth="130"
+                        Margin="0,0,16,0"
+                        ItemsSource="{Binding PeriodOptions}"
+                        SelectedIndex="{Binding SelectedPeriodIndex}"
+                        Style="{StaticResource ComboBoxExtend}" />
+                    <Button
+                        MinHeight="30"
+                        Margin="0,0,8,0"
+                        Padding="14,0"
+                        Command="{Binding RunCommand}"
+                        Content="{x:Static appres:AssistantUiVocabulary.DiagnosisRun}"
+                        Style="{StaticResource ButtonPrimary}" />
+                    <Button
+                        MinHeight="30"
+                        Padding="14,0"
+                        Command="{Binding ExportCommand}"
+                        Content="{x:Static appres:AssistantUiVocabulary.DiagnosisExportTitle}"
+                        Style="{StaticResource ButtonDefault}" />
+                </WrapPanel>
+                <TextBlock
+                    Margin="0,8,0,0"
+                    FontSize="{DynamicResource FontSizeHint}"
+                    Foreground="{StaticResource WarningBrush}"
+                    Text="{Binding StatusText}"
+                    TextWrapping="Wrap"
+                    Visibility="{Binding HasError, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            </StackPanel>
+        </Border>
+
+        <Border
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            Padding="14,10"
+            Style="{StaticResource MainCard}"
+            Visibility="{Binding HasReport, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel>
+                <WrapPanel>
+                    <TextBlock
+                        Margin="0,0,16,0"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{Binding DeviceText}" />
+                    <TextBlock
+                        Margin="0,0,16,0"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{Binding PeriodText}" />
+                    <TextBlock
+                        Margin="0,0,16,0"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{Binding AlarmCountText}" />
+                    <TextBlock
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource DisabledTextBrush}"
+                        Text="{Binding GeneratedAtText}" />
+                </WrapPanel>
+                <TextBlock
+                    Margin="0,8,0,0"
+                    FontSize="{DynamicResource FontSizeBody}"
+                    FontWeight="SemiBold"
+                    Foreground="{StaticResource PrimaryTextBrush}"
+                    Text="{Binding ConclusionText}"
+                    TextWrapping="Wrap" />
+                <TextBlock
+                    Margin="0,4,0,0"
+                    FontSize="{DynamicResource FontSizeHint}"
+                    Foreground="{StaticResource SecondaryTextBrush}"
+                    Text="{Binding SummaryText}"
+                    TextWrapping="Wrap" />
+                <StackPanel Margin="0,6,0,0" Orientation="Horizontal" Visibility="{Binding HasFirstOut, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Border Padding="6,2" Background="{StaticResource StatusWarnSoftBrush}" CornerRadius="4">
+                        <TextBlock
+                            FontSize="{DynamicResource FontSizeHint}"
+                            Foreground="{StaticResource StatusWarnBrush}"
+                            Text="{Binding FirstOutText}" />
+                    </Border>
+                </StackPanel>
+                <TextBlock
+                    Margin="0,6,0,0"
+                    FontSize="{DynamicResource FontSizeHint}"
+                    Foreground="{StaticResource SuccessBrush}"
+                    Text="{Binding StatusText}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Padding="12" Style="{StaticResource MainCard}">
+                <DockPanel>
+                    <TextBlock
+                        DockPanel.Dock="Top"
+                        Margin="0,0,0,8"
+                        FontSize="{DynamicResource FontSizeBody}"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource PrimaryTextBrush}"
+                        Text="{x:Static appres:AssistantUiVocabulary.DiagnosisTimelineTitle}" />
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock
+                                FontSize="{DynamicResource FontSizeHint}"
+                                Foreground="{StaticResource DisabledTextBrush}"
+                                Text="{x:Static appres:AssistantUiVocabulary.DiagnosisNoTimeline}"
+                                Visibility="{Binding HasTimeline, Converter={StaticResource InvertedBooleanToVisibilityConverter}}" />
+                            <ItemsControl ItemsSource="{Binding Timeline}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border
+                                            Margin="0,0,0,6"
+                                            Padding="8,6"
+                                            Background="{StaticResource SecondaryRegionBrush}"
+                                            BorderBrush="{StaticResource BorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="4">
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock
+                                                        FontSize="{DynamicResource FontSizeHint}"
+                                                        FontWeight="Bold"
+                                                        Foreground="{StaticResource PrimaryBrush}"
+                                                        Text="{Binding TimeText}" />
+                                                    <TextBlock
+                                                        Margin="6,0,0,0"
+                                                        FontSize="{DynamicResource FontSizeHint}"
+                                                        Foreground="{StaticResource WarningBrush}"
+                                                        Text="{Binding FirstOutTag}" />
+                                                </StackPanel>
+                                                <TextBlock
+                                                    Margin="0,2,0,0"
+                                                    FontSize="{DynamicResource FontSizeHint}"
+                                                    FontWeight="SemiBold"
+                                                    Foreground="{StaticResource PrimaryTextBrush}"
+                                                    Text="{Binding Label}"
+                                                    TextWrapping="Wrap" />
+                                                <TextBlock
+                                                    Margin="0,2,0,0"
+                                                    FontSize="{DynamicResource FontSizeHint}"
+                                                    Foreground="{StaticResource SecondaryTextBrush}"
+                                                    Text="{Binding Detail}"
+                                                    TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Padding="12" Style="{StaticResource MainCard}">
+                <DockPanel>
+                    <TextBlock
+                        DockPanel.Dock="Top"
+                        Margin="0,0,0,8"
+                        FontSize="{DynamicResource FontSizeBody}"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource PrimaryTextBrush}"
+                        Text="{x:Static appres:AssistantUiVocabulary.DiagnosisCausesTitle}" />
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <controls:EmptyState
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                IconKind="FileSearchOutline"
+                                Message="{x:Static appres:AssistantUiVocabulary.DiagnosisEmpty}"
+                                Visibility="{Binding ShowEmpty, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            <TextBlock
+                                FontSize="{DynamicResource FontSizeHint}"
+                                Foreground="{StaticResource DisabledTextBrush}"
+                                Text="{Binding StatusText}"
+                                Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            <ItemsControl ItemsSource="{Binding Causes}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border
+                                            Margin="0,0,0,10"
+                                            Padding="10,8"
+                                            Background="{StaticResource SecondaryRegionBrush}"
+                                            BorderBrush="{StaticResource BorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="4">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <TextBlock
+                                                        DockPanel.Dock="Right"
+                                                        VerticalAlignment="Center"
+                                                        FontSize="{DynamicResource FontSizeHint}"
+                                                        Foreground="{StaticResource PrimaryBrush}"
+                                                        Text="{Binding ConfidenceText}" />
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock
+                                                            FontSize="{DynamicResource FontSizeBody}"
+                                                            FontWeight="SemiBold"
+                                                            Foreground="{StaticResource PrimaryTextBrush}"
+                                                            Text="{Binding Name}" />
+                                                        <Border
+                                                            Margin="8,0,0,0"
+                                                            Padding="6,1"
+                                                            VerticalAlignment="Center"
+                                                            Background="{StaticResource PrimarySoftBrush}"
+                                                            CornerRadius="4">
+                                                            <TextBlock
+                                                                FontSize="{DynamicResource FontSizeHint}"
+                                                                Foreground="{StaticResource PrimaryBrush}"
+                                                                Text="{Binding StatusText}" />
+                                                        </Border>
+                                                    </StackPanel>
+                                                </DockPanel>
+                                                <TextBlock
+                                                    Margin="0,4,0,0"
+                                                    FontSize="{DynamicResource FontSizeHint}"
+                                                    Foreground="{StaticResource DisabledTextBrush}"
+                                                    Text="{Binding SourceText}" />
+                                                <StackPanel Margin="0,6,0,0" Visibility="{Binding HasEvidence, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                    <TextBlock
+                                                        FontSize="{DynamicResource FontSizeHint}"
+                                                        FontWeight="SemiBold"
+                                                        Foreground="{StaticResource SecondaryTextBrush}"
+                                                        Text="{x:Static appres:AssistantUiVocabulary.DiagnosisEvidenceTitle}" />
+                                                    <ItemsControl ItemsSource="{Binding Evidence}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <TextBlock
+                                                                    Margin="10,2,0,0"
+                                                                    FontSize="{DynamicResource FontSizeHint}"
+                                                                    Foreground="{StaticResource PrimaryTextBrush}"
+                                                                    Text="{Binding}"
+                                                                    TextWrapping="Wrap" />
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                                <StackPanel Margin="0,6,0,0" Visibility="{Binding HasChecks, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                    <TextBlock
+                                                        FontSize="{DynamicResource FontSizeHint}"
+                                                        FontWeight="SemiBold"
+                                                        Foreground="{StaticResource SecondaryTextBrush}"
+                                                        Text="{x:Static appres:AssistantUiVocabulary.DiagnosisChecksTitle}" />
+                                                    <ItemsControl ItemsSource="{Binding Checks}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <TextBlock
+                                                                    Margin="10,2,0,0"
+                                                                    FontSize="{DynamicResource FontSizeHint}"
+                                                                    Foreground="{StaticResource SecondaryTextBrush}"
+                                                                    Text="{Binding}"
+                                                                    TextWrapping="Wrap" />
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,240 @@
+<UserControl
+    x:Class="MainAPP.Views.ShiftReportView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resources="clr-namespace:MainAPP.Resources;assembly=Kanban.Localization"
+    xmlns:appres="clr-namespace:MainAPP.Resources"
+    d:DesignHeight="720"
+    d:DesignWidth="1200"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <Style x:Key="ShiftReportChip" TargetType="RadioButton" BasedOn="{StaticResource {x:Type RadioButton}}">
+            <Setter Property="Padding" Value="12,5" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Foreground" Value="White" />
+                    <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                    <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ShiftReportWorseRow" TargetType="DataGridRow" BasedOn="{StaticResource KanbanDataGridRow}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsWorse}" Value="True">
+                    <Setter Property="Background" Value="{StaticResource StatusAlarmSoftBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="24,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock
+                FontSize="{DynamicResource FontSizePageTitle}"
+                FontWeight="Bold"
+                Foreground="{StaticResource PrimaryTextBrush}"
+                Text="{x:Static resources:Strings.Nav_ShiftReport}" />
+            <TextBlock
+                Margin="0,4,0,0"
+                FontSize="{DynamicResource FontSizeHint}"
+                Foreground="{StaticResource SecondaryTextBrush}"
+                Text="{Binding SubtitleText}" />
+        </StackPanel>
+
+        <Border Grid.Row="2" Padding="12,10" Style="{StaticResource PageCard}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button
+                        Padding="14,5"
+                        Command="{Binding ExportCommand}"
+                        CommandParameter="md"
+                        Content="{Binding ButtonExportMd}"
+                        Style="{StaticResource ButtonDefault}" />
+                    <Button
+                        Margin="6,0,0,0"
+                        Padding="14,5"
+                        Command="{Binding ExportCommand}"
+                        CommandParameter="txt"
+                        Content="{Binding ButtonExportTxt}"
+                        Style="{StaticResource ButtonDefault}" />
+                    <Button
+                        Margin="6,0,0,0"
+                        Padding="14,5"
+                        Command="{Binding ExportCommand}"
+                        CommandParameter="csv"
+                        Content="{Binding ButtonExportCsv}"
+                        Style="{StaticResource ButtonDefault}" />
+                    <Button
+                        Margin="12,0,0,0"
+                        Padding="14,5"
+                        Command="{Binding LoadCommand}"
+                        Content="{Binding ButtonRefresh}"
+                        Style="{StaticResource ButtonDefault}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <RadioButton
+                        GroupName="ShiftReportType"
+                        Click="OnTypeChipClick"
+                        Content="{x:Static appres:AssistantShiftReportVocabulary.UiTypeShift}"
+                        Style="{StaticResource ShiftReportChip}"
+                        Tag="0">
+                        <RadioButton.IsChecked>
+                            <Binding
+                                Converter="{StaticResource EqualityConverter}"
+                                ConverterParameter="0"
+                                Mode="OneWay"
+                                Path="SelectedType" />
+                        </RadioButton.IsChecked>
+                    </RadioButton>
+                    <RadioButton
+                        GroupName="ShiftReportType"
+                        Click="OnTypeChipClick"
+                        Content="{x:Static appres:AssistantShiftReportVocabulary.UiTypeDaily}"
+                        Style="{StaticResource ShiftReportChip}"
+                        Tag="1">
+                        <RadioButton.IsChecked>
+                            <Binding
+                                Converter="{StaticResource EqualityConverter}"
+                                ConverterParameter="1"
+                                Mode="OneWay"
+                                Path="SelectedType" />
+                        </RadioButton.IsChecked>
+                    </RadioButton>
+                    <RadioButton
+                        GroupName="ShiftReportType"
+                        Click="OnTypeChipClick"
+                        Content="{x:Static appres:AssistantShiftReportVocabulary.UiTypeWeekly}"
+                        Style="{StaticResource ShiftReportChip}"
+                        Tag="2">
+                        <RadioButton.IsChecked>
+                            <Binding
+                                Converter="{StaticResource EqualityConverter}"
+                                ConverterParameter="2"
+                                Mode="OneWay"
+                                Path="SelectedType" />
+                        </RadioButton.IsChecked>
+                    </RadioButton>
+                    <TextBlock
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{Binding StatusText}"
+                        TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="330" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Padding="12" Style="{StaticResource PageCard}">
+                <DockPanel>
+                    <TextBlock
+                        DockPanel.Dock="Top"
+                        Margin="0,0,0,8"
+                        FontSize="{DynamicResource FontSizeSubTitle}"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource PrimaryTextBrush}"
+                        Text="{Binding ColumnTitle}" />
+                    <TextBlock
+                        DockPanel.Dock="Bottom"
+                        Margin="0,8,0,0"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{Binding NoReportsText}" />
+                    <DataGrid
+                        AutoGenerateColumns="False"
+                        CanUserAddRows="False"
+                        CanUserDeleteRows="False"
+                        CellStyle="{StaticResource KanbanDataGridCell}"
+                        ColumnHeaderStyle="{StaticResource KanbanDataGridColumnHeader}"
+                        HeadersVisibility="Column"
+                        IsReadOnly="True"
+                        ItemsSource="{Binding Reports}"
+                        SelectedItem="{Binding SelectedReport, Mode=TwoWay}"
+                        SelectionMode="Single"
+                        Style="{StaticResource KanbanDataGrid}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn
+                                Width="*"
+                                Binding="{Binding Title}"
+                                Header="{Binding ColumnTitle}" />
+                            <DataGridTextColumn
+                                Width="130"
+                                Binding="{Binding PeriodStart, StringFormat=yyyy-MM-dd HH:mm}"
+                                Header="{Binding ColumnPeriod}" />
+                            <DataGridTextColumn
+                                Width="95"
+                                Binding="{Binding SourceLabel}"
+                                Header="{Binding ColumnSource}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Padding="16" Style="{StaticResource PageCard}">
+                <DockPanel>
+                    <TextBlock
+                        DockPanel.Dock="Top"
+                        Margin="0,0,0,10"
+                        FontSize="{DynamicResource FontSizeSubTitle}"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource PrimaryTextBrush}"
+                        Text="{Binding SelectedReport.Title}" />
+                    <DataGrid
+                        DockPanel.Dock="Top"
+                        Height="190"
+                        Margin="0,0,0,12"
+                        AutoGenerateColumns="False"
+                        CanUserAddRows="False"
+                        CanUserDeleteRows="False"
+                        CellStyle="{StaticResource KanbanDataGridCell}"
+                        ColumnHeaderStyle="{StaticResource KanbanDataGridColumnHeader}"
+                        HeadersVisibility="Column"
+                        IsReadOnly="True"
+                        ItemsSource="{Binding MetricRows}"
+                        RowStyle="{StaticResource ShiftReportWorseRow}"
+                        Style="{StaticResource KanbanDataGrid}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Width="120" Binding="{Binding Metric}" Header="{Binding HeaderMetric}" />
+                            <DataGridTextColumn Width="120" Binding="{Binding Current}" Header="{Binding HeaderCurrent}" />
+                            <DataGridTextColumn Width="120" Binding="{Binding Previous}" Header="{Binding HeaderPrevious}" />
+                            <DataGridTextColumn Width="*" Binding="{Binding Change}" Header="{Binding HeaderChange}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBox
+                        FontFamily="Consolas, Microsoft YaHei"
+                        FontSize="{DynamicResource FontSizeBody}"
+                        Foreground="{StaticResource PrimaryTextBrush}"
+                        IsReadOnly="True"
+                        Text="{Binding ReportContent, Mode=OneWay}"
+                        TextWrapping="Wrap"
+                        VerticalScrollBarVisibility="Auto" />
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

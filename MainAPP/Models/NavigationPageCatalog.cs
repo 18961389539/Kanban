@@ -50,6 +50,8 @@ public static class NavigationPageCatalog
         Page("Quality", 14, "Nav_Quality", MaterialIconKind.ClipboardCheckOutline, "Nav_Quality", true),
         // —— 上下文页：不进侧边栏 ——
         Page("DeviceDetail", 15, "Nav_DeviceDetail", MaterialIconKind.Harddisk, "Nav_DeviceDetail", false),
+        // —— 交接班报告（全员可读：下一班登录即可查看，放末尾避免占用既有快捷键位）——
+        Page("ShiftReport", 16, "Nav_ShiftReport", MaterialIconKind.FileDocumentOutline, "Nav_ShiftReport_Tip", true),
     ];
 
     public static NavigationPageDefinition Home => All[0];
@@ -68,6 +70,7 @@ public static class NavigationPageCatalog
     public static NavigationPageDefinition DataSourceMonitoring => All[13];
     public static NavigationPageDefinition Quality => All[14];
     public static NavigationPageDefinition DeviceDetail => All[15];
+    public static NavigationPageDefinition ShiftReport => All[16];
 
     private static NavigationPageDefinition Page(
         string key, int index, string labelKey, MaterialIconKind icon, string toolTipKey, bool showInSidebar,

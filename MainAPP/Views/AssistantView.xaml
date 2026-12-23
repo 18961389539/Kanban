@@ -7,7 +7,9 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:materialIcons="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
     xmlns:controls="clr-namespace:MainAPP.Controls"
+    xmlns:local="clr-namespace:MainAPP.Views"
     xmlns:oxy="http://oxyplot.org/wpf"
+    xmlns:appres="clr-namespace:MainAPP.Resources"
     xmlns:resources="clr-namespace:MainAPP.Resources;assembly=Kanban.Localization"
     xmlns:vm="clr-namespace:MainAPP.ViewModels"
     d:DataContext="{d:DesignInstance Type=vm:AssistantViewModel}"
@@ -54,8 +56,14 @@
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
     </UserControl.Resources>
-    <Grid Margin="16">
+    <TabControl
+        Margin="16"
+        SelectedIndex="{Binding SelectedTabIndex}"
+        Style="{StaticResource KanbanTabControl}">
+        <TabItem Header="{x:Static appres:AssistantUiVocabulary.TabChat}" Style="{StaticResource KanbanTabItem}">
+        <Grid Margin="0,10,0,0">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
@@ -160,7 +168,62 @@
             </Grid>
         </Border>
 
-        <Border Grid.Row="1" Margin="0,0,0,12" Padding="16" Style="{StaticResource MainCard}">
+        <!--  17.2 分析执行过程：逐条显示实际工具执行进度（✅ 已完成 / ⏳ 进行中）  -->
+        <Border
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            Padding="12,8"
+            Style="{StaticResource MainCard}"
+            Visibility="{Binding HasProgressSteps, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,6">
+                    <Button
+                        DockPanel.Dock="Right"
+                        MinHeight="22"
+                        Padding="8,0"
+                        Command="{Binding HideProgressCommand}"
+                        Content="{x:Static appres:AssistantUiVocabulary.DetailClose}"
+                        Style="{StaticResource ButtonDefault}"
+                        Visibility="{Binding ShowProgress, Converter={StaticResource InvertedBooleanToVisibilityConverter}}" />
+                    <TextBlock
+                        FontSize="{DynamicResource FontSizeHint}"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{x:Static appres:AssistantUiVocabulary.ProgressTitle}" />
+                </DockPanel>
+                <ItemsControl ItemsSource="{Binding ProgressSteps}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,2,0,0" Orientation="Horizontal">
+                                <materialIcons:MaterialIcon
+                                    Width="13"
+                                    Height="13"
+                                    Margin="0,0,6,0"
+                                    VerticalAlignment="Center"
+                                    Kind="CheckCircleOutline"
+                                    Foreground="{StaticResource SuccessBrush}"
+                                    Visibility="{Binding IsDone, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                <materialIcons:MaterialIcon
+                                    Width="13"
+                                    Height="13"
+                                    Margin="0,0,6,0"
+                                    VerticalAlignment="Center"
+                                    Kind="TimerSand"
+                                    Foreground="{StaticResource PrimaryBrush}"
+                                    Visibility="{Binding IsActive, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeHint}"
+                                    Foreground="{StaticResource PrimaryTextBrush}"
+                                    Text="{Binding Text}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" Margin="0,0,0,12" Padding="16" Style="{StaticResource MainCard}">
             <Grid>
                 <ScrollViewer
                     x:Name="Transcript"
@@ -293,6 +356,43 @@
                                                             Text="{Binding QueryTrace}" />
                                                     </StackPanel>
                                                 </Border>
+                                                <!--  17.1 回答操作按钮：按回答内容显示查看原始数据、趋势图、跳转、导出、反馈等  -->
+                                                <ItemsControl
+                                                    Margin="0,8,0,0"
+                                                    ItemsSource="{Binding Actions}"
+                                                    Visibility="{Binding IsUser, Converter={StaticResource InvertedBooleanToVisibilityConverter}}">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <WrapPanel />
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Button
+                                                                MinHeight="26"
+                                                                Margin="0,0,6,6"
+                                                                Padding="8,0"
+                                                                Command="{Binding DataContext.RunAnswerActionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                CommandParameter="{Binding}"
+                                                                Content="{Binding Label}">
+                                                                <Button.Style>
+                                                                    <Style TargetType="Button" BasedOn="{StaticResource ButtonDefault}">
+                                                                        <Setter Property="MinHeight" Value="26" />
+                                                                        <Setter Property="Padding" Value="8,0" />
+                                                                        <Setter Property="FontSize" Value="{DynamicResource FontSizeHint}" />
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                                <Setter Property="Background" Value="{StaticResource PrimarySoftBrush}" />
+                                                                                <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                                                                                <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Button.Style>
+                                                            </Button>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
                                                 <!--  未核对提示：图标 + 说明悬停  -->
                                                 <Grid Margin="0,6,0,0" Visibility="{Binding HasNotice, Converter={StaticResource BooleanToVisibilityConverter}}">
                                                     <Grid.ColumnDefinitions>
@@ -369,12 +469,64 @@
                     Content="{x:Static resources:Strings.Assistant_ScrollBottom}"
                     Style="{StaticResource ButtonDefault}"
                     Visibility="Collapsed" />
+                <!--  回答操作详情：原始数据 / 趋势图（P1-08 17.1）  -->
+                <Border
+                    Margin="24,24,24,24"
+                    Padding="14"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Background="{StaticResource RegionBrush}"
+                    BorderBrush="{StaticResource PrimaryBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Visibility="{Binding HasDetail, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <DockPanel>
+                        <Button
+                            DockPanel.Dock="Right"
+                            MinHeight="26"
+                            Padding="10,0"
+                            VerticalAlignment="Top"
+                            Command="{Binding CloseDetailCommand}"
+                            Content="{x:Static appres:AssistantUiVocabulary.DetailClose}"
+                            Style="{StaticResource ButtonDefault}" />
+                        <TextBlock
+                            DockPanel.Dock="Top"
+                            Margin="0,0,0,8"
+                            FontSize="{DynamicResource FontSizeBody}"
+                            FontWeight="SemiBold"
+                            Foreground="{StaticResource PrimaryTextBrush}"
+                            Text="{Binding DetailTitle}" />
+                        <Viewbox
+                            MaxWidth="520"
+                            Margin="0,6,0,0"
+                            HorizontalAlignment="Left"
+                            Stretch="Uniform"
+                            Visibility="{Binding DetailChart, Converter={StaticResource NullToVisibilityConverter}}">
+                            <oxy:PlotView
+                                Width="520"
+                                Height="280"
+                                Background="Transparent"
+                                Model="{Binding DetailChart}" />
+                        </Viewbox>
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                            <TextBox
+                                Background="Transparent"
+                                BorderThickness="0"
+                                FontFamily="Consolas"
+                                FontSize="12"
+                                Foreground="{StaticResource PrimaryTextBrush}"
+                                IsReadOnly="True"
+                                Text="{Binding DetailText, Mode=OneWay}"
+                                TextWrapping="Wrap" />
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
             </Grid>
         </Border>
 
         <!--  贴底圆角输入条：与消息区用同一卡片视觉语言连续，错误/快捷提问/输入/状态收在同一条内  -->
         <Border
-            Grid.Row="2"
+            Grid.Row="3"
             Padding="14,12"
             CornerRadius="8"
             Style="{StaticResource MainCard}">
@@ -494,5 +646,23 @@
                 </Grid>
             </StackPanel>
         </Border>
-    </Grid>
+        </Grid>
+        </TabItem>
+
+        <TabItem Header="{x:Static appres:AssistantUiVocabulary.TabDiscovery}" Style="{StaticResource KanbanTabItem}">
+            <local:AssistantDiscoveryView DataContext="{Binding Discovery}" />
+        </TabItem>
+
+        <TabItem Header="{x:Static appres:AssistantUiVocabulary.TabDiagnosis}" Style="{StaticResource KanbanTabItem}">
+            <local:AssistantDiagnosisView DataContext="{Binding Diagnosis}" />
+        </TabItem>
+
+        <TabItem Header="{x:Static appres:AssistantUiVocabulary.TabReports}" Style="{StaticResource KanbanTabItem}">
+            <local:AssistantReportsView DataContext="{Binding Reports}" />
+        </TabItem>
+
+        <TabItem Header="{x:Static appres:AssistantUiVocabulary.TabKnowledge}" Style="{StaticResource KanbanTabItem}">
+            <local:AssistantKnowledgeView DataContext="{Binding Knowledge}" />
+        </TabItem>
+    </TabControl>
 </UserControl>

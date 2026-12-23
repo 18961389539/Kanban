@@ -1,8 +1,11 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using System.Globalization;
+using System.Text.Json;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Kanban.Collector.Core.Models;
 using Kanban.Collector.Core.Services;
 using MainAPP.Models;
 using MainAPP.Resources;
@@ -25,6 +28,9 @@ public sealed partial class AssistantTurn : ObservableObject
     /// <summary>该条发言的时刻（HH:mm），仅用于气泡头部的轻量时间戳。</summary>
     public string Time { get; }
 
+    /// <summary>本条回答对应的问题（用于反馈、导出与创建跟踪任务）。</summary>
+    public string Question { get; set; } = "";
+
     [ObservableProperty]
     private string _text = "";
 
@@ -39,11 +45,24 @@ public sealed partial class AssistantTurn : ObservableObject
     [ObservableProperty]
     private PlotModel? _chart;
 
+    /// <summary>回答下的可执行操作按钮（P1-08 17.1）。</summary>
+    public ObservableCollection<AssistantAnswerAction> Actions { get; } = [];
+
+    /// <summary>本次回答实际执行的工具记录（查看原始数据 / 导出报告）。</summary>
+    public List<AssistantToolRecord> ToolRecords { get; } = [];
+
+    /// <summary>本次回答的结构化证据（查看趋势图 / 反馈）。</summary>
+    public List<AssistantEvidence> Evidence { get; } = [];
+
+    public DateTime QueriedAt { get; set; } = DateTime.Now;
+
     public bool HasNotice => Notice.Length > 0;
 
     public bool HasQueryTrace => QueryTrace.Length > 0;
 
     public bool HasChart => Chart != null;
+
+    public bool HasActions => Actions.Count > 0;
 
     partial void OnNoticeChanged(string value) => OnPropertyChanged(nameof(HasNotice));
 
@@ -63,6 +82,16 @@ public partial class AssistantViewModel : ObservableObject
     private readonly IAssistantQuestionTally? _questions;
     private readonly AppSettings? _settings;
     private readonly INavigationService? _navigation;
+    private readonly IAssistantQueryEngine? _localQuery;
+    private readonly AssistantModelRouter _router;
+    private readonly AssistantExecutionMetrics? _metrics;
+    private readonly AssistantReportService? _reportService;
+    private readonly AssistantFeedbackStore? _feedback;
+    private readonly IAssistantActionService? _actions;
+    private readonly UserSession? _userSession;
+    private readonly Func<DateTime> _clock;
+    private readonly string _exportDirectory;
+    private readonly AssistantProgressTracker _progress = new();
     private CancellationTokenSource? _sendCancellation;
     private string? _lastQuestion;
     private AssistantTurn? _failedTurn;
@@ -74,18 +103,78 @@ public partial class AssistantViewModel : ObservableObject
         IAssistantQuestionTally? questions = null,
         IAssistantToolBroker? tools = null,
         AppSettings? settings = null,
-        INavigationService? navigation = null)
+        INavigationService? navigation = null,
+        AssistantMemoryService? memory = null,
+        IAssistantQueryEngine? localQuery = null,
+        AssistantModelRouter? router = null,
+        AssistantExecutionMetrics? metrics = null,
+        AssistantQueryCache? cache = null,
+        AssistantDiscoveryViewModel? discovery = null,
+        AssistantDiagnosisViewModel? diagnosis = null,
+        AssistantReportViewModel? reports = null,
+        AssistantKnowledgeViewModel? knowledge = null,
+        AssistantReportService? reportService = null,
+        AssistantFeedbackStore? feedback = null,
+        IAssistantActionService? actions = null,
+        UserSession? userSession = null,
+        Func<DateTime>? clock = null,
+        string? exportDirectory = null)
     {
         _context = context;
-        _conversation = new AssistantConversation(chat, tools);
+        _router = router ?? new AssistantModelRouter();
+        _metrics = metrics;
+        _localQuery = localQuery;
+        _conversation = new AssistantConversation(chat, tools, memory, router: _router, cache: cache, metrics: metrics);
         _questions = questions;
         _settings = settings;
         _navigation = navigation;
+        _reportService = reportService;
+        _feedback = feedback;
+        _actions = actions;
+        _userSession = userSession;
+        _clock = clock ?? (() => DateTime.Now);
+        _exportDirectory = exportDirectory ?? AssistantReportExporter.DefaultDirectory();
+        Discovery = discovery ?? new AssistantDiscoveryViewModel();
+        Diagnosis = diagnosis ?? new AssistantDiagnosisViewModel();
+        Reports = reports ?? new AssistantReportViewModel();
+        Knowledge = knowledge ?? new AssistantKnowledgeViewModel();
+        Discovery.AskHandler = SwitchToChatAndAskAsync;
         Messages.CollectionChanged += OnMessagesChanged;
         RefreshContext();
     }
 
     public ObservableCollection<AssistantTurn> Messages { get; } = new();
+
+    /// <summary>五个功能区域（P1-08）：智能问答 / 主动发现 / 故障诊断 / 分析报告 / 设备知识库。</summary>
+    public AssistantDiscoveryViewModel Discovery { get; }
+
+    public AssistantDiagnosisViewModel Diagnosis { get; }
+
+    public AssistantReportViewModel Reports { get; }
+
+    public AssistantKnowledgeViewModel Knowledge { get; }
+
+    [ObservableProperty]
+    private int _selectedTabIndex;
+
+    /// <summary>分析执行过程：工具查询逐条标记完成，模型生成时显示进行中。</summary>
+    public ObservableCollection<AssistantProgressStep> ProgressSteps { get; } = [];
+
+    public bool HasProgressSteps => ProgressSteps.Count > 0;
+
+    [ObservableProperty]
+    private bool _showProgress;
+
+    [ObservableProperty]
+    private string _detailTitle = "";
+
+    [ObservableProperty]
+    private string _detailText = "";
+
+    [ObservableProperty]
+    private PlotModel? _detailChart;
+
+    public bool HasDetail => DetailText.Length > 0 || DetailChart != null;
 
     [ObservableProperty]
     private string _draft = "";
@@ -171,6 +260,175 @@ public partial class AssistantViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanStop))]
     private void Stop() => _sendCancellation?.Cancel();
 
+    /// <summary>供主动异常提醒的「分析原因」入口调用：把问题填入输入框并发送。</summary>
+    public async Task AskQuestionAsync(string question)
+    {
+        if (IsBusy || string.IsNullOrWhiteSpace(question))
+            return;
+        Draft = question.Trim();
+        await SendAsync().ConfigureAwait(true);
+    }
+
+    /// <summary>主动发现卡片「分析原因」：切回智能问答并发送问题。</summary>
+    private async Task SwitchToChatAndAskAsync(string question)
+    {
+        SelectedTabIndex = 0;
+        await AskQuestionAsync(question).ConfigureAwait(true);
+    }
+
+    [RelayCommand]
+    private void HideProgress() => ShowProgress = false;
+
+    [RelayCommand]
+    private void CloseDetail()
+    {
+        DetailTitle = "";
+        DetailText = "";
+        DetailChart = null;
+    }
+
+    /// <summary>回答下方操作按钮的统一下发（P1-08 17.1）。</summary>
+    [RelayCommand]
+    private async Task RunAnswerActionAsync(AssistantAnswerAction? action)
+    {
+        if (action?.Turn is not { } turn)
+            return;
+        var now = _clock();
+        var device = _context.Capture().DeviceName;
+        switch (action.Kind)
+        {
+            case AssistantAnswerActionKind.ViewRawData:
+            {
+                var text = AssistantRawDataFormatter.Format(turn.ToolRecords, turn.QueriedAt);
+                ShowDetail(AssistantUiVocabulary.RawDataTitle,
+                    string.IsNullOrWhiteSpace(text) ? AssistantUiVocabulary.RawDataEmpty : text, null);
+                break;
+            }
+            case AssistantAnswerActionKind.ViewTrendChart:
+            {
+                var chart = AssistantTrendBuilder.Build(turn.Evidence);
+                ShowDetail(AssistantUiVocabulary.TrendChartTitle,
+                    chart == null ? AssistantUiVocabulary.TrendChartEmpty : AssistantUiVocabulary.TrendChartShown, chart);
+                break;
+            }
+            case AssistantAnswerActionKind.OpenAlarmCenter:
+                _navigation?.Navigate(NavigationPageCatalog.AlarmCenter.Key);
+                Status = AssistantUiVocabulary.OpenAlarmCenterDone;
+                break;
+            case AssistantAnswerActionKind.OpenDeviceDetail:
+                _navigation?.Navigate(NavigationPageCatalog.DeviceDetail.Key);
+                Status = AssistantUiVocabulary.OpenDeviceDetailDone;
+                break;
+            case AssistantAnswerActionKind.ComparePreviousShift:
+                SelectedTabIndex = 0;
+                await AskQuestionAsync(AssistantUiVocabulary.ComparePreviousShiftQuestion).ConfigureAwait(true);
+                break;
+            case AssistantAnswerActionKind.ExportReport:
+            {
+                var raw = AssistantRawDataFormatter.Format(turn.ToolRecords, turn.QueriedAt);
+                try
+                {
+                    var path = AssistantReportExporter.ExportAnalysis(_exportDirectory,
+                        AssistantUiVocabulary.ExportAnalysisTitle, turn.Question, turn.Text, raw, now);
+                    Status = string.Format(CultureInfo.InvariantCulture, AssistantUiVocabulary.ExportSucceeded, path);
+                    Reports.RefreshSaved();
+                }
+                catch (Exception ex)
+                {
+                    Status = string.Format(CultureInfo.InvariantCulture, AssistantUiVocabulary.ExportFailed, ex.Message);
+                }
+
+                break;
+            }
+            case AssistantAnswerActionKind.CreateFollowUpTask:
+            {
+                if (_actions == null)
+                {
+                    Status = AssistantUiVocabulary.TrackingTaskUnavailable;
+                    break;
+                }
+
+                var title = string.Format(CultureInfo.InvariantCulture, AssistantUiVocabulary.TrackingTaskTitle, TrimTitle(turn.Question));
+                var args = new Dictionary<string, string>
+                {
+                    ["title"] = title,
+                    ["description"] = TrimDescription(turn.Text),
+                };
+                if (!string.IsNullOrWhiteSpace(device))
+                    args["device"] = device;
+                try
+                {
+                    var result = _actions.Execute(
+                        AssistantActionPolicy.ToolCreateFollowupTask,
+                        JsonSerializer.Serialize(args),
+                        now,
+                        device,
+                        _userSession?.CurrentRole ?? UserRole.Operator,
+                        CancellationToken.None);
+                    Status = result.Outcome is AssistantActionOutcome.Executed or AssistantActionOutcome.Duplicate
+                        ? string.Format(CultureInfo.InvariantCulture, AssistantUiVocabulary.TrackingTaskCreated, result.Message)
+                        : string.Format(CultureInfo.InvariantCulture, AssistantUiVocabulary.TrackingTaskFailed, result.Message);
+                }
+                catch (Exception ex)
+                {
+                    Status = string.Format(CultureInfo.InvariantCulture, AssistantUiVocabulary.TrackingTaskFailed, ex.Message);
+                }
+
+                break;
+            }
+            case AssistantAnswerActionKind.MarkCorrect:
+            case AssistantAnswerActionKind.MarkWrong:
+            {
+                var correct = action.Kind == AssistantAnswerActionKind.MarkCorrect;
+                _feedback?.Save(turn.Question, turn.Text, correct, device, now);
+                ApplyFeedback(turn, correct);
+                Status = correct ? AssistantUiVocabulary.MarkedCorrect : AssistantUiVocabulary.MarkedWrong;
+                break;
+            }
+        }
+    }
+
+    private void ShowDetail(string title, string text, PlotModel? chart)
+    {
+        if (HasDetail && DetailTitle == title)
+        {
+            CloseDetail();
+            return;
+        }
+
+        DetailTitle = title;
+        DetailText = text;
+        DetailChart = chart;
+    }
+
+    private void ApplyFeedback(AssistantTurn turn, bool correct)
+    {
+        foreach (var item in turn.Actions)
+        {
+            if (!item.IsFeedback)
+                continue;
+            var selected = item.Kind == (correct ? AssistantAnswerActionKind.MarkCorrect : AssistantAnswerActionKind.MarkWrong);
+            item.IsSelected = selected;
+            item.StateText = selected
+                ? (correct ? AssistantUiVocabulary.MarkedCorrectShort : AssistantUiVocabulary.MarkedWrongShort)
+                : "";
+        }
+    }
+
+    private static string TrimTitle(string? question)
+    {
+        var text = (question ?? "").Trim();
+        const int max = 90;
+        return text.Length <= max ? text : text[..max] + "…";
+    }
+
+    private static string TrimDescription(string? answer)
+    {
+        var text = (answer ?? "").Trim();
+        const int max = 600;
+        return text.Length <= max ? text : text[..max] + "…";
+    }
+
     [RelayCommand(CanExecute = nameof(CanSend))]
     private async Task SendAsync()
     {
@@ -205,6 +463,10 @@ public partial class AssistantViewModel : ObservableObject
         _lastQuestion = null;
         _failedTurn = null;
         _queriedTools.Clear();
+        _progress.Clear();
+        SyncProgress();
+        ShowProgress = false;
+        CloseDetail();
         HasError = false;
         RequiresSettings = false;
         IsReplying = false;
@@ -241,26 +503,114 @@ public partial class AssistantViewModel : ObservableObject
         IsBusy = true;
         IsReplying = false;
         Status = Strings.Assistant_Preparing;
+        ShowProgress = true;
+        CloseDetail();
+        SyncProgress();
+        _progress.Clear();
+        SyncProgress();
         AssistantTurn? reply = null;
         var toolsUsed = new List<string>();
+        var toolRecords = new List<AssistantToolRecord>();
+        var evidence = new List<AssistantEvidence>();
         var committed = false;
         var cancellation = new CancellationTokenSource();
+        var started = System.Diagnostics.Stopwatch.StartNew();
+        AssistantAskAudit? askAudit = null;
         _sendCancellation = cancellation;
+        var route = _router.Plan(question, _settings?.AiModel, context.DeviceName);
         try
         {
-            var endpoint = ResolveEndpoint();
-            await _conversation.AskAsync(
+            // 简单确定性查询（如今日产量）直接走本地计算，不调用大模型。
+            if (route.BypassModel && _localQuery != null)
+            {
+                var localAnswer = "";
+                try
+                {
+                    localAnswer = _localQuery.Answer(DateTime.Now, question, context.DeviceName, cancellation.Token);
+                }
+                catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+                {
+                    throw;
+                }
+                catch (Exception)
+                {
+                    localAnswer = "";
+                }
+
+                if (!string.IsNullOrWhiteSpace(localAnswer)
+                    && !string.Equals(localAnswer, Strings.Assistant_Unrecognized, StringComparison.Ordinal))
+                {
+                    var localTool = route.LocalTool ?? "query_output";
+                    toolsUsed.Add(localTool);
+                    _progress.CompleteTool(localTool);
+                    _progress.BeginGenerating(AssistantUiVocabulary.GeneratingAnswer);
+                    SyncProgress();
+                    _progress.CompleteGenerating(AssistantUiVocabulary.GeneratedAnswer);
+                    SyncProgress();
+                    reply = Apply(reply, new AssistantStreamEvent(AssistantStreamKind.Querying, localTool));
+                    reply = Apply(reply, new AssistantStreamEvent(AssistantStreamKind.Text, localAnswer));
+                    Status = "";
+                    committed = true;
+                    _lastQuestion = null;
+                    if (reply != null)
+                        FinishAnswer(question, reply, toolsUsed, toolRecords, evidence, context.DeviceName);
+                    askAudit = new AssistantAskAudit(
+                        Guid.NewGuid().ToString("N"),
+                        AssistantModelRouter.LocalRouteName,
+                        0,
+                        route.MaxToolRounds,
+                        0,
+                        [],
+                        0,
+                        "pass",
+                        started.ElapsedMilliseconds,
+                        BypassedModel: true,
+                        Route: route.RouteName,
+                        Intent: route.Intent.Name,
+                        Complexity: route.Complexity.Level.ToString());
+                    Audit(context, toolsUsed, succeeded: true, audit: askAudit);
+                    _metrics?.Record(new AssistantExecutionRecord(
+                        askAudit.RequestId,
+                        AssistantModelRouter.LocalRouteName,
+                        route.Intent.Name,
+                        route.Complexity.Level.ToString(),
+                        route.RouteName,
+                        BypassedModel: true,
+                        Cancelled: false,
+                        TimedOut: false,
+                        ElapsedMs: started.ElapsedMilliseconds,
+                        Rounds: 0,
+                        MaxRounds: route.MaxToolRounds,
+                        ModelCalls: 0,
+                        ToolCalls: 0,
+                        DuplicateToolCalls: 0,
+                        CacheHits: 0,
+                        PromptTokens: 0,
+                        CompletionTokens: 0,
+                        Error: null));
+                    return;
+                }
+            }
+
+            var endpoint = ResolveEndpoint(route);
+            askAudit = await _conversation.AskAsync(
                 endpoint,
                 question,
                 ContextLine,
                 context.DeviceName,
                 step => reply = Apply(reply, step),
                 toolsUsed,
-                cancellation.Token).ConfigureAwait(true);
+                cancellation.Token,
+                toolRecords,
+                evidence).ConfigureAwait(true);
+            _progress.CompleteGenerating(AssistantUiVocabulary.GeneratedAnswer);
+            SyncProgress();
             Status = "";
             committed = true;
             _lastQuestion = null;
-            Audit(context, toolsUsed, succeeded: true);
+            if (reply != null)
+                FinishAnswer(question, reply, toolsUsed, toolRecords, evidence, context.DeviceName);
+            Audit(context, toolsUsed, succeeded: true, audit: askAudit);
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
         {
@@ -268,7 +618,7 @@ public partial class AssistantViewModel : ObservableObject
                 DropEmptyReply(reply);
             Status = Strings.Assistant_Stopped;
             _lastQuestion = null;
-            Audit(context, toolsUsed, succeeded: false);
+            Audit(context, toolsUsed, succeeded: false, audit: askAudit, failure: "cancelled", elapsedMs: started.ElapsedMilliseconds);
         }
         catch (InvalidOperationException ex) when (string.Equals(ex.Message, Strings.Assistant_RemoteNotConfigured, StringComparison.Ordinal))
         {
@@ -277,7 +627,7 @@ public partial class AssistantViewModel : ObservableObject
             Status = Strings.Assistant_RemoteNotConfigured;
             HasError = true;
             RequiresSettings = true;
-            Audit(context, toolsUsed, succeeded: false);
+            Audit(context, toolsUsed, succeeded: false, failure: "not_configured", elapsedMs: started.ElapsedMilliseconds);
         }
         catch (Exception ex)
         {
@@ -285,12 +635,17 @@ public partial class AssistantViewModel : ObservableObject
             _failedTurn = reply;
             Status = string.Format(Strings.Assistant_Failed, ex.Message);
             HasError = true;
-            Audit(context, toolsUsed, succeeded: false);
+            Audit(context, toolsUsed, succeeded: false, failure: ex.GetType().Name, elapsedMs: started.ElapsedMilliseconds);
         }
         finally
         {
             if (!committed)
+            {
                 _conversation.Remember(question, ContextLine, reply?.Text);
+                _progress.RemoveGenerating();
+                SyncProgress();
+            }
+
             if (ReferenceEquals(_sendCancellation, cancellation))
                 _sendCancellation = null;
             cancellation.Dispose();
@@ -299,10 +654,40 @@ public partial class AssistantViewModel : ObservableObject
         }
     }
 
+    private void SyncProgress()
+    {
+        ProgressSteps.Clear();
+        foreach (var step in _progress.Steps)
+            ProgressSteps.Add(step.Copy());
+        OnPropertyChanged(nameof(HasProgressSteps));
+    }
+
+    /// <summary>回答落定后按内容与工具规划操作按钮（P1-08 17.1）。</summary>
+    private void FinishAnswer(
+        string question,
+        AssistantTurn turn,
+        IReadOnlyList<string> toolsUsed,
+        IReadOnlyList<AssistantToolRecord> toolRecords,
+        IReadOnlyList<AssistantEvidence> evidence,
+        string? deviceName)
+    {
+        turn.Question = question;
+        turn.QueriedAt = _clock();
+        turn.ToolRecords.AddRange(toolRecords);
+        turn.Evidence.AddRange(evidence);
+        var kinds = AssistantAnswerActionPlanner.Plan(
+            toolsUsed, turn.Text, turn.HasChart, evidence.Count, toolRecords.Count > 0, deviceName);
+        turn.Actions.Clear();
+        foreach (var kind in kinds)
+            turn.Actions.Add(new AssistantAnswerAction(kind, AssistantUiVocabulary.ActionLabel(kind), turn));
+        OnPropertyChanged(nameof(HasProgressSteps));
+    }
+
     /// <summary>
     /// 解析远程模型端点。未启用或地址非法时直接报错提示去设置里配置——不做本地模型兜底。
+    /// 上下文窗口与思考强度采用模型路由结果（按模型能力与问题复杂度决定）。
     /// </summary>
-    private LlmEndpoint ResolveEndpoint()
+    private LlmEndpoint ResolveEndpoint(AssistantRoutePlan route)
     {
         var aiModel = _settings?.AiModel;
         if (aiModel is { IsUsable: true })
@@ -311,8 +696,8 @@ public partial class AssistantViewModel : ObservableObject
                 new Uri(aiModel.EndpointUrl.Trim()),
                 string.IsNullOrWhiteSpace(aiModel.ApiKey) ? null : aiModel.ApiKey.Trim(),
                 string.IsNullOrWhiteSpace(aiModel.ModelName) ? null : aiModel.ModelName.Trim(),
-                AssistantPrompt.RemoteContextTokens,
-                aiModel.EffectiveReasoningEffort);
+                route.TokenBudget.ContextTokens,
+                route.ReasoningEffort);
         }
 
         throw new InvalidOperationException(Strings.Assistant_RemoteNotConfigured);
@@ -324,6 +709,12 @@ public partial class AssistantViewModel : ObservableObject
         {
             case AssistantStreamKind.Answering:
                 Status = Strings.Assistant_Answering;
+                _progress.BeginGenerating(AssistantUiVocabulary.GeneratingAnswer);
+                SyncProgress();
+                break;
+            case AssistantStreamKind.Progress:
+                _progress.CompleteTool(step.Text ?? "");
+                SyncProgress();
                 break;
             case AssistantStreamKind.Querying:
                 foreach (var name in (step.Text ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
@@ -446,9 +837,36 @@ public partial class AssistantViewModel : ObservableObject
         return turn;
     }
 
-    private static void Audit(AssistantPromptContext context, IReadOnlyList<string> tools, bool succeeded)
+    private static void Audit(
+        AssistantPromptContext context,
+        IReadOnlyList<string> tools,
+        bool succeeded,
+        AssistantAskAudit? audit = null,
+        string? failure = null,
+        long elapsedMs = 0)
     {
-        var detail = $"device={context.DeviceName ?? ""}; from={context.From:yyyy-MM-dd HH:mm}; to={context.To:yyyy-MM-dd HH:mm}; tools={string.Join(",", tools)}";
+        var detail =
+            $"request_id={audit?.RequestId ?? ""}; " +
+            $"elapsed_ms={audit?.ElapsedMs ?? elapsedMs}; " +
+            $"model={audit?.Model ?? ""}; " +
+            $"device={context.DeviceName ?? ""}; " +
+            $"from={context.From:yyyy-MM-dd HH:mm}; to={context.To:yyyy-MM-dd HH:mm}; " +
+            $"tools={string.Join(",", tools)}; " +
+            $"tool_status={audit?.ToolResultSummary ?? "none"}; " +
+            $"rounds={audit?.Rounds ?? 0}/{audit?.Budget ?? 0}; " +
+            $"regenerations={audit?.Regenerations ?? 0}; " +
+            $"validation={audit?.Validation ?? ""}; " +
+            $"model_calls={audit?.ModelCalls ?? 0}; " +
+            $"duplicate_calls={audit?.DuplicateToolCalls ?? 0}; " +
+            $"cache_hits={audit?.CacheHits ?? 0}; " +
+            $"prompt_tokens={audit?.PromptTokens ?? 0}; " +
+            $"completion_tokens={audit?.CompletionTokens ?? 0}; " +
+            $"total_tokens={audit?.TotalTokens ?? 0}; " +
+            $"timed_out={audit?.TimedOut ?? false}; " +
+            $"route={audit?.Route ?? ""}; " +
+            $"intent={audit?.Intent ?? ""}; " +
+            $"complexity={audit?.Complexity ?? ""}; " +
+            $"failure={failure ?? ""}";
         AuditLog.Record("Assistant.Ask", "Page", context.PageKey, succeeded, detail);
     }
 }

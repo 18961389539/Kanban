@@ -62,8 +62,9 @@ public class AssistantSqlLimitTests
             new List<string>(),
             CancellationToken.None);
 
-        // 非 SQL 工具不受 12 次上限影响，可以一直用到轮次上限
-        Assert.Equal(AssistantConversation.MaxToolRounds, broker.OtherCalls);
+        // 非 SQL 工具不受 12 次上限影响，可以一直用到按问题复杂度分配的轮次预算
+        Assert.Equal(AssistantToolBudget.For("今天有哪些报警"), broker.OtherCalls);
+        Assert.True(broker.OtherCalls <= AssistantConversation.MaxToolRounds);
         Assert.Equal(0, broker.QuerySqlCalls);
     }
 
@@ -136,7 +137,9 @@ public class AssistantSqlLimitTests
                 yield break;
             }
 
-            yield return new AssistantChatDelta(null, [new AssistantToolCall($"c{_round++}", "query_sql", "{\"database\":\"production_logs\",\"sql\":\"SELECT 1\"}")]);
+            // 每轮 SQL 参数不同，避免被“相同参数重复调用”检测提前终止，专门验证 SQL 次数上限。
+            var sql = "SELECT " + (_round + 1);
+            yield return new AssistantChatDelta(null, [new AssistantToolCall($"c{_round++}", "query_sql", $"{{\"database\":\"production_logs\",\"sql\":\"{sql}\"}}")]);
             await Task.CompletedTask;
         }
     }
@@ -173,7 +176,8 @@ public class AssistantSqlLimitTests
                 yield break;
             }
 
-            yield return new AssistantChatDelta(null, [new AssistantToolCall($"c{_round++}", _tool, "{}")]);
+            // 每轮参数不同，避免被“相同参数重复调用”检测提前终止，专门验证非 SQL 工具不受 12 次上限限制。
+            yield return new AssistantChatDelta(null, [new AssistantToolCall($"c{_round++}", _tool, $"{{\"period\":\"今天\",\"device\":\"d{_round}\"}}")]);
             await Task.CompletedTask;
         }
     }

@@ -315,7 +315,7 @@ public class AssistantDialogTests
         vm.Draft = "今天有哪些报警";
         await vm.SendCommand.ExecuteAsync(null);
 
-        Assert.Equal(AssistantConversation.MaxToolRounds, broker.Names.Count);
+        Assert.Equal(AssistantToolBudget.For("今天有哪些报警"), broker.Names.Count);
         Assert.True(chat.AskedToAnswer);
         Assert.Equal("查完了", vm.Messages[1].Text);
         Assert.False(vm.IsBusy);
@@ -433,7 +433,7 @@ public class AssistantDialogTests
     }
 
     [Fact]
-    public void SqlTools_AreAdminOnly_AndRouteToTheExecutor()
+    public void SqlTools_AreAdminOnly_AndGenericWriteIsForbidden()
     {
         const string queryArgs = "{\"database\":\"work_orders\",\"sql\":\"SELECT 1\"}";
         foreach (var role in new[] { UserRole.Operator, UserRole.Engineer })
@@ -446,9 +446,10 @@ public class AssistantDialogTests
 
         var admin = new AssistantToolBroker(null!, null!, new RoleAuth(UserRole.Admin), new EchoSql());
         Assert.Contains(admin.Tools, tool => tool.Name == "query_sql");
-        Assert.Contains(admin.Tools, tool => tool.Name == "execute_sql");
+        // AI 默认只读：通用写入工具不再提供给模型，直接调用也会被策略拒绝。
+        Assert.DoesNotContain(admin.Tools, tool => tool.Name == "execute_sql");
         Assert.Equal("db=work_orders;sql=SELECT 1", admin.Execute("query_sql", queryArgs, DateTime.Now, null, "查", CancellationToken.None));
-        Assert.Equal("db=work_orders;sql=SELECT 1", admin.Execute("execute_sql", queryArgs, DateTime.Now, null, "改", CancellationToken.None));
+        Assert.Contains("禁止 AI 直接执行", admin.Execute("execute_sql", queryArgs, DateTime.Now, null, "改", CancellationToken.None), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -614,6 +615,8 @@ public class AssistantDialogTests
 
     private sealed class AlwaysToolChat : ILocalLlamaChatClient
     {
+        private int _round;
+
         public bool AskedToAnswer { get; private set; }
 
         public Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
@@ -643,7 +646,7 @@ public class AssistantDialogTests
                 yield break;
             }
 
-            yield return new AssistantChatDelta(null, [new AssistantToolCall("c1", "list_alarms", "{}")]);
+            yield return new AssistantChatDelta(null, [new AssistantToolCall("c" + _round, "list_alarms", $"{{\"period\":\"今天\",\"device\":\"d{_round++}\"}}")]);
             await Task.CompletedTask;
         }
     }

@@ -320,6 +320,30 @@ public partial class AppSettings : ObservableObject
     set => SetProperty(ref _enableAlarmSound, value);
     }
 
+    private bool _enableProactiveMonitoring = true;
+
+    /// <summary>
+    /// 是否启用 AI 主动异常监测（后台检测，无需打开 AI 对话窗口）。默认开启；
+    /// 关闭后后台循环空转，不再生成异常提醒。
+    /// </summary>
+    public bool EnableProactiveMonitoring
+    {
+        get => _enableProactiveMonitoring;
+    set => SetProperty(ref _enableProactiveMonitoring, value);
+    }
+
+    private bool _enableAssistantShiftReport = true;
+
+    /// <summary>
+    /// 是否自动生成交接班报告（班次/日报/周报，重启后补生成遗漏报告）。默认开启；
+    /// 关闭后后台调度器空转，已生成的历史报告仍可查看与导出。
+    /// </summary>
+    public bool EnableAssistantShiftReport
+    {
+        get => _enableAssistantShiftReport;
+        set => SetProperty(ref _enableAssistantShiftReport, value);
+    }
+
     private bool _enableAutomaticDailyReport;
 
     /// <summary>是否自动生成上一自然日的单设备生产日报 PDF，默认关闭。</summary>
@@ -418,6 +442,15 @@ public partial class AppSettings : ObservableObject
     {
         get => _aiModel;
         set => SetProperty(ref _aiModel, value);
+    }
+
+    private int _assistantShortTermMemoryDays = 7;
+
+    /// <summary>AI 短期记忆保留天数（默认 7 天，范围 1~365）。</summary>
+    public int AssistantShortTermMemoryDays
+    {
+        get => _assistantShortTermMemoryDays;
+        set => SetProperty(ref _assistantShortTermMemoryDays, Math.Clamp(value, 1, 365));
     }
 
     private ObservableCollection<ShiftConfig> _shifts = GetDefaultShifts();
@@ -563,6 +596,8 @@ public partial class AppSettings : ObservableObject
             AppTitle = AppTitle,
             LanguageCode = EffectiveLanguageCode,
             EnableAlarmSound = EnableAlarmSound,
+            EnableProactiveMonitoring = EnableProactiveMonitoring,
+            EnableAssistantShiftReport = EnableAssistantShiftReport,
             EnableAutomaticDailyReport = EnableAutomaticDailyReport,
             AutomaticDailyReportTime = AutomaticDailyReportTime,
             DataMode = DataMode,
@@ -571,6 +606,7 @@ public partial class AppSettings : ObservableObject
             DisplayCarouselEnabled = DisplayCarouselEnabled,
             HasCompletedFirstRunGuide = HasCompletedFirstRunGuide,
             AiModel = AiModel.CreateSnapshot(),
+            AssistantShortTermMemoryDays = AssistantShortTermMemoryDays,
             // 锁内快照拷贝：与原地写入方互斥（审查修复 2026-08-13）
             Shifts = LockedShiftsSnapshot(),
         };

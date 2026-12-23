@@ -19,7 +19,7 @@
     WindowStyle="None"
     ResizeMode="NoResize"
     WindowState="Maximized"
-    mc:Ignorable="d" xmlns:resources="clr-namespace:MainAPP.Resources;assembly=Kanban.Localization">
+    mc:Ignorable="d" xmlns:resources="clr-namespace:MainAPP.Resources;assembly=Kanban.Localization" xmlns:appres="clr-namespace:MainAPP.Resources">
 
     <Window.InputBindings>
         <KeyBinding Gesture="Ctrl+1" Command="{Binding SelectPageCommand}" CommandParameter="0" />
@@ -352,6 +352,172 @@
                         Foreground="White"
                         Text="{Binding PlcConnectionBannerText}" />
                 </StackPanel>
+            </Border>
+
+            <!--  AI 主动异常提醒横幅：无需打开 AI 对话窗口，异常成立后自动显示（P0-03）。
+                  2026-12-23 UI 精修：暗色卡面 + 严重度描边/药丸/图标 + 三级文案层级，
+                  替代原「琥珀满色块白字」（对比度不足）；按钮独立成列不被文案挤压。 -->
+            <Border
+                x:Name="MonitoringAlertBanner"
+                Margin="24,0,24,24"
+                MaxWidth="1100"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Panel.ZIndex="860"
+                Background="{StaticResource RegionBrush}"
+                BorderThickness="1"
+                CornerRadius="10"
+                Visibility="{Binding HasActiveAnomaly, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="BorderBrush" Value="{StaticResource StatusIdleBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ActiveAnomalySeverity}" Value="Medium">
+                                <Setter Property="BorderBrush" Value="{StaticResource WarningBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ActiveAnomalySeverity}" Value="High">
+                                <Setter Property="BorderBrush" Value="{StaticResource StatusWarnBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ActiveAnomalySeverity}" Value="Critical">
+                                <Setter Property="BorderBrush" Value="{StaticResource StatusAlarmBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="18" ShadowDepth="2" Opacity="0.45" Color="#000000" />
+                </Border.Effect>
+                <Grid Margin="16,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!--  严重度图标（颜色随 Severity）  -->
+                    <materialIcons:MaterialIcon
+                        Grid.Column="0"
+                        Width="20"
+                        Height="20"
+                        Margin="0,2,12,0"
+                        VerticalAlignment="Top"
+                        Kind="AlertCircleOutline"
+                        Foreground="{StaticResource StatusIdleBrush}">
+                        <materialIcons:MaterialIcon.Style>
+                            <Style TargetType="materialIcons:MaterialIcon">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ActiveAnomalySeverity}" Value="Medium">
+                                        <Setter Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ActiveAnomalySeverity}" Value="High">
+                                        <Setter Property="Foreground" Value="{StaticResource StatusWarnBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ActiveAnomalySeverity}" Value="Critical">
+                                        <Setter Property="Foreground" Value="{StaticResource StatusAlarmBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </materialIcons:MaterialIcon.Style>
+                    </materialIcons:MaterialIcon>
+
+                    <!--  文案区：标题行（严重度药丸 + 标题）/ 摘要 / 建议  -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Border
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                CornerRadius="8"
+                                Padding="6,1"
+                                BorderThickness="1">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="{StaticResource StatusIdleSoftBrush}" />
+                                        <Setter Property="BorderBrush" Value="{StaticResource StatusIdleBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ActiveAnomalySeverity}" Value="Medium">
+                                                <Setter Property="Background" Value="{StaticResource StatusPauseSoftBrush}" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource WarningBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding ActiveAnomalySeverity}" Value="High">
+                                                <Setter Property="Background" Value="{StaticResource StatusWarnSoftBrush}" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource StatusWarnBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding ActiveAnomalySeverity}" Value="Critical">
+                                                <Setter Property="Background" Value="{StaticResource StatusAlarmSoftBrush}" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource StatusAlarmBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <TextBlock
+                                    FontSize="12"
+                                    FontWeight="Bold"
+                                    Text="{Binding ActiveAnomalySeverityName, Mode=OneWay}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{StaticResource StatusIdleBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ActiveAnomalySeverity}" Value="Medium">
+                                                    <Setter Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding ActiveAnomalySeverity}" Value="High">
+                                                    <Setter Property="Foreground" Value="{StaticResource StatusWarnBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding ActiveAnomalySeverity}" Value="Critical">
+                                                    <Setter Property="Foreground" Value="{StaticResource StatusAlarmBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Border>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Foreground="{StaticResource PrimaryTextBrush}"
+                                Text="{Binding ActiveAnomalyTitle}" />
+                        </StackPanel>
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            FontSize="13"
+                            Foreground="{StaticResource SecondaryTextBrush}"
+                            Text="{Binding ActiveAnomalySummary}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Margin="0,2,0,0"
+                            FontSize="12"
+                            Foreground="{StaticResource ThirdlyTextBrush}"
+                            Text="{Binding ActiveAnomalyExplanation}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding HasActiveAnomalyExplanation, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    </StackPanel>
+
+                    <!--  操作按钮（独立成列，垂直居中，不被文案挤压）  -->
+                    <!--  操作按钮层级：主操作主色填充 / 次操作默认 / 低优先级幽灵，统一高度对齐。  -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                        <Button
+                            Margin="0,0,8,0"
+                            MinHeight="32"
+                            Padding="14,0"
+                            Command="{Binding ViewAnomalyCommand}"
+                            Content="{x:Static appres:AssistantMonitoringVocabulary.ViewAction}"
+                            Style="{StaticResource ButtonPrimary}" />
+                        <Button
+                            Margin="0,0,8,0"
+                            MinHeight="32"
+                            Padding="14,0"
+                            Command="{Binding AnalyzeAnomalyCommand}"
+                            Content="{x:Static appres:AssistantMonitoringVocabulary.AnalyzeAction}"
+                            Style="{StaticResource ButtonDefault}" />
+                        <Button
+                            MinHeight="32"
+                            Padding="14,0"
+                            Command="{Binding IgnoreAnomalyCommand}"
+                            Content="{x:Static appres:AssistantMonitoringVocabulary.IgnoreAction}"
+                            Style="{StaticResource GhostButton}" />
+                    </StackPanel>
+                </Grid>
             </Border>
 
             <Button

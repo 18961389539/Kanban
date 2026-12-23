@@ -13,14 +13,15 @@ namespace MainAPP.Tests.Unit;
 public sealed class AssistantSqlExecutorTests : IDisposable
 {
     private readonly string _dir;
+    private readonly AppSettings _settings;
     private readonly AssistantSqlExecutor _executor;
 
     public AssistantSqlExecutorTests()
     {
         _dir = Path.Combine(Path.GetTempPath(), "kanban-sql-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_dir);
-        var settings = new AppSettings { ConfigDirectory = _dir };
-        _executor = new AssistantSqlExecutor(settings, NullLogger<AssistantSqlExecutor>.Instance);
+        _settings = new AppSettings { ConfigDirectory = _dir };
+        _executor = new AssistantSqlExecutor(_settings, NullLogger<AssistantSqlExecutor>.Instance);
         using var connection = new SqliteConnection($"Data Source={Path.Combine(_dir, "work_orders.db")}");
         connection.Open();
         using var command = connection.CreateCommand();
@@ -98,10 +99,75 @@ public sealed class AssistantSqlExecutorTests : IDisposable
     }
 
     [Fact]
-    public void Write_UpdatesAndInsertsWithReportedCount()
+    public void Write_IsDeniedByDefault_AndDatabaseUnchanged()
     {
         var update = _executor.Execute("execute_sql", "work_orders", "UPDATE WorkOrders SET Status = 'Closed' WHERE Id = 1", CancellationToken.None);
         var insert = _executor.Execute("execute_sql", "work_orders", "INSERT INTO WorkOrders (Id, OrderNo, Status) VALUES (3, 'WO-3', 'Open')", CancellationToken.None);
+
+        Assert.Contains("AI 默认只读", update, StringComparison.Ordinal);
+        Assert.Contains("AI 默认只读", insert, StringComparison.Ordinal);
+        Assert.Equal(2, CountRows());
+        Assert.Contains("Open", _executor.Execute("query_sql", "work_orders", "SELECT Status FROM WorkOrders WHERE Id = 1", CancellationToken.None), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Write_ToAuditLogs_IsForbiddenEvenWhenWhitelisted()
+    {
+        CreateDatabase("audit_logs.db",
+            "CREATE TABLE AuditEntries (Id INTEGER PRIMARY KEY, Action TEXT); INSERT INTO AuditEntries VALUES (1, 'Auth.Login');");
+        var approver = new RecordingApprover();
+        var executor = new AssistantSqlExecutor(_settings, NullLogger<AssistantSqlExecutor>.Instance,
+            new AssistantActionPolicy(["audit_logs"]), new AssistantActionApprovalService(approver));
+
+        var result = executor.Execute("execute_sql", "audit_logs", "DELETE FROM AuditEntries WHERE Id = 1", CancellationToken.None);
+
+        Assert.Contains("审计记录任何角色都不可通过 AI 修改", result, StringComparison.Ordinal);
+        Assert.Empty(approver.Previews);
+        Assert.Equal(1, Scalar("audit_logs.db", "SELECT COUNT(*) FROM AuditEntries;"));
+    }
+
+    [Fact]
+    public void Write_ToProductionHistory_IsForbiddenEvenWhenWhitelisted()
+    {
+        CreateDatabase("production_logs.db",
+            "CREATE TABLE ProductionLogs (Id INTEGER PRIMARY KEY, OkCount INTEGER); INSERT INTO ProductionLogs VALUES (1, 120);");
+        var approver = new RecordingApprover();
+        var executor = new AssistantSqlExecutor(_settings, NullLogger<AssistantSqlExecutor>.Instance,
+            new AssistantActionPolicy(["production_logs"]), new AssistantActionApprovalService(approver));
+
+        var result = executor.Execute("execute_sql", "production_logs", "UPDATE ProductionLogs SET OkCount = 0 WHERE Id = 1", CancellationToken.None);
+
+        Assert.Contains("生产历史数据默认禁止修改", result, StringComparison.Ordinal);
+        Assert.Empty(approver.Previews);
+        Assert.Equal(120, Scalar("production_logs.db", "SELECT OkCount FROM ProductionLogs WHERE Id = 1;"));
+    }
+
+    [Fact]
+    public void Write_WhenWhitelisted_RequiresApproval_AndCancelLeavesDatabaseUnchanged()
+    {
+        var approver = new RecordingApprover { ApproveResult = false };
+        var executor = new AssistantSqlExecutor(_settings, NullLogger<AssistantSqlExecutor>.Instance,
+            new AssistantActionPolicy(["work_orders"]), new AssistantActionApprovalService(approver));
+
+        var result = executor.Execute("execute_sql", "work_orders", "UPDATE WorkOrders SET Status = 'Closed' WHERE Id = 1", CancellationToken.None);
+
+        Assert.Contains("已取消", result, StringComparison.Ordinal);
+        Assert.Contains("数据库没有改动", result, StringComparison.Ordinal);
+        var preview = Assert.Single(approver.Previews);
+        Assert.Equal(AssistantActionLevel.L2, preview.Level);
+        Assert.Contains(preview.Changes, change => change.Field == "SQL" && change.Before == "未执行" && change.After!.Contains("UPDATE WorkOrders", StringComparison.Ordinal));
+        Assert.Contains("修改前 → 修改后", preview.ToText(), StringComparison.Ordinal);
+        Assert.Equal(2, CountRows());
+        Assert.Contains("Open", _executor.Execute("query_sql", "work_orders", "SELECT Status FROM WorkOrders WHERE Id = 1", CancellationToken.None), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Write_UpdatesAndInsertsWithReportedCount()
+    {
+        var (executor, _) = CreateWriteExecutor("work_orders");
+
+        var update = executor.Execute("execute_sql", "work_orders", "UPDATE WorkOrders SET Status = 'Closed' WHERE Id = 1", CancellationToken.None);
+        var insert = executor.Execute("execute_sql", "work_orders", "INSERT INTO WorkOrders (Id, OrderNo, Status) VALUES (3, 'WO-3', 'Open')", CancellationToken.None);
 
         Assert.Contains("影响 1 行", update, StringComparison.Ordinal);
         Assert.Contains("影响 1 行", insert, StringComparison.Ordinal);
@@ -112,11 +178,13 @@ public sealed class AssistantSqlExecutorTests : IDisposable
     [Fact]
     public void Write_RejectsDdlAndWherelessUpdates()
     {
-        Assert.Contains("只支持 INSERT", _executor.Execute("execute_sql", "work_orders", "DROP TABLE WorkOrders", CancellationToken.None), StringComparison.Ordinal);
-        Assert.Contains("必须带 WHERE", _executor.Execute("execute_sql", "work_orders", "UPDATE WorkOrders SET Status = 'X'", CancellationToken.None), StringComparison.Ordinal);
-        Assert.Contains("必须带 WHERE", _executor.Execute("execute_sql", "work_orders", "DELETE FROM WorkOrders", CancellationToken.None), StringComparison.Ordinal);
-        Assert.Contains("一次只能执行一条", _executor.Execute("execute_sql", "work_orders", "DELETE FROM WorkOrders WHERE Id = 1; DROP TABLE WorkOrders", CancellationToken.None), StringComparison.Ordinal);
-        Assert.Contains("一次只能执行一条", _executor.Execute("execute_sql", "work_orders", "DELETE FROM WorkOrders WHERE Id = 1; DELETE FROM WorkOrders WHERE Id = 2", CancellationToken.None), StringComparison.Ordinal);
+        var (executor, _) = CreateWriteExecutor("work_orders");
+
+        Assert.Contains("只支持 INSERT", executor.Execute("execute_sql", "work_orders", "DROP TABLE WorkOrders", CancellationToken.None), StringComparison.Ordinal);
+        Assert.Contains("必须带 WHERE", executor.Execute("execute_sql", "work_orders", "UPDATE WorkOrders SET Status = 'X'", CancellationToken.None), StringComparison.Ordinal);
+        Assert.Contains("必须带 WHERE", executor.Execute("execute_sql", "work_orders", "DELETE FROM WorkOrders", CancellationToken.None), StringComparison.Ordinal);
+        Assert.Contains("一次只能执行一条", executor.Execute("execute_sql", "work_orders", "DELETE FROM WorkOrders WHERE Id = 1; DROP TABLE WorkOrders", CancellationToken.None), StringComparison.Ordinal);
+        Assert.Contains("一次只能执行一条", executor.Execute("execute_sql", "work_orders", "DELETE FROM WorkOrders WHERE Id = 1; DELETE FROM WorkOrders WHERE Id = 2", CancellationToken.None), StringComparison.Ordinal);
         Assert.Equal(2, CountRows());
     }
 
@@ -133,18 +201,55 @@ public sealed class AssistantSqlExecutorTests : IDisposable
             command.ExecuteNonQuery();
         }
 
-        var result = _executor.Execute("execute_sql", "work_orders", "DELETE FROM WorkOrders WHERE Id > 0", CancellationToken.None);
+        var (executor, _) = CreateWriteExecutor("work_orders");
+        var result = executor.Execute("execute_sql", "work_orders", "DELETE FROM WorkOrders WHERE Id > 0", CancellationToken.None);
 
         Assert.Contains("已回滚", result, StringComparison.Ordinal);
         Assert.Equal(512, CountRows());
     }
 
-    private long CountRows()
+    private (AssistantSqlExecutor Executor, RecordingApprover Approver) CreateWriteExecutor(params string[] writable)
     {
-        using var connection = new SqliteConnection($"Data Source={Path.Combine(_dir, "work_orders.db")}");
+        var approver = new RecordingApprover();
+        var approvals = new AssistantActionApprovalService(approver);
+        var executor = new AssistantSqlExecutor(
+            _settings,
+            NullLogger<AssistantSqlExecutor>.Instance,
+            new AssistantActionPolicy(writable),
+            approvals);
+        return (executor, approver);
+    }
+
+    private void CreateDatabase(string fileName, string sql)
+    {
+        using var connection = new SqliteConnection($"Data Source={Path.Combine(_dir, fileName)}");
         connection.Open();
         using var command = connection.CreateCommand();
-        command.CommandText = "SELECT COUNT(*) FROM WorkOrders;";
+        command.CommandText = sql;
+        command.ExecuteNonQuery();
+    }
+
+    private long Scalar(string fileName, string sql)
+    {
+        using var connection = new SqliteConnection($"Data Source={Path.Combine(_dir, fileName)}");
+        connection.Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = sql;
         return (long)command.ExecuteScalar()!;
+    }
+
+    private long CountRows() => Scalar("work_orders.db", "SELECT COUNT(*) FROM WorkOrders;");
+
+    private sealed class RecordingApprover : IAssistantActionApprover
+    {
+        public bool ApproveResult { get; set; } = true;
+
+        public List<AssistantActionPreview> Previews { get; } = [];
+
+        public bool Approve(AssistantActionPreview preview)
+        {
+            Previews.Add(preview);
+            return ApproveResult;
+        }
     }
 }

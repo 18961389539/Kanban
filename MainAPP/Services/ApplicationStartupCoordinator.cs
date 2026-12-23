@@ -164,6 +164,10 @@ public sealed class ApplicationStartupCoordinator(
                 await services.GetRequiredService<RemoteDataLinkBootstrapper>().StartAsync(cancellationToken);
                 // Remote 模式同样支持按设定时刻自动生成上一自然日日报（历史查询经 SignalR 路由到 Collector）
                 services.GetRequiredService<ProductionDailyReportService>().Start();
+                // AI 主动异常监测：后台独立运行，无需打开 AI 对话窗口
+                services.GetService<AssistantMonitoringService>()?.Start();
+                // AI 交接班报告：后台生成并补生成遗漏报告
+                services.GetService<AssistantReportScheduler>()?.Start();
                 runtime.IsAcquisitionRunning = true;
                 runtime.SetState(ApplicationRuntimeState.Running, Strings.Msg_RunningRemote);
                 return;
@@ -179,6 +183,8 @@ public sealed class ApplicationStartupCoordinator(
                 services.GetRequiredService<WorkOrderRepository>().CleanupOldWorkOrders();
                 services.GetRequiredService<PlcDataAcquisitionService>().Start();
                 services.GetRequiredService<ProductionDailyReportService>().Start();
+                services.GetService<AssistantMonitoringService>()?.Start();
+                services.GetService<AssistantReportScheduler>()?.Start();
                 Log.Information("历史清理和 PLC 采集启动完成，耗时 {ElapsedMs}ms", stopwatch.ElapsedMilliseconds);
             });
             runtime.IsAcquisitionRunning = true;
@@ -198,6 +204,18 @@ public sealed class ApplicationStartupCoordinator(
             return;
 
         _shutdownCts.Cancel();
+        var monitoring = services.GetService<AssistantMonitoringService>();
+        if (monitoring is not null)
+        {
+            try { await monitoring.StopAsync().ConfigureAwait(false); }
+            catch (Exception ex) { Log.Warning(ex, "停止主动异常监测失败"); }
+        }
+        var reports = services.GetService<AssistantReportScheduler>();
+        if (reports is not null)
+        {
+            try { await reports.StopAsync().ConfigureAwait(false); }
+            catch (Exception ex) { Log.Warning(ex, "停止交接班报告调度器失败"); }
+        }
         await services.GetRequiredService<RemoteDataLinkBootstrapper>().DisposeAsync();
         _shutdownCts.Dispose();
     }

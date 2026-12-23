@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Kanban.ComponentModel;
 
 namespace Kanban.Collector.Core.Models;
@@ -70,6 +71,78 @@ public partial class AiModelConfig : ObservableObject
         return trimmed != null && SupportedEfforts.Contains(trimmed) ? trimmed : DefaultReasoningEffort;
     }
 
+    /// <summary>未显式配置上下文长度时的保守默认值（token）；不再一律按 256K 估算。</summary>
+    public const int DefaultContextTokens = 32 * 1024;
+
+    /// <summary>允许配置的上下文长度上限（token）。</summary>
+    public const int MaxContextTokens = 1024 * 1024;
+
+    private static readonly Regex ContextHintPattern = new(
+        @"(?<k>\d{2,4})\s*k\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private int _contextTokens;
+
+    /// <summary>
+    /// 远程模型的上下文窗口（输入+输出 token）。0 表示按模型名自动推断；
+    /// 显式配置值优先，避免把不支持 256K 的模型按 256K 分配输入预算而截断或报错。
+    /// </summary>
+    public int ContextTokens
+    {
+        get => _contextTokens;
+        set => SetProperty(ref _contextTokens, value < 0 ? 0 : Math.Min(value, MaxContextTokens));
+    }
+
+    /// <summary>
+    /// 实际用于输入预算的上下文长度：显式配置优先，其次从模型名里的 128K/256K 等标记推断，
+    /// 都没有时回落到保守默认值。
+    /// </summary>
+    public int EffectiveContextTokens
+    {
+        get
+        {
+            if (_contextTokens > 0)
+                return Math.Min(_contextTokens, MaxContextTokens);
+            return InferContextTokens(ModelName);
+        }
+    }
+
+    public static int InferContextTokens(string? modelName)
+    {
+        var name = modelName?.Trim() ?? "";
+        var match = ContextHintPattern.Match(name);
+        if (match.Success && int.TryParse(match.Groups["k"].Value, out var k))
+        {
+            var tokens = k * 1024;
+            if (tokens >= 4096 && tokens <= MaxContextTokens)
+                return tokens;
+        }
+
+        // 常见长上下文系列仍给出保守值，未明确标注长度的模型一律按默认窗口处理。
+        return DefaultContextTokens;
+    }
+
+    /// <summary>
+    /// 按任务复杂度动态选择思考强度。只有默认最大档（旧配置或未显式调整）才参与动态选择，
+    /// 用户手动指定的档位始终被尊重。
+    /// </summary>
+    public static string SelectEffort(string? configuredEffort, string? question, int distinctToolKinds = 0)
+    {
+        var configured = NormalizeEffort(configuredEffort);
+        if (!string.Equals(configured, DefaultReasoningEffort, StringComparison.Ordinal))
+            return configured;
+        var text = question ?? "";
+        if (ContainsAny(text, "根因", "原因", "诊断", "排查", "方案", "评估", "为什么会", "为什么", "怎么解决", "分析一下")
+            || distinctToolKinds >= 4)
+            return "high";
+        if (ContainsAny(text, "对比", "比较", "环比", "同比", "趋势", "跨月", "全年", "排名", "最低", "最差", "统计", "联网", "标准", "规范", "资料"))
+            return "medium";
+        return "low";
+    }
+
+    private static bool ContainsAny(string text, params string[] words)
+        => words.Any(word => text.Contains(word, StringComparison.OrdinalIgnoreCase));
+
     /// <summary>远程端点是否可用：已启用且地址为合法的 http/https 绝对地址。</summary>
     public bool IsUsable
         => Enabled
@@ -84,5 +157,6 @@ public partial class AiModelConfig : ObservableObject
         ApiKey = ApiKey,
         ModelName = ModelName,
         ReasoningEffort = EffectiveReasoningEffort,
+        ContextTokens = EffectiveContextTokens,
     };
 }

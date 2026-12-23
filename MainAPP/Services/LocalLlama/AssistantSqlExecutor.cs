@@ -2,6 +2,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using Kanban.Collector.Core.Services;
+using MainAPP.Resources;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging;
 
@@ -14,7 +15,8 @@ public interface IAssistantSqlExecutor
 
 /// <summary>
 /// AI 问答的直连 SQL 工具。只接受白名单数据库和单条语句：
-/// 查询走只读连接，写入只放行 INSERT/UPDATE/DELETE/REPLACE，且限制影响行数、回滚超限写入并记审计。
+/// 查询走只读连接；写入默认禁止（AI 默认只读），仅当策略显式放行且经人工审批时才执行，
+/// 且保留影响行数上限、超限回滚、WHERE 要求与审计记录。
 /// </summary>
 public sealed class AssistantSqlExecutor : IAssistantSqlExecutor
 {
@@ -22,8 +24,8 @@ public sealed class AssistantSqlExecutor : IAssistantSqlExecutor
     public const int MaxWriteRows = 500;
     private const int CommandTimeoutSeconds = 5;
 
-    /// <summary>逻辑库名 → Config 目录下的 SQLite 文件名。</summary>
-    public static readonly IReadOnlyDictionary<string, string> Databases = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    /// <summary>只读白名单：逻辑库名 → Config 目录下的 SQLite 文件名。</summary>
+    public static readonly IReadOnlyDictionary<string, string> ReadDatabases = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
     {
         ["production_logs"] = "production_logs.db",
         ["alarm_events"] = "alarm_events.db",
@@ -35,6 +37,19 @@ public sealed class AssistantSqlExecutor : IAssistantSqlExecutor
         ["sn_events"] = "sn_events.db",
         ["quality"] = "quality.db",
     };
+
+    /// <summary>旧名称兼容别名：仅代表可读数据库，不代表允许写入。</summary>
+    public static IReadOnlyDictionary<string, string> Databases => ReadDatabases;
+
+    /// <summary>
+    /// 可写候选名单：与读白名单分离。只有同时在此名单且策略等级不是 L3 的库，
+    /// 经显式白名单放行与人工审批后才允许写入；新增只读库不会顺带获得写权限。
+    /// </summary>
+    public static readonly IReadOnlySet<string> WritableDatabases =
+        AssistantActionPolicy.DatabasePolicies
+            .Where(pair => pair.Value.Level != AssistantActionLevel.L3)
+            .Select(pair => pair.Key)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
     private static readonly HashSet<string> QueryFirstKeywords = new(StringComparer.OrdinalIgnoreCase) { "SELECT", "WITH" };
     private static readonly HashSet<string> WriteFirstKeywords = new(StringComparer.OrdinalIgnoreCase) { "INSERT", "UPDATE", "DELETE", "REPLACE" };
@@ -54,19 +69,41 @@ public sealed class AssistantSqlExecutor : IAssistantSqlExecutor
 
     private readonly AppSettings _settings;
     private readonly ILogger<AssistantSqlExecutor> _logger;
+    private readonly AssistantActionPolicy _policy;
+    private readonly IAssistantActionApprovalService? _approvals;
+    private readonly AssistantActionAuditService? _audit;
 
     public AssistantSqlExecutor(AppSettings settings, ILogger<AssistantSqlExecutor> logger)
+        : this(settings, logger, AssistantActionPolicy.Default, null, null)
+    {
+    }
+
+    public AssistantSqlExecutor(
+        AppSettings settings,
+        ILogger<AssistantSqlExecutor> logger,
+        AssistantActionPolicy? policy,
+        IAssistantActionApprovalService? approvals = null,
+        AssistantActionAuditService? audit = null)
     {
         _settings = settings;
         _logger = logger;
+        _policy = policy ?? AssistantActionPolicy.Default;
+        _approvals = approvals;
+        _audit = audit;
     }
 
     public string Execute(string tool, string database, string sql, CancellationToken cancellationToken)
     {
         var write = string.Equals(tool, "execute_sql", StringComparison.Ordinal);
         var name = (database ?? "").Trim();
-        if (!Databases.TryGetValue(name, out var fileName))
-            return "没有这个数据库。可选：" + string.Join("、", Databases.Keys) + "。";
+        if (!ReadDatabases.TryGetValue(name, out var fileName))
+            return "没有这个数据库。可选：" + string.Join("、", ReadDatabases.Keys) + "。";
+        if (write && !WritableDatabases.Contains(name))
+        {
+            var denied = _policy.DecideSqlWrite(name);
+            _audit?.RecordSqlDenied(name, sql ?? "", denied.Reason);
+            return string.Format(AssistantActionVocabulary.SqlWriteForbidden, name, denied.Reason);
+        }
 
         var path = _settings.GetFilePath(fileName);
         if (!File.Exists(path))
@@ -78,7 +115,7 @@ public sealed class AssistantSqlExecutor : IAssistantSqlExecutor
         try
         {
             return write
-                ? RunWrite(name, path, prepared, cancellationToken)
+                ? ExecuteWrite(name, path, prepared, cancellationToken)
                 : RunRead(path, prepared, cancellationToken);
         }
         catch (OperationCanceledException)
@@ -96,6 +133,34 @@ public sealed class AssistantSqlExecutor : IAssistantSqlExecutor
                 AuditLog.Record("Assistant.SqlWrite", "Database", name, succeeded: false, detail: prepared);
             return "SQL 执行失败：" + ex.Message;
         }
+    }
+
+    /// <summary>
+    /// 写入闸门：默认只读直接拒绝；白名单内且等级为 L2 的数据库必须经人工审批；
+    /// L3 数据库（生产历史、质量记录、审计记录等）任何角色都不可写入。
+    /// </summary>
+    private string ExecuteWrite(string database, string path, string sql, CancellationToken cancellationToken)
+    {
+        var decision = _policy.DecideSqlWrite(database);
+        if (!decision.Allowed)
+        {
+            _audit?.RecordSqlDenied(database, sql, decision.Reason);
+            return string.Format(AssistantActionVocabulary.SqlWriteForbidden, database, decision.Reason);
+        }
+
+        if (decision.RequiresApproval)
+        {
+            if (_approvals == null)
+            {
+                _audit?.RecordSqlDenied(database, sql, AssistantActionVocabulary.ApprovalUnavailable);
+                return string.Format(AssistantActionVocabulary.SqlWriteForbidden, database, AssistantActionVocabulary.ApprovalUnavailable);
+            }
+
+            var preview = AssistantActionPreview.SqlWrite(database, sql, decision.Level);
+            return _approvals.Execute(preview, () => RunWrite(database, path, sql, cancellationToken), DateTime.Now).Message;
+        }
+
+        return RunWrite(database, path, sql, cancellationToken).Message;
     }
 
     private static string RunRead(string path, string sql, CancellationToken cancellationToken)
@@ -146,7 +211,7 @@ public sealed class AssistantSqlExecutor : IAssistantSqlExecutor
         return string.Join("\n", lines);
     }
 
-    private static string RunWrite(string database, string path, string sql, CancellationToken cancellationToken)
+    private static AssistantActionResult RunWrite(string database, string path, string sql, CancellationToken cancellationToken)
     {
         using var connection = new SqliteConnection($"Data Source={path};Mode=ReadWrite;Cache=Shared");
         connection.Open();
@@ -174,12 +239,20 @@ public sealed class AssistantSqlExecutor : IAssistantSqlExecutor
             {
                 transaction.Rollback();
                 AuditLog.Record("Assistant.SqlWrite", "Database", database, succeeded: false, detail: sql);
-                return $"单次写入最多 {MaxWriteRows} 行，本次影响 {affected} 行，已回滚。";
+                return new AssistantActionResult(
+                    AssistantActionOutcome.Failed,
+                    $"单次写入最多 {MaxWriteRows} 行，本次影响 {affected} 行，已回滚。",
+                    database,
+                    false);
             }
 
             transaction.Commit();
             AuditLog.Record("Assistant.SqlWrite", "Database", database, succeeded: true, detail: sql);
-            return $"写入完成，影响 {affected} 行。";
+            return new AssistantActionResult(
+                AssistantActionOutcome.Executed,
+                $"写入完成，影响 {affected} 行。",
+                database,
+                true);
         }
         catch
         {

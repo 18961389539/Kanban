@@ -1102,11 +1102,14 @@ public partial class SettingsViewModel : CommunityToolkit.Mvvm.ComponentModel.Ob
             target.IsDarkTheme = source.IsDarkTheme;
             target.UiScale = source.UiScale;
             target.EnableAlarmSound = source.EnableAlarmSound;
+            target.EnableProactiveMonitoring = source.EnableProactiveMonitoring;
+            target.EnableAssistantShiftReport = source.EnableAssistantShiftReport;
             target.EnableAutomaticDailyReport = source.EnableAutomaticDailyReport;
             target.AutomaticDailyReportTime = source.AutomaticDailyReportTime;
             target.AutomaticDailyReportIsMaster = source.AutomaticDailyReportIsMaster;
             // AI 问答远程模型配置：快照整体复制，漏拷会导致保存后改动被静默丢弃。
             target.AiModel = source.AiModel.CreateSnapshot();
+            target.AssistantShortTermMemoryDays = source.AssistantShortTermMemoryDays;
             // 审查修复 2026-08-13：改为锁内原地更新而非替换集合实例——
             // ①ProductionLineViewModel 等订阅方挂在旧实例上，替换会使其订阅永久失效（僵尸引用）；
             // ②本地模式下采集轮询线程也会枚举 Shifts，与写入方原地更新用同一把锁互斥。
@@ -1188,6 +1191,10 @@ public partial class SettingsViewModel : CommunityToolkit.Mvvm.ComponentModel.Ob
             return string.Format(Strings.Prompt_PLCBatchReadCountMustBetween, settings.PlcBatchReadMaxLength);
         if (settings.PlcBatchReadMaxGapSlots < 0 || settings.PlcBatchReadMaxGapSlots > 16)
             return string.Format(Strings.Prompt_PLCBatchReadAddressGapMust, settings.PlcBatchReadMaxGapSlots);
+
+        // AI 助手短期记忆保留天数校验
+        if (settings.AssistantShortTermMemoryDays < 1 || settings.AssistantShortTermMemoryDays > 365)
+            return Strings.Msg_AssistantMemoryDaysRange;
 
         // 班次配置校验
         var shiftError = ShiftValidator.Validate(settings.Shifts);

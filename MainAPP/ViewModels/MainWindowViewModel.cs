@@ -131,6 +131,104 @@ public partial class MainWindowViewModel : ObservableObject, INavigationService,
     /// <summary>全局横幅可见性：连接断开或数据停滞（连接正常但采集卡死）。</summary>
     public bool IsConnectionBannerVisible => IsPlcDisconnected || IsDataStale;
 
+    // ──────────── AI 主动异常提醒（P0-03）：无需打开 AI 对话窗口即可显示 ────────────
+    private readonly AssistantMonitoringService? _monitoring;
+    private AnomalyEvent? _activeAnomaly;
+
+    /// <summary>当前是否有待处理的主动异常提醒。</summary>
+    public bool HasActiveAnomaly => _activeAnomaly is not null;
+
+    /// <summary>横幅标题（设备名 + 规则名，或事件自带 Title）。</summary>
+    public string ActiveAnomalyTitle => _activeAnomaly is null
+        ? string.Empty
+        : AssistantMonitoringVocabulary.ResolveTitle(_activeAnomaly);
+
+    /// <summary>横幅摘要（观测值与基线对比）。</summary>
+    public string ActiveAnomalySummary => _activeAnomaly is null
+        ? string.Empty
+        : AssistantMonitoringVocabulary.FormatSummary(_activeAnomaly);
+
+    /// <summary>横幅第三行：原因解释与排查建议（可能为空）。</summary>
+    public string ActiveAnomalyExplanation => _activeAnomaly?.Explanation ?? string.Empty;
+
+    /// <summary>是否有解释文案（控制第三行可见性）。</summary>
+    public bool HasActiveAnomalyExplanation => !string.IsNullOrWhiteSpace(ActiveAnomalyExplanation);
+
+    /// <summary>严重度（供 XAML DataTrigger 映射描边/药丸/图标颜色）。</summary>
+    public AnomalySeverity ActiveAnomalySeverity => _activeAnomaly?.Severity ?? AnomalySeverity.Low;
+
+    /// <summary>严重度名称（药丸文字）。</summary>
+    public string ActiveAnomalySeverityName => _activeAnomaly is null
+        ? string.Empty
+        : AssistantMonitoringVocabulary.SeverityName(_activeAnomaly.Severity);
+
+    /// <summary>主动异常提醒横幅完整文案（标题 — 摘要 + 建议），供通知等复用。</summary>
+    public string ActiveAnomalyText => _activeAnomaly is null
+        ? string.Empty
+        : AssistantMonitoringVocabulary.FormatAlertBanner(_activeAnomaly);
+
+    private void NotifyActiveAnomalyChanged()
+    {
+        OnPropertyChanged(nameof(HasActiveAnomaly));
+        OnPropertyChanged(nameof(ActiveAnomalyTitle));
+        OnPropertyChanged(nameof(ActiveAnomalySummary));
+        OnPropertyChanged(nameof(ActiveAnomalyExplanation));
+        OnPropertyChanged(nameof(HasActiveAnomalyExplanation));
+        OnPropertyChanged(nameof(ActiveAnomalySeverity));
+        OnPropertyChanged(nameof(ActiveAnomalySeverityName));
+        OnPropertyChanged(nameof(ActiveAnomalyText));
+    }
+
+    private void OnMonitoringEventDetected(AnomalyEvent evt)
+    {
+        UiDispatcher.Dispatch(() =>
+        {
+            _activeAnomaly = evt;
+            NotifyActiveAnomalyChanged();
+        });
+    }
+
+    private void DismissActiveAnomaly()
+    {
+        _activeAnomaly = null;
+        NotifyActiveAnomalyChanged();
+    }
+
+    /// <summary>「查看异常」：跳转报警中心查看现场报警与状态。</summary>
+    [RelayCommand]
+    private void ViewAnomaly()
+    {
+        if (_activeAnomaly is null)
+            return;
+        DismissActiveAnomaly();
+        Navigate(NavigationPageCatalog.AlarmCenter.Key);
+    }
+
+    /// <summary>「分析原因」：打开 AI 助手并自动提交该异常的追问。</summary>
+    [RelayCommand]
+    private void AnalyzeAnomaly()
+    {
+        var evt = _activeAnomaly;
+        if (evt is null)
+            return;
+        DismissActiveAnomaly();
+        Navigate(NavigationPageCatalog.Assistant.Key);
+        var assistant = _serviceProvider.GetService<AssistantViewModel>();
+        if (assistant is not null && !string.IsNullOrWhiteSpace(evt.ActionQuestion))
+            _ = assistant.AskQuestionAsync(evt.ActionQuestion);
+    }
+
+    /// <summary>「暂时忽略」：在配置的忽略时长内不再提醒同一异常。</summary>
+    [RelayCommand]
+    private void IgnoreAnomaly()
+    {
+        var evt = _activeAnomaly;
+        if (evt is null)
+            return;
+        _monitoring?.Ignore(evt);
+        DismissActiveAnomaly();
+    }
+
     /// <summary>全局连接状态横幅文案（连接断开 / 连接中 / 数据停滞三种态，Remote 文案指向采集服务）。</summary>
     public string PlcConnectionBannerText
     {
@@ -311,7 +409,7 @@ public partial class MainWindowViewModel : ObservableObject, INavigationService,
     /// 其余管理页（设备/工单/历史/复盘/设置/运行监控）在 Viewer 模式下不可达。
     /// </summary>
     private static readonly HashSet<string> ViewerAllowedPageKeys =
-        ["Home", "ProductionLine", "AlarmCenter", "DeviceDetail", "DataSourceMonitoring"];
+        ["Home", "ProductionLine", "AlarmCenter", "DeviceDetail", "DataSourceMonitoring", "ShiftReport"];
 
     /// <summary>是否 Viewer（展示）模式：侧栏只留展示页，导航受限，退出需确认。</summary>
     public bool IsViewerMode => AppSettings.RunMode == KanbanRunMode.Viewer;
@@ -466,7 +564,8 @@ public partial class MainWindowViewModel : ObservableObject, INavigationService,
         IPlcDataAcquisitionService? acquisitionService = null,
         ILoginDialogService? loginDialogService = null,
         IUserHelpService? userHelpService = null,
-        PageHelpService? pageHelp = null)
+        PageHelpService? pageHelp = null,
+        AssistantMonitoringService? monitoring = null)
     {
         AppSettings = appSettings;
         PageHelp = pageHelp ?? new PageHelpService(appSettings);
@@ -478,6 +577,9 @@ public partial class MainWindowViewModel : ObservableObject, INavigationService,
         _userHelpService = userHelpService;
         _dataClient = dataClient;
         _acquisitionService = acquisitionService;
+        _monitoring = monitoring;
+        if (_monitoring is not null)
+            _monitoring.EventDetected += OnMonitoringEventDetected;
 
         // 页面 ViewModel 懒加载（2026-08-11 启动优化）：
         // 各页面 VM 只在首次进入页面时才创建（NavigationPage.ViewModel 是 Lazy，触发点
@@ -633,6 +735,8 @@ public partial class MainWindowViewModel : ObservableObject, INavigationService,
 
         _staleCheckTimer.Dispose();
         _carouselTimer.Dispose();
+        if (_monitoring is not null)
+            _monitoring.EventDetected -= OnMonitoringEventDetected;
         AppSettings.PropertyChanged -= OnAppSettingsPropertyChanged;
         ConnectionManager.ConnectionStateChanged -= OnConnectionStateChanged;
         ConnectionManager.PropertyChanged -= OnConnectionManagerPropertyChanged;

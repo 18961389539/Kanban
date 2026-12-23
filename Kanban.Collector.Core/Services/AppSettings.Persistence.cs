@@ -91,6 +91,7 @@ public partial class AppSettings
                 IsDarkTheme = settings.IsDarkTheme;
                 UiScale = settings.UiScale;
                 EnableAlarmSound = settings.EnableAlarmSound;
+                EnableProactiveMonitoring = settings.EnableProactiveMonitoring;
                 EnableAutomaticDailyReport = settings.EnableAutomaticDailyReport;
                 AutomaticDailyReportTime = settings.AutomaticDailyReportTime;
                 DataMode = Enum.IsDefined(settings.DataMode) ? settings.DataMode : KanbanDataMode.Local;
@@ -102,6 +103,7 @@ public partial class AppSettings
                 HasCompletedFirstRunGuide = settings.HasCompletedFirstRunGuide;
                 // 旧配置没有该字段时保持默认（关闭，用内置本地模型），避免升级后问答静默改走远程。
                 AiModel = settings.AiModel?.CreateSnapshot() ?? new AiModelConfig();
+                AssistantShortTermMemoryDays = settings.AssistantShortTermMemoryDays;
                 // 保证至少一个班次：若加载到空集合或 null，回退到默认两个班次
                 Shifts = (settings.Shifts is { Count: > 0 } shifts)
                     ? shifts

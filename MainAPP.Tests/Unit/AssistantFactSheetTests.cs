@@ -230,6 +230,187 @@ public class AssistantFactSheetTests
         Assert.DoesNotContain("其他机型配方", single, StringComparison.Ordinal);
     }
 
+    // ──────────────────────────── list_work_orders 延期预测（P1-04） ────────────────────────────
+
+    /// <summary>
+    /// 示例场景直播 + 历史回放联合断言：
+    /// d1 进行中工单（5000 件目标、已完成 3820、最近 30 分钟速度 320、停机比例 0.25）→ 延期 41 分钟；
+    /// d2 今天已完成工单（06:00–10:00）→ 75% checkpoint 09:00 重跑预测，误差 +60 分钟未命中。
+    /// 使用过去的固定日期，避免 OeeCalculator 的 DateTime.Now 截断；班次清空使剩余班时判定不介入。
+    /// </summary>
+    [Fact]
+    public void ReadSection_ListWorkOrders_PredictsDelayAndReplaysCompletedOrders()
+    {
+        var now = new DateTime(2026, 3, 10, 17, 0, 0);
+        var day = now.Date;
+        var settings = new AppSettings();
+        settings.Shifts.Clear();
+        var history = new InMemoryHistoryService();
+
+        var d1 = new Device { Id = "d1", Name = "注塑机A1", TargetCycle = 400 };
+        var d1Runtime = new DeviceRuntime(d1) { StatusWord = (int)DeviceStatus.Running };
+        var d2 = new Device { Id = "d2", Name = "注塑机A2", TargetCycle = 300 };
+
+        var orders = new WorkOrderRepository(null!, null!);
+        orders.WorkOrders.Add(new WorkOrder
+        {
+            OrderNo = "WO-20260310-003",
+            ProductName = "扫地机外壳",
+            DeviceId = "d1",
+            DeviceName = "注塑机A1",
+            TargetQuantity = 5000,
+            PlannedEnd = day.AddHours(20),
+            Status = WorkOrderStatus.Running,
+            StartedAt = day.AddHours(9),
+        });
+        orders.WorkOrders.Add(new WorkOrder
+        {
+            OrderNo = "WO-20260310-002",
+            ProductName = "拖布组件",
+            DeviceId = "d2",
+            DeviceName = "注塑机A2",
+            TargetQuantity = 1000,
+            Status = WorkOrderStatus.Completed,
+            StartedAt = day.AddHours(6),
+            CompletedAt = day.AddHours(10),
+            CompletedOkCount = 1000,
+            CompletedNgCount = 0,
+        });
+
+        // d1 白班累计日志：09:00 开工 (0,0) → 17:00 (3820,0)；16:00→17:00 差分 320 件、跨度 1 小时 → 速度 320
+        history.ProductionLogs.AddRange(
+        [
+            Log("d1", 0, 0, day.AddHours(9)),
+            Log("d1", 3500, 0, day.AddHours(16)),
+            Log("d1", 3500, 0, day.AddHours(16).AddMinutes(30)),
+            Log("d1", 3820, 0, day.AddHours(17)),
+            // d2（回放工单）：06:00 (0,0) → 09:00 (600,0) → 10:00 (1000,0)
+            Log("d2", 0, 0, day.AddHours(6)),
+            Log("d2", 600, 0, day.AddHours(9)),
+            Log("d2", 1000, 0, day.AddHours(10)),
+        ]);
+        // d1 状态转换：08:00 运行 → 14:00 报警 → 16:00 运行；[09:00, 17:00] 内停机 2 小时 / 8 小时 = 0.25
+        history.StatusTransitions.AddRange(
+        [
+            Transition("d1", DeviceStatus.Running, day.AddHours(8)),
+            Transition("d1", DeviceStatus.Alarm, day.AddHours(14)),
+            Transition("d1", DeviceStatus.Running, day.AddHours(16)),
+        ]);
+
+        var sheet = CreateOrderSheet(history, orders, settings, (d1, d1Runtime), (d2, null));
+        var text = sheet.ReadSection("list_work_orders", now, null, null, null);
+
+        // 进度行片段：窗口差分 + 完成率
+        Assert.Contains("进行中工单 WO-20260310-003，注塑机A1，产品 扫地机外壳，目标 5000 件", text, StringComparison.Ordinal);
+        Assert.Contains("从 2026-03-10 09:00 到现在窗口合格 3820 件，不良 0 件", text, StringComparison.Ordinal);
+        Assert.Contains("完成率 76.4%，还差 1180 件", text, StringComparison.Ordinal);
+
+        // 延期预测行（全文）：1180 ÷ 320 = 3.6875h → 20:41:15；区间 best=max(477.5, 400)=477.5 → 19:28；延期 41.25 → 41 分钟
+        Assert.Contains(
+            "延期预测 WO-20260310-003：存在延期风险。订单 5000 件，已完成 3820 件，剩余 1180 件；" +
+            "当前有效产能 320 件/小时（最近 30 分钟速度，可信度高），预计完成 20:41，区间 19:28~20:41，" +
+            "计划完成 20:00，预计延期 41 分钟。主要影响因素：停机比例高。",
+            text, StringComparison.Ordinal);
+
+        // 口径行
+        Assert.Contains("延期预测口径：速度取最近 30 分钟实际观测（停机算在窗口内）", text, StringComparison.Ordinal);
+
+        // 今天已完成工单行
+        Assert.Contains("今天已完成工单 WO-20260310-002，注塑机A2，产品 拖布组件，合格 1000 件，不良 0 件。", text, StringComparison.Ordinal);
+
+        // 历史回放行：checkpoint 09:00 预计 11:00，实际 10:00 → 误差 +60 分钟，±30 内 0 单
+        Assert.Contains(
+            "历史回放：今天按运行时长 75% 重跑了 1 个已完成工单，平均绝对误差 60.0 分钟，±30 分钟内 0 单，" +
+            "最大绝对误差 60.0 分钟。这是预测当时的误差，用来评估预测的可信度。",
+            text, StringComparison.Ordinal);
+
+        // 产品名行（种类非件数）
+        Assert.Contains("今天工单上的产品名称：扫地机外壳、拖布组件。这是种类，不是件数。", text, StringComparison.Ordinal);
+    }
+
+    /// <summary>无速度源（无日志、无额定产能、无运行时）→ 无法预测，不出预测行与口径行。</summary>
+    [Fact]
+    public void ReadSection_ListWorkOrders_WithoutSpeedSource_SkipsPrediction()
+    {
+        var now = new DateTime(2026, 3, 10, 17, 0, 0);
+        var day = now.Date;
+        var settings = new AppSettings();
+        settings.Shifts.Clear();
+        var history = new InMemoryHistoryService();
+        var d1 = new Device { Id = "d1", Name = "注塑机A1", TargetCycle = 0 };
+        var orders = new WorkOrderRepository(null!, null!);
+        orders.WorkOrders.Add(new WorkOrder
+        {
+            OrderNo = "WO-20260310-004",
+            ProductName = "基站组件",
+            DeviceId = "d1",
+            DeviceName = "注塑机A1",
+            TargetQuantity = 100,
+            Status = WorkOrderStatus.Running,
+            StartedAt = day.AddHours(16),
+        });
+
+        var sheet = CreateOrderSheet(history, orders, settings, (d1, null));
+        var text = sheet.ReadSection("list_work_orders", now, null, null, null);
+
+        Assert.Contains("进行中工单 WO-20260310-004", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("延期预测", text, StringComparison.Ordinal);
+    }
+
+    /// <summary>无观测速度 → 回退额定产能 300；无计划完成时间 → 不计算延期；区间收敛不出区间文本。</summary>
+    [Fact]
+    public void ReadSection_ListWorkOrders_FallsBackToRatedCycle_WhenNoObservation()
+    {
+        var now = new DateTime(2026, 3, 10, 17, 0, 0);
+        var day = now.Date;
+        var settings = new AppSettings();
+        settings.Shifts.Clear();
+        var history = new InMemoryHistoryService();
+        var d1 = new Device { Id = "d1", Name = "注塑机A1", TargetCycle = 300 };
+        var d1Runtime = new DeviceRuntime(d1) { StatusWord = (int)DeviceStatus.Running };
+        var orders = new WorkOrderRepository(null!, null!);
+        orders.WorkOrders.Add(new WorkOrder
+        {
+            OrderNo = "WO-20260310-005",
+            ProductName = "齿轮圈",
+            DeviceId = "d1",
+            DeviceName = "注塑机A1",
+            TargetQuantity = 300,
+            Status = WorkOrderStatus.Running,
+            StartedAt = day.AddHours(16),
+        });
+
+        var sheet = CreateOrderSheet(history, orders, settings, (d1, d1Runtime));
+        var text = sheet.ReadSection("list_work_orders", now, null, null, null);
+
+        // 300 ÷ 300 = 1 小时 → 17:00 + 1h = 18:00；额定产能只作乐观上界且无观测 → 区间收敛
+        Assert.Contains(
+            "延期预测 WO-20260310-005：目前无延期风险。订单 300 件，已完成 0 件，剩余 300 件；" +
+            "当前有效产能 300 件/小时（额定产能，可信度低），预计完成 18:00，计划完成时间未设置，不计算延期。",
+            text, StringComparison.Ordinal);
+    }
+
+    /// <summary>空工单仓储 → 各空态文案，不出预测行。</summary>
+    [Fact]
+    public void ReadSection_ListWorkOrders_EmptyRepository_SaysNoOrders()
+    {
+        var now = new DateTime(2026, 3, 10, 17, 0, 0);
+        var settings = new AppSettings();
+        settings.Shifts.Clear();
+        var history = new InMemoryHistoryService();
+        var d1 = new Device { Id = "d1", Name = "注塑机A1", TargetCycle = 400 };
+        var orders = new WorkOrderRepository(null!, null!);
+
+        var sheet = CreateOrderSheet(history, orders, settings, (d1, null));
+        var text = sheet.ReadSection("list_work_orders", now, null, null, null);
+
+        Assert.Contains("没有进行中的工单。", text, StringComparison.Ordinal);
+        Assert.Contains("今天没有已结束的工单。", text, StringComparison.Ordinal);
+        Assert.Contains("今天没有可回放的工单。", text, StringComparison.Ordinal);
+        Assert.Contains("今天工单上没有产品名称。", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("延期预测", text, StringComparison.Ordinal);
+    }
+
     private static AssistantFactSheet CreateSheet(InMemoryHistoryService history, int targetCycle)
     {
         var settings = new AppSettings();
@@ -243,6 +424,32 @@ public class AssistantFactSheetTests
             null!,
             devices,
             null!,
+            settings,
+            NullLogger<AssistantFactSheet>.Instance);
+    }
+
+    /// <summary>工单段测试专用：注入真实 WorkOrderRepository（无 DB 构造）+ 设备与可选运行时。</summary>
+    private static AssistantFactSheet CreateOrderSheet(
+        InMemoryHistoryService history,
+        WorkOrderRepository orders,
+        AppSettings settings,
+        params (Device Device, DeviceRuntime? Runtime)[] specs)
+    {
+        var devices = new DeviceRepository(settings);
+        foreach (var (device, runtime) in specs)
+        {
+            devices.Devices.Add(device);
+            if (runtime != null)
+                devices.Runtimes.Add(runtime);
+        }
+        return new AssistantFactSheet(
+            history,
+            history,
+            new InMemoryActiveAlarmStateService(),
+            history,
+            null!,
+            devices,
+            orders,
             settings,
             NullLogger<AssistantFactSheet>.Instance);
     }

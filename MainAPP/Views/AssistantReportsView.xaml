@@ -1,0 +1,162 @@
+<UserControl
+    x:Class="MainAPP.Views.AssistantReportsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="clr-namespace:MainAPP.Controls"
+    xmlns:appres="clr-namespace:MainAPP.Resources"
+    xmlns:vm="clr-namespace:MainAPP.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:AssistantReportViewModel}"
+    d:DesignHeight="600"
+    d:DesignWidth="1000"
+    mc:Ignorable="d">
+    <Grid Margin="0,12,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Margin="0,0,0,10" Padding="14,10" Style="{StaticResource MainCard}">
+            <StackPanel>
+                <TextBlock
+                    FontSize="{DynamicResource FontSizeSubtitle}"
+                    FontWeight="SemiBold"
+                    Foreground="{StaticResource PrimaryTextBrush}"
+                    Text="{x:Static appres:AssistantUiVocabulary.ReportsHint}" />
+                <WrapPanel Margin="0,10,0,0" VerticalAlignment="Center">
+                    <TextBlock
+                        Margin="0,0,6,0"
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{x:Static appres:AssistantUiVocabulary.ReportKindLabel}" />
+                    <ComboBox
+                        MinWidth="130"
+                        Margin="0,0,16,0"
+                        ItemsSource="{Binding KindOptions}"
+                        SelectedIndex="{Binding SelectedKindIndex}"
+                        Style="{StaticResource ComboBoxExtend}" />
+                    <TextBlock
+                        Margin="0,0,6,0"
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource SecondaryTextBrush}"
+                        Text="{x:Static appres:AssistantUiVocabulary.ReportDeviceLabel}" />
+                    <ComboBox
+                        MinWidth="150"
+                        Margin="0,0,16,0"
+                        ItemsSource="{Binding DeviceOptions}"
+                        SelectedItem="{Binding SelectedDeviceOption}"
+                        Style="{StaticResource ComboBoxExtend}" />
+                    <Button
+                        MinHeight="30"
+                        Margin="0,0,8,0"
+                        Padding="14,0"
+                        Command="{Binding GenerateCommand}"
+                        Content="{x:Static appres:AssistantUiVocabulary.ReportGenerate}"
+                        Style="{StaticResource ButtonPrimary}" />
+                    <Button
+                        MinHeight="30"
+                        Padding="14,0"
+                        Command="{Binding ExportCommand}"
+                        Content="{x:Static appres:AssistantUiVocabulary.ReportExport}"
+                        Style="{StaticResource ButtonDefault}" />
+                </WrapPanel>
+                <TextBlock
+                    Margin="0,8,0,0"
+                    FontSize="{DynamicResource FontSizeHint}"
+                    Foreground="{StaticResource WarningBrush}"
+                    Text="{Binding StatusText}"
+                    TextWrapping="Wrap"
+                    Visibility="{Binding HasError, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="280" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Padding="14" Style="{StaticResource MainCard}">
+                <DockPanel>
+                    <TextBlock
+                        DockPanel.Dock="Top"
+                        Margin="0,0,0,8"
+                        FontSize="{DynamicResource FontSizeBody}"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource PrimaryTextBrush}"
+                        Text="{Binding Title}"
+                        TextWrapping="Wrap" />
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                        <Grid>
+                            <controls:EmptyState
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                IconKind="FileDocumentOutline"
+                                Message="{x:Static appres:AssistantUiVocabulary.ReportEmpty}"
+                                Visibility="{Binding ShowEmpty, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="{DynamicResource FontSizeHint}"
+                                Foreground="{StaticResource SecondaryTextBrush}"
+                                Text="{Binding StatusText}"
+                                Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            <controls:MarkdownTextBlock
+                                FontSize="{DynamicResource FontSizeBody}"
+                                Foreground="{StaticResource PrimaryTextBrush}"
+                                Markdown="{Binding MarkdownText}"
+                                Visibility="{Binding HasReport, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        </Grid>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Padding="12" Style="{StaticResource MainCard}">
+                <DockPanel>
+                    <TextBlock
+                        DockPanel.Dock="Top"
+                        Margin="0,0,0,4"
+                        FontSize="{DynamicResource FontSizeBody}"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource PrimaryTextBrush}"
+                        Text="{x:Static appres:AssistantUiVocabulary.ReportSavedTitle}" />
+                    <TextBlock
+                        DockPanel.Dock="Top"
+                        Margin="0,0,0,8"
+                        FontSize="{DynamicResource FontSizeHint}"
+                        Foreground="{StaticResource DisabledTextBrush}"
+                        Text="{Binding SavedCountText}" />
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock
+                                FontSize="{DynamicResource FontSizeHint}"
+                                Foreground="{StaticResource DisabledTextBrush}"
+                                Text="{x:Static appres:AssistantUiVocabulary.ReportSavedEmpty}"
+                                Visibility="{Binding HasSavedReports, Converter={StaticResource InvertedBooleanToVisibilityConverter}}" />
+                            <ItemsControl ItemsSource="{Binding SavedReports}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border
+                                            Margin="0,0,0,6"
+                                            Padding="8,6"
+                                            Background="{StaticResource SecondaryRegionBrush}"
+                                            CornerRadius="4">
+                                            <TextBlock
+                                                FontSize="{DynamicResource FontSizeHint}"
+                                                Foreground="{StaticResource SecondaryTextBrush}"
+                                                Text="{Binding}"
+                                                TextWrapping="Wrap" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

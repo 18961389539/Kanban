@@ -162,9 +162,9 @@ public class MainWindowViewModelTests : IDisposable
     public void NavItems_HasAllSidebarItems()
     {
         var vm = NewVm();
-        // 主页/产线/报警中心/工单/复盘/历史查询/AI问答/设备管理/配方/设置/运行监控/用户/审计/采集监控/质量管理 共 15 项
+        // 主页/产线/报警中心/工单/复盘/历史查询/AI问答/设备管理/配方/设置/运行监控/用户/审计/采集监控/质量管理/交接班报告 共 16 项
         // 设备详情页是上下文页面，不作为侧边栏常驻项（入口在主页"查看详情"按钮）
-        Assert.Equal(15, vm.NavItems.Count);
+        Assert.Equal(16, vm.NavItems.Count);
     }
 
     [Fact]
@@ -224,8 +224,8 @@ public class MainWindowViewModelTests : IDisposable
     public void SelectPageCommand_OperatorRole_MapsToVisibleSidebarPosition()
     {
         // 语义（2026-09-05 起变更）：命令参数是「侧边栏可见位置」下标（Ctrl+1 → 0），
-        // 不再是 NavigationPageCatalog.Index。侧边栏按角色过滤后渲染，Operator 可见 10 项：
-        // 主页/产线/报警中心/工单/复盘/历史查询/AI问答/审计日志/数据监控/质量管理。
+        // 不再是 NavigationPageCatalog.Index。侧边栏按角色过滤后渲染，Operator 可见 11 项：
+        // 主页/产线/报警中心/工单/复盘/历史查询/AI问答/审计日志/数据监控/质量管理/交接班报告。
         // 工程页与管理页根本不在可见集合内，因此既不会错位，也不存在越权直达。
         var session = new UserSession();
         session.Login(new User { Username = "operator", DisplayName = "操作员", Role = UserRole.Operator });
@@ -252,8 +252,11 @@ public class MainWindowViewModelTests : IDisposable
         vm.SelectPageCommand.Execute("9"); // 第 10 项 质量管理
         Assert.Equal(NavigationPageCatalog.Quality.Index, vm.SelectedIndex);
 
-        vm.SelectPageCommand.Execute("10"); // 越界（仅 10 项）→ 无操作
-        Assert.Equal(NavigationPageCatalog.Quality.Index, vm.SelectedIndex);
+        vm.SelectPageCommand.Execute("10"); // 第 11 项 交接班报告
+        Assert.Equal(NavigationPageCatalog.ShiftReport.Index, vm.SelectedIndex);
+
+        vm.SelectPageCommand.Execute("11"); // 越界（仅 11 项）→ 无操作
+        Assert.Equal(NavigationPageCatalog.ShiftReport.Index, vm.SelectedIndex);
 
         // 回归：遍历 Ctrl+1~9，操作员永远到不了工程管理页
         for (var i = 0; i < 9; i++)
@@ -284,7 +287,7 @@ public class MainWindowViewModelTests : IDisposable
     [Fact]
     public void SelectPageCommand_ViewerMode_MapsToVisibleSidebarPosition()
     {
-        // Viewer 白名单 ∩ ShowInSidebar = 主页/产线/报警中心/数据监控（4 项），
+        // Viewer 白名单 ∩ ShowInSidebar = 主页/产线/报警中心/数据监控/交接班报告（5 项），
         // 非白名单页不在可见集合内，快捷键无法绕过白名单。
         _appSettings.RunMode = KanbanRunMode.Viewer;
         var vm = NewVm();
@@ -296,8 +299,11 @@ public class MainWindowViewModelTests : IDisposable
         vm.SelectPageCommand.Execute("3"); // 第 4 项 数据监控
         Assert.Equal(NavigationPageCatalog.DataSourceMonitoring.Index, vm.SelectedIndex);
 
-        vm.SelectPageCommand.Execute("4"); // 越界（仅 4 项）→ 无操作
-        Assert.Equal(NavigationPageCatalog.DataSourceMonitoring.Index, vm.SelectedIndex);
+        vm.SelectPageCommand.Execute("4"); // 第 5 项 交接班报告（展示模式可查看）
+        Assert.Equal(NavigationPageCatalog.ShiftReport.Index, vm.SelectedIndex);
+
+        vm.SelectPageCommand.Execute("5"); // 越界（仅 5 项）→ 无操作
+        Assert.Equal(NavigationPageCatalog.ShiftReport.Index, vm.SelectedIndex);
 
         _appSettings.RunMode = KanbanRunMode.Full; // 还原，避免影响同集合其他用例
     }
@@ -326,6 +332,7 @@ public class MainWindowViewModelTests : IDisposable
             NavigationPageCatalog.Audit,
             NavigationPageCatalog.DataSourceMonitoring,
             NavigationPageCatalog.Quality,
+            NavigationPageCatalog.ShiftReport,
         };
 
         Assert.Equal(expected.Length, vm.NavItems.Count);

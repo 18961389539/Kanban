@@ -16,7 +16,10 @@ public static class AssistantPrompt
     /// <summary>本地 llama-server 的上下文窗口，与其启动参数 -c 一致。</summary>
     public const int LocalContextTokens = LocalLlamaHost.ContextTokens;
 
-    /// <summary>远程 OpenAI 兼容模型的上下文窗口：256K（输入+输出）。</summary>
+    /// <summary>
+    /// 远程模型上下文窗口的参考上限（兼容旧调用）；实际运行按 AiModelConfig.EffectiveContextTokens
+    /// 依据模型支持长度配置，不再默认一律按 256K 估算。
+    /// </summary>
     public const int RemoteContextTokens = 256 * 1024;
 
     /// <summary>留给这次生成的 token。</summary>
@@ -138,12 +141,15 @@ public static class AssistantPrompt
         }
     }
 
-    public static AssistantChatMessage UserMessage(string question, string? contextLine)
+    public static AssistantChatMessage UserMessage(string question, string? contextLine, string? memoryBlock = null)
     {
-        var current = "问题：" + question.Trim();
+        var lines = new List<string>();
         if (!string.IsNullOrWhiteSpace(contextLine))
-            current = contextLine.Trim() + "\n" + current;
-        return new AssistantChatMessage("user", current);
+            lines.Add(contextLine.Trim());
+        if (!string.IsNullOrWhiteSpace(memoryBlock))
+            lines.Add(memoryBlock.Trim());
+        lines.Add("问题：" + question.Trim());
+        return new AssistantChatMessage("user", string.Join("\n", lines));
     }
 
     internal static string? CleanFact(string? text)

@@ -29,6 +29,8 @@ public static class MainAppPresentationServiceCollectionExtensions
         services.AddSingleton<ApplicationStartupCoordinator>();
         services.AddSingleton<RemoteDataLinkBootstrapper>();
         services.AddSingleton<IDialogService, DialogService>();
+        // AI 写入操作的人工确认界面：弹出修改前后差异，由用户决定是否执行。
+        services.AddSingleton<IAssistantActionApprover, DialogAssistantActionApprover>();
         services.AddSingleton<IQualityDialogService, QualityDialogService>();
         services.AddSingleton<IUserHelpService, UserHelpService>();
         services.AddSingleton<PageHelpService>();
@@ -131,6 +133,17 @@ public static class MainAppPresentationServiceCollectionExtensions
         RegisterPage<DeviceManagerView, DeviceManagerViewModel>(services, NavigationPageCatalog.DeviceManager);
         RegisterPage<WorkOrderManagerView, WorkOrderManagerViewModel>(services, NavigationPageCatalog.WorkOrder);
         RegisterPage<HistoryQueryView, HistoryQueryViewModel>(services, NavigationPageCatalog.HistoryQuery);
+        services.AddSingleton<AssistantDiscoveryViewModel>(sp => new AssistantDiscoveryViewModel(
+            sp.GetService<AssistantMonitoringService>(),
+            sp.GetService<DeviceRepository>()));
+        services.AddSingleton<AssistantDiagnosisViewModel>(sp => new AssistantDiagnosisViewModel(
+            sp.GetService<RootCauseAnalyzer>(),
+            sp.GetService<DeviceRepository>()));
+        services.AddSingleton<AssistantReportViewModel>(sp => new AssistantReportViewModel(
+            sp.GetRequiredService<AssistantReportService>(),
+            sp.GetService<DeviceRepository>()));
+        services.AddSingleton<AssistantKnowledgeViewModel>(sp => new AssistantKnowledgeViewModel(
+            sp.GetService<KnowledgeBaseService>()));
         services.AddSingleton<AssistantViewModel>();
         RegisterPage<AssistantView, AssistantViewModel>(services, NavigationPageCatalog.Assistant);
         RegisterPage<OverviewView, OverviewViewModel>(services, NavigationPageCatalog.Overview);
@@ -143,6 +156,7 @@ public static class MainAppPresentationServiceCollectionExtensions
         RegisterPage<RecipeManagerView, RecipeManagerViewModel>(services, NavigationPageCatalog.RecipeManager);
         RegisterPage<DataSourceMonitoringView, DataSourceMonitoringViewModel>(services, NavigationPageCatalog.DataSourceMonitoring);
         RegisterPage<QualityView, QualityViewModel>(services, NavigationPageCatalog.Quality);
+        RegisterPage<ShiftReportView, ShiftReportViewModel>(services, NavigationPageCatalog.ShiftReport);
         services.AddSingleton<MainWindowViewModel>();
         // 页面 ViewModel 需要"跳去设置页"等跨页导航时注入 INavigationService（由主窗口 VM 实现）。
         services.AddSingleton<INavigationService>(sp => sp.GetRequiredService<MainWindowViewModel>());

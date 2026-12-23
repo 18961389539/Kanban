@@ -11,6 +11,7 @@
     xmlns:models="clr-namespace:Kanban.Collector.Core.Models;assembly=Kanban.Collector.Core"
     xmlns:controls="clr-namespace:MainAPP.Controls"
     xmlns:resources="clr-namespace:MainAPP.Resources;assembly=Kanban.Localization"
+    xmlns:appres="clr-namespace:MainAPP.Resources"
     d:DesignHeight="500"
     d:DesignWidth="600"
     Loaded="OnLoaded"
@@ -496,6 +497,44 @@
                                             SelectedValue="{Binding DraftSettings.AiModel.ReasoningEffort, UpdateSourceTrigger=PropertyChanged}"
                                             SelectedValuePath="Code"
                                             ToolTip="{x:Static resources:Strings.Settings_AiThinkingHint}" />
+                                        <hc:TextBox
+                                            Margin="0,10,0,0"
+                                            hc:InfoElement.Title="{x:Static resources:Strings.Settings_AiContextTokens}"
+                                            hc:InfoElement.TitlePlacement="Top"
+                                            hc:InfoElement.Placeholder="0 = 自动推断"
+                                            AutomationProperties.Name="{x:Static resources:Strings.Settings_AiContextTokens}"
+                                            Style="{StaticResource SettingsTextBox}"
+                                            IsEnabled="{Binding DraftSettings.AiModel.Enabled}"
+                                            ToolTip="{x:Static resources:Strings.Settings_AiContextTokensHint}">
+                                            <hc:TextBox.Text>
+                                                <Binding Path="DraftSettings.AiModel.ContextTokens" UpdateSourceTrigger="PropertyChanged">
+                                                    <Binding.ValidationRules>
+                                                        <conv:IntegerRangeValidationRule
+                                                            FieldName="{x:Static resources:Strings.Settings_AiContextTokens}"
+                                                            MaxValue="1048576"
+                                                            MinValue="0" />
+                                                    </Binding.ValidationRules>
+                                                </Binding>
+                                            </hc:TextBox.Text>
+                                        </hc:TextBox>
+                                        <hc:TextBox
+                                            Margin="0,10,0,0"
+                                            hc:InfoElement.Title="{x:Static resources:Strings.Settings_AiMemoryDays}"
+                                            hc:InfoElement.TitlePlacement="Top"
+                                            AutomationProperties.Name="{x:Static resources:Strings.Settings_AiMemoryDays}"
+                                            Style="{StaticResource SettingsTextBox}"
+                                            ToolTip="{x:Static resources:Strings.Settings_AiMemoryDaysHint}">
+                                            <hc:TextBox.Text>
+                                                <Binding Path="DraftSettings.AssistantShortTermMemoryDays" UpdateSourceTrigger="PropertyChanged">
+                                                    <Binding.ValidationRules>
+                                                        <conv:IntegerRangeValidationRule
+                                                            FieldName="{x:Static resources:Strings.Settings_AiMemoryDays}"
+                                                            MaxValue="365"
+                                                            MinValue="1" />
+                                                    </Binding.ValidationRules>
+                                                </Binding>
+                                            </hc:TextBox.Text>
+                                        </hc:TextBox>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
@@ -565,6 +604,18 @@
                                             Content="{x:Static resources:Strings.Lbl_EnableNewAlarmSound}"
                                             IsChecked="{Binding DraftSettings.EnableAlarmSound, Mode=TwoWay}"
                                             ToolTip="{x:Static resources:Strings.Lbl_PlaysSystemSoundNewAlarmsVisual}" />
+                                        <CheckBox
+                                            Margin="0,0,0,16"
+                                            AutomationProperties.Name="{x:Static appres:AssistantMonitoringVocabulary.EnableLabel}"
+                                            Content="{x:Static appres:AssistantMonitoringVocabulary.EnableLabel}"
+                                            IsChecked="{Binding DraftSettings.EnableProactiveMonitoring, Mode=TwoWay}"
+                                            ToolTip="{x:Static appres:AssistantMonitoringVocabulary.EnableTooltip}" />
+                                        <CheckBox
+                                            Margin="0,0,0,16"
+                                            AutomationProperties.Name="{x:Static appres:AssistantShiftReportVocabulary.EnableLabel}"
+                                            Content="{x:Static appres:AssistantShiftReportVocabulary.EnableLabel}"
+                                            IsChecked="{Binding DraftSettings.EnableAssistantShiftReport, Mode=TwoWay}"
+                                            ToolTip="{x:Static appres:AssistantShiftReportVocabulary.EnableTooltip}" />
                                         <CheckBox
                                             Margin="0,0,0,8"
                                             AutomationProperties.Name="{x:Static resources:Strings.Settings_DisplayCarousel}"

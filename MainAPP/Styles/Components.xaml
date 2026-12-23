@@ -254,6 +254,23 @@
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
     </Style>
+
+    <!--  中性幽灵按钮（2026-12-23）：透明底 + 描边 + 次级文字，用于横幅/工具条低优先级操作，
+          与主色填充按钮拉开层级；悬停提亮边框与文字。  -->
+    <Style x:Key="GhostButton" TargetType="Button" BasedOn="{StaticResource ButtonDefault}">
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="14,0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource SecondaryBorderBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
     <Style x:Key="IconButtonSuccess" TargetType="Button" BasedOn="{StaticResource ButtonSuccess}">
         <Setter Property="MinHeight" Value="40" />
         <Setter Property="Padding" Value="14,0" />

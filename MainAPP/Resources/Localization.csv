@@ -59,12 +59,17 @@ Wpf,Settings_AiApiKey,API 密钥,API key,APIキー,Chave de API
 Wpf,Settings_AiModelName,模型名称,Model name,モデル名,Nome do modelo
 Wpf,Settings_AiModelNameHint,远程服务必填，例如 Qwen4-35B-A3B,"Required by remote services, e.g. Qwen4-35B-A3B",リモートサービスでは必須（例：Qwen4-35B-A3B）,"Obrigatório para serviços remotos, ex.: Qwen4-35B-A3B"
 Wpf,Settings_AiThinking,思考强度,Thinking effort,思考強度,Intensidade de raciocínio
-Wpf,Settings_AiThinkingHint,发给远程模型的 reasoning_effort 档位；最大档思考最充分，响应也最慢。,"reasoning_effort level sent to the remote model; max thinks most thoroughly and responds slowest.",リモートモデルに送る reasoning_effort の段階。最大は最も深く考え、応答も最も遅くなります。,"Nível de reasoning_effort enviado ao modelo remoto; máximo pensa mais e responde mais devagar."
+Wpf,Settings_AiThinkingHint,发给远程模型的 reasoning_effort 档位；选最大档时按任务复杂度动态选择（简单查询用低档，根因与多工具分析用高档），手动指定低/中/高档则严格生效。,"reasoning_effort level sent to the remote model; max selects effort dynamically by task complexity (low for simple lookups, high for root-cause and multi-tool analysis), while explicit low/medium/high levels are honored.",リモートモデルに送る reasoning_effort の段階。最大はタスクの複雑さに応じて動的に選択し、低・中・高を明示指定した場合はそのまま適用します。,"Nível de reasoning_effort enviado ao modelo remoto; máximo seleciona dinamicamente por complexidade, enquanto níveis explícitos são respeitados."
 Wpf,Settings_AiThinkingNone,关闭,Off,オフ,Desligado
 Wpf,Settings_AiThinkingLow,低,Low,低,Baixo
 Wpf,Settings_AiThinkingMedium,中,Medium,中,Médio
 Wpf,Settings_AiThinkingHigh,高,High,高,Alto
 Wpf,Settings_AiThinkingMax,最大,Max,最大,Máximo
+Wpf,Settings_AiMemoryDays,短期记忆保留天数,Short-term memory days,短期記憶の保持日数,Dias de memória de curto prazo
+Wpf,Settings_AiMemoryDaysHint,AI 记住的最近关注设备、分析任务和关注任务保留多少天，默认 7 天。,How many days the AI keeps recently watched devices analysis tasks and watch tasks; default 7 days.,AI が記憶する最近の注目設備・分析タスク・フォローアップタスクの保持日数（既定 7 日）。,Por quantos dias o AI mantém dispositivos tarefas de análise e tarefas de acompanhamento recentes; padrão 7 dias.
+Wpf,Settings_AiContextTokens,远程上下文长度（Token）,Remote context length (tokens),リモートモデルのコンテキスト長（トークン）,Comprimento do contexto remoto (tokens)
+Wpf,Settings_AiContextTokensHint,0 表示按模型名称自动推断实际支持的上下文长度；手动填写时请不超过该模型的真实上限（默认 32K，最高 1M）。,"0 infers the model's supported context length from its name; when set manually, do not exceed the model's real limit (default 32K, max 1M).",0 はモデル名から対応コンテキスト長を自動推定します。手動設定時はモデルの実上限を超えないでください（既定 32K、最大 1M）。,"0 infere o comprimento de contexto pelo nome do modelo; ao definir manualmente, não exceda o limite real (padrão 32K, máx. 1M)."
+Wpf,Msg_AssistantMemoryDaysRange,短期记忆保留天数必须在 1 到 365 天之间。,Short-term memory days must be between 1 and 365.,短期記憶の保持日数は 1～365 日で指定してください。,Os dias de memória de curto prazo devem ficar entre 1 e 365.
 Wpf,Assistant_Unrecognized,这次算不了。请写明时间和指标，例如某一天的产量或合格率。,This cannot be calculated. Name the period and the measure such as output or quality for a day.,今回は計算できません。期間と指標を書いてください。,Não dá para calcular desta vez. Indique o período e a medida.
 Wpf,Assistant_ContextPage,来源页：{0},Source page: {0},参照元のページ：{0},Página de origem: {0}
 Wpf,Assistant_ContextDevice,设备：{0},Device: {0},設備：{0},Dispositivo: {0}
@@ -2913,6 +2918,8 @@ Wpf,Qm_Disp_Return,退货,Return,返品,Devolução
 Wpf,Qm_NoDefects,暂无缺陷记录,No defects recorded,不具合記録がありません,Nenhum defeito registrado
 Wpf,Qm_NoDispositions,暂无处置记录,No dispositions recorded,処置記録がありません,Nenhuma disposição registrada
 Wpf,Nav_Quality,质量管理,Quality,品質管理,Qualidade
+Wpf,Nav_ShiftReport,交接班报告,Shift Handover Report,交接班レポート,Relatório de Turno
+Wpf,Nav_ShiftReport_Tip,查看自动生成的交接班报告与历史记录,View auto-generated shift handover reports and history,自動生成された交接班レポートと履歴を表示,Ver relatórios de turno e histórico
 Wpf,Qm_Batch,批次,Batch,ロット,Lote
 Wpf,Qm_Sn,SN,SN,SN,SN
 Wpf,Qm_AddItem,添加检验项,Add Item,検査項目を追加,Adicionar item

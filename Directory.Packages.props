@@ -32,6 +32,8 @@
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.10" />
     <!-- OxyPlot 已切换为本地源码引用（MainAPP.csproj ProjectReference → oxyplot\Source），版本由源码项目自带 -->
     <PackageVersion Include="PdfSharpCore" Version="1.3.67" />
+    <!-- PdfPig：设备知识库导入 PDF 技术资料时提取文本与页码（离线解析，无网络依赖）。 -->
+    <PackageVersion Include="PdfPig" Version="0.1.16" />
     <!-- PdfSharpCore 1.3.67 固定带入 ImageSharp 1.0.4；2.1.11 是仍兼容 2.x 的最新修复版。 -->
     <PackageVersion Include="SixLabors.ImageSharp" Version="2.1.11" />
     <PackageVersion Include="Serilog" Version="4.4.0" />
