@@ -71,6 +71,38 @@ public partial class AiModelConfig : ObservableObject
         return trimmed != null && SupportedEfforts.Contains(trimmed) ? trimmed : DefaultReasoningEffort;
     }
 
+    /// <summary>OpenAI Chat Completions 协议（/v1/chat/completions）。</summary>
+    public const string ProtocolChatCompletions = "chat-completions";
+
+    /// <summary>OpenAI Responses 协议（/v1/responses）。</summary>
+    public const string ProtocolResponses = "responses";
+
+    /// <summary>远程服务可选的接口协议。</summary>
+    public static IReadOnlyList<string> SupportedProtocols { get; } = [ProtocolChatCompletions, ProtocolResponses];
+
+    public const string DefaultApiProtocol = ProtocolChatCompletions;
+
+    private string _apiProtocol = DefaultApiProtocol;
+
+    /// <summary>
+    /// 远程服务使用的接口协议：chat-completions 或 responses。
+    /// 旧配置没有这个字段时保持默认（Chat Completions），避免升级后协议被静默改走 Responses。
+    /// </summary>
+    public string ApiProtocol
+    {
+        get => _apiProtocol;
+        set => SetProperty(ref _apiProtocol, NormalizeProtocol(value));
+    }
+
+    /// <summary>发给请求的接口协议：空值或未识别的值回落到 Chat Completions。</summary>
+    public string EffectiveApiProtocol => NormalizeProtocol(_apiProtocol);
+
+    public static string NormalizeProtocol(string? value)
+    {
+        var trimmed = value?.Trim().ToLowerInvariant();
+        return trimmed != null && SupportedProtocols.Contains(trimmed) ? trimmed : DefaultApiProtocol;
+    }
+
     /// <summary>未显式配置上下文长度时的保守默认值（token）；不再一律按 256K 估算。</summary>
     public const int DefaultContextTokens = 32 * 1024;
 
@@ -163,6 +195,7 @@ public partial class AiModelConfig : ObservableObject
         ApiKey = ApiKey,
         ModelName = ModelName,
         ReasoningEffort = EffectiveReasoningEffort,
+        ApiProtocol = EffectiveApiProtocol,
         ContextTokens = EffectiveContextTokens,
     };
 }

@@ -487,6 +487,18 @@
                                             ToolTip="{x:Static resources:Strings.Settings_AiModelNameHint}" />
                                         <hc:ComboBox
                                             Margin="0,10,0,0"
+                                            hc:InfoElement.Title="{x:Static resources:Strings.Settings_AiProtocol}"
+                                            hc:InfoElement.TitlePlacement="Top"
+                                            AutomationProperties.Name="{x:Static resources:Strings.Settings_AiProtocol}"
+                                            Style="{StaticResource SettingsComboBox}"
+                                            DisplayMemberPath="DisplayName"
+                                            IsEnabled="{Binding DraftSettings.AiModel.Enabled}"
+                                            ItemsSource="{Binding ProtocolOptions}"
+                                            SelectedValue="{Binding DraftSettings.AiModel.ApiProtocol, UpdateSourceTrigger=PropertyChanged}"
+                                            SelectedValuePath="Code"
+                                            ToolTip="{x:Static resources:Strings.Settings_AiProtocolHint}" />
+                                        <hc:ComboBox
+                                            Margin="0,10,0,0"
                                             hc:InfoElement.Title="{x:Static resources:Strings.Settings_AiThinking}"
                                             hc:InfoElement.TitlePlacement="Top"
                                             AutomationProperties.Name="{x:Static resources:Strings.Settings_AiThinking}"

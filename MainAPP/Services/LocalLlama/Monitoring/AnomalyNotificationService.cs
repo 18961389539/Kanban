@@ -113,7 +113,8 @@ public sealed class AnomalyNotificationService
             string.IsNullOrWhiteSpace(aiModel.ApiKey) ? null : aiModel.ApiKey.Trim(),
             string.IsNullOrWhiteSpace(aiModel.ModelName) ? null : aiModel.ModelName.Trim(),
             aiModel.EffectiveContextTokens,
-            AiModelConfig.SelectEffort(aiModel.ReasoningEffort, "分析异常事件原因"));
+            AiModelConfig.SelectEffort(aiModel.ReasoningEffort, "分析异常事件原因"),
+            LlmEndpoint.ResolveProtocol(aiModel));
     }
 
     private static AnomalyEvent WithFallback(AnomalyEvent evt)

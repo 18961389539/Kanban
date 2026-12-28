@@ -58,6 +58,10 @@ Wpf,Settings_AiEndpointUrlHint,OpenAI 兼容接口基地址，例如 https://exa
 Wpf,Settings_AiApiKey,API 密钥,API key,APIキー,Chave de API
 Wpf,Settings_AiModelName,模型名称,Model name,モデル名,Nome do modelo
 Wpf,Settings_AiModelNameHint,远程服务必填，例如 Qwen4-35B-A3B,"Required by remote services, e.g. Qwen4-35B-A3B",リモートサービスでは必須（例：Qwen4-35B-A3B）,"Obrigatório para serviços remotos, ex.: Qwen4-35B-A3B"
+Wpf,Settings_AiProtocol,接口协议,API protocol,APIプロトコル,Protocolo da API
+Wpf,Settings_AiProtocolHint,远程服务的接口形式：对话补全（/v1/chat/completions）或 Responses（/v1/responses）。按服务商文档选择，选错会返回 404 或解析失败。,"Interface type of the remote service: Chat Completions (/v1/chat/completions) or Responses (/v1/responses). Choose per the provider docs; a wrong choice returns 404 or fails to parse.",リモートサービスのインターフェース形式：チャット補完（/v1/chat/completions）または Responses（/v1/responses）。プロバイダのドキュメントに従って選択してください。間違えると 404 や解析失敗になります。,"Tipo de interface do serviço remoto: Chat Completions (/v1/chat/completions) ou Responses (/v1/responses). Escolha conforme a documentação do provedor; a escolha errada retorna 404 ou falha ao analisar."
+Wpf,Settings_AiProtocolChat,对话补全（Chat Completions）,Chat Completions,チャット補完（Chat Completions）,Chat Completions
+Wpf,Settings_AiProtocolResponses,Responses,Responses,Responses,Responses
 Wpf,Settings_AiThinking,思考强度,Thinking effort,思考強度,Intensidade de raciocínio
 Wpf,Settings_AiThinkingHint,发给远程模型的 reasoning_effort 档位；选最大档时按任务复杂度动态选择（简单查询用低档，根因与多工具分析用高档），手动指定低/中/高档则严格生效。,"reasoning_effort level sent to the remote model; max selects effort dynamically by task complexity (low for simple lookups, high for root-cause and multi-tool analysis), while explicit low/medium/high levels are honored.",リモートモデルに送る reasoning_effort の段階。最大はタスクの複雑さに応じて動的に選択し、低・中・高を明示指定した場合はそのまま適用します。,"Nível de reasoning_effort enviado ao modelo remoto; máximo seleciona dinamicamente por complexidade, enquanto níveis explícitos são respeitados."
 Wpf,Settings_AiThinkingNone,关闭,Off,オフ,Desligado

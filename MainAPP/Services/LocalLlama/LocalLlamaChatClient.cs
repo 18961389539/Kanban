@@ -33,6 +33,9 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
 
     public async Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
     {
+        if (endpoint.Protocol == AssistantApiProtocol.Responses)
+            return await CompleteResponsesAsync(endpoint, system, user, cancellationToken).ConfigureAwait(false);
+
         using var client = CreateClient();
         using var httpRequest = CreateRequestMessage(endpoint, CreateRequest(system, user, endpoint.ModelName, stream: false, endpoint.ReasoningEffort));
         using var response = await client
@@ -54,6 +57,13 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
         string user,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
+        if (endpoint.Protocol == AssistantApiProtocol.Responses)
+        {
+            await foreach (var chunk in StreamResponsesAsync(endpoint, system, user, cancellationToken).ConfigureAwait(false))
+                yield return chunk;
+            yield break;
+        }
+
         using var client = CreateClient();
         using var httpRequest = CreateRequestMessage(endpoint, CreateRequest(system, user, endpoint.ModelName, stream: true, endpoint.ReasoningEffort));
         using var response = await client
@@ -87,6 +97,13 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
         bool allowTools,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
+        if (endpoint.Protocol == AssistantApiProtocol.Responses)
+        {
+            await foreach (var delta in StreamRoundResponsesAsync(endpoint, messages, tools, allowTools, cancellationToken).ConfigureAwait(false))
+                yield return delta;
+            yield break;
+        }
+
         using var client = CreateClient();
         using var httpRequest = new HttpRequestMessage(HttpMethod.Post, new Uri(endpoint.BaseUrl, "v1/chat/completions"))
         {
@@ -148,6 +165,419 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
                 yield return new AssistantChatDelta(text, null);
         }
     }
+
+    // ── OpenAI Responses 协议（/v1/responses）──
+
+    private async Task<string> CompleteResponsesAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken)
+    {
+        using var client = CreateClient();
+        var body = CreateResponsesRequest(
+            [new AssistantChatMessage("user", user)],
+            [],
+            allowTools: false,
+            stream: false,
+            endpoint.ModelName,
+            endpoint.ReasoningEffort,
+            system);
+        using var httpRequest = CreateResponsesRequestMessage(endpoint, body);
+        using var response = await client
+            .SendAsync(httpRequest, cancellationToken)
+            .ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode)
+            throw new AssistantUserException(string.Format(Strings.Assistant_Error_HttpStatus, (int)response.StatusCode));
+
+        var raw = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+        var text = ParseResponsesResponse(raw).Trim();
+        if (string.IsNullOrEmpty(text))
+            throw new AssistantUserException(Strings.Assistant_Error_NoReply);
+        return text;
+    }
+
+    private async IAsyncEnumerable<string> StreamResponsesAsync(
+        LlmEndpoint endpoint,
+        string system,
+        string user,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
+        using var client = CreateClient();
+        var body = CreateResponsesRequest(
+            [new AssistantChatMessage("user", user)],
+            [],
+            allowTools: false,
+            stream: true,
+            endpoint.ModelName,
+            endpoint.ReasoningEffort,
+            system);
+        using var httpRequest = CreateResponsesRequestMessage(endpoint, body);
+        using var response = await client
+            .SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
+            .ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode)
+            throw new AssistantUserException(string.Format(Strings.Assistant_Error_HttpStatus, (int)response.StatusCode));
+
+        var ignored = new Dictionary<int, MutableToolCall>();
+        var emitted = false;
+        await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
+        using var reader = new StreamReader(stream, Encoding.UTF8);
+        while (true)
+        {
+            var line = await reader.ReadLineAsync(cancellationToken).ConfigureAwait(false);
+            if (line == null)
+                break;
+            if (!line.StartsWith("data:", StringComparison.Ordinal))
+                continue;
+            var payload = line["data:".Length..].Trim();
+            if (payload == "[DONE]")
+                break;
+            if (payload.Length == 0)
+                continue;
+            var (delta, done, fallback) = ReadResponsesEvent(payload, ignored);
+            if (!string.IsNullOrEmpty(delta))
+            {
+                emitted = true;
+                yield return delta;
+            }
+
+            if (!done)
+                continue;
+            if (!emitted && !string.IsNullOrEmpty(fallback))
+                yield return fallback;
+            break;
+        }
+    }
+
+    private async IAsyncEnumerable<AssistantChatDelta> StreamRoundResponsesAsync(
+        LlmEndpoint endpoint,
+        IReadOnlyList<AssistantChatMessage> messages,
+        IReadOnlyList<AssistantToolSpec> tools,
+        bool allowTools,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
+        using var client = CreateClient();
+        var body = CreateResponsesRequest(
+            messages,
+            tools,
+            allowTools,
+            stream: true,
+            endpoint.ModelName,
+            endpoint.ReasoningEffort);
+        using var httpRequest = CreateResponsesRequestMessage(endpoint, body);
+        using var response = await client
+            .SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
+            .ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode)
+            throw new AssistantUserException(string.Format(Strings.Assistant_Error_HttpStatus, (int)response.StatusCode));
+
+        var calls = new Dictionary<int, MutableToolCall>();
+        var emitted = false;
+        await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
+        using var reader = new StreamReader(stream, Encoding.UTF8);
+        while (true)
+        {
+            var line = await reader.ReadLineAsync(cancellationToken).ConfigureAwait(false);
+            if (line == null)
+                break;
+            if (!line.StartsWith("data:", StringComparison.Ordinal))
+                continue;
+            var payload = line["data:".Length..].Trim();
+            if (payload == "[DONE]")
+                break;
+            if (payload.Length == 0)
+                continue;
+            var (delta, done, fallback) = ReadResponsesEvent(payload, calls);
+            if (!string.IsNullOrEmpty(delta))
+            {
+                emitted = true;
+                yield return new AssistantChatDelta(delta, null);
+            }
+
+            if (!done)
+                continue;
+            if (!emitted && !string.IsNullOrEmpty(fallback))
+                yield return new AssistantChatDelta(fallback, null);
+            break;
+        }
+
+        var chosen = FinishCalls(calls);
+        if (chosen.Count > 0)
+            yield return new AssistantChatDelta(null, chosen);
+    }
+
+    private static string CreateResponsesRequest(
+        IReadOnlyList<AssistantChatMessage> messages,
+        IReadOnlyList<AssistantToolSpec> tools,
+        bool allowTools,
+        bool stream,
+        string? modelName,
+        string? reasoningEffort,
+        string? instructions = null)
+    {
+        var payload = new JsonObject
+        {
+            ["stream"] = stream,
+            ["input"] = ResponsesInput(messages),
+        };
+        var systemText = instructions;
+        if (string.IsNullOrWhiteSpace(systemText))
+        {
+            var systems = messages
+                .Where(message => message.Role == "system" && !string.IsNullOrWhiteSpace(message.Content))
+                .Select(message => message.Content!.Trim())
+                .ToList();
+            if (systems.Count > 0)
+                systemText = string.Join("\n\n", systems);
+        }
+
+        if (!string.IsNullOrWhiteSpace(systemText))
+            payload["instructions"] = systemText;
+        if (!string.IsNullOrWhiteSpace(modelName))
+            payload["model"] = modelName.Trim();
+        if (!string.IsNullOrWhiteSpace(reasoningEffort))
+            payload["reasoning"] = new JsonObject { ["effort"] = reasoningEffort.Trim() };
+        if (tools.Count > 0)
+        {
+            payload["tools"] = ResponsesToolJson(tools);
+            payload["tool_choice"] = allowTools ? "auto" : "none";
+        }
+
+        return payload.ToJsonString();
+    }
+
+    private static JsonArray ResponsesInput(IReadOnlyList<AssistantChatMessage> messages)
+    {
+        var array = new JsonArray();
+        foreach (var message in messages)
+        {
+            if (message.Role == "system")
+                continue;
+            if (!string.IsNullOrEmpty(message.ToolCallId))
+            {
+                array.Add(new JsonObject
+                {
+                    ["type"] = "function_call_output",
+                    ["call_id"] = message.ToolCallId,
+                    ["output"] = message.Content ?? "",
+                });
+                continue;
+            }
+
+            if (!string.IsNullOrEmpty(message.Content))
+            {
+                array.Add(new JsonObject
+                {
+                    ["role"] = message.Role,
+                    ["content"] = message.Content,
+                });
+            }
+
+            if (message.ToolCalls is not { Count: > 0 })
+                continue;
+            foreach (var call in message.ToolCalls)
+            {
+                array.Add(new JsonObject
+                {
+                    ["type"] = "function_call",
+                    ["call_id"] = call.Id,
+                    ["name"] = call.Name,
+                    ["arguments"] = call.ArgumentsJson,
+                });
+            }
+        }
+
+        return array;
+    }
+
+    private static JsonArray ResponsesToolJson(IReadOnlyList<AssistantToolSpec> tools)
+    {
+        var array = new JsonArray();
+        foreach (var tool in tools)
+        {
+            var properties = new JsonObject();
+            var required = new JsonArray();
+            foreach (var param in tool.Parameters)
+            {
+                properties[param.Name] = new JsonObject
+                {
+                    ["type"] = "string",
+                    ["description"] = param.Description,
+                };
+                if (param.Required)
+                    required.Add(param.Name);
+            }
+
+            array.Add(new JsonObject
+            {
+                ["type"] = "function",
+                ["name"] = tool.Name,
+                ["description"] = tool.Description,
+                ["parameters"] = new JsonObject
+                {
+                    ["type"] = "object",
+                    ["properties"] = properties,
+                    ["required"] = required,
+                },
+            });
+        }
+
+        return array;
+    }
+
+    private static HttpRequestMessage CreateResponsesRequestMessage(LlmEndpoint endpoint, string body)
+    {
+        var httpRequest = new HttpRequestMessage(HttpMethod.Post, new Uri(endpoint.BaseUrl, "v1/responses"))
+        {
+            Content = new StringContent(body, Encoding.UTF8, "application/json"),
+        };
+        ApplyAuth(httpRequest, endpoint);
+        return httpRequest;
+    }
+
+    private static string ParseResponsesResponse(string body)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(body);
+            return ExtractResponsesText(document.RootElement);
+        }
+        catch (JsonException)
+        {
+            return "";
+        }
+    }
+
+    /// <summary>解析 Responses 流式事件：输出文本增量、工具调用（函数调用参数）以及完成信号。</summary>
+    private static (string? Delta, bool Done, string? Fallback) ReadResponsesEvent(string payload, Dictionary<int, MutableToolCall> calls)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(payload);
+            var root = document.RootElement;
+            var type = ReadString(root, "type");
+            switch (type)
+            {
+                case "response.output_text.delta":
+                    return (ReadString(root, "delta"), false, null);
+                case "response.function_call_arguments.delta":
+                {
+                    var call = GetOrCreateCall(calls, ReadInt(root, "output_index"));
+                    if (ReadString(root, "delta") is { Length: > 0 } piece)
+                        call.Arguments.Append(piece);
+                    return (null, false, null);
+                }
+                case "response.output_item.added":
+                case "response.output_item.done":
+                {
+                    if (root.TryGetProperty("item", out var item) && item.ValueKind == JsonValueKind.Object)
+                    {
+                        var index = ReadInt(root, "output_index");
+                        if (item.TryGetProperty("index", out var itemIndex) && itemIndex.TryGetInt32(out var parsed))
+                            index = parsed;
+                        CaptureFunctionCall(calls, item, index, final: type == "response.output_item.done");
+                    }
+
+                    return (null, false, null);
+                }
+                case "response.completed":
+                {
+                    string? fallback = null;
+                    if (root.TryGetProperty("response", out var completed) && completed.ValueKind == JsonValueKind.Object)
+                    {
+                        CaptureCompletedCalls(calls, completed);
+                        fallback = ExtractResponsesText(completed);
+                    }
+
+                    return (null, true, fallback);
+                }
+                case "response.failed":
+                case "response.incomplete":
+                case "error":
+                    return (null, true, null);
+                default:
+                    return (null, false, null);
+            }
+        }
+        catch (JsonException)
+        {
+            return (null, false, null);
+        }
+    }
+
+    private static void CaptureCompletedCalls(Dictionary<int, MutableToolCall> calls, JsonElement response)
+    {
+        if (!response.TryGetProperty("output", out var output) || output.ValueKind != JsonValueKind.Array)
+            return;
+        var index = 0;
+        foreach (var item in output.EnumerateArray())
+        {
+            if (item.ValueKind == JsonValueKind.Object)
+                CaptureFunctionCall(calls, item, index, final: true);
+            index++;
+        }
+    }
+
+    private static void CaptureFunctionCall(Dictionary<int, MutableToolCall> calls, JsonElement item, int index, bool final)
+    {
+        if (!string.Equals(ReadString(item, "type"), "function_call", StringComparison.Ordinal))
+            return;
+        var call = GetOrCreateCall(calls, index);
+        if (ReadString(item, "call_id") is { Length: > 0 } id)
+            call.Id = id;
+        if (ReadString(item, "name") is { Length: > 0 } name)
+            call.Name = name;
+        var arguments = ReadString(item, "arguments");
+        if (arguments is null)
+            return;
+        if (final)
+        {
+            call.Arguments.Clear();
+            call.Arguments.Append(arguments);
+        }
+        else if (call.Arguments.Length == 0)
+        {
+            call.Arguments.Append(arguments);
+        }
+    }
+
+    private static MutableToolCall GetOrCreateCall(Dictionary<int, MutableToolCall> calls, int index)
+    {
+        if (!calls.TryGetValue(index, out var call))
+            calls[index] = call = new MutableToolCall();
+        return call;
+    }
+
+    private static string ExtractResponsesText(JsonElement root)
+    {
+        var builder = new StringBuilder();
+        if (root.TryGetProperty("output_text", out var flat) && flat.ValueKind == JsonValueKind.String)
+            builder.Append(flat.GetString());
+        if (!root.TryGetProperty("output", out var output) || output.ValueKind != JsonValueKind.Array)
+            return builder.ToString();
+        foreach (var item in output.EnumerateArray())
+        {
+            if (item.ValueKind != JsonValueKind.Object
+                || !string.Equals(ReadString(item, "type"), "message", StringComparison.Ordinal)
+                || !item.TryGetProperty("content", out var content)
+                || content.ValueKind != JsonValueKind.Array)
+                continue;
+            foreach (var part in content.EnumerateArray())
+            {
+                if (part.ValueKind == JsonValueKind.Object
+                    && string.Equals(ReadString(part, "type"), "output_text", StringComparison.Ordinal)
+                    && ReadString(part, "text") is { Length: > 0 } text)
+                    builder.Append(text);
+            }
+        }
+
+        return builder.ToString();
+    }
+
+    private static string? ReadString(JsonElement element, string name)
+        => element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
+
+    private static int ReadInt(JsonElement element, string name)
+        => element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out var parsed)
+            ? parsed
+            : -1;
 
     private HttpClient CreateClient()
     {

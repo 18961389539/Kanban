@@ -712,7 +712,8 @@ public partial class AssistantViewModel : ObservableObject
                 string.IsNullOrWhiteSpace(aiModel.ApiKey) ? null : aiModel.ApiKey.Trim(),
                 string.IsNullOrWhiteSpace(aiModel.ModelName) ? null : aiModel.ModelName.Trim(),
                 route.TokenBudget.ContextTokens,
-                route.ReasoningEffort);
+                route.ReasoningEffort,
+                LlmEndpoint.ResolveProtocol(aiModel));
         }
 
         throw new InvalidOperationException(Strings.Assistant_RemoteNotConfigured);

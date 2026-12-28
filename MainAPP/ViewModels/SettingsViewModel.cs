@@ -74,6 +74,15 @@ public partial class SettingsViewModel : CommunityToolkit.Mvvm.ComponentModel.Ob
 
     public sealed record ReasoningEffortOption(string Code, string DisplayName);
 
+    /// <summary>远程模型接口协议；值取自 AiModelConfig.SupportedProtocols，显示文案按当前界面语言。</summary>
+    public IReadOnlyList<ProtocolOption> ProtocolOptions { get; } =
+    [
+        new(AiModelConfig.ProtocolChatCompletions, Strings.Settings_AiProtocolChat),
+        new(AiModelConfig.ProtocolResponses, Strings.Settings_AiProtocolResponses),
+    ];
+
+    public sealed record ProtocolOption(string Code, string DisplayName);
+
     private static string GetLanguageDisplayName(string code)
     {
         var displayCulture = CultureInfo.CurrentUICulture.Name;
