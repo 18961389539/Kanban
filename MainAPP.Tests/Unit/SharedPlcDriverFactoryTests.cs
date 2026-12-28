@@ -21,6 +21,7 @@ public sealed class SharedPlcDriverFactoryTests
     [InlineData(PlcBrand.Keyence, "HslKeyenceMcDriver")]
     [InlineData(PlcBrand.Inovance, "HslInovanceTcpDriver")]
     [InlineData(PlcBrand.AllenBradley, "HslAllenBradleyDriver")]
+    [InlineData(PlcBrand.KeyenceHostLink, "HslKeyenceHostLinkDriver")]
     public void Create_SelectsSharedDriverByBrand(PlcBrand brand, string expectedTypeName)
     {
         var factory = new HslSharedPlcDriverFactory(NullLoggerFactory.Instance);

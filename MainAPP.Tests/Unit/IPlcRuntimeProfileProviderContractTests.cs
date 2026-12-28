@@ -29,6 +29,7 @@ public class IPlcRuntimeProfileProviderContractTests
     [InlineData(PlcBrand.Omron)]
     [InlineData(PlcBrand.Keyence)]
     [InlineData(PlcBrand.Inovance)]
+    [InlineData(PlcBrand.KeyenceHostLink)]
     public void BatchReadCapabilitiesFor_AllBrands_ReturnsValidCapabilities(PlcBrand brand)
     {
         var caps = PlcRuntimeProfileProvider.BatchReadCapabilitiesFor(brand);

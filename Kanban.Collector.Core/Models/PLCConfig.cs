@@ -14,6 +14,8 @@ public enum PlcBrand
     Keyence = 5,
     Inovance = 6,
     AllenBradley = 7,
+    /// <summary>基恩士 KV 上位链路（HostLink）ASCII 协议，默认端口 8501。</summary>
+    KeyenceHostLink = 8,
 }
 
 /// <summary>汇川 PLC 系列。AM 为中型机，H3U/H5U 为小型机，地址规则不同。</summary>
@@ -362,6 +364,7 @@ public partial class PlcConfig : ObservableObject
         PlcBrand.Keyence => 5000,
         PlcBrand.Inovance => 502,
         PlcBrand.AllenBradley => 44818,
+        PlcBrand.KeyenceHostLink => 8501,
         _ => 4999,
     };
 

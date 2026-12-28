@@ -140,6 +140,7 @@ public class IPlcAddressCodecContractTests
             PlcBrand.Keyence => "DM100",
             PlcBrand.Inovance => "D100",
             PlcBrand.AllenBradley => "LINECOUNT",
+            PlcBrand.KeyenceHostLink => "DM100",
             _ => throw new InvalidOperationException($"未覆盖品牌 {codec.Brand} 的测试地址"),
         };
 

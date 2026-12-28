@@ -28,6 +28,8 @@ public sealed class PlcAddressCapabilityTests
     [InlineData(PlcBrand.Inovance, "D100")]
     [InlineData(PlcBrand.Inovance, "M10")]
     [InlineData(PlcBrand.AllenBradley, "LINECOUNT")]
+    [InlineData(PlcBrand.KeyenceHostLink, "DM100")]
+    [InlineData(PlcBrand.KeyenceHostLink, "MR10")]
     public void ValidAddresses_AreReadable(PlcBrand brand, string address)
     {
         var codec = Resolve(brand);
@@ -46,6 +48,8 @@ public sealed class PlcAddressCapabilityTests
     [InlineData(PlcBrand.ModbusTcp, "C10")]
     [InlineData(PlcBrand.Keyence, "DM100")]
     [InlineData(PlcBrand.Keyence, "MR10")]
+    [InlineData(PlcBrand.KeyenceHostLink, "DM100")]
+    [InlineData(PlcBrand.KeyenceHostLink, "MR10")]
     public void WritableAddresses_AreWritable(PlcBrand brand, string address)
     {
         var codec = Resolve(brand);

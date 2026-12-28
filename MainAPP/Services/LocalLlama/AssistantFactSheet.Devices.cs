@@ -239,6 +239,7 @@ public sealed partial class AssistantFactSheet
         PlcBrand.Keyence => "基恩士",
         PlcBrand.Inovance => "汇川",
         PlcBrand.AllenBradley => "罗克韦尔",
+        PlcBrand.KeyenceHostLink => "Keyence (HostLink)",
         _ => "三菱",
     };
 

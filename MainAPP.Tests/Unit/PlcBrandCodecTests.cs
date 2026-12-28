@@ -24,6 +24,10 @@ public sealed class PlcBrandCodecTests
     [InlineData(PlcBrand.Keyence, "MR10", PlcAddressType.MBit)]
     [InlineData(PlcBrand.Keyence, "D100", PlcAddressType.DWord)]
     [InlineData(PlcBrand.Keyence, "M10", PlcAddressType.MBit)]
+    [InlineData(PlcBrand.KeyenceHostLink, "DM100", PlcAddressType.DWord)]
+    [InlineData(PlcBrand.KeyenceHostLink, "MR10", PlcAddressType.MBit)]
+    [InlineData(PlcBrand.KeyenceHostLink, "D100", PlcAddressType.DWord)]
+    [InlineData(PlcBrand.KeyenceHostLink, "M10", PlcAddressType.MBit)]
     public void Codec_ParsesBrandAddress(PlcBrand brand, string address, PlcAddressType type)
     {
         var settings = new AppSettings();

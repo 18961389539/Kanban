@@ -19,6 +19,7 @@ public sealed class PlcBrandRegistryTests
     [InlineData(PlcBrand.Keyence)]
     [InlineData(PlcBrand.Inovance)]
     [InlineData(PlcBrand.AllenBradley)]
+    [InlineData(PlcBrand.KeyenceHostLink)]
     public void Resolve_AllBuiltInBrands_ReturnsDescriptor(PlcBrand brand)
     {
         var registry = PlcBrandDescriptors.CreateDefault();
@@ -34,8 +35,8 @@ public sealed class PlcBrandRegistryTests
     {
         var registry = PlcBrandDescriptors.CreateDefault();
 
-        Assert.Equal(7, registry.Descriptors.Count);
-        Assert.Equal(7, registry.Descriptors.Select(d => d.Brand).Distinct().Count());
+        Assert.Equal(8, registry.Descriptors.Count);
+        Assert.Equal(8, registry.Descriptors.Select(d => d.Brand).Distinct().Count());
     }
 
     [Fact]
@@ -64,6 +65,7 @@ public sealed class PlcBrandRegistryTests
     [InlineData(PlcBrand.Keyence, "HslKeyenceMcDriver")]
     [InlineData(PlcBrand.Inovance, "HslInovanceTcpDriver")]
     [InlineData(PlcBrand.AllenBradley, "HslAllenBradleyDriver")]
+    [InlineData(PlcBrand.KeyenceHostLink, "HslKeyenceHostLinkDriver")]
     public void Descriptor_CreateDriver_ReturnsBrandDriver(PlcBrand brand, string expectedTypeName)
     {
         var registry = PlcBrandDescriptors.CreateDefault();
@@ -96,6 +98,7 @@ public sealed class PlcBrandRegistryTests
     [InlineData(PlcBrand.Omron)]
     [InlineData(PlcBrand.Keyence)]
     [InlineData(PlcBrand.Inovance)]
+    [InlineData(PlcBrand.KeyenceHostLink)]
     public void GetBatchReadCapabilities_AddressedBrands_SupportInt32Batch(PlcBrand brand)
     {
         var registry = PlcBrandDescriptors.CreateDefault();

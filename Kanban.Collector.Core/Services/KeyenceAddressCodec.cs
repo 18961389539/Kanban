@@ -10,8 +10,14 @@ namespace Kanban.Collector.Core.Services;
 /// 支持 Keyence 原生字区 DM/EM/FM/ZF/CM/TN/CN/W、位区 MR/LR/CR/TS/CS/R/B，
 /// 并兼容三菱 D/M 地址。W、B 和 ZR 使用十六进制，其余区域使用十进制。
 /// </summary>
-internal sealed class KeyenceAddressCodec : IPlcAddressCodec
+internal class KeyenceAddressCodec : IPlcAddressCodec
 {
+    private readonly PlcBrand _brand;
+
+    public KeyenceAddressCodec(PlcBrand brand = PlcBrand.Keyence) => _brand = brand;
+
+    public PlcBrand Brand => _brand;
+
     private static readonly Regex AddressPattern = new(
         @"^(?<area>DM|EM|FM|ZF|CM|TN|CN|MR|LR|CR|TS|CS|ZR|SM|SD|D|M|R|B|L|W|X|Y)(?<offset>[0-9A-F]+)$",
         RegexOptions.IgnoreCase | RegexOptions.Compiled);
@@ -29,8 +35,6 @@ internal sealed class KeyenceAddressCodec : IPlcAddressCodec
     // 解析是纯函数且不依赖实例状态，静态缓存避免热路径重复正则。
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, PlcAddressParseResult> ParseCache =
         new(System.StringComparer.Ordinal);
-
-    public PlcBrand Brand => PlcBrand.Keyence;
 
     public PlcAddressParseResult Parse(string? address)
     {

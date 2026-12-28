@@ -146,6 +146,15 @@ public class AppSettingsValidationTests : IDisposable
     }
 
     [Fact]
+    public void KeyenceHostLinkBrand_UsesHostLinkDefaultPort()
+    {
+        var config = new Kanban.Collector.Core.Models.PlcConfig();
+
+        config.Brand = Kanban.Collector.Core.Models.PlcBrand.KeyenceHostLink;
+        Assert.Equal(8501, config.Port);
+    }
+
+    [Fact]
     public void KeyenceSnapshot_PreservesConnectionSettings()
     {
         var source = new Kanban.Collector.Core.Models.PlcConfig

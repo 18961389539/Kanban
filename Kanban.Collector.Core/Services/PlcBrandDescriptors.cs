@@ -244,6 +244,17 @@ internal sealed class KeyencePlcBrandDescriptor : PlcBrandDescriptorBase
         new(true, 480, 2, true, 2000, 1);
 }
 
+/// <summary>基恩士 KV 上位链路（HostLink）ASCII 协议描述符，默认端口 8501。</summary>
+internal sealed class KeyenceHostLinkPlcBrandDescriptor : PlcBrandDescriptorBase
+{
+    public override PlcBrand Brand => PlcBrand.KeyenceHostLink;
+    public override IPlcDriver CreateDriver(PlcConfig config, ILoggerFactory loggerFactory) =>
+        new HslKeyenceHostLinkDriver(config, loggerFactory.CreateLogger<HslKeyenceHostLinkDriver>());
+    public override IPlcAddressCodec CreateAddressCodec(PlcConfig config) => new KeyenceAddressCodec(PlcBrand.KeyenceHostLink);
+    public override BatchReadCapabilities GetBatchReadCapabilities(PlcConfig config) =>
+        new(true, 480, 2, true, 2000, 1);
+}
+
 internal static class PlcBrandDescriptors
 {
     public static IPlcBrandRegistry CreateDefault() => new PlcBrandRegistry(
@@ -255,5 +266,6 @@ internal static class PlcBrandDescriptors
         new KeyencePlcBrandDescriptor(),
         new InovancePlcBrandDescriptor(),
         new AllenBradleyPlcBrandDescriptor(),
+        new KeyenceHostLinkPlcBrandDescriptor(),
     ]);
 }
