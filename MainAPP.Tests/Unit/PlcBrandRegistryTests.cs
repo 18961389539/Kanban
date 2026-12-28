@@ -2,6 +2,8 @@ using Kanban.Collector.Core.Models;
 using Kanban.Collector.Core.Services;
 using Xunit;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.DependencyInjection;
+using Kanban.Collector.Core.DependencyInjection;
 using System.Text.Json;
 
 namespace MainAPP.Tests.Unit;
@@ -37,6 +39,22 @@ public sealed class PlcBrandRegistryTests
 
         Assert.Equal(8, registry.Descriptors.Count);
         Assert.Equal(8, registry.Descriptors.Select(d => d.Brand).Distinct().Count());
+    }
+
+    [Fact]
+    public void DependencyInjection_ResolvesEveryBuiltInBrand()
+    {
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddKanbanDataServices(new AppSettings());
+        using var provider = services.BuildServiceProvider();
+
+        var registry = provider.GetRequiredService<IPlcBrandRegistry>();
+
+        // DI 注册列表与 PlcBrandDescriptors.CreateDefault() 必须保持一致，
+        // 否则新增品牌只进 CreateDefault 时，MainAPP 启动校验会报“未注册 PLC 品牌描述符”。
+        foreach (var brand in Enum.GetValues<PlcBrand>())
+            Assert.Equal(brand, registry.Resolve(brand).Brand);
     }
 
     [Fact]

@@ -63,6 +63,7 @@ public static class KanbanDataServiceCollectionExtensions
         services.AddSingleton<IPlcBrandDescriptor, KeyencePlcBrandDescriptor>();
         services.AddSingleton<IPlcBrandDescriptor, InovancePlcBrandDescriptor>();
         services.AddSingleton<IPlcBrandDescriptor, AllenBradleyPlcBrandDescriptor>();
+        services.AddSingleton<IPlcBrandDescriptor, KeyenceHostLinkPlcBrandDescriptor>();
         services.AddSingleton<IPlcBrandRegistry, PlcBrandRegistry>();
         services.AddSingleton<ISharedPlcDriverFactory, HslSharedPlcDriverFactory>();
         services.AddSingleton<IPlcAddressCodecResolver, PlcAddressCodecResolver>();
