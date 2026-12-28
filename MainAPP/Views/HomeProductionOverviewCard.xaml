@@ -65,10 +65,10 @@
                                    Text="{x:Static resources:Strings.Lbl_CurrentSpeed}" />
                         <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center"
                                    FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource ThirdlyTextBrush}"
-                                   Text="{Binding SpeedAchievementRate, StringFormat={}{0:P0}}" />
+                                   Text="{Binding SpeedAchievementRate, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Achievement}" />
                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                             <TextBlock FontSize="{DynamicResource FontSizeHero}" FontWeight="Bold"
-                                       Foreground="{Binding SpeedAchievementRate, Converter={StaticResource RatioThreshold}}"
+                                       Foreground="{StaticResource PrimaryTextBrush}"
                                        Text="{Binding RealtimeSpeedDisplay}" />
                             <TextBlock Margin="8,0,0,0" VerticalAlignment="Bottom"
                                        FontSize="{DynamicResource FontSizeKpiSm}" Foreground="{StaticResource ThirdlyTextBrush}"
