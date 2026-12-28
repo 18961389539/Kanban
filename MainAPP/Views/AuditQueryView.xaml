@@ -445,13 +445,13 @@
                                 <Border Margin="0,14,0,0" Style="{StaticResource PageInnerCard}">
                                     <StackPanel>
                                         <TextBlock FontSize="{DynamicResource FontSizeCaption}" FontWeight="Bold" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_Before}" />
-                                        <TextBlock Margin="0,6,0,0" FontFamily="Consolas" FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding SelectedEntry.BeforeJson, Converter={StaticResource JsonPrettyPrintConverter}, TargetNullValue=—}" TextWrapping="Wrap" />
+                                        <TextBlock Margin="0,6,0,0" FontFamily="Consolas" FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding SelectedBeforeJson, Converter={StaticResource JsonPrettyPrintConverter}, TargetNullValue=—}" TextWrapping="Wrap" />
                                     </StackPanel>
                                 </Border>
                                 <Border Margin="0,8,0,0" Style="{StaticResource PageInnerCard}">
                                     <StackPanel>
                                         <TextBlock FontSize="{DynamicResource FontSizeCaption}" FontWeight="Bold" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_After}" />
-                                        <TextBlock Margin="0,6,0,0" FontFamily="Consolas" FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding SelectedEntry.AfterJson, Converter={StaticResource JsonPrettyPrintConverter}, TargetNullValue=—}" TextWrapping="Wrap" />
+                                        <TextBlock Margin="0,6,0,0" FontFamily="Consolas" FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding SelectedAfterJson, Converter={StaticResource JsonPrettyPrintConverter}, TargetNullValue=—}" TextWrapping="Wrap" />
                                     </StackPanel>
                                 </Border>
                                 <TextBlock
@@ -459,7 +459,7 @@
                                     FontSize="{DynamicResource FontSizeCaption}"
                                     Foreground="{StaticResource ThirdlyTextBrush}"
                                     Text="{x:Static resources:Strings.Lbl_NoValuesOperation}"
-                                    Visibility="{Binding SelectedEntry.BeforeJson, Converter={StaticResource NullToVisibilityConverter}}" />
+                                    Visibility="{Binding SelectedBeforeJson, Converter={StaticResource NullToVisibilityConverter}}" />
                             </StackPanel>
                         </StackPanel>
                     </ScrollViewer>

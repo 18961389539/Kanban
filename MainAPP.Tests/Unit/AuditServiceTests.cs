@@ -412,24 +412,49 @@ public class AuditServiceTests : IDisposable
     }
 
     [Fact]
-    public void AuditLog_TruncatedJson_RemainsParseable()
+    public void AuditLog_LargeJson_ForwardsFullPayloadForArchiving()
     {
         AuditLog.ResetForTest();
         var service = Substitute.For<IAuditService>();
         AuditLog.Initialize(service, () => "op");
 
-        // 构造远超 4000 字符上限的对象，验证截断改写为固定结构而非非法 JSON
-        // Status 放在前面，保证出现在 4000 字符预览内
+        // 完整审计：门面不再截断，完整 JSON 交给 AuditService 归档（超长部分落盘 audit-full）
         var big = new { Status = "Running", Text = new string('x', 6000) };
         AuditLog.Record("WorkOrder.Start", "WorkOrder", "WO-1", before: big, after: big);
 
         var call = Assert.Single(service.ReceivedCalls());
         var args = call.GetArguments();
         using var doc = System.Text.Json.JsonDocument.Parse((string)args[6]!);
+        Assert.Equal("Running", doc.RootElement.GetProperty("status").GetString());
+        Assert.Equal(6000, doc.RootElement.GetProperty("text").GetString()!.Length);
+        AuditLog.ResetForTest();
+    }
+
+    [Fact]
+    public void Record_LargeBeforeJson_ArchivesFullPayloadAndStoresReference()
+    {
+        using var service = CreateService();
+        var big = "{\"status\":\"Running\",\"text\":\"" + new string('x', 6000) + "\"}";
+        service.Record("WorkOrder.Start", "WorkOrder", "WO-1", operatorName: "op", beforeJson: big);
+        WaitFlushed(service, 1);
+
+        var (items, _) = service.QueryPaged(
+            DateTime.Now.AddMinutes(-1), DateTime.Now.AddMinutes(1),
+            null, null, null, null, 1, 100);
+        var entry = Assert.Single(items);
+
+        // 数据库内联的是引用 JSON（受列上限约束），完整内容在 audit-full 文件里
+        Assert.NotNull(entry.BeforeJson);
+        Assert.True(entry.BeforeJson!.Length <= AuditPayloadArchive.InlineLimitChars);
+        using var doc = System.Text.Json.JsonDocument.Parse(entry.BeforeJson);
         Assert.True(doc.RootElement.GetProperty("truncated").GetBoolean());
         Assert.Equal(64, doc.RootElement.GetProperty("sha256").GetString()!.Length);
-        Assert.Contains("Running", doc.RootElement.GetProperty("preview").GetString());
-        AuditLog.ResetForTest();
+        var fullRelative = doc.RootElement.GetProperty("full").GetString()!;
+        Assert.StartsWith("audit-full/", fullRelative);
+        var fullPath = _settings.GetFilePath(fullRelative.Replace('/', Path.DirectorySeparatorChar));
+        Assert.True(File.Exists(fullPath), "完整载荷应落盘到 audit-full 目录");
+        Assert.Equal(big, File.ReadAllText(fullPath));
+        Assert.Equal(big, AuditPayloadArchive.Expand(_settings, entry.BeforeJson));
     }
 
     [Fact]

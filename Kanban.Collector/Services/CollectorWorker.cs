@@ -98,6 +98,13 @@ public sealed class CollectorWorker : BackgroundService
     {
         // 1. 配置加载
         var settings = _services.GetRequiredService<AppSettings>();
+        // 1.1 审计门面提前接通：配置自愈等启动期动作也要留审计（未初始化时 AuditLog 静默忽略）。
+        AuditLog.Initialize(_services.GetService<IAuditService>());
+        // 1.2 启动自愈：settings.json 损坏时先从 .bak / 版本历史 / 整目录快照恢复
+        var selfHeal = _services.GetRequiredService<ConfigSelfHealService>();
+        var settingsHeal = selfHeal.HealSettingsFile();
+        if (settingsHeal is not null)
+            _logger.LogWarning("{Message}", settingsHeal.Message);
         settings.Load();
         if (!string.IsNullOrEmpty(settings.LoadErrorMessage))
         {
@@ -140,8 +147,11 @@ public sealed class CollectorWorker : BackgroundService
         // 未初始化时静默忽略（MainAPP 本地模式在 App 启动时自行初始化，互不干扰）。
         AuditLog.Initialize(_services.GetService<IAuditService>());
 
-        // 2. 设备配置加载
+        // 2. 设备配置加载（缺失/损坏/非主动清空的空数组先自愈恢复）
         var deviceRepo = _services.GetRequiredService<DeviceRepository>();
+        var deviceHeal = selfHeal.HealDevicesFile();
+        if (deviceHeal is not null)
+            _logger.LogWarning("{Message}", deviceHeal.Message);
         deviceRepo.LoadAll();
 
         // 3. 数据库 schema + WAL
@@ -152,7 +162,10 @@ public sealed class CollectorWorker : BackgroundService
         // 4. 工单加载（依赖 schema）
         _services.GetRequiredService<WorkOrderRepository>().LoadAll();
 
-        // 4.1 配方库加载（recipes.json，Remote 模式下 MainAPP 经 Hub 同步/下发）
+        // 4.1 配方库加载（recipes.json，Remote 模式下 MainAPP 经 Hub 同步/下发；同样先自愈）
+        var recipeHeal = selfHeal.HealRecipesFile();
+        if (recipeHeal is not null)
+            _logger.LogWarning("{Message}", recipeHeal.Message);
         _services.GetRequiredService<IRecipeStore>().LoadAll();
 
         // 5. 启动 PLC 采集

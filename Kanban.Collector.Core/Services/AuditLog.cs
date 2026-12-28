@@ -22,9 +22,6 @@ public static class AuditLog
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
     };
 
-    /// <summary>单字段 JSON 摘要的硬上限（与数据库列 MaxLength 对齐）。</summary>
-    private const int MaxPreviewChars = 4000;
-
     /// <summary>
     /// 初始化门面（幂等，重复调用以最后一次为准）。
     /// <paramref name="operatorProvider"/>：返回当前操作人显示名的委托（MainAPP 传入 UserSession.CurrentUserDisplay）。
@@ -78,26 +75,16 @@ public static class AuditLog
     }
 
     /// <summary>
-    /// 对象 → JSON 摘要；null/序列化失败返回 null。调用方应传匿名对象（只含关键字段，避免敏感字段落库）。
-    /// 超出 <see cref="MaxPreviewChars"/> 时不会直接截断 JSON（那会产生非法 JSON），
-    /// 而是改写为固定结构的「截断预览」，保证归档/查询侧始终能解析。
+    /// 对象 → 完整 JSON；null/序列化失败返回 null。调用方应传匿名对象（只含关键字段，避免敏感字段落盘）。
+    /// 不再在此截断：超出数据库内联上限（4000 字符）的完整载荷由 <see cref="AuditService.Record"/>
+    /// 经 <see cref="AuditPayloadArchive"/> 归档到独立文件，数据库只保存引用（含 sha256 与预览）。
     /// </summary>
     private static string? Serialize(object? value)
     {
         if (value is null) return null;
         try
         {
-            var json = JsonSerializer.Serialize(value, JsonOptions);
-            if (json.Length <= MaxPreviewChars) return json;
-
-            var sha256 = Convert.ToHexString(
-                System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(json)));
-            return JsonSerializer.Serialize(new
-            {
-                truncated = true,
-                preview = json[..Math.Min(json.Length, MaxPreviewChars)],
-                sha256,
-            }, JsonOptions);
+            return JsonSerializer.Serialize(value, JsonOptions);
         }
         catch
         {

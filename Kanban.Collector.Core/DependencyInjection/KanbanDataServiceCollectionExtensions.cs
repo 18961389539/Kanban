@@ -52,6 +52,9 @@ public static class KanbanDataServiceCollectionExtensions
         // 操作审计：批量追加写 audit_logs.db + 分页查询 + 30 天滚动清理
         services.AddSingleton<AuditService>();
         services.AddSingleton<IAuditService>(sp => sp.GetRequiredService<AuditService>());
+        // 数据安全：启动自愈（配置缺失/损坏自动从 .bak/版本历史/快照恢复）+ 定时整目录快照
+        services.AddSingleton<ConfigSelfHealService>();
+        services.AddSingleton<ConfigBackupService>();
         // 运行模式判定（Local/Remote 统一入口，避免散落 DataMode 判断）
         services.AddSingleton<IRuntimeMode, RuntimeMode>();
 

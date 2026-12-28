@@ -24,6 +24,7 @@ public partial class AuditQueryViewModel : ObservableObject, INavigationPageLife
 {
     private readonly IAuditService _auditService;
     private readonly IDialogService _dialog;
+    private readonly AppSettings? _settings;
 
     [ObservableProperty]
     private ObservableCollection<AuditEntry> _entries = new();
@@ -85,6 +86,20 @@ public partial class AuditQueryViewModel : ObservableObject, INavigationPageLife
     [ObservableProperty]
     private AuditEntry? _selectedEntry;
 
+    /// <summary>详情面板展示的前值：数据库存的是内联引用时自动展开 audit-full 下的完整载荷。</summary>
+    [ObservableProperty]
+    private string? _selectedBeforeJson;
+
+    /// <summary>详情面板展示的后值：数据库存的是内联引用时自动展开 audit-full 下的完整载荷。</summary>
+    [ObservableProperty]
+    private string? _selectedAfterJson;
+
+    partial void OnSelectedEntryChanged(AuditEntry? value)
+    {
+        SelectedBeforeJson = AuditPayloadArchive.Expand(_settings, value?.BeforeJson);
+        SelectedAfterJson = AuditPayloadArchive.Expand(_settings, value?.AfterJson);
+    }
+
     private bool _applyingPreset;
 
     public double SuccessRate => Total == 0 ? 0 : SucceededCount * 100d / Total;
@@ -102,10 +117,11 @@ public partial class AuditQueryViewModel : ObservableObject, INavigationPageLife
     [ObservableProperty]
     private bool _chainIntact = true;
 
-    public AuditQueryViewModel(IAuditService auditService, IDialogService dialog)
+    public AuditQueryViewModel(IAuditService auditService, IDialogService dialog, AppSettings? settings = null)
     {
         _auditService = auditService;
         _dialog = dialog;
+        _settings = settings;
     }
 
     /// <summary>页面进入时自动执行一次查询，避免首次进入显示未初始化分页/空态（P0-4）。</summary>
@@ -246,6 +262,7 @@ public partial class AuditQueryViewModel : ObservableObject, INavigationPageLife
 
             var csv = await Task.Run(() =>
             {
+                // 导出为完整归档：内联引用先展开为 audit-full 中的完整 JSON（文件缺失时保留引用原文）
                 var rows = items.Select(e => new AuditCsvRow
                 {
                     Timestamp = e.Timestamp.ToString("yyyy-MM-dd HH:mm:ss"),
@@ -256,8 +273,8 @@ public partial class AuditQueryViewModel : ObservableObject, INavigationPageLife
                     TargetId = HistoryQueryHelper.SanitizeCsvCell(e.TargetId),
                     Succeeded = e.Succeeded ? "Success" : "Failed",
                     Detail = HistoryQueryHelper.SanitizeCsvCell(e.Detail),
-                    Before = HistoryQueryHelper.SanitizeCsvCell(e.BeforeJson),
-                    After = HistoryQueryHelper.SanitizeCsvCell(e.AfterJson),
+                    Before = HistoryQueryHelper.SanitizeCsvCell(AuditPayloadArchive.Expand(_settings, e.BeforeJson)),
+                    After = HistoryQueryHelper.SanitizeCsvCell(AuditPayloadArchive.Expand(_settings, e.AfterJson)),
                 }).ToList();
                 return HistoryQueryHelper.BuildCsv(rows);
             });
@@ -303,8 +320,17 @@ public partial class AuditQueryViewModel : ObservableObject, INavigationPageLife
                 return;
             }
 
-            var json = await Task.Run(() => JsonSerializer.Serialize(items,
-                new JsonSerializerOptions { WriteIndented = true }));
+            // 导出为完整归档：内联引用先展开为 audit-full 中的完整 JSON（文件缺失时保留引用原文）
+            var json = await Task.Run(() =>
+            {
+                foreach (var item in items)
+                {
+                    item.BeforeJson = AuditPayloadArchive.Expand(_settings, item.BeforeJson);
+                    item.AfterJson = AuditPayloadArchive.Expand(_settings, item.AfterJson);
+                }
+                return JsonSerializer.Serialize(items,
+                    new JsonSerializerOptions { WriteIndented = true });
+            });
             await Task.Run(() => File.WriteAllText(path, json, new UTF8Encoding(true)));
             AuditLog.Record("Export.Json", "Export", Path.GetFileName(path), detail: string.Format(Strings.Audit_Detail_AuditArchive, items.Count));
             _dialog.NotifySuccess(string.Format(Strings.Lbl_ExportedAuditEntries, items.Count));

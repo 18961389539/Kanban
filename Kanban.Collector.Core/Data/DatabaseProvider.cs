@@ -27,7 +27,8 @@ public class DatabaseProvider(AppSettings appSettings)
     private const string DataSourceSnapshotLatestMigration = "20260818110000_AddValueIdentityAndTiming";
 
     private readonly AppSettings _appSettings = appSettings;
-    private static readonly string[] HistoryDatabaseFiles =
+    /// <summary>全部历史/业务数据库文件名（配置目录下的 SQLite 文件，整目录快照与维护遍历共用）。</summary>
+    public static IReadOnlyList<string> HistoryDatabaseFiles { get; } =
     [
         "production_logs.db",
         "alarm_events.db",
@@ -205,6 +206,23 @@ public class DatabaseProvider(AppSettings appSettings)
                 patchTx.Commit();
             }
         }
+    }
+
+    /// <summary>
+    /// 用 SQLite 在线备份 API 把一个数据库文件完整复制到目标路径（WAL 下也保持一致快照，
+    /// 不会拷贝到半截页）。源文件不存在返回 false。供整目录快照服务复用。
+    /// </summary>
+    public static bool BackupDatabaseFile(string sourcePath, string destinationPath)
+    {
+        if (!File.Exists(sourcePath)) return false;
+        var directory = Path.GetDirectoryName(destinationPath);
+        if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
+        using var source = new SqliteConnection($"Data Source={sourcePath};Mode=ReadOnly;Cache=Shared;Pooling=False");
+        using var destination = new SqliteConnection($"Data Source={destinationPath};Pooling=False");
+        source.Open();
+        destination.Open();
+        source.BackupDatabase(destination);
+        return true;
     }
 
     private static void BackupDatabase(string databasePath)

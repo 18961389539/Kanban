@@ -100,6 +100,8 @@ public static class Program
             builder.Services.AddHostedService<CollectorWorker>();
             // 历史保留策略：启动后 30s 首次清理，之后每 24h 一次（KANBAN_HISTORY_RETENTION_DAYS 可调）
             builder.Services.AddHostedService<HistoryRetentionService>();
+            // 整目录定时快照：配置 JSON + 全部 SQLite 库 → Snapshots/{时间戳}/（含 manifest 与保留策略）
+            builder.Services.AddHostedService<ConfigBackupHostedService>();
 
             // ──────────── SignalR 服务端 ────────────
             // MessagePack 二进制序列化：多屏订阅 500ms 快照时显著降低带宽与 CPU

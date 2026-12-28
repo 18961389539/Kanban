@@ -1,5 +1,6 @@
 using Kanban.Collector.Core.Models;
 using System.Diagnostics;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Services;
 using Kanban.Collector.Core.Data;
 using System.Windows;
@@ -29,6 +30,11 @@ public sealed class ApplicationStartupCoordinator(
         {
             runtime.SetState(ApplicationRuntimeState.LoadingConfiguration, Strings.Msg_LoadingConfiguration);
             var settings = services.GetRequiredService<AppSettings>();
+            // 启动自愈（先于各配置加载）：settings.json 损坏时先从 .bak / 版本历史 / 整目录快照恢复，
+            // 避免直接回退默认值把 PLC 连接、数据模式等关键配置"静默丢失"。
+            var selfHeal = services.GetRequiredService<ConfigSelfHealService>();
+            var selfHealNotices = new List<string>();
+            RecordSelfHeal(selfHeal.HealSettingsFile(), selfHealNotices);
             settings.Load();
             services.GetService<IPlcRuntimeSessionManager>()?.RefreshFromSettings();
             Log.Information("AppSettings.Load 完成");
@@ -80,6 +86,8 @@ public sealed class ApplicationStartupCoordinator(
             }
             else
             {
+                // devices.json 缺失/损坏/非主动清空的空数组时先从备份恢复，再走正常加载
+                RecordSelfHeal(selfHeal.HealDevicesFile(), selfHealNotices);
                 deviceRepository.LoadAll();
                 Log.Information("DeviceRepository.LoadAll 完成");
             }
@@ -92,6 +100,17 @@ public sealed class ApplicationStartupCoordinator(
                     deviceRepository.LoadErrorMessage, Strings.Msg_ConfigFileCorrupted,
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 Log.Warning("DeviceRepository.LoadAll 警告: {Message}", deviceRepository.LoadErrorMessage);
+            }
+
+            // 启动自愈提示：告知用户哪些配置被自动恢复以及来源，避免"数据怎么变了"的困惑
+            if (selfHealNotices.Count > 0)
+            {
+                dialog.Show(
+                    ServerText.Format("Sv_ConfigSelfHealNotice",
+                        "检测到配置文件缺失或损坏，已自动从备份恢复：\n\n{0}\n\n恢复前的原文件已另存为 .corrupt-时间戳；备份来源位于配置目录的 backups 与 Snapshots 目录。请核对数据是否完整。",
+                        string.Join("\n", selfHealNotices)),
+                    Strings.Msg_ConfigFileCorrupted,
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
             }
 
             // CollectionView 在 ViewModel 构造时订阅空集合，LoadAll 后需手动刷新
@@ -107,6 +126,7 @@ public sealed class ApplicationStartupCoordinator(
             }
             else
             {
+                RecordSelfHeal(selfHeal.HealRecipesFile(), selfHealNotices);
                 recipeStore.LoadAll();
                 Log.Information("RecipeStore.LoadAll 完成");
             }
@@ -183,6 +203,8 @@ public sealed class ApplicationStartupCoordinator(
                 services.GetRequiredService<WorkOrderRepository>().CleanupOldWorkOrders();
                 services.GetRequiredService<PlcDataAcquisitionService>().Start();
                 services.GetRequiredService<ProductionDailyReportService>().Start();
+                // 整目录定时快照（配置 JSON + 全部 SQLite 库，独立 Snapshots 目录，带 manifest 与保留策略）
+                services.GetRequiredService<ConfigBackupService>().Start();
                 services.GetService<AssistantMonitoringService>()?.Start();
                 services.GetService<AssistantReportScheduler>()?.Start();
                 Log.Information("历史清理和 PLC 采集启动完成，耗时 {ElapsedMs}ms", stopwatch.ElapsedMilliseconds);
@@ -204,6 +226,12 @@ public sealed class ApplicationStartupCoordinator(
             return;
 
         _shutdownCts.Cancel();
+        var backup = services.GetService<ConfigBackupService>();
+        if (backup is not null)
+        {
+            try { await backup.StopAsync().ConfigureAwait(false); }
+            catch (Exception ex) { Log.Warning(ex, "停止定时快照服务失败"); }
+        }
         var monitoring = services.GetService<AssistantMonitoringService>();
         if (monitoring is not null)
         {
@@ -218,5 +246,15 @@ public sealed class ApplicationStartupCoordinator(
         }
         await services.GetRequiredService<RemoteDataLinkBootstrapper>().DisposeAsync();
         _shutdownCts.Dispose();
+    }
+
+    private static void RecordSelfHeal(ConfigSelfHealOutcome? outcome, List<string> notices)
+    {
+        if (outcome is null) return;
+        if (!string.IsNullOrEmpty(outcome.Message)) notices.Add(outcome.Message);
+        if (outcome.Restored)
+            Log.Warning("启动自愈已恢复 {File}（来源：{Source}）", outcome.FileName, outcome.Source);
+        else
+            Log.Error("启动自愈恢复 {File} 失败：{Message}", outcome.FileName, outcome.Message);
     }
 }

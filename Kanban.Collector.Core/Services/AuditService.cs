@@ -105,8 +105,9 @@ public sealed class AuditService : IAuditService, IDisposable, IAsyncDisposable
             TargetId = targetId,
             Succeeded = succeeded,
             Detail = Trim(detail, 512),
-            BeforeJson = beforeJson,
-            AfterJson = afterJson,
+            // 完整审计：超长前后值落盘为独立文件，数据库只存引用（不截断、不丢内容）
+            BeforeJson = AuditPayloadArchive.ArchiveIfNeeded(_db.AppSettings, beforeJson),
+            AfterJson = AuditPayloadArchive.ArchiveIfNeeded(_db.AppSettings, afterJson),
         };
 
         // DropWrite 模式在容量满时仍返回 true；真正的丢弃由 itemDropped 回调统计。
@@ -208,6 +209,8 @@ public sealed class AuditService : IAuditService, IDisposable, IAsyncDisposable
     {
         if (retentionDays <= 0) return 0;
         var cutoff = DateTime.Now.AddDays(-retentionDays);
+        // 与审计记录同保留期：清理已过期的完整载荷归档文件（失败不影响主清理）
+        AuditPayloadArchive.CleanupOld(_db.AppSettings, retentionDays);
         try
         {
             lock (_chainGate)
