@@ -4424,3 +4424,4 @@ Core,Validation_ConnectionProfilePrefix,连接档案 '{0}'：{1},Connection prof
 Core,DataSource_InvalidAddressFormat,地址格式无效（需要{0}）: {1},Invalid address format (expected {0}): {1},アドレス形式が無効です（{0} が必要）: {1},Formato de endereço inválido (esperado {0}): {1}
 Core,DataSource_AddressNotReadable,地址不可读: {0},Address is not readable: {0},アドレスを読み取れません: {0},Endereço não legível: {0}
 Core,DataSource_InvalidReadValue,读取值无效。,Read value is invalid.,読み取り値が無効です。,Valor lido inválido.
+Wpf,Home_QualityOverview,C良品率概览,C: Quality Overview,C:良品率概要,C: Visão geral de qualidade

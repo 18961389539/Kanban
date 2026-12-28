@@ -104,6 +104,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
     private readonly ChartDiffGate _statusPieGate;
     private readonly ChartDiffGate _defectTopGate;
     private readonly ChartDiffGate _qualityTrendGate;
+    private readonly ChartDiffGate _qualityPieGate;
 
     // ──────────── 设备选择 ────────────
 
@@ -527,6 +528,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
     [NotifyPropertyChangedFor(nameof(CycleDiffTooltip))]
     private double _targetCycleSec;
     [ObservableProperty] private PlotModel? _qualityTrendChart;
+    [ObservableProperty] private PlotModel? _qualityPieChart;
 
     [ObservableProperty] private HomeDataStatus _dataStatusKind = HomeDataStatus.NoDevice;
 
@@ -552,7 +554,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
     public string OeeDisplay => CanDisplayKpiData ? $"{OeeValue:P0}" : "—";
     public string AvailabilityRateDisplay => CanDisplayKpiData ? $"{AvailabilityRate:P0}" : "—";
     public string PerformanceRateDisplay => CanDisplayKpiData ? $"{PerformanceRate:P0}" : "—";
-    public string QualityRateDisplay => CanDisplayKpiData ? $"{QualityRate:P0}" : "—";
+    public string QualityRateDisplay => CanDisplayKpiData ? $"{QualityRate:P2}" : "—";
 
     /// <summary>
     /// 距目标差距文本（2026-08-11 用户选定）：纯数据格式 "+0.6%"（超目标）/ "-0.5%"（还差），
@@ -718,6 +720,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
         _statusPieGate = new ChartDiffGate(BuildStatusPieChart);
         _defectTopGate = new ChartDiffGate(RefreshDefectTop);
         _qualityTrendGate = new ChartDiffGate(BuildQualityTrendChart);
+        _qualityPieGate = new ChartDiffGate(BuildQualityPieChart);
 
         RefreshDeviceFilterItems();
         // 使用命名方法而非 lambda，确保 Dispose 时能正确取消订阅（lambda 每次创建新委托实例，-= 不生效）
@@ -1200,6 +1203,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
         // 即"几乎每 tick 重建"；5s 桶将重建频率降 5 倍且显示口径不变）
         _statusPieGate.Evaluate(((int)(RunTime / 5), (int)(AlarmTime / 5), (int)(PausedTime / 5), (int)(OfflineTime / 5)));
         _defectTopGate.Evaluate(DefectSignature(CurrentDevice));
+        _qualityPieGate.Evaluate((TotalOkProduction, TotalNgProduction));
         RefreshQualityTrend();
         RefreshActiveAlarms();
         // 刷新所有活跃报警的持续时间文本（基于当前时间）
@@ -1250,11 +1254,13 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
         _statusPieGate.Reset();
         _defectTopGate.Reset();
         _qualityTrendGate.Reset();
+        _qualityPieGate.Reset();
 
         if (CurrentRuntime != null && HasFreshData())
         {
             BuildOeeRingCharts();
             BuildStatusPieChart();
+            BuildQualityPieChart();
             RefreshDefectTop();
             RefreshQualityTrend();
         }
@@ -1407,13 +1413,14 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
         HasAnyHighLevelAlarm = false;
         ActiveAlarmTotalCount = 0;
         // 断线/无数据时不保留旧图表，交给各卡片的空状态显示，避免旧数据继续误导。
-        _oeeRingGate.Reset(); _statusPieGate.Reset(); _defectTopGate.Reset(); _qualityTrendGate.Reset();
+        _oeeRingGate.Reset(); _statusPieGate.Reset(); _defectTopGate.Reset(); _qualityTrendGate.Reset(); _qualityPieGate.Reset();
         OeeRingChart = null;
         AvailabilityRingChart = null;
         PerformanceRingChart = null;
         QualityRingChart = null;
         StatusPieChart = null;
         QualityTrendChart = null;
+        QualityPieChart = null;
         _qualityTrendHistory = [];
         _hourlyOkBuckets = [];
         _hourlyOkCounts = [];
@@ -1425,6 +1432,9 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
 
     private void BuildStatusPieChart()
         => StatusPieChart = ChartService.BuildStatusPieChart(RunTime, AlarmTime, PausedTime, OfflineTime);
+
+    private void BuildQualityPieChart()
+        => QualityPieChart = ChartService.BuildQualityPieChart(TotalOkProduction, TotalNgProduction);
 
     private void BuildOeeRingCharts()
     {
