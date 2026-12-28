@@ -52,7 +52,7 @@
                     </StackPanel>
                 </Border>
 
-                <!-- 工单四槽位（固定，不做成可配置）：工单目标 / 当班良品 / 工单累计良品 / 工单达成率 -->
+                <!-- 工单四槽位（固定，不做成可配置）：工单目标 / 当班良品 / 周期对比 / 工单达成率 -->
                 <Grid Grid.Row="1">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*" />
@@ -103,21 +103,62 @@
                         </StackPanel>
                     </Border>
 
+                    <!--  周期对比（2026-12-28）：原「工单累计良品数」槽位改为实际/目标周期对比。
+                          沿用设备状态卡的三段式语义：实际为主数值（慢于目标标红）+ 目标降为注脚 + 差值贴标签行右侧。  -->
                     <Border Grid.Row="2" Grid.Column="0" Padding="12,8" Style="{StaticResource KpiCardSecondary}"
-                            ToolTip="{Binding WorkOrderCumulativeOkTooltip}">
+                            ToolTip="{Binding CycleDiffTooltip}">
                         <StackPanel>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock FontSize="{DynamicResource FontSizeKpiLabel}" VerticalAlignment="Center"
-                                           Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Home_WorkOrderCumulativeOk}" />
-                                <controls:KpiScopeChip Kind="WorkOrder" />
-                            </StackPanel>
+                            <DockPanel LastChildFill="False">
+                                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                    <TextBlock FontSize="{DynamicResource FontSizeKpiLabel}" VerticalAlignment="Center"
+                                               Foreground="{StaticResource ThirdlyTextBrush}"
+                                               Text="{x:Static resources:Strings.Lbl_CycleComparison}" />
+                                    <controls:KpiScopeChip Kind="Realtime" />
+                                </StackPanel>
+                                <!--  差值：达标绿 / 超差红；无差值（无速度或无目标）时整块隐藏  -->
+                                <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center"
+                                           FontSize="{DynamicResource FontSizeMicro}" FontWeight="Bold"
+                                           Text="{Binding CycleDiffText}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsCycleSlow}" Value="True">
+                                                    <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding CycleDiffText}" Value="">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DockPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                <TextBlock FontSize="{DynamicResource FontSizeKpiMd}" FontWeight="Bold"
-                                           Foreground="{StaticResource PrimaryTextBrush}"
-                                           Text="{Binding WorkOrderOkProductionDisplay}" />
-                                <TextBlock Margin="6,0,0,0" VerticalAlignment="Bottom"
-                                           FontSize="{DynamicResource FontSizeKpiLabel}" Foreground="{StaticResource ThirdlyTextBrush}"
-                                           Text="{x:Static resources:Strings.Lbl_Pcs}" />
+                                <TextBlock VerticalAlignment="Bottom" FontSize="{DynamicResource FontSizeMicro}"
+                                           Foreground="{StaticResource ThirdlyTextBrush}"
+                                           Text="{x:Static resources:Strings.Msg_Actual}" />
+                                <TextBlock Margin="4,0,0,0" VerticalAlignment="Bottom" FontFamily="Consolas"
+                                           FontSize="{DynamicResource FontSizeKpiSm}" FontWeight="Bold"
+                                           Text="{Binding ActualCycleDisplay}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsCycleSlow}" Value="True">
+                                                    <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Margin="8,0,8,0" VerticalAlignment="Bottom" FontSize="{DynamicResource FontSizeMicro}"
+                                           Foreground="{StaticResource ThirdlyTextBrush}"
+                                           Text="{x:Static resources:Strings.Msg_Target}" />
+                                <TextBlock VerticalAlignment="Bottom" FontFamily="Consolas"
+                                           FontSize="{DynamicResource FontSizeKpiLabel}"
+                                           Foreground="{StaticResource SecondaryTextBrush}"
+                                           Text="{Binding TargetCycleDisplay}" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
