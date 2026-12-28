@@ -135,23 +135,27 @@
                                 </TextBlock>
                             </DockPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                <TextBlock VerticalAlignment="Bottom" FontSize="{DynamicResource FontSizeMicro}"
-                                           Foreground="{StaticResource ThirdlyTextBrush}"
-                                           Text="{x:Static resources:Strings.Msg_Actual}" />
-                                <TextBlock Margin="4,0,0,0" VerticalAlignment="Bottom" FontFamily="Consolas"
-                                           FontSize="{DynamicResource FontSizeKpiSm}" FontWeight="Bold"
-                                           Text="{Binding ActualCycleDisplay}">
-                                    <TextBlock.Style>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding IsCycleSlow}" Value="True">
-                                                    <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
+                                <!--  实际周期：悬浮显示口径说明（3600 ÷ 当前速度，并附与目标的对比），
+                                      与设备状态卡 HomeDeviceStatusCard 的 ActualCycleTooltip 口径一致  -->
+                                <StackPanel Orientation="Horizontal" ToolTip="{Binding ActualCycleTooltip}">
+                                    <TextBlock VerticalAlignment="Bottom" FontSize="{DynamicResource FontSizeMicro}"
+                                               Foreground="{StaticResource ThirdlyTextBrush}"
+                                               Text="{x:Static resources:Strings.Msg_Actual}" />
+                                    <TextBlock Margin="4,0,0,0" VerticalAlignment="Bottom" FontFamily="Consolas"
+                                               FontSize="{DynamicResource FontSizeKpiSm}" FontWeight="Bold"
+                                               Text="{Binding ActualCycleDisplay}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCycleSlow}" Value="True">
+                                                        <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
                                 <TextBlock Margin="8,0,8,0" VerticalAlignment="Bottom" FontSize="{DynamicResource FontSizeMicro}"
                                            Foreground="{StaticResource ThirdlyTextBrush}"
                                            Text="{x:Static resources:Strings.Msg_Target}" />

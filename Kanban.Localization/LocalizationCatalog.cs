@@ -10319,7 +10319,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Home_Tip_ActualCycle"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "实际周期（秒/件）= 3600 ÷ 当前速度。当前速度为 0 时显示 —。\\n当前速度 {0:N0} 件/h → {1}\\n与目标对比：{2}", ["en-US"] = "Actual cycle (s/pc) = 3600 ÷ current speed. Shows — when speed is 0.\\nCurrent speed {0:N0} pcs/h → {1}\\nVs target: {2}", ["ja-JP"] = "実サイクル（秒/個）= 3600 ÷ 現在速度。速度 0 のときは —。\\n現在速度 {0:N0} 個/h → {1}\\n目標との差：{2}", ["pt-BR"] = "Ciclo real (s/pç) = 3600 ÷ velocidade atual. Mostra — se a velocidade for 0.\\nVelocidade {0:N0} pçs/h → {1}\\nVs alvo: {2}"
+            ["zh-CN"] = "实际周期（秒/件）= 3600 ÷ 当前速度。当前速度为 0 时显示 —。\\n当前速度按最近 3 分钟滑动窗口内的产量增量 ÷ 运行时长增量计算；报警/待机时保持不变，运行增量不足 15 秒时为 0。\\n当前速度 {0:N0} 件/h → {1}\\n与目标对比：{2}", ["en-US"] = "Actual cycle (s/pc) = 3600 ÷ current speed. Shows — when speed is 0.\\nCurrent speed uses a 3-minute sliding window (output delta ÷ running time delta); holds during alarm/standby; 0 when running delta < 15s.\\nCurrent speed {0:N0} pcs/h → {1}\\nVs target: {2}", ["ja-JP"] = "実サイクル（秒/個）= 3600 ÷ 現在速度。速度 0 のときは —。\\n現在速度は直近 3 分間のスライディングウィンドウ（生産増分 ÷ 稼働増分）で算出し、警報/待機中は維持（稼働増分 15 秒未満は 0）。\\n現在速度 {0:N0} 個/h → {1}\\n目標との差：{2}", ["pt-BR"] = "Ciclo real (s/pç) = 3600 ÷ velocidade atual. Mostra — se a velocidade for 0.\\nA velocidade usa uma janela deslizante de 3 min (delta de produção ÷ delta de execução); mantém em alarme/espera; 0 se delta < 15s.\\nVelocidade {0:N0} pçs/h → {1}\\nVs alvo: {2}"
         },
         ["Wpf|Home_Tip_RunTime"] = new Dictionary<string, string>
         {
