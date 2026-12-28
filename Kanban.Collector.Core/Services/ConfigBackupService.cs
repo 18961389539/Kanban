@@ -8,7 +8,8 @@ namespace Kanban.Collector.Core.Services;
 
 /// <summary>
 /// 整目录定时快照：把配置目录下的 JSON 配置 + 全部 SQLite 数据库（用 SQLite 在线备份 API，
-/// WAL 模式下也得到一致快照）复制到独立目录 {数据根}/Snapshots/{yyyyMMdd-HHmmss-fff}/，
+/// WAL 模式下也得到一致快照）+ Config/AI/ 知识库与维修经验目录复制到独立目录
+/// {数据根}/Snapshots/{yyyyMMdd-HHmmss-fff}/（AI 目录位于快照根 AI/ 下，其中 SQLite 库同样走在线备份），
 /// 并生成 manifest.json（每个文件的大小与 SHA256，便于校验完整性）。
 /// - 调度：启动后约 15 秒做一次基线快照，之后按间隔（默认 240 分钟，环境变量
 ///   KANBAN_BACKUP_INTERVAL_MINUTES 可调）重复。
@@ -21,6 +22,8 @@ public sealed class ConfigBackupService : IDisposable
     public const string SnapshotsFolderName = "Snapshots";
     public const string ConfigFolderName = "Config";
     public const string DatabasesFolderName = "Databases";
+    /// <summary>AI 知识库/维修经验目录（位于配置目录下，快照中同名复制到快照根）。</summary>
+    public const string AiFolderName = "AI";
     public const string ManifestFileName = "manifest.json";
     public const string IntervalEnvVar = "KANBAN_BACKUP_INTERVAL_MINUTES";
     private const int DefaultIntervalMinutes = 240;
@@ -227,7 +230,43 @@ public sealed class ConfigBackupService : IDisposable
                 }
             }
 
-            // 3) 清单（大小 + SHA256，可校验快照是否完整）
+            // 3) AI 知识库与维修经验（Config/AI/ 整目录递归：SQLite 库走在线备份，其余文档/索引原样复制）
+            var aiSourceDirectory = _settings.GetFilePath(AiFolderName);
+            if (Directory.Exists(aiSourceDirectory))
+            {
+                var aiTarget = Path.Combine(snapshotDirectory, AiFolderName);
+                Directory.CreateDirectory(aiTarget);
+                foreach (var source in Directory.EnumerateFiles(aiSourceDirectory, "*", SearchOption.AllDirectories))
+                {
+                    var fileName = Path.GetFileName(source);
+                    if (IsSqliteSidecarFile(fileName)) continue;
+                    var relative = Path.GetRelativePath(aiSourceDirectory, source);
+                    var destination = Path.Combine(aiTarget, relative);
+                    var destinationDirectory = Path.GetDirectoryName(destination);
+                    if (!string.IsNullOrEmpty(destinationDirectory)) Directory.CreateDirectory(destinationDirectory);
+                    var manifestPath = $"{AiFolderName}/{relative.Replace('\\', '/')}";
+                    try
+                    {
+                        if (IsSqliteDatabaseFile(fileName))
+                        {
+                            if (DatabaseProvider.BackupDatabaseFile(source, destination))
+                                files.Add(BuildEntry(manifestPath, destination));
+                        }
+                        else
+                        {
+                            File.Copy(source, destination, overwrite: true);
+                            files.Add(BuildEntry(manifestPath, destination));
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogWarning(ex, "快照 AI 文件 {File} 失败，继续其余文件", manifestPath);
+                        try { if (File.Exists(destination)) File.Delete(destination); } catch { }
+                    }
+                }
+            }
+
+            // 4) 清单（大小 + SHA256，可校验快照是否完整）
             var manifest = new SnapshotManifest
             {
                 CreatedAt = DateTime.Now,
@@ -258,6 +297,16 @@ public sealed class ConfigBackupService : IDisposable
             _snapshotGate.Release();
         }
     }
+
+    private static bool IsSqliteSidecarFile(string fileName)
+        => fileName.EndsWith("-wal", StringComparison.OrdinalIgnoreCase)
+           || fileName.EndsWith("-shm", StringComparison.OrdinalIgnoreCase)
+           || fileName.EndsWith("-journal", StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsSqliteDatabaseFile(string fileName)
+        => fileName.EndsWith(".db", StringComparison.OrdinalIgnoreCase)
+           || fileName.EndsWith(".sqlite", StringComparison.OrdinalIgnoreCase)
+           || fileName.EndsWith(".sqlite3", StringComparison.OrdinalIgnoreCase);
 
     private static SnapshotFileEntry BuildEntry(string relativePath, string filePath)
     {

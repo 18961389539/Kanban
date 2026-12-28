@@ -270,6 +270,44 @@ public class DataSafetyBackupTests : IDisposable
     }
 
     [Fact]
+    public void BackupService_CreateSnapshot_IncludesAiDirectory()
+    {
+        var aiDir = Path.Combine(_tempDir, "AI");
+        Directory.CreateDirectory(Path.Combine(aiDir, "documents"));
+        File.WriteAllText(Path.Combine(aiDir, "documents", "note.txt"), "知识库文档");
+        File.WriteAllText(Path.Combine(aiDir, "knowledge.db-wal"), "wal-should-be-skipped");
+        var knowledgeDb = Path.Combine(aiDir, "knowledge.db");
+        using (var connection = new SqliteConnection($"Data Source={knowledgeDb}"))
+        {
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = "CREATE TABLE Docs(Id INTEGER PRIMARY KEY, Title TEXT); INSERT INTO Docs(Title) VALUES('手册');";
+            command.ExecuteNonQuery();
+        }
+
+        var service = new ConfigBackupService(_settings, new DatabaseProvider(_settings), NullLogger<ConfigBackupService>.Instance);
+        var snapshotDir = service.CreateSnapshotNow("test");
+
+        Assert.NotNull(snapshotDir);
+        Assert.Equal("知识库文档", File.ReadAllText(Path.Combine(snapshotDir!, "AI", "documents", "note.txt")));
+        Assert.True(File.Exists(Path.Combine(snapshotDir!, "AI", "knowledge.db")));
+        Assert.False(File.Exists(Path.Combine(snapshotDir!, "AI", "knowledge.db-wal")));
+
+        // 快照里的 AI SQLite 库应是通过在线备份得到的可独立打开的完整副本
+        using var copied = new SqliteConnection($"Data Source={Path.Combine(snapshotDir!, "AI", "knowledge.db")};Mode=ReadOnly;Pooling=False");
+        copied.Open();
+        using var count = copied.CreateCommand();
+        count.CommandText = "SELECT COUNT(*) FROM Docs";
+        Assert.Equal(1L, Convert.ToInt64(count.ExecuteScalar()));
+
+        using var manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(snapshotDir!, "manifest.json")));
+        var files = manifest.RootElement.GetProperty("files").EnumerateArray().ToList();
+        Assert.Contains(files, f => f.GetProperty("path").GetString() == "AI/knowledge.db");
+        Assert.Contains(files, f => f.GetProperty("path").GetString() == "AI/documents/note.txt");
+        Assert.DoesNotContain(files, f => f.GetProperty("path").GetString() == "AI/knowledge.db-wal");
+    }
+
+    [Fact]
     public void SelfHeal_NoLocalBackups_RestoresFromLatestSnapshot()
     {
         File.WriteAllText(_settings.GetFilePath("devices.json"), "[{\"id\":\"snap-1\"}]");
