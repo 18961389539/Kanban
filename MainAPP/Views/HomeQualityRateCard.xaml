@@ -13,7 +13,8 @@
     <!--
         主页仪表板卡片 5：C良品率概览（左侧 OK/NG 环形图 + 中心良率、右侧三行指标、底部本班次/上班次 OK/NG 对比条）。
         DataContext 由父级 HomeView 传入 HomeViewModel。
-        共享样式（DashboardCard/CardTitleIcon/CardTitleText/KpiCardSecondary）从全局资源字典查找。
+        共享样式（DashboardCard/CardTitleIcon/CardTitleText）从全局资源字典查找。
+        外观对齐 0915：180 环形图 + 中心良率、右侧合格率大号数字、底部无底色对比条。
     -->
     <Border Style="{StaticResource DashboardCard}"
             ToolTipService.InitialShowDelay="300"
@@ -22,48 +23,58 @@
         <Grid Margin="16">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
+                <!-- 主体区 *（2026-08-11 布局修正）：弹性行 + 内容垂直居中——空白在饼图上下
+                     对称分布且被大饼图压缩，班次区紧贴底部（Auto 模式会把空白留在班次区下方） -->
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <!--  标题：图标 + C良品率概览  -->
-            <DockPanel Grid.Row="0" Margin="0,0,0,8" LastChildFill="False">
-                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
-                    <materialIcons:MaterialIcon Style="{StaticResource CardTitleIcon}" Kind="CheckCircle" />
-                    <TextBlock Style="{StaticResource CardTitleText}" Text="{x:Static resources:Strings.Home_QualityOverview}" />
-                </StackPanel>
-            </DockPanel>
+            <StackPanel Grid.Row="0" Margin="0,0,0,12" Orientation="Horizontal">
+                <materialIcons:MaterialIcon Style="{StaticResource CardTitleIcon}" Kind="CheckCircle" />
+                <TextBlock Style="{StaticResource CardTitleText}" Text="{x:Static resources:Strings.Home_QualityOverview}" />
+            </StackPanel>
 
-            <!--  中部：左环形图（中心显示良率） + 中指标名 + 右对齐指标值  -->
-            <Grid Grid.Row="1" VerticalAlignment="Center" Margin="0,2,0,10">
+            <!--  主体：左侧环形图 + 右侧详细指标。
+                 原 HorizontalAlignment=Center + 双 Auto 列会在内容（如 6 位数产量）变宽时整体居中溢出卡片边界，
+                 导致右侧数字被推出卡片而显示不全。改为 Stretch + 列1 占 *，让右侧区铺满饼图右侧剩余宽度，
+                 数字右对齐贴卡片右内边界，完整显示。  -->
+            <Grid Grid.Row="1" HorizontalAlignment="Stretch">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="12" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <!--  左：OK / NG 环形图 + 中心大号良率  -->
-                <Grid Grid.Column="0" Width="156" Height="156" VerticalAlignment="Center"
+                <!--  左：OK / NG 环形图 + 中心大号良率（对齐 0915：180×180，中心 KpiMd）  -->
+                <Grid Grid.Column="0" Width="180" Height="180" HorizontalAlignment="Left" VerticalAlignment="Center"
                       ToolTip="{Binding QualityTooltip}">
-                    <oxy:PlotView Model="{Binding QualityPieChart}" Width="156" Height="156"
-                                  Background="Transparent" />
+                    <oxy:PlotView Width="180" Height="180" Model="{Binding QualityPieChart}" Background="Transparent">
+                        <oxy:PlotView.Style>
+                            <Style TargetType="oxy:PlotView">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding QualityPieChart}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </oxy:PlotView.Style>
+                    </oxy:PlotView>
                     <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
-                               FontSize="22" FontWeight="Bold"
+                               FontSize="{DynamicResource FontSizeKpiMd}" FontWeight="Bold"
+                               Foreground="{Binding QualityRate, Converter={StaticResource QualityThreshold}}"
                                Text="{Binding QualityRateDisplay}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
-                                <Setter Property="Foreground" Value="{Binding QualityRate, Converter={StaticResource QualityThreshold}}" />
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding QualityRateDisplay}" Value="—">
-                                        <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+                                    <DataTrigger Binding="{Binding QualityPieChart}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </TextBlock.Style>
                     </TextBlock>
-                    <controls:EmptyState IconKind="ChartArc" Message="{x:Static resources:Strings.Lbl_NoOutputData}"
-                                         HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <!--  空状态  -->
+                    <controls:EmptyState IconKind="CheckCircleOutline" Message="{x:Static resources:Strings.Lbl_NoOutputData}" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <controls:EmptyState.Style>
                             <Style TargetType="controls:EmptyState">
                                 <Setter Property="Visibility" Value="Collapsed" />
@@ -77,30 +88,19 @@
                     </controls:EmptyState>
                 </Grid>
 
-                <!--  中/右：C良品率 / 总产量 / 不良率  -->
-                <Grid Grid.Column="2" Grid.ColumnSpan="2" VerticalAlignment="Center">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="12" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="10" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-
-                    <!--  行 1：C良品率  -->
-                    <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"
-                               FontSize="{DynamicResource FontSizeCaption}"
-                               Foreground="{StaticResource SecondaryTextBrush}"
-                               Text="{x:Static resources:Strings.Lbl_CQualityRate}" />
-                    <StackPanel Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right"
-                                ToolTip="{Binding QualityTooltip}">
-                        <TextBlock HorizontalAlignment="Right"
-                                   FontSize="28" FontWeight="Bold" LineHeight="30"
-                                   Text="{Binding QualityRateDisplay}">
+                <!--  右：指标明细。HorizontalAlignment=Stretch 让其在列1(* 宽)内铺满，
+                     内部 DockPanel 右对齐的数字贴右边界，避免溢出卡片。
+                     VerticalAlignment=Center：与左侧大环形图垂直居中对称平衡。  -->
+                <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center"
+                            HorizontalAlignment="Stretch">
+                    <!--  合格率（对齐 0915：标签 KpiLabel，数值 Hero）  -->
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeKpiLabel}"
+                                   Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_CQualityRate}" />
+                        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
+                                   FontSize="{DynamicResource FontSizeHero}" FontWeight="Bold"
+                                   Text="{Binding QualityRateDisplay}"
+                                   ToolTip="{Binding QualityTooltip}">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="Foreground" Value="{Binding QualityRate, Converter={StaticResource QualityThreshold}}" />
@@ -112,147 +112,154 @@
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>
-                        <TextBlock HorizontalAlignment="Right" Margin="0,2,0,0"
-                                   FontSize="{DynamicResource FontSizeHint}" FontWeight="Bold"
-                                   Text="{Binding QualityGapText}"
-                                   ToolTip="{Binding QualityGapTooltip}">
+                    </DockPanel>
+                    <!--  距目标差距：+0.6% 超目标（绿）/ -0.5% 还差（红），阈值与合格率同源  -->
+                    <TextBlock Margin="0,2,0,0" HorizontalAlignment="Right"
+                               FontSize="{DynamicResource FontSizeHint}" FontWeight="Bold"
+                               Text="{Binding QualityGapText}"
+                               ToolTip="{Binding QualityGapTooltip}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{Binding QualityRate, Converter={StaticResource QualityThreshold}}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding QualityRateDisplay}" Value="—">
+                                        <Setter Property="Foreground" Value="{StaticResource ThirdlyTextBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <!--  总产量  -->
+                    <DockPanel Margin="0,10,0,0">
+                        <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeKpiLabel}"
+                                   Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_TotalOutput}" />
+                        <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal"
+                                    ToolTip="{Binding TotalOutputTooltip}">
+                            <TextBlock VerticalAlignment="Center"
+                                       FontSize="{DynamicResource FontSizeKpiMd}" FontWeight="Bold"
+                                       Foreground="{StaticResource PrimaryTextBrush}"
+                                       Text="{Binding TotalOutputDisplay}" />
+                            <TextBlock Margin="4,0,0,0" VerticalAlignment="Bottom"
+                                       FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource ThirdlyTextBrush}"
+                                       Text="{x:Static resources:Strings.Lbl_Pcs}" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!--  OK / NG 双列：2026-08-11 按用户要求移除（主体区只保留合格率/总产量/不良率，
+                          班次对比区仍有 OK/NG 明细）  -->
+
+                    <!--  不良率：使用 InverseRatioThreshold（低=好），避免高不良率被染绿  -->
+                    <DockPanel Margin="0,10,0,0">
+                        <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeKpiLabel}"
+                                   Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Web_Lbl_NgRate}" />
+                        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
+                                   FontSize="{DynamicResource FontSizeKpiMd}" FontWeight="Bold"
+                                   Text="{Binding NgRateDisplay}"
+                                   ToolTip="{Binding NgRateTooltip}">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
-                                    <Setter Property="Foreground" Value="{Binding QualityRate, Converter={StaticResource QualityThreshold}}" />
+                                    <Setter Property="Foreground" Value="{Binding NgRate, Converter={StaticResource InverseRatioThreshold}}" />
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding QualityRateDisplay}" Value="—">
-                                            <Setter Property="Foreground" Value="{StaticResource ThirdlyTextBrush}" />
+                                        <DataTrigger Binding="{Binding NgRateDisplay}" Value="—">
+                                            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>
-                    </StackPanel>
-
-                    <!--  行 2：总产量  -->
-                    <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center"
-                               FontSize="{DynamicResource FontSizeCaption}"
-                               Foreground="{StaticResource SecondaryTextBrush}"
-                               Text="{x:Static resources:Strings.Lbl_TotalOutput}" />
-                    <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right"
-                                ToolTip="{Binding TotalOutputTooltip}">
-                        <TextBlock VerticalAlignment="Bottom"
-                                   FontSize="{DynamicResource FontSizeKpiMd}" FontWeight="Bold"
-                                   Foreground="{StaticResource PrimaryTextBrush}"
-                                   Text="{Binding TotalOutputDisplay}" />
-                        <TextBlock Margin="4,0,0,0" VerticalAlignment="Bottom"
-                                   FontSize="{DynamicResource FontSizeCaption}"
-                                   Foreground="{StaticResource ThirdlyTextBrush}"
-                                   Text="{x:Static resources:Strings.Lbl_Pcs}" />
-                    </StackPanel>
-
-                    <!--  行 3：不良率  -->
-                    <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Center"
-                               FontSize="{DynamicResource FontSizeCaption}"
-                               Foreground="{StaticResource SecondaryTextBrush}"
-                               Text="{x:Static resources:Strings.Web_Lbl_NgRate}" />
-                    <TextBlock Grid.Row="4" Grid.Column="1" HorizontalAlignment="Right"
-                               FontSize="{DynamicResource FontSizeKpiMd}" FontWeight="Bold"
-                               Foreground="{StaticResource StatusAlarmBrush}"
-                               Text="{Binding NgRateDisplay}"
-                               ToolTip="{Binding NgRateTooltip}" />
-                </Grid>
+                    </DockPanel>
+                </StackPanel>
             </Grid>
 
-            <!--  底部：本班次 / 上班次 OK & NG 对比条  -->
-            <StackPanel Grid.Row="2">
-                <Border Padding="12,7" Margin="0,0,0,6" Style="{StaticResource KpiCardSecondary}"
+            <!--  班次产量对比：本班次 vs 上班次（对齐 0915：无底色块，Padding 10,6 / CornerRadius 6，值 KpiSm）  -->
+            <StackPanel Grid.Row="2" Margin="0,4,0,0">
+                <!--  本班次  -->
+                <Border Padding="10,6" CornerRadius="6" Margin="0,0,0,6"
+                        Background="{StaticResource SecondaryRegionBrush}"
                         ToolTip="{Binding CurrentShiftTooltip}">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="1.1*" />
+                            <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse Width="7" Height="7" Fill="{StaticResource PrimaryBrush}" VerticalAlignment="Center" />
-                            <TextBlock Margin="7,0,0,0" VerticalAlignment="Center"
-                                       FontSize="{DynamicResource FontSizeCaption}"
-                                       Foreground="{StaticResource SecondaryTextBrush}"
-                                       Text="{x:Static resources:Strings.Lbl_Shift2}" />
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Orientation="Horizontal">
+                            <Ellipse Width="8" Height="8" VerticalAlignment="Center"
+                                     Fill="{StaticResource PrimaryBrush}" />
+                            <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeCaption}"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource PrimaryTextBrush}" Text="{x:Static resources:Strings.Lbl_Shift2}" />
                         </StackPanel>
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse Width="7" Height="7" Fill="{StaticResource StatusRunBrush}" VerticalAlignment="Center" />
-                            <TextBlock Margin="6,0,4,0" VerticalAlignment="Bottom"
-                                       FontSize="{DynamicResource FontSizeCaption}"
-                                       Foreground="{StaticResource ThirdlyTextBrush}"
-                                       Text="OK" />
-                            <TextBlock VerticalAlignment="Bottom"
-                                       FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="Bold"
-                                       Foreground="{StaticResource PrimaryTextBrush}"
+                        <!--  OK  -->
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Ellipse Width="8" Height="8" VerticalAlignment="Center"
+                                     Fill="{StaticResource SuccessBrush}" />
+                            <TextBlock Margin="4,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}"
+                                       Foreground="{StaticResource SecondaryTextBrush}" Text="OK" />
+                            <TextBlock Margin="4,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeKpiSm}"
+                                       FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"
                                        Text="{Binding ShiftOkProductionDisplay}" />
                             <TextBlock Margin="4,0,0,0" VerticalAlignment="Bottom"
-                                       FontSize="{DynamicResource FontSizeCaption}"
-                                       Foreground="{StaticResource ThirdlyTextBrush}"
+                                       FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource ThirdlyTextBrush}"
                                        Text="{x:Static resources:Strings.Lbl_Pcs}" />
                         </StackPanel>
-                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse Width="7" Height="7" Fill="{StaticResource StatusAlarmBrush}" VerticalAlignment="Center" />
-                            <TextBlock Margin="6,0,4,0" VerticalAlignment="Bottom"
-                                       FontSize="{DynamicResource FontSizeCaption}"
-                                       Foreground="{StaticResource ThirdlyTextBrush}"
-                                       Text="NG" />
-                            <TextBlock VerticalAlignment="Bottom"
-                                       FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="Bold"
-                                       Foreground="{StaticResource PrimaryTextBrush}"
+                        <!--  NG  -->
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Ellipse Width="8" Height="8" VerticalAlignment="Center"
+                                     Fill="{StaticResource DangerBrush}" />
+                            <TextBlock Margin="4,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}"
+                                       Foreground="{StaticResource SecondaryTextBrush}" Text="NG" />
+                            <TextBlock Margin="4,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeKpiSm}"
+                                       FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"
                                        Text="{Binding ShiftNgProductionDisplay}" />
                             <TextBlock Margin="4,0,0,0" VerticalAlignment="Bottom"
-                                       FontSize="{DynamicResource FontSizeCaption}"
-                                       Foreground="{StaticResource ThirdlyTextBrush}"
+                                       FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource ThirdlyTextBrush}"
                                        Text="{x:Static resources:Strings.Lbl_Pcs}" />
                         </StackPanel>
                     </Grid>
                 </Border>
 
-                <Border Padding="12,7" Style="{StaticResource KpiCardSecondary}"
+                <!--  上班次：始终显示；无数据时标签只显示“上班次”、OK/NG 显示 0  -->
+                <Border Padding="10,6" CornerRadius="6"
+                        Background="{StaticResource SecondaryRegionBrush}"
                         ToolTip="{Binding LastShiftTooltip}">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="1.1*" />
+                            <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse Width="7" Height="7" Fill="{StaticResource StatusIdleBrush}" VerticalAlignment="Center" />
-                            <TextBlock Margin="7,0,0,0" VerticalAlignment="Center"
-                                       FontSize="{DynamicResource FontSizeCaption}"
-                                       Foreground="{StaticResource ThirdlyTextBrush}"
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Orientation="Horizontal">
+                            <Ellipse Width="8" Height="8" VerticalAlignment="Center"
+                                     Fill="{StaticResource ThirdlyTextBrush}" />
+                            <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeCaption}"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
                                        TextTrimming="CharacterEllipsis"
                                        Text="{Binding LastShiftLabel}" />
                         </StackPanel>
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse Width="7" Height="7" Fill="{StaticResource StatusRunBrush}" VerticalAlignment="Center" />
-                            <TextBlock Margin="6,0,4,0" VerticalAlignment="Bottom"
-                                       FontSize="{DynamicResource FontSizeCaption}"
-                                       Foreground="{StaticResource ThirdlyTextBrush}"
-                                       Text="OK" />
-                            <TextBlock VerticalAlignment="Bottom"
-                                       FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="Bold"
-                                       Foreground="{StaticResource PrimaryTextBrush}"
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Ellipse Width="8" Height="8" VerticalAlignment="Center"
+                                     Fill="{StaticResource SuccessBrush}" />
+                            <TextBlock Margin="4,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}"
+                                       Foreground="{StaticResource SecondaryTextBrush}" Text="OK" />
+                            <TextBlock Margin="4,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeKpiSm}"
+                                       FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"
                                        Text="{Binding LastShiftOk, StringFormat={}{0:N0}}" />
                             <TextBlock Margin="4,0,0,0" VerticalAlignment="Bottom"
-                                       FontSize="{DynamicResource FontSizeCaption}"
-                                       Foreground="{StaticResource ThirdlyTextBrush}"
+                                       FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource ThirdlyTextBrush}"
                                        Text="{x:Static resources:Strings.Lbl_Pcs}" />
                         </StackPanel>
-                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse Width="7" Height="7" Fill="{StaticResource StatusAlarmBrush}" VerticalAlignment="Center" />
-                            <TextBlock Margin="6,0,4,0" VerticalAlignment="Bottom"
-                                       FontSize="{DynamicResource FontSizeCaption}"
-                                       Foreground="{StaticResource ThirdlyTextBrush}"
-                                       Text="NG" />
-                            <TextBlock VerticalAlignment="Bottom"
-                                       FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="Bold"
-                                       Foreground="{StaticResource PrimaryTextBrush}"
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Ellipse Width="8" Height="8" VerticalAlignment="Center"
+                                     Fill="{StaticResource DangerBrush}" />
+                            <TextBlock Margin="4,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeHint}"
+                                       Foreground="{StaticResource SecondaryTextBrush}" Text="NG" />
+                            <TextBlock Margin="4,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeKpiSm}"
+                                       FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"
                                        Text="{Binding LastShiftNg, StringFormat={}{0:N0}}" />
                             <TextBlock Margin="4,0,0,0" VerticalAlignment="Bottom"
-                                       FontSize="{DynamicResource FontSizeCaption}"
-                                       Foreground="{StaticResource ThirdlyTextBrush}"
+                                       FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource ThirdlyTextBrush}"
                                        Text="{x:Static resources:Strings.Lbl_Pcs}" />
                         </StackPanel>
                     </Grid>
