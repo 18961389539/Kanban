@@ -25,6 +25,7 @@ public sealed class DashboardState : IAsyncDisposable
     private readonly ILogger<DashboardState> _logger;
     private readonly Dictionary<string, DeviceSnapshotDto> _snapshots = new();
     private readonly Dictionary<string, Queue<SpeedPoint>> _speedHistoryByDevice = new();
+    private readonly Dictionary<string, SlidingSpeedTracker> _speedTrackers = new();
     private readonly Dictionary<string, List<(DateTime Time, double Quality)>> _qualityHistoryByDevice = new();
     private readonly Dictionary<string, string> _qualityShiftKeyByDevice = new();
     private readonly Dictionary<string, WorkOrderDto?> _workOrdersByDevice = new();
@@ -782,7 +783,15 @@ public sealed class DashboardState : IAsyncDisposable
         L.Current = language;
         try
         {
-            var culture = System.Globalization.CultureInfo.GetCultureInfo(language);
+            var culture = (System.Globalization.CultureInfo)System.Globalization.CultureInfo.GetCultureInfo(language).Clone();
+            var format = culture.DateTimeFormat;
+            format.AMDesignator = string.Empty;
+            format.PMDesignator = string.Empty;
+            format.ShortTimePattern = "HH:mm";
+            format.LongTimePattern = "HH:mm:ss";
+            format.FullDateTimePattern = $"{format.ShortDatePattern} HH:mm:ss";
+            System.Globalization.CultureInfo.DefaultThreadCurrentCulture = culture;
+            System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = culture;
             System.Globalization.CultureInfo.CurrentCulture = culture;
             System.Globalization.CultureInfo.CurrentUICulture = culture;
         }
@@ -832,25 +841,21 @@ public sealed class DashboardState : IAsyncDisposable
                     _sortedSnapshotsDirty = true;
             }
 
-            // 速度点：窗口内（≈1 分钟）产量增量 / 运行时长增量；运行增量不足 5s 记 0，计数器复位时清窗
+            // 速度点：复用 SlidingSpeedTracker（与 WPF HomeViewModel 共用同一套滑窗逻辑与预热阈值）
+            if (!_speedTrackers.TryGetValue(snapshot.DeviceId, out var tracker))
+            {
+                tracker = new SlidingSpeedTracker();
+                _speedTrackers[snapshot.DeviceId] = tracker;
+            }
             if (!_speedHistoryByDevice.TryGetValue(snapshot.DeviceId, out var queue))
             {
                 queue = new Queue<SpeedPoint>(121);
                 _speedHistoryByDevice[snapshot.DeviceId] = queue;
             }
+            var now = DateTime.Now;
             int output = snapshot.TotalOkProduction + snapshot.TotalNgProduction;
-            if (queue.Count > 0 && queue.Peek() is var first
-                && (output < first.Output || snapshot.RunTime < first.RunTime))
-                queue.Clear();
-            double speed = 0;
-            if (queue.Count > 0)
-            {
-                var oldest = queue.Peek();
-                var runDelta = snapshot.RunTime - oldest.RunTime;
-                if (runDelta >= 5)
-                    speed = (output - oldest.Output) / (runDelta / 3600.0);
-            }
-            queue.Enqueue(new SpeedPoint(DateTime.Now, speed, output, snapshot.RunTime));
+            var speed = tracker.Record(output, snapshot.RunTime, now);
+            queue.Enqueue(new SpeedPoint(now, speed, output, snapshot.RunTime));
             while (queue.Count > 120) queue.Dequeue();
 
             RecordShiftQuality(snapshot);

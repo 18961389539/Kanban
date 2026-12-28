@@ -4,7 +4,7 @@
 >
 > This manual uses a step-by-step approach. Click blue buttons when you see them; handle red alarms first. You do not need to understand the code to perform daily work.
 >
-> Last updated: 2026-10 · Applies to: Kanban (`MainAPP.exe`). If the UI changes, the on-screen behavior takes precedence; ask an administrator to update this manual.
+> Last updated: 2026-12 · Applies to: Kanban (`MainAPP.exe`). If the UI changes, the on-screen behavior takes precedence; ask an administrator to update this manual.
 >
 > **中文版:** [Kanban 用户使用手册](./MainAPP用户使用手册.md) · **Screenshots:** [README](./README.md)
 
@@ -45,7 +45,7 @@ Ask your administrator to confirm:
 
 The app starts maximized. If the display is not 16:9, you may see letterboxing. This keeps content from being cropped.
 
-The app has two run modes: **Full mode** (default, all pages available) and **Viewer mode** (usually for shop-floor displays; Home, Production Line, Alarm Center, Device Detail, and Data Source Monitor remain, and management pages are hidden). Switching modes is done by an administrator under **System Settings → General**. See [System Settings](#12-system-settings-data-source-plc-shifts-and-display).
+The app has two run modes: **Full mode** (default, all pages available) and **Viewer mode** (usually for shop-floor displays; Home, Production Line, Alarm Center, Device Detail, Data Monitoring, and Shift Handover Report remain, and management pages are hidden). Switching modes is done by an administrator under **System Settings → General**. See [System Settings](#12-system-settings-data-source-plc-shifts-and-display).
 
 ### 2.3 Opening the User Manual
 
@@ -54,11 +54,11 @@ When you need step-by-step help:
 1. At the very **bottom of the left sidebar**, click **User Manual (F1)**.
 2. Or press **F1** on the keyboard.
 3. The manual opens inside the app with screenshots (screenshot files must be shipped with the app).
-4. When the UI language is English, the English manual opens automatically; other UI languages may show Chinese or English.
+4. When the UI language is Simplified Chinese (`zh`), the Chinese manual opens automatically; other UI languages (including English, 日本語, and Português) open the English manual.
 
 On first launch, a **quick guide** may appear; the last step also offers **Open User Manual**.
 
-> Other shortcuts: `Ctrl+1`–`Ctrl+9` open the first nine sidebar pages the signed-in account can see. For an administrator or an engineer the first nine are Home, Production Line, Alarm Center, Work Orders, Review, History Query, AI Q&A, Device Manager, and Recipes. An operator does not see Device Manager or Recipes. The first seven end at AI Q&A, the eighth is Audit Log, the ninth is Data Monitoring, and Quality sits at the end of the sidebar with no shortcut. Viewer mode keeps only Home, Production Line, Alarm Center, and Data Monitoring. `Ctrl+L` switches the current user; `F11` toggles fullscreen.
+> Other shortcuts: `Ctrl+1`–`Ctrl+9` open the first nine sidebar pages the signed-in account can see. For an administrator or an engineer the first nine are Home, Production Line, Alarm Center, Work Orders, Review, History Query, AI Q&A, Device Manager, and Recipes. An operator does not see Device Manager or Recipes. The first seven end at AI Q&A, the eighth is Audit Log, the ninth is Data Monitoring, and Quality and Shift Handover Report sit at the end of the sidebar with no shortcut. Viewer mode keeps Home, Production Line, Alarm Center, Data Monitoring, and Shift Handover Report in the sidebar (plus Device Detail from Home). `Ctrl+L` switches the current user; `Ctrl+Shift+S` exits Viewer mode (requires administrator password verification); `F11` toggles fullscreen.
 
 ## 3. Main Interface Overview
 
@@ -80,7 +80,7 @@ The left sidebar lists pages from top to bottom in the order below (some entries
 | Clipboard | Work Orders | Add, start, complete, and abort work orders |
 | Chart | Review | Trends, output, and OEE summary |
 | Clock | History Query | Query production, alarm, and status history |
-| Message | AI Q&A | Ask the local model about output, alarms, and work orders |
+| Message | AI Q&A | AI Q&A, proactive insights, fault diagnosis, analysis reports, and equipment knowledge base |
 | Device | Device Manager | Configure devices and addresses (Engineer+) |
 | Recipe | Recipes | Recipes written to the PLC (Engineer+) |
 | Gear | System Settings | Data source, PLC, shifts, refresh, licensing (Admin) |
@@ -88,6 +88,8 @@ The left sidebar lists pages from top to bottom in the order below (some entries
 | Users | User Management | Accounts and roles (Admin) |
 | Shield | Audit Log | Configuration and operation audit trail (all roles can read) |
 | Chart | Data Monitoring | Live data source samples |
+| Clipboard Check | Quality | Quality overview, inspections, SPC capability, and NCR workflow |
+| File | Shift Handover Report | View and export shift, daily, and weekly comparison reports |
 
 ![Production Line example](screenshots/02_production_line.png)
 
@@ -536,6 +538,16 @@ When nothing is found, or the lookup fails, the result is a sentence such as “
 Output, quality rate, and alarm duration that the program calculated follow the result returned for that lookup. The model can also skip the lookup and write a number itself. The program does not mark that number as unsupported. When it does not match the shop floor, check History Query or Home.
 
 The page cannot write the PLC, download a recipe, start, complete, or abort a work order, or acknowledge an alarm. Those actions stay on their own pages.
+
+### Five tabs
+
+The AI Q&A page includes five tabs across the top:
+
+- AI Q&A: ask natural-language questions about output, quality rate, alarms, work orders, and devices. Requires enabling and configuring a remote OpenAI-compatible model service in System Settings → General.
+- Proactive insights: background detection of anomalies and improvement opportunities. Expand a card to view evidence and status.
+- Fault diagnosis: groups consecutive alarms into events, identifies the first-out alarm, and combines historical co-occurrence, conditional probability, similar sequences, and maintenance feedback into evidence-based root cause analysis.
+- Analysis reports: generate daily, weekly, and shift handover reports per equipment, export as Markdown, and keep history.
+- Equipment knowledge base: centralized technical documents and maintenance experience with keyword search and file, page, or section references.
 <!-- /page-help -->
 
 ## 10. Production Review: Trends and Summaries
@@ -628,7 +640,7 @@ This page sets how the program connects, how it looks, and which shift the numbe
 
 ### The five tabs
 
-- General: Local Acquisition means this computer talks to the PLC. Remote Acquisition watches Kanban.Collector, so several screens share one set of numbers. Full Mode keeps the management pages. Viewer Mode keeps only Home, Production Line, Alarm Center, Device Detail, and Data Source Monitor, and leaving the program asks again. After you save, the sidebar opens or hides pages to match the new mode.
+- General: Local Acquisition means this computer talks to the PLC. Remote Acquisition watches Kanban.Collector, so several screens share one set of numbers. Full Mode keeps the management pages. Viewer Mode keeps only Home, Production Line, Alarm Center, Device Detail, Data Source Monitor, and Shift Handover Report, and leaving the program asks again (press `Ctrl+Shift+S` and enter the administrator password to return to Full Mode). After you save, the sidebar opens or hides pages to match the new mode. Below that, the AI Assistant card configures the remote OpenAI-compatible model service (enable toggle, service URL, API key, model name, thinking effort, and remote context length) and short-term memory retention days (default 7 days).
 - Display Settings: dashboard title, language, type size, new-alarm sound, TV carousel, and automatic per-device daily report PDF. The languages are 简体中文, English, 日本語, and Português, and a language change waits for a restart. The three type sizes are Standard 100%, Large 115%, and Extra Large 130%. The carousel is on by default: Home 10 minutes, Production Line 100 seconds, Alarm Center 100 seconds, and it skips Alarm Center when there is no alarm. A click pauses it for 80 seconds. A High alarm holds the alarm page. Full mode can turn the carousel off. The daily report runs at the chosen time and writes the previous calendar day’s PDF for each device that has data, under Reports. On several screens, check Daily report master node on only one computer, so each computer does not write its own copy.
 - PLC Connection: brand, IP, port, timeout, and that brand’s protocol parameters. While the port is still the previous brand’s default, changing the brand fills in the new default: Mitsubishi 4999, Siemens 102, Modbus TCP 502, Omron 9600, Keyence 5000, Inovance 502, Allen-Bradley 44818. A port you already changed is kept. Inovance needs a series (H5U, H3U, AM) and a station; addresses are device elements such as D100 and M10. On H3U/H5U, X and Y are octal. Allen-Bradley uses tag names such as Count, Counts[0], and Program:Main.Count. The slot defaults to 0. Acquisition reads tags one at a time and does not merge different tags into one batch request.
 - Acquisition Strategy: poll interval in milliseconds, history write interval in scan counts, home refresh interval in milliseconds, and batch reads. A shorter interval loads the PLC and this computer more. Batch reads usually stay as they are.
@@ -640,6 +652,18 @@ Machine code, license type, activation time, and expiry. During the trial the ca
 
 Restore Defaults only resets the draft to factory values. The bottom line becomes Unsaved Changes, and Save Settings is still required.
 <!-- /page-help -->
+
+## 13. Quality Management
+
+Quality Management is available to all roles (operators, engineers, and administrators) for managing inspection records, measurements, SPC process capability, and nonconformance report (NCR) workflows.
+
+### Filters and three tabs
+
+Filter by **Device** and **Date range** at the top, then click **Query**, **Reset**, or **Refresh** (`F5`). Three tabs sit below:
+
+- **Quality Overview**: displays six KPI cards (Inspections, Pass Rate, Fail, Pending, Open NCRs, NCR Qty), a daily inspection trend chart, and process capability (SPC) analysis (with SPC chart viewer and capability export).
+- **Quality Inspections**: lists inspection records, supports creating new inspections, entering measurement values, and recording pass/fail decisions.
+- **Nonconformance Reports (NCR)**: tracks review, root-cause analysis, corrective actions, and closure status for nonconforming items.
 
 ## 14. Runtime Monitor
 
@@ -751,7 +775,7 @@ This page manages accounts. It needs an administrator. Pick a person on the left
 
 ### The three roles
 
-- Operator: Home, Production Line, Alarm Center, Work Orders, Review, History Query, AI Q&A, Audit Log, Data Monitoring, Quality, and Device Detail opened from Home.
+- Operator: Home, Production Line, Alarm Center, Work Orders, Review, History Query, AI Q&A, Audit Log, Data Monitoring, Quality, Shift Handover Report, and Device Detail opened from Home.
 - Engineer: those pages, plus Device Manager and Recipes.
 - Administrator: those pages, plus Settings, Runtime Monitor, and User Management.
 
@@ -816,6 +840,15 @@ Each row carries a check linked to the previous row. If someone edits a row in t
 
 Export CSV and Export JSON export every match under the current filters, not only this page. The limit is 10,000 rows, and a larger result warns that it was cut off. JSON keeps the full before-and-after content for an archive.
 <!-- /page-help -->
+
+## 18.1 Shift Handover Report
+
+Shift Handover Report lets all roles (including Viewer mode) review and export shift, daily, and weekly production comparison reports.
+
+### Usage
+
+- Switch report types at the top (**Shift**, **Daily**, **Weekly**), export as **Markdown**, **TXT**, or **CSV**, or click **Refresh** to reload.
+- The left list shows historical reports by title, period, and source. Selecting a report displays a metric comparison table on the right (current period, previous period, and change, with worse metrics highlighted in red) along with the full report body.
 
 ## 19. FAQ
 
@@ -896,7 +929,7 @@ In Device Manager, select a device and open the **Data sources** tab to export o
 
 ### B.2 Manual Languages
 
-The app UI supports 简体中文, English, 日本語, and Português. The user manual is available in **Chinese** and **English**; F1 opens the English manual when the UI language is English, otherwise the Chinese manual (including for 日本語 and Português).
+The app UI supports 简体中文, English, 日本語, and Português. The user manual is available in **Chinese** and **English**; F1 opens the Chinese manual when the UI language is Simplified Chinese (`zh`), and opens the English manual for all other languages (including English, 日本語, and Português).
 
 ## Appendix C: Keyboard Shortcuts
 
@@ -906,9 +939,10 @@ The app UI supports 简体中文, English, 日本語, and Português. The user m
 | `Ctrl+L` | Switch user (open the login dialog) |
 | `F1` | Open the user manual |
 | `Ctrl+Shift+K` | Open the shortcut list |
+| `Ctrl+Shift+S` | Exit Viewer mode (requires administrator password verification) |
 | `F11` | Toggle fullscreen |
-| `F5` | Refresh Alarm Center, work-order output, Review, Device Detail, Data Monitoring, or Runtime Monitor |
-| `Esc` | Go back (Device Detail page) |
+| `F5` | Refresh Alarm Center, work-order output, Review, Device Detail, Data Monitoring, Runtime Monitor, or Quality |
+| `Esc` | Exit fullscreen when in fullscreen; or go back (Device Detail page) |
 | `Ctrl+Enter` | Run the query (History Query) |
 | `Ctrl+R` | Reset filters (History Query) |
 | `Ctrl+E` | Export results (History Query) |

@@ -13,8 +13,8 @@ public sealed record AssistantHistoryFacts(DateTime From, DateTime To);
 /// <summary>把已经发生的对话交给模型。超长时从最早的一整轮开始丢，当前问题留下。</summary>
 public static class AssistantPrompt
 {
-    /// <summary>本地 llama-server 的上下文窗口，与其启动参数 -c 一致。</summary>
-    public const int LocalContextTokens = LocalLlamaHost.ContextTokens;
+    /// <summary>默认回退上下文窗口（未显式指定上下文长度时的默认值）。</summary>
+    public const int LocalContextTokens = 16384;
 
     /// <summary>
     /// 远程模型上下文窗口的参考上限（兼容旧调用）；实际运行按 AiModelConfig.EffectiveContextTokens

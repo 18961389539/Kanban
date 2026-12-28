@@ -80,6 +80,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
     private int[] _hourlyOkCounts = [];
     private int[] _hourlyNgCounts = [];
     private static readonly TimeSpan QualityHistoryThrottle = TimeSpan.FromSeconds(15);
+    private readonly Dictionary<string, SlidingSpeedTracker> _speedTrackers = new();
 
     /// <summary>工单产量聚合查询节流：上次查询的工单 Id 与时刻（同一 Running 工单 2s 内复用）。</summary>
     private int? _lastSummaryOrderId;
@@ -580,7 +581,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
             .Replace("\\n", Environment.NewLine, StringComparison.Ordinal);
 
     public string SpeedAchievementTooltip => Tip(Strings.Home_Tip_SpeedAchievement, RealtimeSpeed, TargetSpeed, SpeedAchievementRate);
-    public string RealtimeSpeedTooltip => Tip(Strings.Home_Tip_RealtimeSpeed, TotalOkProduction, TotalNgProduction, FormatHelper.FormatDuration(RunTime), RealtimeSpeedDisplay);
+    public string RealtimeSpeedTooltip => Tip(Strings.Home_Tip_RealtimeSpeedWindow, RealtimeSpeedDisplay);
     public string WorkOrderProgressTooltip => CurrentWorkOrder is null
         ? ""
         : Tip(Strings.Home_Tip_WorkOrderProgress, _currentWorkOrderOk, CurrentWorkOrder.TargetQuantity, WorkOrderProgressPct);
@@ -1188,14 +1189,15 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
             return;
         }
 
-        // 当前速度（平均速度）= 实际总产量(OK+NG) / 运行时长（小时）
-        // - 与 OEE 性能率口径一致：性能率 = 实际产量 / (目标产能 × RunTime)
-        // - 运行时长 RunTime 只在设备运行状态时累计，报警/待机期间不增加
-        // - 这样报警/待机时速度保持不变（产量和运行时长都不变），避免归零
-        // - RunTime 下限保护见 SnapshotMetrics（<5s 返回 0，避免启动失真）——与 WASM 端共用同一实现
-        RealtimeSpeed = SnapshotMetrics.RealtimeSpeed(rt.RunTime, rt.TotalOkProduction, rt.TotalNgProduction);
-
         var now = DateTime.Now;
+        // 同步更新所有设备的滑动窗口速度，确保切换设备时立即可用；当前设备取其最新滑窗值。
+        foreach (var (id, itemRt) in _deviceRepository.RuntimeMap)
+        {
+            var tracker = GetOrCreateSpeedTracker(id);
+            var speed = tracker.Record(itemRt.TotalOkProduction + itemRt.TotalNgProduction, itemRt.RunTime, now);
+            if (id == deviceId)
+                RealtimeSpeed = speed;
+        }
         ApplyRuntime(rt, CurrentDevice);
         // 仅数据变化时重建图表（无变化不 rebuild PlotModel；签名比对由 ChartDiffGate 公共实现）
         _oeeRingGate.Evaluate((Math.Round(AvailabilityRate, 3), Math.Round(PerformanceRate, 3), Math.Round(QualityRate, 3)));
@@ -1238,7 +1240,10 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
             : null;
 
         if (CurrentRuntime != null && HasFreshData())
+        {
+            RealtimeSpeed = GetOrCreateSpeedTracker(deviceId!).CurrentSpeed;
             ApplyRuntime(CurrentRuntime, CurrentDevice);
+        }
         else
             ClearLiveData();
 
@@ -1391,6 +1396,16 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
         QualityFormulaText = totalOutput > 0
             ? string.Format(Strings.Prompt_Pcs4, rt.TotalOkProduction, totalOutput)
             : "— / —";
+    }
+
+    private SlidingSpeedTracker GetOrCreateSpeedTracker(string deviceId)
+    {
+        if (!_speedTrackers.TryGetValue(deviceId, out var tracker))
+        {
+            tracker = new SlidingSpeedTracker();
+            _speedTrackers[deviceId] = tracker;
+        }
+        return tracker;
     }
 
     private void ClearLiveData()

@@ -457,7 +457,7 @@ public partial class AppSettings : ObservableObject
 
     /// <summary>
     /// AI 问答的远程模型配置（端点地址、API 密钥、模型名）。
-    /// 未启用或地址非法时，问答回退到内置本地 llama-server。
+    /// 未启用或地址非法时，问答将提示用户先完成远程模型配置。
     /// </summary>
     public AiModelConfig AiModel
     {

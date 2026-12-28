@@ -38,7 +38,7 @@ public partial class AiModelConfig : ObservableObject
 
     private string _modelName = "";
 
-    /// <summary>模型名称，例如 Qwen4-35B-A3B。远程服务通常必填；本地 llama-server 不需要。</summary>
+    /// <summary>模型名称，例如 Qwen4-35B-A3B。远程 OpenAI 兼容服务通常必填。</summary>
     public string ModelName
     {
         get => _modelName;

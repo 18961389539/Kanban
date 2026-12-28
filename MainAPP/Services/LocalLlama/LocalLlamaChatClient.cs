@@ -24,7 +24,7 @@ public interface ILocalLlamaChatClient
         CancellationToken cancellationToken = default);
 }
 
-/// <summary>llama-server 的 OpenAI 兼容接口。这一页由用户等待回答，所以时限按一次生成来定，不套卡片洞察的两三秒。</summary>
+/// <summary>OpenAI 兼容接口客户端。这一页由用户等待回答，所以时限按一次生成来定，不套卡片洞察的两三秒。</summary>
 public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
 {
     private readonly HttpMessageHandler? _handler;
@@ -365,12 +365,12 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
         [JsonPropertyName("stream")]
         public bool Stream { get; init; }
 
-        /// <summary>远程服务必填的模型名；本地 llama-server 为 null（不序列化该字段）。</summary>
+        /// <summary>远程服务必填的模型名；未指定时为 null（不序列化该字段）。</summary>
         [JsonPropertyName("model")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? Model { get; init; }
 
-        /// <summary>思考强度（none/low/medium/high/max）；本地 llama-server 为 null，不发送。</summary>
+        /// <summary>思考强度（none/low/medium/high/max）；为 null 时不发送。</summary>
         [JsonPropertyName("reasoning_effort")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? ReasoningEffort { get; init; }

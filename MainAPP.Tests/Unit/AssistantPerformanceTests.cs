@@ -97,7 +97,7 @@ public sealed class AssistantPerformanceTests
         Assert.Equal(256 * 1024 - AssistantPrompt.ReservedReplyTokens, big.MaxInputTokens);
 
         var local = AssistantTokenBudget.ForEndpoint(new LlmEndpoint(new Uri("http://127.0.0.1:9/")));
-        Assert.Equal(LocalLlamaHostContext(), local.ContextTokens);
+        Assert.Equal(DefaultLocalContext(), local.ContextTokens);
         Assert.Equal(local.MaxInputTokens, AssistantPrompt.InputBudget(new LlmEndpoint(new Uri("http://127.0.0.1:9/"))));
 
         var unknown = AssistantTokenBudget.ForConfig(new AiModelConfig { ModelName = "unknown-model" });
@@ -109,7 +109,7 @@ public sealed class AssistantPerformanceTests
         Assert.True(tiny.MaxOutputTokens > 0);
     }
 
-    private static int LocalLlamaHostContext() => AssistantPrompt.LocalContextTokens;
+    private static int DefaultLocalContext() => AssistantPrompt.LocalContextTokens;
 
     // ──────────── 查询缓存：相同参数复用、过期失效、实时结果短缓存 ────────────
 

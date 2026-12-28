@@ -1053,7 +1053,7 @@
         ? ""
         : Tip("Home_Tip_WorkOrderAchievement", WorkOrderOkCount, CurrentWorkOrder.TargetQuantity, WorkOrderAchievementText);
     private string SpeedAchievementTooltip => Tip("Home_Tip_SpeedAchievement", RealtimeSpeed, SelectedSnapshot?.TargetCycle ?? 0, SpeedAchievementRate);
-    private string RealtimeSpeedTooltip => Tip("Home_Tip_RealtimeSpeed", SelectedSnapshot?.TotalOkProduction ?? 0, SelectedSnapshot?.TotalNgProduction ?? 0, FmtDuration(SelectedSnapshot?.RunTime ?? 0), RealtimeSpeedText);
+    private string RealtimeSpeedTooltip => Tip("Home_Tip_RealtimeSpeedWindow", RealtimeSpeedText);
     private string WorkOrderProgressTooltip => CurrentWorkOrder is null
         ? ""
         : Tip("Home_Tip_WorkOrderProgress", WorkOrderOkCount, CurrentWorkOrder.TargetQuantity, WoProgressPctText);

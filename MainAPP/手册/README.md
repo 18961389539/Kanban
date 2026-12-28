@@ -14,7 +14,7 @@
 | 简体中文 | [MainAPP用户使用手册.md](./MainAPP用户使用手册.md) |
 | English | [MainAPP_User_Manual_EN.md](./MainAPP_User_Manual_EN.md) |
 
-> 界面语言为 English 时按 F1 打开英文手册，其他语言（含日本語 / Português）打开中文手册（见手册附录 B.2）。
+> 界面语言为简体中文（`zh`）时按 F1 打开中文手册，其他语言（包括 English、日本語、Português）统一打开英文手册（见手册附录 B.2）。
 
 ## 截图列表 / Screenshots
 
@@ -33,6 +33,8 @@
 | `11_recipe_manager.png` | 配方管理 / Recipes |
 | `12_user_manager.png` | 用户管理 / User Management |
 | `13_audit.png` | 审计日志 / Audit Log |
+
+> 注：质量管理（Quality）与交接班报告（Shift Handover Report）为后续新增页面，目前尚未纳入自动截图脚本。此外，仓库中默认不包含预生成的 `screenshots/` 目录，如需在程序内显示截图，请先按下方步骤运行 UI 自动化截图测试生成。
 
 ## 重新生成截图 / Regenerate Screenshots
 
