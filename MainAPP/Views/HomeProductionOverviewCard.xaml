@@ -10,9 +10,11 @@
     d:DesignHeight="400"
     d:DesignWidth="400" xmlns:resources="clr-namespace:MainAPP.Resources;assembly=Kanban.Localization">
     <!--
-        主页仪表板卡片 2：当前生产进度状态（工单标识 + 2×2 KPI）。
+        主页仪表板卡片 2：当前生产进度状态（工单标识 + 当前速度进度条 + 2×2 KPI）。
         DataContext 由父级 HomeView 传入 HomeViewModel。
         共享样式（DashboardCard/CardTitleIcon/CardTitleText）从全局资源字典 HomeResources.xaml 查找。
+        外观对齐 0915：顶部恢复「当前速度 + 达成率 + 进度条（50%/80% 刻度）」；四格改用大字号；
+        无数据时照常显示 0 / —（不再使用居中空状态占位）；保留周期对比、工单达成率与进度排期区功能。
     -->
     <Border Style="{StaticResource DashboardCard}"
             ToolTipService.InitialShowDelay="300"
@@ -28,35 +30,89 @@
                 <TextBlock Style="{StaticResource CardTitleText}" Text="{x:Static resources:Strings.Lbl_CurrentProductionProgress}" />
             </StackPanel>
 
-            <Grid Grid.Row="1" Visibility="{Binding HasCurrentWorkOrder, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Grid Grid.Row="1">
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <Border Grid.Row="0" Margin="0,0,0,12" Padding="12,10"
-                        Style="{StaticResource KpiCardSecondary}">
-                    <StackPanel Orientation="Horizontal">
-                        <materialIcons:MaterialIcon Width="16" Height="16" VerticalAlignment="Center"
-                                                    Foreground="{StaticResource PrimaryBrush}" Kind="ClipboardTextOutline" />
-                        <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="Bold"
-                                   Foreground="{StaticResource PrimaryTextBrush}"
-                                   Text="{Binding CurrentWorkOrder.OrderNo}"
-                                   TextTrimming="CharacterEllipsis"
-                                   ToolTip="{Binding CurrentWorkOrder.OrderNo}" />
-                        <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeCaption}"
-                                   Foreground="{StaticResource ChartBaseSeriesBrush}"
-                                   Text="{Binding CurrentWorkOrder.ProductCode}"
-                                   TextTrimming="CharacterEllipsis" />
-                    </StackPanel>
-                </Border>
+                <!-- 当前工单：工单号 + 产品码 + 进度%（方案 B 由顶栏迁入） -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,12" Orientation="Horizontal"
+                            Visibility="{Binding HasCurrentWorkOrder, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <materialIcons:MaterialIcon Width="16" Height="16" VerticalAlignment="Center"
+                                                Foreground="{StaticResource PrimaryBrush}" Kind="ClipboardTextOutline" />
+                    <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="Bold"
+                               Foreground="{StaticResource PrimaryTextBrush}"
+                               Text="{Binding CurrentWorkOrder.OrderNo}"
+                               TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding CurrentWorkOrder.OrderNo}" />
+                    <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSubtitle}"
+                               Foreground="{StaticResource ChartBaseSeriesBrush}"
+                               Text="{Binding CurrentWorkOrder.ProductCode}"
+                               TextTrimming="CharacterEllipsis" />
+                    <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSubtitle}"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               Text="{Binding WorkOrderProgressPct}" />
+                </StackPanel>
+
+                <!-- 顶部：当前速度 + 进度条（主焦点） -->
+                <StackPanel Grid.Row="1" Margin="0,0,0,16" ToolTip="{Binding RealtimeSpeedTooltip}">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center"
+                                   FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource ThirdlyTextBrush}"
+                                   Text="{x:Static resources:Strings.Lbl_CurrentSpeed}" />
+                        <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center"
+                                   FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource ThirdlyTextBrush}"
+                                   Text="{Binding SpeedAchievementRate, StringFormat={}{0:P0}}" />
+                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                            <TextBlock FontSize="{DynamicResource FontSizeHero}" FontWeight="Bold"
+                                       Foreground="{Binding SpeedAchievementRate, Converter={StaticResource RatioThreshold}}"
+                                       Text="{Binding RealtimeSpeedDisplay}" />
+                            <TextBlock Margin="8,0,0,0" VerticalAlignment="Bottom"
+                                       FontSize="{DynamicResource FontSizeKpiSm}" Foreground="{StaticResource ThirdlyTextBrush}"
+                                       Text="{x:Static resources:Strings.Lbl_PcsH}" />
+                        </StackPanel>
+                    </DockPanel>
+                    <!-- 进度条：Foreground 绑定达成率阈值色，Background 为深灰轨道 -->
+                    <Grid Height="26" Margin="0,10,0,0">
+                        <ProgressBar Minimum="0" Maximum="1"
+                                     Value="{Binding SpeedAchievementRate, Mode=OneWay}"
+                                     Background="{StaticResource SecondaryRegionBrush}"
+                                     Foreground="{Binding SpeedAchievementRate, Converter={StaticResource RatioThreshold}}" />
+                        <!--  50% 参考线：中性色刻度线（达成率"高=好"，参考线不应使用警告/危险色）  -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50*" />
+                                <ColumnDefinition Width="50*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" HorizontalAlignment="Right" Width="1"
+                                    Background="{StaticResource SecondaryBorderBrush}" />
+                            <TextBlock Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                       Margin="0,0,2,-14" FontSize="{DynamicResource FontSizeMicro}"
+                                       Foreground="{StaticResource ThirdlyTextBrush}" Text="50%" />
+                        </Grid>
+                        <!--  80% 参考线  -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="80*" />
+                                <ColumnDefinition Width="20*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" HorizontalAlignment="Right" Width="1"
+                                    Background="{StaticResource SecondaryBorderBrush}" />
+                            <TextBlock Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                       Margin="0,0,2,-14" FontSize="{DynamicResource FontSizeMicro}"
+                                       Foreground="{StaticResource ThirdlyTextBrush}" Text="80%" />
+                        </Grid>
+                    </Grid>
+                </StackPanel>
 
                 <!-- 工单四槽位（固定，不做成可配置）：工单目标 / 当班良品 / 周期对比 / 工单达成率 -->
-                <Grid Grid.Row="1">
+                <Grid Grid.Row="2">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*" />
-                        <RowDefinition Height="10" />
+                        <RowDefinition Height="16" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
@@ -65,7 +121,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
-                    <Border Grid.Row="0" Grid.Column="0" Padding="12,8" Style="{StaticResource KpiCardSecondary}"
+                    <Border Grid.Row="0" Grid.Column="0" Padding="16,12" Style="{StaticResource KpiCardSecondary}"
                             ToolTip="{Binding WorkOrderTargetTooltip}">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
@@ -73,8 +129,8 @@
                                            Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Lbl_OrderTarget}" />
                                 <controls:KpiScopeChip Kind="WorkOrder" />
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                <TextBlock FontSize="{DynamicResource FontSizeKpiMd}" FontWeight="Bold"
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <TextBlock FontSize="{DynamicResource FontSizeKpiLg}" FontWeight="Bold"
                                            Foreground="{StaticResource PrimaryTextBrush}"
                                            Text="{Binding WorkOrderTargetQuantity, StringFormat={}{0:N0}}" />
                                 <TextBlock Margin="6,0,0,0" VerticalAlignment="Bottom"
@@ -84,7 +140,7 @@
                         </StackPanel>
                     </Border>
 
-                    <Border Grid.Row="0" Grid.Column="2" Padding="12,8" Style="{StaticResource KpiCardSecondary}"
+                    <Border Grid.Row="0" Grid.Column="2" Padding="16,12" Style="{StaticResource KpiCardSecondary}"
                             ToolTip="{Binding ShiftOkTooltip}">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
@@ -92,8 +148,8 @@
                                            Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Home_ShiftOk}" />
                                 <controls:KpiScopeChip Kind="Shift" />
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                <TextBlock FontSize="{DynamicResource FontSizeKpiMd}" FontWeight="Bold"
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <TextBlock FontSize="{DynamicResource FontSizeKpiLg}" FontWeight="Bold"
                                            Foreground="{StaticResource PrimaryTextBrush}"
                                            Text="{Binding ShiftOkProductionDisplay}" />
                                 <TextBlock Margin="6,0,0,0" VerticalAlignment="Bottom"
@@ -103,9 +159,8 @@
                         </StackPanel>
                     </Border>
 
-                    <!--  周期对比（2026-12-28）：原「工单累计良品数」槽位改为实际/目标周期对比。
-                          沿用设备状态卡的三段式语义：实际为主数值（慢于目标标红）+ 目标降为注脚 + 差值贴标签行右侧。  -->
-                    <Border Grid.Row="2" Grid.Column="0" Padding="12,8" Style="{StaticResource KpiCardSecondary}"
+                    <!--  周期对比（2026-12-28）：实际/目标周期对比。实际为主数值（慢于目标标红）+ 目标降为注脚 + 差值贴标签行右侧。  -->
+                    <Border Grid.Row="2" Grid.Column="0" Padding="16,12" Style="{StaticResource KpiCardSecondary}"
                             ToolTip="{Binding CycleDiffTooltip}">
                         <StackPanel>
                             <DockPanel LastChildFill="False">
@@ -134,15 +189,14 @@
                                     </TextBlock.Style>
                                 </TextBlock>
                             </DockPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                <!--  实际周期：悬浮显示口径说明（3600 ÷ 当前速度，并附与目标的对比），
-                                      与设备状态卡 HomeDeviceStatusCard 的 ActualCycleTooltip 口径一致  -->
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <!--  实际周期：悬浮显示口径说明（3600 ÷ 当前速度，并附与目标的对比）  -->
                                 <StackPanel Orientation="Horizontal" ToolTip="{Binding ActualCycleTooltip}">
                                     <TextBlock VerticalAlignment="Bottom" FontSize="{DynamicResource FontSizeMicro}"
                                                Foreground="{StaticResource ThirdlyTextBrush}"
                                                Text="{x:Static resources:Strings.Msg_Actual}" />
                                     <TextBlock Margin="4,0,0,0" VerticalAlignment="Bottom" FontFamily="Consolas"
-                                               FontSize="{DynamicResource FontSizeKpiSm}" FontWeight="Bold"
+                                               FontSize="{DynamicResource FontSizeKpiLg}" FontWeight="Bold"
                                                Text="{Binding ActualCycleDisplay}">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
@@ -156,10 +210,12 @@
                                         </TextBlock.Style>
                                     </TextBlock>
                                 </StackPanel>
-                                <TextBlock Margin="8,0,8,0" VerticalAlignment="Bottom" FontSize="{DynamicResource FontSizeMicro}"
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                <TextBlock VerticalAlignment="Bottom" FontSize="{DynamicResource FontSizeMicro}"
                                            Foreground="{StaticResource ThirdlyTextBrush}"
                                            Text="{x:Static resources:Strings.Msg_Target}" />
-                                <TextBlock VerticalAlignment="Bottom" FontFamily="Consolas"
+                                <TextBlock Margin="4,0,0,0" VerticalAlignment="Bottom" FontFamily="Consolas"
                                            FontSize="{DynamicResource FontSizeKpiLabel}"
                                            Foreground="{StaticResource SecondaryTextBrush}"
                                            Text="{Binding TargetCycleDisplay}" />
@@ -167,7 +223,7 @@
                         </StackPanel>
                     </Border>
 
-                    <Border Grid.Row="2" Grid.Column="2" Padding="12,8" Style="{StaticResource KpiCardSecondary}"
+                    <Border Grid.Row="2" Grid.Column="2" Padding="16,12" Style="{StaticResource KpiCardSecondary}"
                             ToolTip="{Binding WorkOrderAchievementTooltip}">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
@@ -175,7 +231,7 @@
                                            Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Home_WorkOrderAchievement}" />
                                 <controls:KpiScopeChip Kind="WorkOrder" />
                             </StackPanel>
-                            <TextBlock Margin="0,4,0,0" FontSize="{DynamicResource FontSizeKpiMd}" FontWeight="Bold"
+                            <TextBlock Margin="0,6,0,0" FontSize="{DynamicResource FontSizeKpiLg}" FontWeight="Bold"
                                        Text="{Binding WorkOrderAchievementDisplay}">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
@@ -192,8 +248,8 @@
                     </Border>
                 </Grid>
 
-                <!-- 新增：进度排期区（实际进度 vs 计划刻度 + 剩余时间，2026-09-17） -->
-                <StackPanel Grid.Row="2" Margin="0,12,0,0"
+                <!-- 进度排期区（实际进度 vs 计划刻度 + 剩余时间，2026-09-17） -->
+                <StackPanel Grid.Row="3" Margin="0,12,0,0"
                             ToolTip="{Binding WorkOrderScheduleTooltip}"
                             Visibility="{Binding HasWorkOrderSchedule, Converter={StaticResource BooleanToVisibilityConverter}}">
                     <DockPanel LastChildFill="True">
@@ -244,13 +300,6 @@
                                Text="{Binding WorkOrderScheduleText}" />
                 </StackPanel>
             </Grid>
-
-            <!-- 无工单空状态：不显示误导性的 0 / — -->
-            <controls:EmptyState Grid.Row="1" IconKind="ClipboardTextOutline"
-                                 Message="{x:Static resources:Strings.Home_WorkOrderEmpty}"
-                                 Hint="{x:Static resources:Strings.Home_WorkOrderEmptyHint}"
-                                 HorizontalAlignment="Center" VerticalAlignment="Center"
-                                 Visibility="{Binding HasCurrentWorkOrder, Converter={StaticResource InvertedBooleanToVisibilityConverter}}" />
         </Grid>
     </Border>
 </UserControl>
