@@ -39,8 +39,15 @@
   <Var name="OptimizeMethods" value="true" />
   <Var name="SuppressIldasm" value="true" />
 
+  <!--
+    引用程序集搜索路径（WPF / BCL targeting pack）。
+    本行是占位符：Obfuscar 构建 InheritMap 时需解析 PresentationFramework 等框架类型，
+    实际路径由 LicenseManager.App.csproj 的 ObfuscateRelease 目标在生成构建时配置时注入，
+    从 $(NetCoreTargetingPackRoot) 下动态解析对应 SDK 版本目录，
+    避免硬编码版本号（如 10.0.11）在 SDK 升级后失效。请勿直接手动运行本文件。
+  -->
+__OBFUSCAR_SEARCH_PATHS__
+
   <!-- 目标程序集 -->
-  <AssemblySearchPath path="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\10.0.11\ref\net10.0" />
-  <AssemblySearchPath path="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\10.0.11\ref\net10.0" />
   <Module file="LicenseManager.App.dll" />
 </Obfuscator>

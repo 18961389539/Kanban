@@ -73,7 +73,9 @@
 
     <PropertyGroup>
       <ObfuscarConsole>$(PkgObfuscar)\tools\obfuscar.console.exe</ObfuscarConsole>
-      <ObfuscarConfig>$(MSBuildProjectDirectory)\obfuscar.xml</ObfuscarConfig>
+      <!-- obfuscar.xml 是含占位符的模板；下方会生成注入了引用程序集路径的构建时配置 -->
+      <ObfuscarConfigTemplate>$(MSBuildProjectDirectory)\obfuscar.xml</ObfuscarConfigTemplate>
+      <ObfuscarConfig>$(TargetDir)obfuscar.generated.xml</ObfuscarConfig>
       <ObfuscarOutput>$(TargetDir)Obfuscated\$(AssemblyName).dll</ObfuscarOutput>
       <!-- Q-1 后 Obfuscar 需要解析 CommunityToolkit.Mvvm 才能构建 InheritMap -->
       <!-- NuGetPackageRoot 自动指向 %USERPROFILE%\.nuget\packages\（系统级或用户级 NuGet 缓存） -->
@@ -92,6 +94,36 @@
     <Copy SourceFiles="$(CommunityToolkitMvvmDll)"
           DestinationFiles="$(CommunityToolkitMvvmTarget)"
           Condition="!Exists('$(CommunityToolkitMvvmTarget)')" />
+
+    <!--
+      生成构建时 Obfuscar 配置：
+      obfuscar.xml 中的 __OBFUSCAR_SEARCH_PATHS__ 占位符会被替换为从 $(NetCoreTargetingPackRoot)
+      动态解析出的 targeting pack 引用程序集目录（含版本号），从而不再硬编码 SDK 版本路径。
+    -->
+    <ItemGroup>
+      <_ObfuscarRefProbe Include="$(NetCoreTargetingPackRoot)\Microsoft.WindowsDesktop.App.Ref\*\ref\net10.0\PresentationFramework.dll" />
+      <_ObfuscarRefProbe Include="$(NetCoreTargetingPackRoot)\Microsoft.NETCore.App.Ref\*\ref\net10.0\System.Runtime.dll" />
+    </ItemGroup>
+
+    <Error Text="未能在 $(NetCoreTargetingPackRoot) 下找到 .NET targeting pack 引用程序集，无法生成 Obfuscar 配置。"
+           Condition="'@(_ObfuscarRefProbe)' == ''" />
+
+    <PropertyGroup>
+      <_ObfuscarSearchPaths>@(_ObfuscarRefProbe->'  &lt;AssemblySearchPath path="%(RootDir)%(Directory)" /&gt;', '&#x0A;')</_ObfuscarSearchPaths>
+    </PropertyGroup>
+
+    <ReadLinesFromFile File="$(ObfuscarConfigTemplate)">
+      <Output TaskParameter="Lines" ItemName="_ObfuscarTemplateLine" />
+    </ReadLinesFromFile>
+
+    <PropertyGroup>
+      <_ObfuscarTemplateText>@(_ObfuscarTemplateLine, '&#x0A;')</_ObfuscarTemplateText>
+      <_ObfuscarConfigText>$(_ObfuscarTemplateText.Replace('__OBFUSCAR_SEARCH_PATHS__', '$(_ObfuscarSearchPaths)'))</_ObfuscarConfigText>
+    </PropertyGroup>
+
+    <WriteLinesToFile File="$(ObfuscarConfig)" Lines="$(_ObfuscarConfigText)" Overwrite="true" Encoding="UTF-8" />
+
+    <Message Text="[Obfuscar] 已生成构建时配置：$(ObfuscarConfig)" Importance="normal" />
 
     <Message Text="[Obfuscar] 开始混淆 $(AssemblyName).dll ..." Importance="high" />
 
