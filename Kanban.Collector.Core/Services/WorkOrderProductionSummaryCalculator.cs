@@ -135,7 +135,7 @@ public static class WorkOrderProductionSummaryCalculator
         {
             OkCount = ok,
             NgCount = ng,
-            AchievementRate = target > 0 ? Math.Min(1.0, (double)ok / target) : 0,
+            AchievementRate = target > 0 ? (double)ok / target : 0,
             DefectRate = ok + ng > 0 ? (double)ng / (ok + ng) : 0,
         };
 }

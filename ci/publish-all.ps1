@@ -98,8 +98,10 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "publish failed: Kanban.Web (exit $LASTEXITCODE)" }
 
         # WASM 输出同样剥离调试符号（审查修复 2026-08-13）
-        Get-ChildItem -Path $webTemp -Recurse -Filter *.pdb -ErrorAction SilentlyContinue |
-            Remove-Item -Force
+        $webPdbs = Get-ChildItem -Path $webTemp -Recurse -Filter *.pdb -ErrorAction SilentlyContinue
+        if ($webPdbs) {
+            $webPdbs | Remove-Item -Force
+        }
 
         $srcWww = Join-Path $webTemp "wwwroot"
         $dstWww = Join-Path $collOut "wwwroot"

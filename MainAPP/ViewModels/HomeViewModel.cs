@@ -66,12 +66,6 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
     private readonly IProductionHistoryReader? _productionHistory;
 
     /// <summary>
-    /// 已处理产量达标的工单 Id（每个工单只自动完成一次，避免弹窗叠开）。
-    /// </summary>
-    private readonly HashSet<int> _notifiedWorkOrderIds = [];
-    private Task? _autoCompleteWorkOrderTask;
-
-    /// <summary>
     /// 当前工单的「工单内 OK / NG 产量」缓存（按工单口径，非会话累计）。
     /// 由 RefreshWorkOrderSummary 经可取消的工单产量查询后台回填。
     /// </summary>
@@ -181,14 +175,17 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
         ? string.Format(Strings.Prompt_Pcs2, _currentWorkOrderOk, CurrentWorkOrder.TargetQuantity)
         : "";
 
-    /// <summary>工单进度比例（0.0-1.0，超额时 Clamp 到 1.0 避免进度条溢出）。</summary>
-    public double WorkOrderProgressRatio => CurrentWorkOrder != null && CurrentWorkOrder.TargetQuantity > 0
-        ? Math.Clamp((double)_currentWorkOrderOk / CurrentWorkOrder.TargetQuantity, 0, 1)
+    /// <summary>工单达成率（可超过 100%，用于文本展示与排期偏差计算）。</summary>
+    public double WorkOrderAchievementRatio => CurrentWorkOrder is { TargetQuantity: > 0 } wo
+        ? (double)_currentWorkOrderOk / wo.TargetQuantity
         : 0;
 
-    /// <summary>工单进度百分比文本（如 "24%"）。</summary>
+    /// <summary>工单进度条比例（0.0-1.0，超额时 Clamp 到 1.0 避免进度条溢出）。</summary>
+    public double WorkOrderProgressRatio => Math.Clamp(WorkOrderAchievementRatio, 0, 1);
+
+    /// <summary>工单进度百分比文本（如 "24%"，超额时显示实际值，如 "120%"）。</summary>
     public string WorkOrderProgressPct => CurrentWorkOrder != null
-        ? $"{WorkOrderProgressRatio * 100:F0}%"
+        ? $"{WorkOrderAchievementRatio * 100:F0}%"
         : "";
 
     /// <summary>主页工单卡片显示的工单内 OK 产量，与顶部工单进度使用同一口径。</summary>
@@ -238,7 +235,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
     /// <summary>实际达成率相对计划进度的差异（百分点，正=超前，负=滞后）；无计划参照时为 null。</summary>
     public double? WorkOrderScheduleDeltaPp
         => HasWorkOrderSchedule
-            ? (WorkOrderProgressRatio - WorkOrderPlannedProgressRatio) * 100
+            ? (WorkOrderAchievementRatio - WorkOrderPlannedProgressRatio) * 100
             : null;
 
     /// <summary>是否滞后于计划（≥1pp 才算滞后，避免时间误差抖动出警示）。</summary>
@@ -887,8 +884,6 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
         _lastSummaryQueryAt = DateTime.MinValue;
         _currentWorkOrderOk = 0;
         _currentWorkOrderNg = 0;
-        // 达标提示记录修剪：只保留当前工单（若有），避免长期运行集合无限增长
-        _notifiedWorkOrderIds.RemoveWhere(id => value == null || id != value.Id);
         NotifyWorkOrderProgress();
         RefreshWorkOrderSummary();
     }
@@ -1224,52 +1219,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable, INavigationP
         RefreshCurrentWorkOrder();
         // 工单内 OK 产量：后台查询 + 2s 节流，回填进度（不可每 tick 同步查）
         RefreshWorkOrderSummary();
-        // 产量达标：自动完成工单并弹出后续选择（每工单仅一次）
-        CheckWorkOrderCompletionTarget();
         RefreshDataStatus();
-    }
-
-    /// <summary>
-    /// 检查当前 Running 工单的累计产量是否达到目标产量。
-    /// 达标时自动 Complete（落库 + 后续工单三选一弹窗），每个工单只触发一次。
-    /// 产量口径与 WorkOrderProgressText 一致：_currentWorkOrderOk（工单内 OK，非会话累计）。
-    /// </summary>
-    private void CheckWorkOrderCompletionTarget()
-    {
-        if (_workOrderService == null || CurrentWorkOrder == null) return;
-        if (CurrentWorkOrder.Status != Kanban.Collector.Core.Entities.WorkOrderStatus.Running) return;
-        if (_notifiedWorkOrderIds.Contains(CurrentWorkOrder.Id)) return;
-        if (_autoCompleteWorkOrderTask is { IsCompleted: false }) return;
-        var produced = _currentWorkOrderOk;
-        if (CurrentWorkOrder.TargetQuantity > 0 && produced >= CurrentWorkOrder.TargetQuantity)
-        {
-            var order = CurrentWorkOrder;
-            _notifiedWorkOrderIds.Add(order.Id);
-            Serilog.Log.Information("工单 {OrderNo} 产量已达标（{Produced} / {Target} 件）",
-                order.OrderNo, produced, order.TargetQuantity);
-            _autoCompleteWorkOrderTask = CompleteReachedWorkOrderAsync(order);
-        }
-    }
-
-    private async Task CompleteReachedWorkOrderAsync(WorkOrder order)
-    {
-        try
-        {
-            await _workOrderService!.CompleteWorkOrderAsync(order);
-            if (!_disposeCts.IsCancellationRequested)
-                RefreshCurrentWorkOrder();
-        }
-        catch (Exception ex)
-        {
-            Serilog.Log.Warning(ex, "产量达标后自动完成工单失败 OrderNo={OrderNo}", order.OrderNo);
-            _notifiedWorkOrderIds.Remove(order.Id);
-        }
-    }
-
-    internal Task CheckWorkOrderCompletionTargetForTest()
-    {
-        CheckWorkOrderCompletionTarget();
-        return _autoCompleteWorkOrderTask ?? Task.CompletedTask;
     }
 
     public void RefreshDeviceFilterItems()

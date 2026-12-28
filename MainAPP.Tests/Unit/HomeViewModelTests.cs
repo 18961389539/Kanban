@@ -379,31 +379,24 @@ public class HomeViewModelTests : IDisposable
     }
 
     [Fact]
-    public async Task TargetReached_CompletesWorkOrderOnce()
+    public void WorkOrderSummaryDisplay_OverTarget_ShowsAbove100Percent()
     {
         AddDeviceWithRuntime("d1", "设备1");
         _connectionManager.EnsureConnected();
-        var workOrderService = Substitute.For<IWorkOrderService>();
-        workOrderService.CompleteWorkOrderAsync(Arg.Any<WorkOrder>())
-            .Returns(callInfo => Task.FromResult<WorkOrder?>(callInfo.Arg<WorkOrder>()));
-
-        using var vm = new HomeViewModel(_deviceRepository, _connectionManager, _appSettings,
-            null!, _selection, workOrderService: workOrderService);
+        using var vm = new HomeViewModel(_deviceRepository, _connectionManager, _appSettings, null!, _selection);
         var order = new WorkOrder
         {
-            Id = 7,
-            OrderNo = "WO-DONE",
+            Id = 1,
             DeviceId = "d1",
             Status = WorkOrderStatus.Running,
             TargetQuantity = 100,
         };
         vm.CurrentWorkOrder = order;
-        vm.ApplyWorkOrderSummaryForTest(order, 100, 0);
+        vm.ApplyWorkOrderSummaryForTest(order, 120, 0);
 
-        await vm.CheckWorkOrderCompletionTargetForTest();
-        await vm.CheckWorkOrderCompletionTargetForTest();
-
-        await workOrderService.Received(1).CompleteWorkOrderAsync(order);
+        Assert.Equal("120%", vm.WorkOrderAchievementDisplay);
+        // 文本允许超过 100%，进度条仍截断在 100% 防止溢出
+        Assert.Equal(1.0, vm.WorkOrderProgressRatio);
     }
 
     // ──────────── ViewDeviceDetailCommand ────────────

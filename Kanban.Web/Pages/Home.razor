@@ -615,18 +615,22 @@
         }
     }
 
-    private double WoProgressRatio
+    /// <summary>工单达成率（百分比，可超过 100%，用于文本展示）。</summary>
+    private double WoAchievementRate
     {
         get
         {
             var wo = CurrentWorkOrder;
             if (wo is null || wo.TargetQuantity <= 0) return 0;
             var ok = Dashboard.GetWorkOrderOkCount(SelectedDeviceId) ?? 0;
-            return Math.Clamp(100.0 * ok / wo.TargetQuantity, 0, 100);
+            return 100.0 * ok / wo.TargetQuantity;
         }
     }
 
-    private string WoProgressPctText => CurrentWorkOrder is null ? "" : $"{WoProgressRatio:F0}%";
+    /// <summary>进度条宽度比例（0-100，超额截断避免溢出）。</summary>
+    private double WoProgressRatio => Math.Clamp(WoAchievementRate, 0, 100);
+
+    private string WoProgressPctText => CurrentWorkOrder is null ? "" : $"{WoAchievementRate:F0}%";
 
     private string WoProgressPctClass => WoProgressRatio switch
     {

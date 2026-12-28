@@ -146,7 +146,7 @@ public sealed class WorkOrderRuntimeProduction
     /// <summary>总产量 = OkCount + NgCount。</summary>
     public int TotalCount => OkCount + NgCount;
 
-    /// <summary>达成率（0~1）= OkCount / TargetQuantity。</summary>
+    /// <summary>达成率 = OkCount / TargetQuantity（可超过 1.0；目标≤0 时为 0）。</summary>
     public double AchievementRate { get; init; }
 
     /// <summary>计划进度状态：正常、进度落后、即将超期或已超期。</summary>

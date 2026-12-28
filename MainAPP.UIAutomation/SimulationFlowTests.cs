@@ -589,46 +589,6 @@ public class SimulationFlowTests
         return found;
     }
 
-    /// <summary>轮询标题含 hint 的对话框，找到后发送按键关闭（Esc=稍后再说）。</summary>
-    private static bool WaitForDialogAndDismiss(
-        FlaUI.Core.AutomationElements.Window mainWindow,
-        string dialogTitleHint,
-        byte confirmVirtualKey,
-        int timeoutMs)
-    {
-        try { mainWindow.Focus(); } catch { }
-        var deadline = DateTime.UtcNow.AddMilliseconds(timeoutMs);
-        while (DateTime.UtcNow < deadline)
-        {
-            var dialogHwnd = FindDialogWindow(dialogTitleHint);
-            if (dialogHwnd != IntPtr.Zero)
-            {
-                keybd_event(confirmVirtualKey, 0, 0, IntPtr.Zero);
-                Thread.Sleep(50);
-                keybd_event(confirmVirtualKey, 0, KEYEVENTF_KEYUP, IntPtr.Zero);
-                return true;
-            }
-
-            var fg = GetForegroundWindow();
-            if (fg != IntPtr.Zero)
-            {
-                var fgSb = new System.Text.StringBuilder(256);
-                GetWindowText(fg, fgSb, 256);
-                if (fgSb.ToString().Contains(dialogTitleHint, StringComparison.Ordinal))
-                {
-                    keybd_event(confirmVirtualKey, 0, 0, IntPtr.Zero);
-                    Thread.Sleep(50);
-                    keybd_event(confirmVirtualKey, 0, KEYEVENTF_KEYUP, IntPtr.Zero);
-                    return true;
-                }
-            }
-
-            Thread.Sleep(200);
-        }
-
-        return false;
-    }
-
     [System.Runtime.InteropServices.DllImport("user32.dll")]
     private static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam);
     private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
@@ -786,48 +746,6 @@ public class SimulationFlowTests
         // 断言：工单状态变为已中止（Status=3）
         var status = QueryWorkOrderStatus(ctx.TempDir, "WO-TEST-001-R");
         Assert.Equal(3, status);
-    }
-
-    /// <summary>
-    /// 产量达标自动完成测试：
-    /// 设置工单目标产量=5 件，启动仿真器高速产出，验证 MainAPP 在产量达到目标时
-    /// 自动完成工单并弹出「工单已完成」后续选择框。
-    /// </summary>
-    [Fact]
-    [Trait("Category", "LongRunning")]
-    public void Simulation_ProductionTargetReached()
-    {
-        using var ctx = new SimulationContext();
-        ctx.PrepareDevicesJson();
-        ctx.PrepareSettingsJson();
-        ctx.PrepareWorkOrdersDb(singleRunning: true, firstTargetQty: 5);
-        ctx.StartSimulator("normal", 20);
-        ctx.StartApp();
-
-        Thread.Sleep(5000);
-
-        var automation = ctx.App!.Automation;
-        var window = ctx.App.MainWindow;
-        var dismissed = WaitForDialogAndDismiss(window, "工单已完成", VK_ESCAPE, timeoutMs: 60000);
-
-        var logPath = Path.Combine(ctx.TempDir, "Config", "Logs", $"kanban_{DateTime.Now:yyyyMMdd}.log");
-        var logFound = false;
-        if (File.Exists(logPath))
-        {
-            try
-            {
-                using var fs = new FileStream(logPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-                using var reader = new StreamReader(fs);
-                logFound = reader.ReadToEnd().Contains("产量已达标");
-            }
-            catch { /* 读取失败，忽略 */ }
-        }
-
-        var status = QueryWorkOrderStatus(ctx.TempDir, "WO-TEST-001-R");
-        Assert.True(dismissed || logFound || status == 2,
-            $"未检测到产量达标自动完成（弹窗: {dismissed}, 日志: {logFound}, Status={status}）。" +
-            $"日志路径: {logPath}, 存在: {File.Exists(logPath)}。" +
-            $"PlcSimulator 输出:\n{ctx.GetSimulatorOutput()}");
     }
 
     [Fact]
