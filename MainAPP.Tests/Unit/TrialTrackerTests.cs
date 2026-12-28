@@ -88,42 +88,42 @@ public class TrialTrackerTests : IDisposable
         var tracker2 = new TrialTracker(store, backup, () => tenDaysLater);
         tracker2.CheckStatus();
 
-        // 30 - 10 = 20 天
-        Assert.Equal(20, tracker2.RemainingDays);
+        // 365 - 10 = 355 天
+        Assert.Equal(355, tracker2.RemainingDays);
     }
 
     // ──────────── 试用期过期 ────────────
 
     [Fact]
-    public void CheckStatus_After30Days_ReturnsTrialExpired()
+    public void CheckStatus_After365Days_ReturnsTrialExpired()
     {
         var startTime = DateTime.UtcNow;
-        var thirtyOneDaysLater = startTime.AddDays(31);
+        var overOneYearLater = startTime.AddDays(TrialTracker.TrialDays + 1);
 
         var store = CreateStore();
         var backup = CreateRegistryBackup();
         var tracker1 = new TrialTracker(store, backup, () => startTime);
         tracker1.CheckStatus();
 
-        var tracker2 = new TrialTracker(store, backup, () => thirtyOneDaysLater);
+        var tracker2 = new TrialTracker(store, backup, () => overOneYearLater);
         var status = tracker2.CheckStatus();
 
         Assert.Equal(LicenseStatus.TrialExpired, status);
     }
 
     [Fact]
-    public void CheckStatus_Exactly30Days_ReturnsTrial()
+    public void CheckStatus_Exactly365Days_ReturnsTrial()
     {
         var startTime = DateTime.UtcNow;
-        // 30 天减 1 秒（确保还在试用期内）
-        var thirtyDaysLater = startTime.AddDays(30).AddSeconds(-1);
+        // 365 天减 1 秒（确保还在试用期内）
+        var justWithinTrial = startTime.AddDays(TrialTracker.TrialDays).AddSeconds(-1);
 
         var store = CreateStore();
         var backup = CreateRegistryBackup();
         var tracker1 = new TrialTracker(store, backup, () => startTime);
         tracker1.CheckStatus();
 
-        var tracker2 = new TrialTracker(store, backup, () => thirtyDaysLater);
+        var tracker2 = new TrialTracker(store, backup, () => justWithinTrial);
         var status = tracker2.CheckStatus();
 
         Assert.Equal(LicenseStatus.Trial, status);
@@ -231,20 +231,20 @@ public class TrialTrackerTests : IDisposable
         var trialPath = Path.Combine(_tempDir, "trial.dat");
         File.Delete(trialPath);
 
-        // 10 天后启动：应从注册表恢复 FirstLaunchUtc，剩余 20 天
+        // 10 天后启动：应从注册表恢复 FirstLaunchUtc，剩余 355 天
         var tracker2 = new TrialTracker(store, backup, () => tenDaysLater);
         var status = tracker2.CheckStatus();
 
         Assert.Equal(LicenseStatus.Trial, status);
         Assert.Equal(startTime, tracker2.CurrentState!.FirstLaunchUtc);  // 保留原始首次启动时间
-        Assert.Equal(20, tracker2.RemainingDays);
+        Assert.Equal(355, tracker2.RemainingDays);
     }
 
     [Fact]
     public void CheckStatus_TrialFileDeleted_AndRegistryShowsExpired_ReturnsTrialExpired()
     {
         var startTime = DateTime.UtcNow;
-        var thirtyOneDaysLater = startTime.AddDays(31);
+        var overOneYearLater = startTime.AddDays(TrialTracker.TrialDays + 1);
 
         var store = CreateStore();
         var backup = CreateRegistryBackup();
@@ -256,8 +256,8 @@ public class TrialTrackerTests : IDisposable
         // 删除 trial.dat
         File.Delete(Path.Combine(_tempDir, "trial.dat"));
 
-        // 31 天后启动：注册表显示已过期
-        var tracker2 = new TrialTracker(store, backup, () => thirtyOneDaysLater);
+        // 超过 365 天后启动：注册表显示已过期
+        var tracker2 = new TrialTracker(store, backup, () => overOneYearLater);
         var status = tracker2.CheckStatus();
 
         Assert.Equal(LicenseStatus.TrialExpired, status);
@@ -275,6 +275,6 @@ public class TrialTrackerTests : IDisposable
 
         Assert.Equal(LicenseStatus.Trial, status);
         Assert.Equal(now, tracker.CurrentState!.FirstLaunchUtc);  // 用当前时间初始化
-        Assert.Equal(30, tracker.RemainingDays);  // 全新试用
+        Assert.Equal(365, tracker.RemainingDays);  // 全新试用
     }
 }

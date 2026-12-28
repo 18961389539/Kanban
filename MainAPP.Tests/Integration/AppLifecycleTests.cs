@@ -125,14 +125,15 @@ public class AppLifecycleTests : IDisposable
             // 首次启动：试用期 → 放行
             Assert.Equal(LicenseStatus.Trial, gate.CheckStatus());
 
-            // 试用期过期（+31 天）→ 阻断启动
-            now = now.AddDays(31);
+            // 试用期过期（超过 TrialDays）→ 阻断启动
+            var firstLaunch = now;
+            now = firstLaunch.AddDays(TrialTracker.TrialDays + 1);
             Assert.Equal(LicenseStatus.TrialExpired, gate.CheckStatus());
             AssertBlocking(LicenseStatus.TrialExpired);
 
             // 时间回拨（退到首次启动之前）→ 判定篡改 → 阻断启动
             // 注意：TrialExpired 分支早退不推进 LastLaunchUtc，须回拨越过 FirstLaunchUtc 才触发篡改判定
-            now = now.AddDays(-40);
+            now = firstLaunch.AddSeconds(-10);
             Assert.Equal(LicenseStatus.TrialManipulated, gate.CheckStatus());
             AssertBlocking(LicenseStatus.TrialManipulated);
         }

@@ -3,11 +3,11 @@ using LicenseManager.Models;
 namespace LicenseManager.Services;
 
 /// <summary>
-/// 试用期状态机：管理 30 天试用期的状态转换与时间回拨检测。
+/// 试用期状态机：管理 365 天试用期的状态转换与时间回拨检测。
 /// </summary>
 /// <remarks>
 /// 试用期规则：
-/// - 首次启动时记录 FirstLaunchUtc，30 天后过期
+/// - 首次启动时记录 FirstLaunchUtc，365 天后过期
 /// - 每次启动对比当前时间与 LastLaunchUtc，若早于上次（容忍 5 秒漂移）→ 判定篡改
 /// - 同时对比系统启动时间（Environment.TickCount64），系统启动时间倒退 → 判定篡改
 /// - 篡改后试用期立即失效，必须激活才能继续使用
@@ -20,7 +20,7 @@ namespace LicenseManager.Services;
 public class TrialTracker
 {
     /// <summary>试用期总天数</summary>
-    public const int TrialDays = 30;
+    public const int TrialDays = 365;
 
     /// <summary>容忍的时钟漂移（秒）：避免 NTP 同步导致误判</summary>
     private const int ClockDriftToleranceSec = 5;

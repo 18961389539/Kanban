@@ -49,7 +49,7 @@ function Get-HmacKey {
 
     if (-not $PersistMachine) {
         Write-Host "KANBAN_HMAC_KEY is not configured on this computer." -ForegroundColor Yellow
-        Write-Host "MainAPP will start without HMAC and use the 30-day trial when no license is installed." -ForegroundColor Yellow
+        Write-Host "MainAPP will start without HMAC and use the 365-day trial when no license is installed." -ForegroundColor Yellow
         return $null
     }
 

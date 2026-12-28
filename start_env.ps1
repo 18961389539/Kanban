@@ -46,7 +46,7 @@ function Resolve-HmacKey {
     }
     if ([string]::IsNullOrWhiteSpace($candidate)) {
         Remove-Item "Env:\$HmacEnvName" -ErrorAction SilentlyContinue
-        Write-Host "未配置 $HmacEnvName；MainAPP 在没有 license.dat 时将使用 30 天试用。" -ForegroundColor Yellow
+        Write-Host "未配置 $HmacEnvName；MainAPP 在没有 license.dat 时将使用 365 天试用。" -ForegroundColor Yellow
         return $null
     }
 
@@ -176,7 +176,7 @@ function Wait-ForComponents(
     throw "组件未在 30 秒内就绪：PlcSimulator=$simReady，Collector readiness=$lastReadyError。"
 }
 
-# 启动前先解析授权密钥。没有密钥时保留 MainAPP 的 30 天试用路径，
+# 启动前先解析授权密钥。没有密钥时保留 MainAPP 的 365 天试用路径，
 # 但提供了非法密钥仍立即失败，避免使用错误密钥启动正式授权环境。
 $hmacKey = Resolve-HmacKey
 if ([string]::IsNullOrWhiteSpace($hmacKey)) {

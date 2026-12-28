@@ -8,7 +8,7 @@ namespace LicenseManager.Models;
 /// </summary>
 public class TrialState
 {
-    /// <summary>首次启动时间（UTC）。试用期 30 天从此刻开始计算。</summary>
+    /// <summary>首次启动时间（UTC）。试用期 365 天从此刻开始计算。</summary>
     public DateTime FirstLaunchUtc { get; set; }
 
     /// <summary>上次启动时间（UTC）。用于检测时间回拨（当前时间不应早于上次启动时间）。</summary>

@@ -11,7 +11,7 @@ public enum LicenseStatus
     /// <summary>试用期内</summary>
     Trial,
 
-    /// <summary>试用期已过 30 天</summary>
+    /// <summary>试用期已过 365 天</summary>
     TrialExpired,
 
     /// <summary>检测到时间回拨等篡改行为，试用期立即失效</summary>
