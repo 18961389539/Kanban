@@ -1,7 +1,8 @@
-using HslCommunication;
+﻿using HslCommunication;
 using HslCommunication.Profinet.Siemens;
 using Kanban.Collector.Core.Models;
 using Microsoft.Extensions.Logging;
+using Kanban.Collector.Core.Localization;
 
 namespace Kanban.Collector.Core.Services;
 
@@ -46,6 +47,6 @@ internal sealed class HslSiemensPlcDriver : HslNetworkPlcDriver<SiemensS7Net>
         "S400" => SiemensPLCS.S400,
         "S200SMART" => SiemensPLCS.S200Smart,
         "S200" => SiemensPLCS.S200,
-        _ => throw new InvalidOperationException($"不支持的 Siemens 型号：{model}"),
+        _ => throw new InvalidOperationException(ServerText.Format("Plc_SiemensModelUnsupported", "不支持的 Siemens 型号：{0}", model)),
     };
 }

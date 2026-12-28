@@ -1,4 +1,4 @@
-using Kanban.Client;
+﻿using Kanban.Client;
 using Kanban.Contracts;
 using Kanban.Contracts.Dtos;
 using Kanban.Contracts.Enums;
@@ -347,20 +347,20 @@ public class KanbanDataClientIntegrationTests : IAsyncLifetime
     public async Task EnsureConnectionEstablished_BeforeConnect_Throws()
     {
         await using var client = CreateClient();
-        Assert.Throws<InvalidOperationException>(client.EnsureConnectionEstablished);
+        Assert.Throws<KanbanNotConnectedException>(client.EnsureConnectionEstablished);
     }
 
     [Fact]
     public async Task OnStatusEvent_BeforeConnect_ThrowsInvalidOperation()
     {
         await using var client = CreateClient();
-        Assert.Throws<InvalidOperationException>(() => client.OnStatusEvent(_ => { }));
+        Assert.Throws<KanbanNotConnectedException>(() => client.OnStatusEvent(_ => { }));
     }
 
     [Fact]
     public async Task RemainingInvokeMethods_BeforeConnect_FaultWithInvalidOperation()
     {
-        // 覆盖未连接路径的其余 Invoke 方法族（EnsureConnected 前置校验统一抛 InvalidOperationException）
+        // 覆盖未连接路径的其余 Invoke 方法族（EnsureConnected 前置校验统一抛 KanbanNotConnectedException）
         await using var client = CreateClient();
         await using var adminClient = CreateAdminClient();
         var calls = new Func<Task>[]
@@ -392,6 +392,6 @@ public class KanbanDataClientIntegrationTests : IAsyncLifetime
             () => client.GetLanguageAsync(TestContext.Current.CancellationToken),
         };
         foreach (var call in calls)
-            await Assert.ThrowsAsync<InvalidOperationException>(async () => await call());
+            await Assert.ThrowsAsync<KanbanNotConnectedException>(async () => await call());
     }
 }

@@ -2673,7 +2673,7 @@ Wpf,Web_Pl_ResetAll,全部清零,Reset All,一括クリア,Zerar tudo
 Wpf,Web_Pl_ResetAllHint,全部设备 OEE 清零,Reset OEE for All Devices,全デバイスの OEE クリア,Zerar OEE de todos os dispositivos
 Wpf,Web_Pl_ResetAllConfirm,确定清零全部 {0} 台设备的 OEE 吗？此操作不可撤销。,Reset OEE for all {0} devices? This cannot be undone.,全 {0} 台のデバイスの OEE をクリアしますか？この操作は取消できません。,Zerar o OEE de todos os {0} dispositivos? Esta operação não pode ser desfeita.
 Wpf,Web_Pl_ResetAllOk,已触发全部设备 OEE 清零（{0}/{1} 台）,OEE reset triggered for all devices ({0}/{1}),全デバイスの OEE クリアを実行しました（{0}/{1} 台）,Zeramento de OEE acionado para todos os dispositivos ({0}/{1})
-Wpf,Web_Pl_ResetAllFail,全部设备 OEE 清零失败：{0},Reset OEE for all devices failed: {0},全デバイス OEE クリア失敗：{0},Falha ao zerar o OEE de todos os dispositivos: {0}
+Wpf,Web_Pl_ResetAllFail,全部设备 OEE 清零失败，请稍后重试。,Reset OEE for all devices failed. Please try again later.,全デバイスの OEE クリアに失敗しました。しばらくしてから再試行してください。,Falha ao zerar o OEE de todos os dispositivos. Tente novamente mais tarde.
 Wpf,Web_Pl_ResetAllTypeToken,确认清零,RESET,クリア確認,ZERAR
 Wpf,Web_Pl_ResetAllTypeHint,请输入「{0}」以确认此不可撤销操作。,Type {0} to confirm this irreversible action.,「{0}」と入力して、この取消できない操作を確認してください。,Digite {0} para confirmar esta operação irreversível.
 Wpf,Web_Pl_ResetAllCarouselBlocked,过道电视轮播开启时已锁定产线清零。,Line OEE reset is locked while kiosk carousel is on.,通路テレビのカルーセル中はライン OEE クリアをロックします。,A redefinição de OEE da linha está bloqueada com o carrossel do kiosk ligado.
@@ -3780,3 +3780,72 @@ Wpf,AssistantMon_BannerFormatNoExplanation,{0} — {1},{0} — {1},{0} — {1},{
 Wpf,AssistantQ_SqlLimitReached,本次问答的 SQL 查询次数已达上限（{0} 次）。请基于上面已经查到的数据回答，或改用产量、OEE、停机等专用工具；不要再调用 query_sql 或 execute_sql。,"The SQL query limit for this Q&A has been reached ({0} times). Answer using the data already retrieved above, or switch to dedicated tools such as output, OEE, or downtime; do not call query_sql or execute_sql again.",この質問の SQL クエリ回数が上限（{0} 回）に達しました。すでに取得したデータに基づいて回答するか、生産量・OEE・停止時間などの専用ツールに切り替えてください。query_sql や execute_sql を再度呼び出さないでください。,"O limite de consultas SQL desta pergunta foi atingido ({0} vezes). Responda com os dados já obtidos acima ou use ferramentas dedicadas como produção, OEE ou tempo parado; não chame query_sql ou execute_sql novamente."
 Wpf,AssistantQ_AnswerCheckMetricMissing,指标「{0}」未在查询结果中出现。,"Metric ""{0}"" did not appear in the query results.",指標「{0}」が照会結果に現れていません。,"A métrica ""{0}"" não apareceu nos resultados da consulta."
 Wpf,AssistantQ_AnswerCheckDeviceMissing,设备「{0}」未在查询结果中出现。,"Device ""{0}"" did not appear in the query results.",設備「{0}」が照会結果に現れていません。,"O dispositivo ""{0}"" não apareceu nos resultados da consulta."
+Wpf,Lic_Title,软件激活,Software Activation,ソフトウェアのアクティベーション,Ativação do software
+Wpf,Lic_MachineCodePrompt,当前机器码（请将此码发送给管理员以获取激活码）：,Machine code (send this code to your administrator to obtain an activation key):,現在のマシンコード（このコードを管理者に送信してアクティベーションキーを取得してください）：,Código da máquina (envie este código ao administrador para obter uma chave de ativação):
+Wpf,Lic_Copy,复制,Copy,コピー,Copiar
+Wpf,Lic_ProductKeyPrompt,请输入激活码：,Enter activation key:,アクティベーションキーを入力してください：,Digite a chave de ativação:
+Wpf,Lic_ProductKeyPlaceholder,粘贴激活码（支持旧版和新版格式）,Paste activation key (old and new formats supported),アクティベーションキーを貼り付け（旧形式・新形式に対応）,Cole a chave de ativação (formatos antigo e novo suportados)
+Wpf,Lic_Cancel,取消,Cancel,キャンセル,Cancelar
+Wpf,Lic_Activate,激活,Activate,アクティベート,Ativar
+Wpf,Lic_Activated,激活成功！,Activated successfully!,アクティベーションに成功しました！,Ativação bem-sucedida!
+Wpf,Lic_MachineCodeCopied,机器码已复制到剪贴板,Machine code copied to clipboard,マシンコードをクリップボードにコピーしました,Código da máquina copiado para a área de transferência
+Wpf,Lic_CopyFailed,复制失败，请手动记录机器码,Copy failed. Please record the machine code manually.,コピーに失敗しました。マシンコードを手動で記録してください。,Falha ao copiar. Anote o código da máquina manualmente.
+Wpf,Lic_LockoutSeconds,错误次数过多，已锁定。请 {0} 秒后重试。,Too many failed attempts. Locked. Try again in {0} seconds.,失敗回数が多すぎるためロックされました。{0} 秒後に再試行してください。,Muitas tentativas falhas. Bloqueado. Tente novamente em {0} segundos.
+Wpf,Lic_LockoutMinutes,错误次数过多，已锁定 {0} 分钟。,Too many failed attempts. Locked for {0} minutes.,失敗回数が多すぎるため {0} 分間ロックされました。,Muitas tentativas falhas. Bloqueado por {0} minutos.
+Wpf,Lic_InvalidKeyRemaining,激活码无效或与当前机器不匹配，剩余尝试次数：{0}。,Invalid activation key or machine mismatch. Remaining attempts: {0}.,アクティベーションキーが無効か、このマシンと一致しません。残りの試行回数：{0}。,Chave de ativação inválida ou incompatível com esta máquina. Tentativas restantes: {0}.
+Wpf,Lic_InvalidKey,激活码无效或与当前机器不匹配。,Invalid activation key or machine mismatch.,アクティベーションキーが無効か、このマシンと一致しません。,Chave de ativação inválida ou incompatível com esta máquina.
+Wpf,Lic_KeyExpired,该激活码已于 {0} 过期。,This activation key expired on {0}.,このアクティベーションキーは {0} に期限切れになりました。,Esta chave de ativação expirou em {0}.
+Wpf,Assistant_Error_NoReply,模型没有返回文字,The model returned no text,モデルからテキストが返されませんでした,O modelo não retornou texto
+Wpf,Assistant_Error_HttpStatus,模型服务返回 HTTP {0},Model service returned HTTP {0},モデルサービスが HTTP {0} を返しました,O serviço de modelo retornou HTTP {0}
+Wpf,Assistant_Error_Unexpected,请求失败，请稍后重试。,Request failed. Please try again later.,リクエストに失敗しました。しばらくしてから再試行してください。,Falha na solicitação. Tente novamente mais tarde.
+Core,WorkOrder_StartInvalid,工单 {0} 当前状态为 {1}，无法开始（仅 Pending 可开始）,Work order {0} is in status {1} and cannot be started (only Pending can be started),作業指示 {0} はステータス {1} のため開始できません（Pending のみ開始可能）,A ordem de trabalho {0} está no status {1} e não pode ser iniciada (somente Pending pode ser iniciada)
+Core,WorkOrder_CompleteInvalid,工单 {0} 当前状态为 {1}，无法完成（仅 Running 可完成）,Work order {0} is in status {1} and cannot be completed (only Running can be completed),作業指示 {0} はステータス {1} のため完了できません（Running のみ完了可能）,A ordem de trabalho {0} está no status {1} e não pode ser concluída (somente Running pode ser concluída)
+Core,WorkOrder_AbortInvalid,工单 {0} 当前状态为 {1}，无法中止（仅 Running/Pending 可中止）,Work order {0} is in status {1} and cannot be aborted (only Running/Pending can be aborted),作業指示 {0} はステータス {1} のため中止できません（Running/Pending のみ中止可能）,A ordem de trabalho {0} está no status {1} e não pode ser abortada (somente Running/Pending pode ser abortada)
+Wpf,Lic_FingerprintFailed,无法采集任何硬件标识（CPU/主板/磁盘/MachineGuid/MAC 均失败），无法生成机器码。,Unable to collect any hardware identifier (CPU/mainboard/disk/MachineGuid/MAC all failed); cannot generate the machine code.,ハードウェア識別子を取得できません（CPU/マザーボード/ディスク/MachineGuid/MAC がすべて失敗）。マシンコードを生成できません。,Não foi possível coletar nenhum identificador de hardware (CPU/placa-mãe/disco/MachineGuid/MAC falharam); não é possível gerar o código da máquina.
+Core,Dev_DataSourceLegacyMigrateFailed,数据源「{0}」旧版字段迁移失败,"Failed to migrate legacy fields for data source ""{0}""",データソース「{0}」の旧版フィールド移行に失敗しました,"Falha ao migrar campos legados da fonte de dados ""{0}"""
+Core,Dev_AlarmIdInvalid,设备「{0}」报警 Id 无效或重复,"Device ""{0}"" has an invalid or duplicate alarm Id",デバイス「{0}」のアラーム ID が無効または重複しています,"O dispositivo ""{0}"" tem um ID de alarme inválido ou duplicado"
+Core,Dev_SourceIdInvalid,设备「{0}」采集源 Id 无效或重复,"Device ""{0}"" has an invalid or duplicate data source Id",デバイス「{0}」の収集ソース ID が無効または重複しています,"O dispositivo ""{0}"" tem um ID de fonte de dados inválido ou duplicado"
+Core,Dev_SourceValueIdInvalid,采集源「{0}」值项 Id 无效或重复,"Data source ""{0}"" has an invalid or duplicate value item Id",収集ソース「{0}」の値項目 ID が無効または重複しています,"A fonte de dados ""{0}"" tem um ID de item de valor inválido ou duplicado"
+Core,Dev_ChildIdInvalid,设备「{0}」{1} Id 无效或重复,"Device ""{0}"" has an invalid or duplicate {1} Id",デバイス「{0}」の{1} ID が無効または重複しています,"O dispositivo ""{0}"" tem um ID de {1} inválido ou duplicado"
+Core,Dev_KindDefect,缺陷,defect,不良,defeito
+Core,Dev_KindCounterAlarm,计数报警,counter alarm,カウントアラーム,alarme de contagem
+Core,Db_MigrationMissingTable,数据库 {0} 迁移后缺少关键表 {1}，已停止启动以避免数据写入异常。,Database {0} is missing required table {1} after migration; startup stopped to avoid data write errors.,データベース {0} は移行後に必須テーブル {1} が欠落しているため、データ書き込み異常を防ぐため起動を停止しました。,O banco de dados {0} não possui a tabela obrigatória {1} após a migração; a inicialização foi interrompida para evitar erros de gravação.
+Core,Settings_RootMustBeObject,settings.json 根节点必须是 JSON 对象。,The root of settings.json must be a JSON object.,settings.json のルートは JSON オブジェクトである必要があります。,A raiz de settings.json deve ser um objeto JSON.
+Core,Settings_MissingMigrator,缺少 settings.json 从版本 {0} 开始的迁移器。,Missing settings.json migrator starting from version {0}.,settings.json のバージョン {0} 以降の移行ツールがありません。,Migrador de settings.json ausente para a versão {0} em diante.
+Core,Plc_ConfigMustBeObject,PlcConfig 必须是 JSON 对象。,PlcConfig must be a JSON object.,PlcConfig は JSON オブジェクトである必要があります。,PlcConfig deve ser um objeto JSON.
+Core,Plc_ProfileNotFound,不存在的连接档案：{0}。,Connection profile does not exist: {0}.,存在しない接続プロファイル：{0}。,Perfil de conexão inexistente: {0}.
+Core,Plc_AdapterRegistrationDuplicate,以下协议/PLC 品牌组合注册了多个适配器：{0}。每个组合只能注册一个适配器。,Multiple adapters are registered for the following protocol/PLC brand combinations: {0}. Each combination may only register one adapter.,次のプロトコル/PLC ブランドの組み合わせに複数のアダプターが登録されています：{0}。各組み合わせには 1 つのアダプターのみ登録できます。,Vários adaptadores registrados para as seguintes combinações de protocolo/marca de PLC: {0}. Cada combinação pode registrar apenas um adaptador.
+Core,Plc_AdapterNotFound,未找到 PLC 品牌 {0} 的适配器。,No adapter found for PLC brand {0}.,PLC ブランド {0} のアダプターが見つかりません。,Adaptador não encontrado para a marca de PLC {0}.
+Core,Plc_BrandAdapterDuplicate,PLC 品牌 {0} 注册了多个适配器：{1}。,Multiple adapters are registered for PLC brand {0}: {1}.,PLC ブランド {0} に複数のアダプターが登録されています：{1}。,Vários adaptadores registrados para a marca de PLC {0}: {1}.
+Core,Plc_BrandDescriptorDuplicate,PLC 品牌描述符重复注册：{0},Duplicate PLC brand descriptor registration: {0},PLC ブランド記述子の重複登録：{0},Registro duplicado do descritor de marca de PLC: {0}
+Core,Plc_BrandDescriptorMissing,未注册 PLC 品牌 {0} 的描述符。,No descriptor registered for PLC brand {0}.,PLC ブランド {0} の記述子が登録されていません。,Nenhum descritor registrado para a marca de PLC {0}.
+Core,Plc_SiemensModelUnsupported,不支持的 Siemens 型号：{0},Unsupported Siemens model: {0},未対応の Siemens モデル：{0},Modelo Siemens não suportado: {0}
+Core,DataSourceReader_NoneRegistered,至少需要注册一个数据源 reader。,At least one data source reader must be registered.,データソース reader を少なくとも 1 つ登録する必要があります。,Pelo menos um leitor de fonte de dados deve ser registrado.
+Core,DataSourceReader_Duplicate,数据源 reader 注册冲突：{0}。,Data source reader registration conflict: {0}.,データソース reader の登録が競合しています：{0}。,Conflito no registro do leitor de fonte de dados: {0}.
+Core,Map_UnsupportedPlcBrand,不支持的 PLC 品牌,Unsupported PLC brand,未対応の PLC ブランド,Marca de PLC não suportada
+Core,Map_UnsupportedSiemensFormat,不支持的 Siemens 数据格式,Unsupported Siemens data format,未対応の Siemens データ形式,Formato de dados Siemens não suportado
+Core,Map_UnsupportedModbusFormat,不支持的 Modbus 数据格式,Unsupported Modbus data format,未対応の Modbus データ形式,Formato de dados Modbus não suportado
+Core,Map_UnsupportedInovanceSeries,不支持的汇川系列,Unsupported Inovance series,未対応のイノバンスシリーズ,Série Inovance não suportada
+Core,Map_UnsupportedInovanceFormat,不支持的汇川数据格式,Unsupported Inovance data format,未対応のイノバンスデータ形式,Formato de dados Inovance não suportado
+Wpf,Iss_Title,激活码签发工具,Activation Key Issuer,アクティベーションキー発行ツール,Ferramenta de emissão de chave de ativação
+Wpf,Iss_Heading,激活码签发,Issue Activation Key,アクティベーションキーの発行,Emitir chave de ativação
+Wpf,Iss_Subtitle,粘贴客户提供的机器码，生成激活码后发给客户,"Paste the customer's machine code, generate an activation key, and send it to the customer",顧客から提供されたマシンコードを貼り付け、アクティベーションキーを生成して顧客に送付します,"Cole o código da máquina do cliente, gere a chave de ativação e envie ao cliente"
+Wpf,Iss_MachineCodeLabel,机器码（8 位，A-Z 与 2-7）,"Machine code (8 characters, A-Z and 2-7)",マシンコード（8 文字、A-Z と 2-7）,"Código da máquina (8 caracteres, A-Z e 2-7)"
+Wpf,Iss_AuthTypeLabel,授权类型,License type,ライセンスの種類,Tipo de licença
+Wpf,Iss_Permanent,永久授权,Perpetual license,永久ライセンス,Licença permanente
+Wpf,Iss_ExpireHint,（到期日，按 UTC）,"(expiry date, UTC)",（有効期限、UTC）,"(data de expiração, UTC)"
+Wpf,Iss_Generate,生成激活码,Generate activation key,アクティベーションキーを生成,Gerar chave de ativação
+Wpf,Iss_ActivationCodeLabel,激活码,Activation key,アクティベーションキー,Chave de ativação
+Wpf,Iss_Copy,复制,Copy,コピー,Copiar
+Wpf,Iss_ErrMachineCodeLength,机器码必须为 8 字符，当前 {0} 位。,Machine code must be 8 characters; current length is {0}.,マシンコードは 8 文字である必要があります（現在 {0} 文字）。,O código da máquina deve ter 8 caracteres; comprimento atual: {0}.
+Wpf,Iss_ErrMachineCodeFormat,机器码不是合法的 Base32 编码（仅允许 A-Z 与 2-7）。,Machine code is not valid Base32 (only A-Z and 2-7 are allowed).,マシンコードが有効な Base32 ではありません（A-Z と 2-7 のみ使用可能）。,O código da máquina não é um Base32 válido (somente A-Z e 2-7 são permitidos).
+Wpf,Iss_ErrExpireRequired,请选择到期日期，或勾选「永久授权」。,"Select an expiry date, or check ""Perpetual license"".",有効期限を選択するか、「永久ライセンス」をチェックしてください。,"Selecione uma data de expiração ou marque ""Licença permanente""."
+Wpf,Iss_TypeLimited,限期授权（到期 {0}）,Time-limited license (expires {0}),期限付きライセンス（期限 {0}）,Licença por tempo limitado (expira em {0})
+Wpf,Iss_GeneratedCopied,已生成{0}，激活码已复制到剪贴板。记录已保存：{1},Generated {0}; the activation key was copied to the clipboard. Record saved: {1},{0}を生成しました。アクティベーションキーをクリップボードにコピーしました。記録を保存しました：{1},{0} gerado; a chave de ativação foi copiada para a área de transferência. Registro salvo: {1}
+Wpf,Iss_GeneratedNotCopied,已生成{0}，记录已保存：{1}；剪贴板暂不可用，请点击“复制”。,Generated {0}; record saved: {1}. Clipboard is unavailable; click Copy.,{0}を生成しました。記録を保存しました：{1}。クリップボードは使用できないため、「コピー」をクリックしてください。,{0} gerado; registro salvo: {1}. A área de transferência não está disponível; clique em Copiar.
+Wpf,Iss_GeneratedFailed,生成失败：{0},Generation failed: {0},生成に失敗しました：{0},Falha ao gerar: {0}
+Wpf,Iss_Copied,激活码已复制到剪贴板。,Activation key copied to clipboard.,アクティベーションキーをクリップボードにコピーしました。,Chave de ativação copiada para a área de transferência.
+Wpf,Iss_CopyUnavailable,剪贴板暂不可用，请稍后重试。,Clipboard is unavailable. Please try again later.,クリップボードは使用できません。しばらくしてから再試行してください。,A área de transferência não está disponível. Tente novamente mais tarde.
+Wpf,Lic_SigningKeyMissing,签发私钥不存在：{0}。请先在签发机初始化 license-signing-key.pem。,Signing private key not found: {0}. Initialize license-signing-key.pem on the signing machine first.,署名用秘密鍵が見つかりません：{0}。先に署名機で license-signing-key.pem を初期化してください。,Chave privada de assinatura não encontrada: {0}. Inicialize license-signing-key.pem na máquina de assinatura primeiro.
+Wpf,Lic_SigningKeyMismatch,签发私钥与客户端内置公钥不匹配。请恢复正确的 license-signing-key.pem，或重新发布包含匹配公钥的客户端。,The signing private key does not match the client's built-in public key. Restore the correct license-signing-key.pem or republish the client with the matching public key.,署名用秘密鍵がクライアント内蔵の公開鍵と一致しません。正しい license-signing-key.pem を復元するか、一致する公開鍵を含むクライアントを再発行してください。,A chave privada de assinatura não corresponde à chave pública integrada do cliente. Restaure o license-signing-key.pem correto ou republique o cliente com a chave pública correspondente.
+Wpf,Lic_SigningKeyLoadFailed,签发私钥无法加载：{0}。,Failed to load the signing private key: {0}.,署名用秘密鍵を読み込めません：{0}。,Falha ao carregar a chave privada de assinatura: {0}.

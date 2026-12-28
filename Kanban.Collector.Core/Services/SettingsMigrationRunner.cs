@@ -1,5 +1,6 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Text.Json.Nodes;
+using Kanban.Collector.Core.Localization;
 
 namespace Kanban.Collector.Core.Services;
 
@@ -31,7 +32,7 @@ internal sealed class SettingsMigrationRunner
     public string Migrate(string json)
     {
         var node = JsonNode.Parse(json) as JsonObject
-            ?? throw new JsonException("settings.json 根节点必须是 JSON 对象。");
+            ?? throw new JsonException(ServerText.Get("Settings_RootMustBeObject", "settings.json 根节点必须是 JSON 对象。"));
         var version = node["SchemaVersion"]?.GetValue<int>() ?? 0;
         if (version > CurrentVersion)
             throw new UnsupportedSettingsVersionException(version, CurrentVersion);
@@ -39,7 +40,7 @@ internal sealed class SettingsMigrationRunner
         while (version < CurrentVersion)
         {
             var migration = _migrations.SingleOrDefault(item => item.FromVersion == version)
-                ?? throw new InvalidOperationException($"缺少 settings.json 从版本 {version} 开始的迁移器。");
+                ?? throw new InvalidOperationException(ServerText.Format("Settings_MissingMigrator", "缺少 settings.json 从版本 {0} 开始的迁移器。", version));
             node = migration.Migrate(node);
             version = migration.FromVersion + 1;
             node["SchemaVersion"] = version;

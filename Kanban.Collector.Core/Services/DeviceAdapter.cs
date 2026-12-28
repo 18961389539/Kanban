@@ -75,10 +75,9 @@ public sealed class DeviceAdapterResolver : IDeviceAdapterResolver
             .ToList();
         if (duplicates.Count > 0)
         {
-            var detail = string.Join("、", duplicates.Select(g =>
+            var detail = string.Join(ServerText.Get("Common_ListSeparator", "、"), duplicates.Select(g =>
                 $"{g.Key.ProtocolKey}/{g.Key.Brand}({string.Join("+", g.Select(a => a.GetType().Name))})"));
-            throw new InvalidOperationException(
-                $"以下协议/PLC 品牌组合注册了多个适配器：{detail}。每个组合只能注册一个适配器。");
+            throw new InvalidOperationException(ServerText.Format("Plc_AdapterRegistrationDuplicate", "以下协议/PLC 品牌组合注册了多个适配器：{0}。每个组合只能注册一个适配器。", detail));
         }
     }
 
@@ -86,11 +85,10 @@ public sealed class DeviceAdapterResolver : IDeviceAdapterResolver
     {
         var matches = _adapters.Where(adapter => adapter.Brand == brand).ToList();
         if (matches.Count == 0)
-            throw new InvalidOperationException($"未找到 PLC 品牌 {brand} 的适配器。");
+            throw new InvalidOperationException(ServerText.Format("Plc_AdapterNotFound", "未找到 PLC 品牌 {0} 的适配器。", brand));
         if (matches.Count > 1)
         {
-            throw new InvalidOperationException(
-                $"PLC 品牌 {brand} 注册了多个适配器：{string.Join("、", matches.Select(adapter => adapter.GetType().Name))}。");
+            throw new InvalidOperationException(ServerText.Format("Plc_BrandAdapterDuplicate", "PLC 品牌 {0} 注册了多个适配器：{1}。", brand, string.Join(ServerText.Get("Common_ListSeparator", "、"), matches.Select(adapter => adapter.GetType().Name))));
         }
         return matches[0];
     }

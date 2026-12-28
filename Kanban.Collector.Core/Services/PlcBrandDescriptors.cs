@@ -1,4 +1,4 @@
-using Kanban.Collector.Core.Localization;
+﻿using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
 using Microsoft.Extensions.Logging;
 
@@ -39,7 +39,7 @@ public sealed class PlcBrandRegistry : IPlcBrandRegistry
         var materialized = descriptors.ToArray();
         var duplicates = materialized.GroupBy(item => item.Brand).Where(group => group.Count() > 1).ToArray();
         if (duplicates.Length > 0)
-            throw new InvalidOperationException($"PLC 品牌描述符重复注册：{string.Join("、", duplicates.Select(group => group.Key))}");
+            throw new InvalidOperationException(ServerText.Format("Plc_BrandDescriptorDuplicate", "PLC 品牌描述符重复注册：{0}", string.Join(ServerText.Get("Common_ListSeparator", "、"), duplicates.Select(group => group.Key))));
 
         _descriptors = materialized.ToDictionary(item => item.Brand);
     }
@@ -48,7 +48,7 @@ public sealed class PlcBrandRegistry : IPlcBrandRegistry
 
     public IPlcBrandDescriptor Resolve(PlcBrand brand) => _descriptors.TryGetValue(brand, out var descriptor)
         ? descriptor
-        : throw new InvalidOperationException($"未注册 PLC 品牌 {brand} 的描述符。");
+        : throw new InvalidOperationException(ServerText.Format("Plc_BrandDescriptorMissing", "未注册 PLC 品牌 {0} 的描述符。", brand));
 }
 
 internal abstract class PlcBrandDescriptorBase : IPlcBrandDescriptor

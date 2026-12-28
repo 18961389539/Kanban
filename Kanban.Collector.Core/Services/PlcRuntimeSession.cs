@@ -1,4 +1,4 @@
-using Kanban.Collector.Core.Localization;
+﻿using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
 
 namespace Kanban.Collector.Core.Services;
@@ -162,7 +162,7 @@ public sealed class PlcRuntimeSessionManager : IPlcRuntimeSessionManager
         {
             ThrowIfDisposed();
             var profile = _settings.FindConnectionProfile(normalizedId)
-                ?? throw new InvalidOperationException($"不存在的连接档案：{normalizedId}。");
+                ?? throw new InvalidOperationException(ServerText.Format("Plc_ProfileNotFound", "不存在的连接档案：{0}。", normalizedId));
             if (string.Equals(normalizedId, ConnectionProfile.DefaultId, StringComparison.OrdinalIgnoreCase))
                 return _defaultSession;
 

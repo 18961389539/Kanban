@@ -1,4 +1,4 @@
-using Kanban.Collector.Core.Entities;
+﻿using Kanban.Collector.Core.Entities;
 using Kanban.Collector.Core.Models;
 using OxyPlot.Annotations;
 using OxyPlot.Axes;
@@ -716,9 +716,7 @@ public partial class OverviewViewModel : ObservableObject, IDisposable, INavigat
             // Remote 模式启动竞态：MainAPP 启动早期（连接 Collector 之前）会自动触发一次刷新，
             // 属瞬态而非数据故障——不弹错误打扰用户，延迟数秒后自动重试（连接通常 2~5s 内建立）。
             // 重试上限 2 次：连接持续失败时交给外层重连循环，避免每 3s 一次的刷新风暴。
-            if (ex is InvalidOperationException ioe
-                && ioe.Message.Contains(KanbanDataClient.NotConnectedMessage, StringComparison.Ordinal)
-                && _remoteRefreshRetries < 2)
+            if (ex is KanbanNotConnectedException && _remoteRefreshRetries < 2)
             {
                 _remoteRefreshRetries++;
                 Log.Warning("概览页刷新早于采集服务连接（第 {Retry} 次），2s 后自动重试", _remoteRefreshRetries);
@@ -735,8 +733,9 @@ public partial class OverviewViewModel : ObservableObject, IDisposable, INavigat
                 return;
             }
             Log.Warning(ex, "概览页数据查询失败");
-            QueryErrorMessage = ex.Message;
-            _dialog.NotifyError(string.Format(Strings.Prompt_FailedLoadReviewData, ex.Message));
+            var errorMessage = ex is KanbanNotConnectedException ? Strings.Msg_CollectorConnected : ex.Message;
+            QueryErrorMessage = errorMessage;
+            _dialog.NotifyError(string.Format(Strings.Prompt_FailedLoadReviewData, errorMessage));
         }
         finally
         {

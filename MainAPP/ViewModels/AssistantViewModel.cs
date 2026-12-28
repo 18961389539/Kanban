@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Globalization;
 using System.Text.Json;
@@ -335,7 +335,9 @@ public partial class AssistantViewModel : ObservableObject
                 }
                 catch (Exception ex)
                 {
-                    Status = string.Format(CultureInfo.InvariantCulture, AssistantUiVocabulary.ExportFailed, ex.Message);
+                    if (ex is not (AssistantUserException or TimeoutException))
+                        Serilog.Log.Error(ex, "Assistant export failed");
+                    Status = string.Format(CultureInfo.InvariantCulture, AssistantUiVocabulary.ExportFailed, UserFacingError(ex));
                 }
 
                 break;
@@ -371,7 +373,9 @@ public partial class AssistantViewModel : ObservableObject
                 }
                 catch (Exception ex)
                 {
-                    Status = string.Format(CultureInfo.InvariantCulture, AssistantUiVocabulary.TrackingTaskFailed, ex.Message);
+                    if (ex is not (AssistantUserException or TimeoutException))
+                        Serilog.Log.Error(ex, "Assistant follow-up task failed");
+                    Status = string.Format(CultureInfo.InvariantCulture, AssistantUiVocabulary.TrackingTaskFailed, UserFacingError(ex));
                 }
 
                 break;
@@ -490,6 +494,15 @@ public partial class AssistantViewModel : ObservableObject
             // 剪贴板被其他进程占用等系统级失败：忽略，不打断问答
         }
     }
+
+    /// <summary>
+    /// 只有已本地化的用户可见异常才把 Message 显示到状态行；其余（OS/网络/内部异常）显示通用提示并记日志，
+    /// 避免中文异常消息穿透到非中文界面。
+    /// </summary>
+    private static string UserFacingError(Exception ex)
+        => ex is AssistantUserException or TimeoutException
+            ? ex.Message
+            : Strings.Assistant_Error_Unexpected;
 
     private async Task ExecuteAskAsync(string question)
     {
@@ -633,7 +646,9 @@ public partial class AssistantViewModel : ObservableObject
         {
             DropEmptyReply(reply);
             _failedTurn = reply;
-            Status = string.Format(Strings.Assistant_Failed, ex.Message);
+            if (ex is not (AssistantUserException or TimeoutException))
+                Serilog.Log.Error(ex, "Assistant ask failed unexpectedly");
+            Status = string.Format(Strings.Assistant_Failed, UserFacingError(ex));
             HasError = true;
             Audit(context, toolsUsed, succeeded: false, failure: ex.GetType().Name, elapsedMs: started.ElapsedMilliseconds);
         }

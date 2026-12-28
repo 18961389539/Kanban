@@ -1,4 +1,4 @@
-@page "/line"
+﻿@page "/line"
 @implements IDisposable
 @inject DashboardState Dashboard
 @inject KanbanAdminClient Admin
@@ -308,7 +308,7 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "全部设备 OEE 清零失败");
-            _resetNotice = L.T("Pl_ResetAllFail", ex.Message);
+            _resetNotice = L.T("Pl_ResetAllFail");
             _resetNoticeIsError = true;
         }
         finally

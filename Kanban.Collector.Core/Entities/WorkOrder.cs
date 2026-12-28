@@ -1,3 +1,5 @@
+﻿using Kanban.Collector.Core.Localization;
+
 namespace Kanban.Collector.Core.Entities;
 
 /// <summary>
@@ -103,7 +105,7 @@ public class WorkOrder
     public void Start()
     {
         if (Status != WorkOrderStatus.Pending)
-            throw new InvalidOperationException($"工单 {OrderNo} 当前状态为 {Status}，无法开始（仅 Pending 可开始）");
+            throw new InvalidOperationException(ServerText.Format("WorkOrder_StartInvalid", "工单 {0} 当前状态为 {1}，无法开始（仅 Pending 可开始）", OrderNo, Status));
         Status = WorkOrderStatus.Running;
         StartedAt ??= DateTime.Now;
         UpdatedAt = DateTime.Now;
@@ -113,7 +115,7 @@ public class WorkOrder
     public void Complete()
     {
         if (Status != WorkOrderStatus.Running)
-            throw new InvalidOperationException($"工单 {OrderNo} 当前状态为 {Status}，无法完成（仅 Running 可完成）");
+            throw new InvalidOperationException(ServerText.Format("WorkOrder_CompleteInvalid", "工单 {0} 当前状态为 {1}，无法完成（仅 Running 可完成）", OrderNo, Status));
         Status = WorkOrderStatus.Completed;
         CompletedAt ??= DateTime.Now;
         UpdatedAt = DateTime.Now;
@@ -123,7 +125,7 @@ public class WorkOrder
     public void Abort()
     {
         if (Status != WorkOrderStatus.Running && Status != WorkOrderStatus.Pending)
-            throw new InvalidOperationException($"工单 {OrderNo} 当前状态为 {Status}，无法中止（仅 Running/Pending 可中止）");
+            throw new InvalidOperationException(ServerText.Format("WorkOrder_AbortInvalid", "工单 {0} 当前状态为 {1}，无法中止（仅 Running/Pending 可中止）", OrderNo, Status));
         Status = WorkOrderStatus.Aborted;
         // Pending 直接中止时未开始过，不写 StartedAt；运行中中止保留 StartedAt。
         CompletedAt ??= DateTime.Now;

@@ -17,7 +17,7 @@ dotnet build MainAPP\MainAPP.csproj
 
 主应用是 Windows GUI 程序，必须在 Windows 环境运行。项目通过 `MainAPP\DLLS\HslCommunication.dll` 引用 PLC 通信库，部署或构建前请确认该文件存在。
 
-正式授权使用 ECDSA 非对称签名。签发机持有 `%APPDATA%\Kanban\license-signing-key.pem` 私钥，MainAPP 只内置公钥；新电脑不需要配置 `KANBAN_HMAC_KEY`，直接粘贴新版激活码即可完成正式激活。没有激活码的新电脑也会直接进入 30 天试用。
+正式授权使用 ECDSA 非对称签名。签发机持有 `%APPDATA%\Kanban\license-signing-key.pem` 私钥，MainAPP 只内置公钥；新电脑不需要配置 `KANBAN_HMAC_KEY`，直接粘贴新版激活码即可完成正式激活。没有激活码的新电脑也会直接进入 365 天试用。
 
 `KANBAN_HMAC_KEY` 只用于兼容旧版 HMAC 激活码或旧 HMAC 状态数据。若需要验证旧激活码，该值必须是 32 字节随机密钥的 Base64 形式，并且必须与旧 LicenseIssuer 使用的密钥一致：
 
@@ -128,6 +128,14 @@ MainAPP/
 - 进程、内存、磁盘和历史存储状态
 
 主应用日志由 Serilog 写入数据目录下的日志文件。遇到启动、PLC 连接或数据落库问题时，应同时检查界面诊断和日志中的 `SourceContext`。
+
+## 本地化与多语言约定
+
+- 界面文案唯一来源是 `MainAPP/Resources/Localization.csv`，由 `python ci/generate_localization.py` 生成 `Kanban.Localization/LocalizationCatalog.cs`，不要手改生成物。`generate_localization.py --check`、`audit_missing_localization_keys.py`、`scan_chinese_leaks.py --check` 是必过门禁。
+- 历史与审计记录：`AuditEntry.Detail` 等展示文本在写入时按当时的界面语言格式化后落库，切换界面语言不会回写历史记录（旧记录保留写入时的语言）。新增审计说明优先使用短代码或结构化标识；若未来需要历史记录跟随语言切换，需要改为存 `key + 参数` 并在展示时按当前语言格式化。
+- AI 助手：界面文案与回答语言指令（`Assistant_SysLang`）已本地化；工具描述、fact sheet、工具回执等模型上下文保留中文业务语料，由系统提示约束模型用界面语言回答；工具失败回执为中文/英文双语。
+- 日志、异常诊断信息保留中文，不随界面语言切换。界面展示异常时必须走本地化提示，不要把 `ex.Message` 直接拼到界面文案里。
+- 内部工具 `LicenseIssuer.Wpf`（激活码签发）界面随系统 UI 语言切换（`Iss_*` 键）；`LicenseManager.App` 激活对话框跟随 MainAPP 界面语言（`Lic_*` 键）。
 
 ## 相关测试
 

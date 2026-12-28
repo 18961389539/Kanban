@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Collections.Frozen;
 using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
@@ -223,7 +223,7 @@ public sealed class DataSourceReaderRegistry : IDataSourceReaderRegistry
             .OrderByDescending(registration => registration.Reader.Descriptor.Priority)
             .ToArray();
         if (_readers.Count == 0)
-            throw new InvalidOperationException("至少需要注册一个数据源 reader。");
+            throw new InvalidOperationException(ServerText.Get("DataSourceReader_NoneRegistered", "至少需要注册一个数据源 reader。"));
 
         var duplicates = _readers
             .GroupBy(reader => reader.Reader.Descriptor.ProtocolKey, StringComparer.OrdinalIgnoreCase)
@@ -232,10 +232,10 @@ public sealed class DataSourceReaderRegistry : IDataSourceReaderRegistry
         if (duplicates.Length > 0)
         {
             var detail = string.Join(
-                "、",
+                ServerText.Get("Common_ListSeparator", "、"),
                 duplicates.Select(group =>
                     $"{group.Key}({string.Join("+", group.Select(reader => $"{reader.OriginalReader.GetType().Name}@{reader.Reader.Descriptor.Priority}"))})"));
-            throw new InvalidOperationException($"数据源 reader 注册冲突：{detail}。");
+            throw new InvalidOperationException(ServerText.Format("DataSourceReader_Duplicate", "数据源 reader 注册冲突：{0}。", detail));
         }
     }
 

@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\LicenseManager.App\LicenseManager.App.csproj" />
+    <ProjectReference Include="..\Kanban.Localization\Kanban.Localization.csproj" />
   </ItemGroup>
 
 </Project>

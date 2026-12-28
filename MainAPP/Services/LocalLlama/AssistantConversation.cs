@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Text;
 using MainAPP.Resources;
 using OxyPlot;
@@ -241,7 +241,7 @@ public sealed class AssistantConversation
 
         var text = reply.ToString();
         if (text.Length == 0)
-            throw new InvalidOperationException("模型没有返回文字");
+            throw new AssistantUserException(Strings.Assistant_Error_NoReply);
         if (evidence.IsEmpty)
         {
             // 没有结构化证据：只以工具结果为事实来源，用户问题与页面上下文不作为证据。

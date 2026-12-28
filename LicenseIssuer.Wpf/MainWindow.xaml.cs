@@ -1,8 +1,9 @@
-using System;
+﻿using System;
 using System.Windows.Controls;
 using System.Windows;
 using System.Windows.Media;
 using LicenseManager.Crypto;
+using LicenseIssuer.Wpf.Localization;
 
 namespace LicenseIssuer.Wpf;
 
@@ -27,12 +28,12 @@ public partial class MainWindow : Window
         // 1. 校验机器码格式（8 字符 Base32：A-Z 2-7）
         if (machineInput.Length != 8)
         {
-            ShowStatus($"机器码必须为 8 字符，当前 {machineInput.Length} 位。", false);
+            ShowStatus(IssuerStrings.ErrMachineCodeLength(machineInput.Length), false);
             return;
         }
         if (!ProductKeyCodec.TryDecodeMachineCode(machineInput, out var machineHashBytes))
         {
-            ShowStatus("机器码不是合法的 Base32 编码（仅允许 A-Z 与 2-7）。", false);
+            ShowStatus(IssuerStrings.ErrMachineCodeFormat, false);
             return;
         }
         var machine = Base32.Encode(machineHashBytes);
@@ -43,7 +44,7 @@ public partial class MainWindow : Window
         {
             if (ExpirePicker.SelectedDate == null)
             {
-                ShowStatus("请选择到期日期，或勾选「永久授权」。", false);
+                ShowStatus(IssuerStrings.ErrExpireRequired, false);
                 return;
             }
             expireUtc = ExpirePicker.SelectedDate.Value.Date.AddDays(1); // 本地"次日零点"，编码时向上取整到天，避免提前失效
@@ -68,18 +69,18 @@ public partial class MainWindow : Window
             CopyButton.IsEnabled = true;
 
             var typeText = expireUtc.HasValue
-                ? $"限期授权（到期 {ExpirePicker.SelectedDate:yyyy-MM-dd}）"
-                : "永久授权";
+                ? IssuerStrings.TypeLimited($"{ExpirePicker.SelectedDate:yyyy-MM-dd}")
+                : IssuerStrings.Permanent;
             var copied = TryCopyToClipboard(productKey);
             ShowStatus(
                 copied
-                    ? $"已生成{typeText}，激活码已复制到剪贴板。记录已保存：{savedPath}"
-                    : $"已生成{typeText}，记录已保存：{savedPath}；剪贴板暂不可用，请点击“复制”。",
+                    ? IssuerStrings.GeneratedCopied(typeText, savedPath)
+                    : IssuerStrings.GeneratedNotCopied(typeText, savedPath),
                 true);
         }
         catch (Exception ex)
         {
-            ShowStatus($"生成失败：{ex.Message}", false);
+            ShowStatus(IssuerStrings.GeneratedFailed(ex.Message), false);
         }
     }
 
@@ -88,11 +89,11 @@ public partial class MainWindow : Window
         if (string.IsNullOrEmpty(ActivationCodeBox.Text)) return;
         if (TryCopyToClipboard(ActivationCodeBox.Text))
         {
-            ShowStatus("激活码已复制到剪贴板。", true);
+            ShowStatus(IssuerStrings.Copied, true);
         }
         else
         {
-            ShowStatus("剪贴板暂不可用，请稍后重试。", false);
+            ShowStatus(IssuerStrings.CopyUnavailable, false);
         }
     }
 

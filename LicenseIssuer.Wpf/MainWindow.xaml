@@ -1,7 +1,8 @@
-<Window x:Class="LicenseIssuer.Wpf.MainWindow"
+﻿<Window x:Class="LicenseIssuer.Wpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="激活码签发工具"
+        xmlns:loc="clr-namespace:LicenseIssuer.Wpf.Localization"
+        Title="{x:Static loc:IssuerStrings.Title}"
         Width="620"
         Height="540"
         MinWidth="540"
@@ -48,13 +49,13 @@
 
         <!-- 标题 -->
         <StackPanel Grid.Row="0" Margin="0,0,0,18">
-            <TextBlock Text="激活码签发" FontSize="22" FontWeight="SemiBold" />
-            <TextBlock Text="粘贴客户提供的机器码，生成激活码后发给客户" FontSize="12" Foreground="#8B92A0" Margin="0,4,0,0" />
+            <TextBlock Text="{x:Static loc:IssuerStrings.Heading}" FontSize="22" FontWeight="SemiBold" />
+            <TextBlock Text="{x:Static loc:IssuerStrings.Subtitle}" FontSize="12" Foreground="#8B92A0" Margin="0,4,0,0" />
         </StackPanel>
 
         <!-- 机器码 -->
         <StackPanel Grid.Row="1" Margin="0,0,0,14">
-            <TextBlock Text="机器码（8 位，A-Z 与 2-7）" Style="{StaticResource FieldLabel}" />
+            <TextBlock Text="{x:Static loc:IssuerStrings.MachineCodeLabel}" Style="{StaticResource FieldLabel}" />
             <TextBox x:Name="MachineCodeBox"
                      FontSize="16"
                      Padding="10,8"
@@ -67,10 +68,10 @@
 
         <!-- 授权类型 -->
         <StackPanel Grid.Row="2" Margin="0,0,0,14">
-            <TextBlock Text="授权类型" Style="{StaticResource FieldLabel}" />
+            <TextBlock Text="{x:Static loc:IssuerStrings.AuthTypeLabel}" Style="{StaticResource FieldLabel}" />
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <CheckBox x:Name="PermanentCheckBox"
-                          Content="永久授权"
+                          Content="{x:Static loc:IssuerStrings.Permanent}"
                           FontSize="13"
                           Foreground="#E5E7EB"
                           Checked="PermanentCheckBox_Changed"
@@ -82,7 +83,7 @@
                             Foreground="#E5E7EB"
                             BorderBrush="#2A323F" />
                 <TextBlock x:Name="ExpireHint"
-                           Text="（到期日，按 UTC）"
+                           Text="{x:Static loc:IssuerStrings.ExpireHint}"
                            FontSize="11"
                            Foreground="#8B92A0"
                            VerticalAlignment="Center"
@@ -92,7 +93,7 @@
 
         <!-- 生成按钮 -->
         <Button Grid.Row="3"
-                Content="生成激活码"
+                Content="{x:Static loc:IssuerStrings.Generate}"
                 Style="{StaticResource PrimaryButton}"
                 HorizontalAlignment="Left"
                 Margin="0,0,0,14"
@@ -100,7 +101,7 @@
 
         <!-- 激活码输出 -->
         <StackPanel Grid.Row="4">
-            <TextBlock Text="激活码" Style="{StaticResource FieldLabel}" />
+            <TextBlock Text="{x:Static loc:IssuerStrings.ActivationCodeLabel}" Style="{StaticResource FieldLabel}" />
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -119,7 +120,7 @@
                          BorderThickness="1" />
                 <Button x:Name="CopyButton"
                         Grid.Column="1"
-                        Content="复制"
+                        Content="{x:Static loc:IssuerStrings.Copy}"
                         Style="{StaticResource SecondaryButton}"
                         Margin="8,0,0,0"
                         IsEnabled="False"

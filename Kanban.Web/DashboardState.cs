@@ -1,4 +1,4 @@
-using Kanban.Client;
+﻿using Kanban.Client;
 using Kanban.Contracts.Dtos;
 using Kanban.Contracts.Enums;
 using Kanban.Contracts.Metrics;
@@ -748,6 +748,34 @@ public sealed class DashboardState : IAsyncDisposable
     /// 此前只设 L.Current，导致 en-US 下 ToString("N0")/Pct 仍按 zh-CN 格式输出。
     /// 依赖 csproj 的 BlazorWebAssemblyLoadAllGlobalizationData（WASM 默认只带 invariant 文化）。
     /// </summary>
+    /// <summary>
+    /// 服务端语言不可用时回退浏览器语言：Blazor WASM 启动时把 CurrentUICulture 初始化为浏览器语言，
+    /// 此处仅做前缀归一（zh/ja/pt/en → 受支持语言代码）；无法识别时回落默认语言。
+    /// </summary>
+    private void ApplyBrowserLanguageFallback(string? unsupportedLanguageCode = null)
+    {
+        var browserCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
+        string language;
+        if (L.IsSupportedLanguage(browserCulture))
+        {
+            language = L.NormalizeLanguage(browserCulture);
+        }
+        else
+        {
+            language = browserCulture.Split('-')[0].ToLowerInvariant() switch
+            {
+                "zh" => WebLanguage.zh_CN,
+                "ja" => WebLanguage.ja_JP,
+                "pt" => WebLanguage.pt_BR,
+                "en" => WebLanguage.en_US,
+                _ => L.DefaultLanguage,
+            };
+        }
+        if (unsupportedLanguageCode is not null)
+            _logger.LogWarning("服务端语言不受支持（{Code}），回退浏览器语言 {Language}", unsupportedLanguageCode, language);
+        ApplyLanguage(language);
+    }
+
     private void ApplyLanguage(string language)
     {
         Language = language;
@@ -1042,11 +1070,14 @@ public sealed class DashboardState : IAsyncDisposable
             _logger.LogWarning(ex, "获取班次配置失败（分班次 OEE 回退实例首末条）");
             Shifts = [];
         }
-        // 界面语言（屏端零配置——从服务端拉取；失败保持默认中文）
+        // 界面语言（屏端零配置——从服务端拉取；失败回退浏览器语言，再不行才用默认中文）
         try
         {
             var languageCode = await languageTask;
-            ApplyLanguage(L.NormalizeLanguage(languageCode));
+            if (L.IsSupportedLanguage(languageCode))
+                ApplyLanguage(L.NormalizeLanguage(languageCode));
+            else
+                ApplyBrowserLanguageFallback(languageCode);
         }
         catch (Exception ex)
         {
@@ -1057,7 +1088,8 @@ public sealed class DashboardState : IAsyncDisposable
             }
             catch (Exception legacyEx)
             {
-                _logger.LogWarning(legacyEx, "获取兼容界面语言失败（使用默认中文）");
+                _logger.LogWarning(legacyEx, "获取兼容界面语言失败，回退浏览器语言");
+                ApplyBrowserLanguageFallback();
             }
         }
         // 覆盖文件由 Collector 启动时读取；Web 端通过只读 Hub 获取，失败时继续使用内置资源。

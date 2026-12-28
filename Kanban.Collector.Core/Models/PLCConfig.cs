@@ -1,6 +1,7 @@
-using Kanban.ComponentModel;
+﻿using Kanban.ComponentModel;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Kanban.Collector.Core.Localization;
 
 namespace Kanban.Collector.Core.Models;
 
@@ -421,7 +422,7 @@ public sealed class PlcConfigJsonConverter : System.Text.Json.Serialization.Json
     public override PlcConfig Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         var root = System.Text.Json.Nodes.JsonNode.Parse(ref reader) as System.Text.Json.Nodes.JsonObject
-            ?? throw new System.Text.Json.JsonException("PlcConfig 必须是 JSON 对象。");
+            ?? throw new System.Text.Json.JsonException(ServerText.Get("Plc_ConfigMustBeObject", "PlcConfig 必须是 JSON 对象。"));
         var config = new PlcConfig();
 
         if (TryReadInt(root, "Brand", out var brand) && Enum.IsDefined(typeof(PlcBrand), brand))

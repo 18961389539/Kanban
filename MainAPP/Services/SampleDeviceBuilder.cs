@@ -665,7 +665,7 @@ public static class SampleDeviceBuilder
         devices.Add(d20);
 
         AssertNoDuplicateAddresses(devices);
-        return devices;
+        return SampleDataLocalization.NeutralizeDevices(devices);
     }
 
     /// <summary>

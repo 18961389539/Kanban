@@ -1,4 +1,5 @@
-using LicenseManager.Crypto;
+﻿using LicenseManager.Crypto;
+using LicenseManager.Localization;
 using LicenseManager.Models;
 
 namespace LicenseManager.Services;
@@ -127,7 +128,7 @@ public class LicenseGate
         if (_attemptTracker.IsLockedOut)
         {
             var remaining = _attemptTracker.RemainingLockoutSeconds;
-            errorMessage = $"错误次数过多，已锁定。请 {remaining} 秒后重试。";
+            errorMessage = LicStrings.LockoutSeconds(remaining);
             return false;
         }
 
@@ -138,15 +139,15 @@ public class LicenseGate
             var remainingAttempts = ActivationAttemptTracker.MaxAttempts - _attemptTracker.CurrentAttempts;
             if (_attemptTracker.IsLockedOut)
             {
-                errorMessage = $"错误次数过多，已锁定 {ActivationAttemptTracker.LockoutMinutes} 分钟。";
+                errorMessage = LicStrings.LockoutMinutes(ActivationAttemptTracker.LockoutMinutes);
             }
             else if (remainingAttempts > 0)
             {
-                errorMessage = $"激活码无效或与当前机器不匹配，剩余尝试次数：{remainingAttempts}。";
+                errorMessage = LicStrings.InvalidKeyRemaining(remainingAttempts);
             }
             else
             {
-                errorMessage = "激活码无效或与当前机器不匹配。";
+                errorMessage = LicStrings.InvalidKey;
             }
             return false;
         }
@@ -154,7 +155,7 @@ public class LicenseGate
         if (info.IsExpired)
         {
             _attemptTracker.RecordFailure();
-            errorMessage = $"该激活码已于 {info.ExpireDate:yyyy-MM-dd} 过期。";
+            errorMessage = LicStrings.KeyExpired(info.ExpireDate!.Value.ToString("yyyy-MM-dd"));
             return false;
         }
 

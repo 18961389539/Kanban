@@ -1,6 +1,7 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LicenseManager.Crypto;
+using LicenseManager.Localization;
 using LicenseManager.Models;
 using LicenseManager.Services;
 
@@ -88,7 +89,7 @@ public partial class ActivationViewModel : ObservableObject
         {
             if (_gate.TryActivate(ProductKey, out var error))
             {
-                StatusMessage = "激活成功！";
+                StatusMessage = LicStrings.Activated;
                 ActivationSucceeded?.Invoke();
             }
             else
@@ -112,11 +113,11 @@ public partial class ActivationViewModel : ObservableObject
         try
         {
             System.Windows.Clipboard.SetText(MachineCode);
-            StatusMessage = "机器码已复制到剪贴板";
+            StatusMessage = LicStrings.MachineCodeCopied;
         }
         catch
         {
-            ErrorMessage = "复制失败，请手动记录机器码";
+            ErrorMessage = LicStrings.CopyFailed;
         }
     }
 

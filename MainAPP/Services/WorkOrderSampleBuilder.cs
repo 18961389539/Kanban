@@ -1,4 +1,4 @@
-using Kanban.Collector.Core.Entities;
+﻿using Kanban.Collector.Core.Entities;
 using Kanban.Collector.Core.Models;
 
 namespace MainAPP.Services;
@@ -96,6 +96,6 @@ public static class WorkOrderSampleBuilder
             });
         }
 
-        return result;
+        return SampleDataLocalization.NeutralizeWorkOrders(result);
     }
 }

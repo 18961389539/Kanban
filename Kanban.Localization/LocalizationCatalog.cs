@@ -9911,7 +9911,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Web_Pl_ResetAllFail"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "全部设备 OEE 清零失败：{0}", ["en-US"] = "Reset OEE for all devices failed: {0}", ["ja-JP"] = "全デバイス OEE クリア失敗：{0}", ["pt-BR"] = "Falha ao zerar o OEE de todos os dispositivos: {0}"
+            ["zh-CN"] = "全部设备 OEE 清零失败，请稍后重试。", ["en-US"] = "Reset OEE for all devices failed. Please try again later.", ["ja-JP"] = "全デバイスの OEE クリアに失敗しました。しばらくしてから再試行してください。", ["pt-BR"] = "Falha ao zerar o OEE de todos os dispositivos. Tente novamente mais tarde."
         },
         ["Wpf|Web_Pl_ResetAllTypeToken"] = new Dictionary<string, string>
         {
@@ -14177,6 +14177,282 @@ public static class LocalizationCatalog
         {
             ["zh-CN"] = "设备「{0}」未在查询结果中出现。", ["en-US"] = "Device \"{0}\" did not appear in the query results.", ["ja-JP"] = "設備「{0}」が照会結果に現れていません。", ["pt-BR"] = "O dispositivo \"{0}\" não apareceu nos resultados da consulta."
         },
+        ["Wpf|Lic_Title"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "软件激活", ["en-US"] = "Software Activation", ["ja-JP"] = "ソフトウェアのアクティベーション", ["pt-BR"] = "Ativação do software"
+        },
+        ["Wpf|Lic_MachineCodePrompt"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前机器码（请将此码发送给管理员以获取激活码）：", ["en-US"] = "Machine code (send this code to your administrator to obtain an activation key):", ["ja-JP"] = "現在のマシンコード（このコードを管理者に送信してアクティベーションキーを取得してください）：", ["pt-BR"] = "Código da máquina (envie este código ao administrador para obter uma chave de ativação):"
+        },
+        ["Wpf|Lic_Copy"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "复制", ["en-US"] = "Copy", ["ja-JP"] = "コピー", ["pt-BR"] = "Copiar"
+        },
+        ["Wpf|Lic_ProductKeyPrompt"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请输入激活码：", ["en-US"] = "Enter activation key:", ["ja-JP"] = "アクティベーションキーを入力してください：", ["pt-BR"] = "Digite a chave de ativação:"
+        },
+        ["Wpf|Lic_ProductKeyPlaceholder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "粘贴激活码（支持旧版和新版格式）", ["en-US"] = "Paste activation key (old and new formats supported)", ["ja-JP"] = "アクティベーションキーを貼り付け（旧形式・新形式に対応）", ["pt-BR"] = "Cole a chave de ativação (formatos antigo e novo suportados)"
+        },
+        ["Wpf|Lic_Cancel"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "取消", ["en-US"] = "Cancel", ["ja-JP"] = "キャンセル", ["pt-BR"] = "Cancelar"
+        },
+        ["Wpf|Lic_Activate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "激活", ["en-US"] = "Activate", ["ja-JP"] = "アクティベート", ["pt-BR"] = "Ativar"
+        },
+        ["Wpf|Lic_Activated"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "激活成功！", ["en-US"] = "Activated successfully!", ["ja-JP"] = "アクティベーションに成功しました！", ["pt-BR"] = "Ativação bem-sucedida!"
+        },
+        ["Wpf|Lic_MachineCodeCopied"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "机器码已复制到剪贴板", ["en-US"] = "Machine code copied to clipboard", ["ja-JP"] = "マシンコードをクリップボードにコピーしました", ["pt-BR"] = "Código da máquina copiado para a área de transferência"
+        },
+        ["Wpf|Lic_CopyFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "复制失败，请手动记录机器码", ["en-US"] = "Copy failed. Please record the machine code manually.", ["ja-JP"] = "コピーに失敗しました。マシンコードを手動で記録してください。", ["pt-BR"] = "Falha ao copiar. Anote o código da máquina manualmente."
+        },
+        ["Wpf|Lic_LockoutSeconds"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "错误次数过多，已锁定。请 {0} 秒后重试。", ["en-US"] = "Too many failed attempts. Locked. Try again in {0} seconds.", ["ja-JP"] = "失敗回数が多すぎるためロックされました。{0} 秒後に再試行してください。", ["pt-BR"] = "Muitas tentativas falhas. Bloqueado. Tente novamente em {0} segundos."
+        },
+        ["Wpf|Lic_LockoutMinutes"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "错误次数过多，已锁定 {0} 分钟。", ["en-US"] = "Too many failed attempts. Locked for {0} minutes.", ["ja-JP"] = "失敗回数が多すぎるため {0} 分間ロックされました。", ["pt-BR"] = "Muitas tentativas falhas. Bloqueado por {0} minutos."
+        },
+        ["Wpf|Lic_InvalidKeyRemaining"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "激活码无效或与当前机器不匹配，剩余尝试次数：{0}。", ["en-US"] = "Invalid activation key or machine mismatch. Remaining attempts: {0}.", ["ja-JP"] = "アクティベーションキーが無効か、このマシンと一致しません。残りの試行回数：{0}。", ["pt-BR"] = "Chave de ativação inválida ou incompatível com esta máquina. Tentativas restantes: {0}."
+        },
+        ["Wpf|Lic_InvalidKey"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "激活码无效或与当前机器不匹配。", ["en-US"] = "Invalid activation key or machine mismatch.", ["ja-JP"] = "アクティベーションキーが無効か、このマシンと一致しません。", ["pt-BR"] = "Chave de ativação inválida ou incompatível com esta máquina."
+        },
+        ["Wpf|Lic_KeyExpired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "该激活码已于 {0} 过期。", ["en-US"] = "This activation key expired on {0}.", ["ja-JP"] = "このアクティベーションキーは {0} に期限切れになりました。", ["pt-BR"] = "Esta chave de ativação expirou em {0}."
+        },
+        ["Wpf|Assistant_Error_NoReply"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "模型没有返回文字", ["en-US"] = "The model returned no text", ["ja-JP"] = "モデルからテキストが返されませんでした", ["pt-BR"] = "O modelo não retornou texto"
+        },
+        ["Wpf|Assistant_Error_HttpStatus"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "模型服务返回 HTTP {0}", ["en-US"] = "Model service returned HTTP {0}", ["ja-JP"] = "モデルサービスが HTTP {0} を返しました", ["pt-BR"] = "O serviço de modelo retornou HTTP {0}"
+        },
+        ["Wpf|Assistant_Error_Unexpected"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请求失败，请稍后重试。", ["en-US"] = "Request failed. Please try again later.", ["ja-JP"] = "リクエストに失敗しました。しばらくしてから再試行してください。", ["pt-BR"] = "Falha na solicitação. Tente novamente mais tarde."
+        },
+        ["Core|WorkOrder_StartInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单 {0} 当前状态为 {1}，无法开始（仅 Pending 可开始）", ["en-US"] = "Work order {0} is in status {1} and cannot be started (only Pending can be started)", ["ja-JP"] = "作業指示 {0} はステータス {1} のため開始できません（Pending のみ開始可能）", ["pt-BR"] = "A ordem de trabalho {0} está no status {1} e não pode ser iniciada (somente Pending pode ser iniciada)"
+        },
+        ["Core|WorkOrder_CompleteInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单 {0} 当前状态为 {1}，无法完成（仅 Running 可完成）", ["en-US"] = "Work order {0} is in status {1} and cannot be completed (only Running can be completed)", ["ja-JP"] = "作業指示 {0} はステータス {1} のため完了できません（Running のみ完了可能）", ["pt-BR"] = "A ordem de trabalho {0} está no status {1} e não pode ser concluída (somente Running pode ser concluída)"
+        },
+        ["Core|WorkOrder_AbortInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单 {0} 当前状态为 {1}，无法中止（仅 Running/Pending 可中止）", ["en-US"] = "Work order {0} is in status {1} and cannot be aborted (only Running/Pending can be aborted)", ["ja-JP"] = "作業指示 {0} はステータス {1} のため中止できません（Running/Pending のみ中止可能）", ["pt-BR"] = "A ordem de trabalho {0} está no status {1} e não pode ser abortada (somente Running/Pending pode ser abortada)"
+        },
+        ["Wpf|Lic_FingerprintFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "无法采集任何硬件标识（CPU/主板/磁盘/MachineGuid/MAC 均失败），无法生成机器码。", ["en-US"] = "Unable to collect any hardware identifier (CPU/mainboard/disk/MachineGuid/MAC all failed); cannot generate the machine code.", ["ja-JP"] = "ハードウェア識別子を取得できません（CPU/マザーボード/ディスク/MachineGuid/MAC がすべて失敗）。マシンコードを生成できません。", ["pt-BR"] = "Não foi possível coletar nenhum identificador de hardware (CPU/placa-mãe/disco/MachineGuid/MAC falharam); não é possível gerar o código da máquina."
+        },
+        ["Core|Dev_DataSourceLegacyMigrateFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」旧版字段迁移失败", ["en-US"] = "Failed to migrate legacy fields for data source \"{0}\"", ["ja-JP"] = "データソース「{0}」の旧版フィールド移行に失敗しました", ["pt-BR"] = "Falha ao migrar campos legados da fonte de dados \"{0}\""
+        },
+        ["Core|Dev_AlarmIdInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」报警 Id 无效或重复", ["en-US"] = "Device \"{0}\" has an invalid or duplicate alarm Id", ["ja-JP"] = "デバイス「{0}」のアラーム ID が無効または重複しています", ["pt-BR"] = "O dispositivo \"{0}\" tem um ID de alarme inválido ou duplicado"
+        },
+        ["Core|Dev_SourceIdInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」采集源 Id 无效或重复", ["en-US"] = "Device \"{0}\" has an invalid or duplicate data source Id", ["ja-JP"] = "デバイス「{0}」の収集ソース ID が無効または重複しています", ["pt-BR"] = "O dispositivo \"{0}\" tem um ID de fonte de dados inválido ou duplicado"
+        },
+        ["Core|Dev_SourceValueIdInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "采集源「{0}」值项 Id 无效或重复", ["en-US"] = "Data source \"{0}\" has an invalid or duplicate value item Id", ["ja-JP"] = "収集ソース「{0}」の値項目 ID が無効または重複しています", ["pt-BR"] = "A fonte de dados \"{0}\" tem um ID de item de valor inválido ou duplicado"
+        },
+        ["Core|Dev_ChildIdInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」{1} Id 无效或重复", ["en-US"] = "Device \"{0}\" has an invalid or duplicate {1} Id", ["ja-JP"] = "デバイス「{0}」の{1} ID が無効または重複しています", ["pt-BR"] = "O dispositivo \"{0}\" tem um ID de {1} inválido ou duplicado"
+        },
+        ["Core|Dev_KindDefect"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺陷", ["en-US"] = "defect", ["ja-JP"] = "不良", ["pt-BR"] = "defeito"
+        },
+        ["Core|Dev_KindCounterAlarm"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "计数报警", ["en-US"] = "counter alarm", ["ja-JP"] = "カウントアラーム", ["pt-BR"] = "alarme de contagem"
+        },
+        ["Core|Db_MigrationMissingTable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据库 {0} 迁移后缺少关键表 {1}，已停止启动以避免数据写入异常。", ["en-US"] = "Database {0} is missing required table {1} after migration; startup stopped to avoid data write errors.", ["ja-JP"] = "データベース {0} は移行後に必須テーブル {1} が欠落しているため、データ書き込み異常を防ぐため起動を停止しました。", ["pt-BR"] = "O banco de dados {0} não possui a tabela obrigatória {1} após a migração; a inicialização foi interrompida para evitar erros de gravação."
+        },
+        ["Core|Settings_RootMustBeObject"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "settings.json 根节点必须是 JSON 对象。", ["en-US"] = "The root of settings.json must be a JSON object.", ["ja-JP"] = "settings.json のルートは JSON オブジェクトである必要があります。", ["pt-BR"] = "A raiz de settings.json deve ser um objeto JSON."
+        },
+        ["Core|Settings_MissingMigrator"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺少 settings.json 从版本 {0} 开始的迁移器。", ["en-US"] = "Missing settings.json migrator starting from version {0}.", ["ja-JP"] = "settings.json のバージョン {0} 以降の移行ツールがありません。", ["pt-BR"] = "Migrador de settings.json ausente para a versão {0} em diante."
+        },
+        ["Core|Plc_ConfigMustBeObject"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "PlcConfig 必须是 JSON 对象。", ["en-US"] = "PlcConfig must be a JSON object.", ["ja-JP"] = "PlcConfig は JSON オブジェクトである必要があります。", ["pt-BR"] = "PlcConfig deve ser um objeto JSON."
+        },
+        ["Core|Plc_ProfileNotFound"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不存在的连接档案：{0}。", ["en-US"] = "Connection profile does not exist: {0}.", ["ja-JP"] = "存在しない接続プロファイル：{0}。", ["pt-BR"] = "Perfil de conexão inexistente: {0}."
+        },
+        ["Core|Plc_AdapterRegistrationDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "以下协议/PLC 品牌组合注册了多个适配器：{0}。每个组合只能注册一个适配器。", ["en-US"] = "Multiple adapters are registered for the following protocol/PLC brand combinations: {0}. Each combination may only register one adapter.", ["ja-JP"] = "次のプロトコル/PLC ブランドの組み合わせに複数のアダプターが登録されています：{0}。各組み合わせには 1 つのアダプターのみ登録できます。", ["pt-BR"] = "Vários adaptadores registrados para as seguintes combinações de protocolo/marca de PLC: {0}. Cada combinação pode registrar apenas um adaptador."
+        },
+        ["Core|Plc_AdapterNotFound"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "未找到 PLC 品牌 {0} 的适配器。", ["en-US"] = "No adapter found for PLC brand {0}.", ["ja-JP"] = "PLC ブランド {0} のアダプターが見つかりません。", ["pt-BR"] = "Adaptador não encontrado para a marca de PLC {0}."
+        },
+        ["Core|Plc_BrandAdapterDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "PLC 品牌 {0} 注册了多个适配器：{1}。", ["en-US"] = "Multiple adapters are registered for PLC brand {0}: {1}.", ["ja-JP"] = "PLC ブランド {0} に複数のアダプターが登録されています：{1}。", ["pt-BR"] = "Vários adaptadores registrados para a marca de PLC {0}: {1}."
+        },
+        ["Core|Plc_BrandDescriptorDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "PLC 品牌描述符重复注册：{0}", ["en-US"] = "Duplicate PLC brand descriptor registration: {0}", ["ja-JP"] = "PLC ブランド記述子の重複登録：{0}", ["pt-BR"] = "Registro duplicado do descritor de marca de PLC: {0}"
+        },
+        ["Core|Plc_BrandDescriptorMissing"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "未注册 PLC 品牌 {0} 的描述符。", ["en-US"] = "No descriptor registered for PLC brand {0}.", ["ja-JP"] = "PLC ブランド {0} の記述子が登録されていません。", ["pt-BR"] = "Nenhum descritor registrado para a marca de PLC {0}."
+        },
+        ["Core|Plc_SiemensModelUnsupported"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不支持的 Siemens 型号：{0}", ["en-US"] = "Unsupported Siemens model: {0}", ["ja-JP"] = "未対応の Siemens モデル：{0}", ["pt-BR"] = "Modelo Siemens não suportado: {0}"
+        },
+        ["Core|DataSourceReader_NoneRegistered"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "至少需要注册一个数据源 reader。", ["en-US"] = "At least one data source reader must be registered.", ["ja-JP"] = "データソース reader を少なくとも 1 つ登録する必要があります。", ["pt-BR"] = "Pelo menos um leitor de fonte de dados deve ser registrado."
+        },
+        ["Core|DataSourceReader_Duplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源 reader 注册冲突：{0}。", ["en-US"] = "Data source reader registration conflict: {0}.", ["ja-JP"] = "データソース reader の登録が競合しています：{0}。", ["pt-BR"] = "Conflito no registro do leitor de fonte de dados: {0}."
+        },
+        ["Core|Map_UnsupportedPlcBrand"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不支持的 PLC 品牌", ["en-US"] = "Unsupported PLC brand", ["ja-JP"] = "未対応の PLC ブランド", ["pt-BR"] = "Marca de PLC não suportada"
+        },
+        ["Core|Map_UnsupportedSiemensFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不支持的 Siemens 数据格式", ["en-US"] = "Unsupported Siemens data format", ["ja-JP"] = "未対応の Siemens データ形式", ["pt-BR"] = "Formato de dados Siemens não suportado"
+        },
+        ["Core|Map_UnsupportedModbusFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不支持的 Modbus 数据格式", ["en-US"] = "Unsupported Modbus data format", ["ja-JP"] = "未対応の Modbus データ形式", ["pt-BR"] = "Formato de dados Modbus não suportado"
+        },
+        ["Core|Map_UnsupportedInovanceSeries"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不支持的汇川系列", ["en-US"] = "Unsupported Inovance series", ["ja-JP"] = "未対応のイノバンスシリーズ", ["pt-BR"] = "Série Inovance não suportada"
+        },
+        ["Core|Map_UnsupportedInovanceFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不支持的汇川数据格式", ["en-US"] = "Unsupported Inovance data format", ["ja-JP"] = "未対応のイノバンスデータ形式", ["pt-BR"] = "Formato de dados Inovance não suportado"
+        },
+        ["Wpf|Iss_Title"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "激活码签发工具", ["en-US"] = "Activation Key Issuer", ["ja-JP"] = "アクティベーションキー発行ツール", ["pt-BR"] = "Ferramenta de emissão de chave de ativação"
+        },
+        ["Wpf|Iss_Heading"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "激活码签发", ["en-US"] = "Issue Activation Key", ["ja-JP"] = "アクティベーションキーの発行", ["pt-BR"] = "Emitir chave de ativação"
+        },
+        ["Wpf|Iss_Subtitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "粘贴客户提供的机器码，生成激活码后发给客户", ["en-US"] = "Paste the customer's machine code, generate an activation key, and send it to the customer", ["ja-JP"] = "顧客から提供されたマシンコードを貼り付け、アクティベーションキーを生成して顧客に送付します", ["pt-BR"] = "Cole o código da máquina do cliente, gere a chave de ativação e envie ao cliente"
+        },
+        ["Wpf|Iss_MachineCodeLabel"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "机器码（8 位，A-Z 与 2-7）", ["en-US"] = "Machine code (8 characters, A-Z and 2-7)", ["ja-JP"] = "マシンコード（8 文字、A-Z と 2-7）", ["pt-BR"] = "Código da máquina (8 caracteres, A-Z e 2-7)"
+        },
+        ["Wpf|Iss_AuthTypeLabel"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "授权类型", ["en-US"] = "License type", ["ja-JP"] = "ライセンスの種類", ["pt-BR"] = "Tipo de licença"
+        },
+        ["Wpf|Iss_Permanent"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "永久授权", ["en-US"] = "Perpetual license", ["ja-JP"] = "永久ライセンス", ["pt-BR"] = "Licença permanente"
+        },
+        ["Wpf|Iss_ExpireHint"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "（到期日，按 UTC）", ["en-US"] = "(expiry date, UTC)", ["ja-JP"] = "（有効期限、UTC）", ["pt-BR"] = "(data de expiração, UTC)"
+        },
+        ["Wpf|Iss_Generate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生成激活码", ["en-US"] = "Generate activation key", ["ja-JP"] = "アクティベーションキーを生成", ["pt-BR"] = "Gerar chave de ativação"
+        },
+        ["Wpf|Iss_ActivationCodeLabel"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "激活码", ["en-US"] = "Activation key", ["ja-JP"] = "アクティベーションキー", ["pt-BR"] = "Chave de ativação"
+        },
+        ["Wpf|Iss_Copy"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "复制", ["en-US"] = "Copy", ["ja-JP"] = "コピー", ["pt-BR"] = "Copiar"
+        },
+        ["Wpf|Iss_ErrMachineCodeLength"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "机器码必须为 8 字符，当前 {0} 位。", ["en-US"] = "Machine code must be 8 characters; current length is {0}.", ["ja-JP"] = "マシンコードは 8 文字である必要があります（現在 {0} 文字）。", ["pt-BR"] = "O código da máquina deve ter 8 caracteres; comprimento atual: {0}."
+        },
+        ["Wpf|Iss_ErrMachineCodeFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "机器码不是合法的 Base32 编码（仅允许 A-Z 与 2-7）。", ["en-US"] = "Machine code is not valid Base32 (only A-Z and 2-7 are allowed).", ["ja-JP"] = "マシンコードが有効な Base32 ではありません（A-Z と 2-7 のみ使用可能）。", ["pt-BR"] = "O código da máquina não é um Base32 válido (somente A-Z e 2-7 são permitidos)."
+        },
+        ["Wpf|Iss_ErrExpireRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请选择到期日期，或勾选「永久授权」。", ["en-US"] = "Select an expiry date, or check \"Perpetual license\".", ["ja-JP"] = "有効期限を選択するか、「永久ライセンス」をチェックしてください。", ["pt-BR"] = "Selecione uma data de expiração ou marque \"Licença permanente\"."
+        },
+        ["Wpf|Iss_TypeLimited"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "限期授权（到期 {0}）", ["en-US"] = "Time-limited license (expires {0})", ["ja-JP"] = "期限付きライセンス（期限 {0}）", ["pt-BR"] = "Licença por tempo limitado (expira em {0})"
+        },
+        ["Wpf|Iss_GeneratedCopied"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已生成{0}，激活码已复制到剪贴板。记录已保存：{1}", ["en-US"] = "Generated {0}; the activation key was copied to the clipboard. Record saved: {1}", ["ja-JP"] = "{0}を生成しました。アクティベーションキーをクリップボードにコピーしました。記録を保存しました：{1}", ["pt-BR"] = "{0} gerado; a chave de ativação foi copiada para a área de transferência. Registro salvo: {1}"
+        },
+        ["Wpf|Iss_GeneratedNotCopied"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已生成{0}，记录已保存：{1}；剪贴板暂不可用，请点击“复制”。", ["en-US"] = "Generated {0}; record saved: {1}. Clipboard is unavailable; click Copy.", ["ja-JP"] = "{0}を生成しました。記録を保存しました：{1}。クリップボードは使用できないため、「コピー」をクリックしてください。", ["pt-BR"] = "{0} gerado; registro salvo: {1}. A área de transferência não está disponível; clique em Copiar."
+        },
+        ["Wpf|Iss_GeneratedFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生成失败：{0}", ["en-US"] = "Generation failed: {0}", ["ja-JP"] = "生成に失敗しました：{0}", ["pt-BR"] = "Falha ao gerar: {0}"
+        },
+        ["Wpf|Iss_Copied"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "激活码已复制到剪贴板。", ["en-US"] = "Activation key copied to clipboard.", ["ja-JP"] = "アクティベーションキーをクリップボードにコピーしました。", ["pt-BR"] = "Chave de ativação copiada para a área de transferência."
+        },
+        ["Wpf|Iss_CopyUnavailable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "剪贴板暂不可用，请稍后重试。", ["en-US"] = "Clipboard is unavailable. Please try again later.", ["ja-JP"] = "クリップボードは使用できません。しばらくしてから再試行してください。", ["pt-BR"] = "A área de transferência não está disponível. Tente novamente mais tarde."
+        },
+        ["Wpf|Lic_SigningKeyMissing"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "签发私钥不存在：{0}。请先在签发机初始化 license-signing-key.pem。", ["en-US"] = "Signing private key not found: {0}. Initialize license-signing-key.pem on the signing machine first.", ["ja-JP"] = "署名用秘密鍵が見つかりません：{0}。先に署名機で license-signing-key.pem を初期化してください。", ["pt-BR"] = "Chave privada de assinatura não encontrada: {0}. Inicialize license-signing-key.pem na máquina de assinatura primeiro."
+        },
+        ["Wpf|Lic_SigningKeyMismatch"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "签发私钥与客户端内置公钥不匹配。请恢复正确的 license-signing-key.pem，或重新发布包含匹配公钥的客户端。", ["en-US"] = "The signing private key does not match the client's built-in public key. Restore the correct license-signing-key.pem or republish the client with the matching public key.", ["ja-JP"] = "署名用秘密鍵がクライアント内蔵の公開鍵と一致しません。正しい license-signing-key.pem を復元するか、一致する公開鍵を含むクライアントを再発行してください。", ["pt-BR"] = "A chave privada de assinatura não corresponde à chave pública integrada do cliente. Restaure o license-signing-key.pem correto ou republique o cliente com a chave pública correspondente."
+        },
+        ["Wpf|Lic_SigningKeyLoadFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "签发私钥无法加载：{0}。", ["en-US"] = "Failed to load the signing private key: {0}.", ["ja-JP"] = "署名用秘密鍵を読み込めません：{0}。", ["pt-BR"] = "Falha ao carregar a chave privada de assinatura: {0}."
+        },
         };
 
     private static readonly Dictionary<string, Dictionary<string, string>> LanguageNames =
@@ -14275,7 +14551,7 @@ namespace MainAPP.Resources
 /// 多语言资源强类型访问。译文在 <see cref="Kanban.Localization.LocalizationCatalog"/>，
 /// 本类只保留当前文化和启动覆盖回调。
 /// WARNING: AUTO-GENERATED by ci/generate_localization.py. DO NOT EDIT MANUALLY.
-/// All 3294 Wpf keys come from MainAPP/Resources/Localization.csv.
+/// All 3335 Wpf keys come from MainAPP/Resources/Localization.csv.
 /// </summary>
 public static class Strings
 {
@@ -14787,6 +15063,9 @@ public static class Strings
     public static string Assistant_ContextRange => S("Assistant_ContextRange", "Assistant_ContextRange");
     public static string Assistant_ContextRangeNone => S("Assistant_ContextRangeNone", "Assistant_ContextRangeNone");
     public static string Assistant_Copy => S("Assistant_Copy", "Assistant_Copy");
+    public static string Assistant_Error_HttpStatus => S("Assistant_Error_HttpStatus", "Assistant_Error_HttpStatus");
+    public static string Assistant_Error_NoReply => S("Assistant_Error_NoReply", "Assistant_Error_NoReply");
+    public static string Assistant_Error_Unexpected => S("Assistant_Error_Unexpected", "Assistant_Error_Unexpected");
     public static string Assistant_Failed => S("Assistant_Failed", "Assistant_Failed");
     public static string Assistant_GoToSettings => S("Assistant_GoToSettings", "Assistant_GoToSettings");
     public static string Assistant_Handover => S("Assistant_Handover", "Assistant_Handover");
@@ -15183,6 +15462,25 @@ public static class Strings
     public static string Hq_Tip_WindowQuality => S("Hq_Tip_WindowQuality", "Hq_Tip_WindowQuality");
     public static string Hq_Tip_WindowRecovered => S("Hq_Tip_WindowRecovered", "Hq_Tip_WindowRecovered");
     public static string Hq_Tip_WindowTriggered => S("Hq_Tip_WindowTriggered", "Hq_Tip_WindowTriggered");
+    public static string Iss_ActivationCodeLabel => S("Iss_ActivationCodeLabel", "Iss_ActivationCodeLabel");
+    public static string Iss_AuthTypeLabel => S("Iss_AuthTypeLabel", "Iss_AuthTypeLabel");
+    public static string Iss_Copied => S("Iss_Copied", "Iss_Copied");
+    public static string Iss_Copy => S("Iss_Copy", "Iss_Copy");
+    public static string Iss_CopyUnavailable => S("Iss_CopyUnavailable", "Iss_CopyUnavailable");
+    public static string Iss_ErrExpireRequired => S("Iss_ErrExpireRequired", "Iss_ErrExpireRequired");
+    public static string Iss_ErrMachineCodeFormat => S("Iss_ErrMachineCodeFormat", "Iss_ErrMachineCodeFormat");
+    public static string Iss_ErrMachineCodeLength => S("Iss_ErrMachineCodeLength", "Iss_ErrMachineCodeLength");
+    public static string Iss_ExpireHint => S("Iss_ExpireHint", "Iss_ExpireHint");
+    public static string Iss_Generate => S("Iss_Generate", "Iss_Generate");
+    public static string Iss_GeneratedCopied => S("Iss_GeneratedCopied", "Iss_GeneratedCopied");
+    public static string Iss_GeneratedFailed => S("Iss_GeneratedFailed", "Iss_GeneratedFailed");
+    public static string Iss_GeneratedNotCopied => S("Iss_GeneratedNotCopied", "Iss_GeneratedNotCopied");
+    public static string Iss_Heading => S("Iss_Heading", "Iss_Heading");
+    public static string Iss_MachineCodeLabel => S("Iss_MachineCodeLabel", "Iss_MachineCodeLabel");
+    public static string Iss_Permanent => S("Iss_Permanent", "Iss_Permanent");
+    public static string Iss_Subtitle => S("Iss_Subtitle", "Iss_Subtitle");
+    public static string Iss_Title => S("Iss_Title", "Iss_Title");
+    public static string Iss_TypeLimited => S("Iss_TypeLimited", "Iss_TypeLimited");
     public static string Language_Chinese => S("Language_Chinese", "Language_Chinese");
     public static string Language_English => S("Language_English", "Language_English");
     public static string Language_Japanese => S("Language_Japanese", "Language_Japanese");
@@ -15944,6 +16242,25 @@ public static class Strings
     public static string Level_High => S("Level_High", "Level_High");
     public static string Level_Low => S("Level_Low", "Level_Low");
     public static string Level_Medium => S("Level_Medium", "Level_Medium");
+    public static string Lic_Activate => S("Lic_Activate", "Lic_Activate");
+    public static string Lic_Activated => S("Lic_Activated", "Lic_Activated");
+    public static string Lic_Cancel => S("Lic_Cancel", "Lic_Cancel");
+    public static string Lic_Copy => S("Lic_Copy", "Lic_Copy");
+    public static string Lic_CopyFailed => S("Lic_CopyFailed", "Lic_CopyFailed");
+    public static string Lic_FingerprintFailed => S("Lic_FingerprintFailed", "Lic_FingerprintFailed");
+    public static string Lic_InvalidKey => S("Lic_InvalidKey", "Lic_InvalidKey");
+    public static string Lic_InvalidKeyRemaining => S("Lic_InvalidKeyRemaining", "Lic_InvalidKeyRemaining");
+    public static string Lic_KeyExpired => S("Lic_KeyExpired", "Lic_KeyExpired");
+    public static string Lic_LockoutMinutes => S("Lic_LockoutMinutes", "Lic_LockoutMinutes");
+    public static string Lic_LockoutSeconds => S("Lic_LockoutSeconds", "Lic_LockoutSeconds");
+    public static string Lic_MachineCodeCopied => S("Lic_MachineCodeCopied", "Lic_MachineCodeCopied");
+    public static string Lic_MachineCodePrompt => S("Lic_MachineCodePrompt", "Lic_MachineCodePrompt");
+    public static string Lic_ProductKeyPlaceholder => S("Lic_ProductKeyPlaceholder", "Lic_ProductKeyPlaceholder");
+    public static string Lic_ProductKeyPrompt => S("Lic_ProductKeyPrompt", "Lic_ProductKeyPrompt");
+    public static string Lic_SigningKeyLoadFailed => S("Lic_SigningKeyLoadFailed", "Lic_SigningKeyLoadFailed");
+    public static string Lic_SigningKeyMismatch => S("Lic_SigningKeyMismatch", "Lic_SigningKeyMismatch");
+    public static string Lic_SigningKeyMissing => S("Lic_SigningKeyMissing", "Lic_SigningKeyMissing");
+    public static string Lic_Title => S("Lic_Title", "Lic_Title");
     public static string License_ActivePermanent => S("License_ActivePermanent", "License_ActivePermanent");
     public static string License_Expired => S("License_Expired", "License_Expired");
     public static string License_Inactive => S("License_Inactive", "License_Inactive");

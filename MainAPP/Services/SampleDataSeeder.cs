@@ -1,4 +1,4 @@
-using Kanban.Collector.Core.Services;
+﻿using Kanban.Collector.Core.Services;
 using Kanban.Contracts.Dtos;
 using Kanban.Contracts.Enums;
 
@@ -52,7 +52,7 @@ public static class SampleDataSeeder
             throw new ArgumentOutOfRangeException(nameof(days), "days must be >= 1.");
 
         var gen = new Generator(devices, now ?? DateTime.Now, days, seed);
-        return gen.BuildBatch();
+        return SampleDataLocalization.NeutralizeQuality(gen.BuildBatch());
     }
 
     /// <summary>
@@ -70,7 +70,7 @@ public static class SampleDataSeeder
             return new SampleQualityData([], []);
 
         var gen = new Generator(devices, now ?? DateTime.Now, 1, seed ?? Random.Shared.Next());
-        return gen.BuildLive(count);
+        return SampleDataLocalization.NeutralizeQuality(gen.BuildLive(count));
     }
 
     // ──────────── 检验项模板 ────────────

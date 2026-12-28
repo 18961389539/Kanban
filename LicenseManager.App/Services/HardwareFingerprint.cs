@@ -1,12 +1,12 @@
-using System.IO;
+﻿using System.IO;
 using System.Management;
 using System.Net.NetworkInformation;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using LicenseManager.Crypto;
+using LicenseManager.Localization;
 using Microsoft.Win32;
-
 namespace LicenseManager.Services;
 
 /// <summary>
@@ -82,8 +82,7 @@ public static class HardwareFingerprint
             var mac = GetMacAddress();
             if (string.IsNullOrEmpty(machineGuid) && string.IsNullOrEmpty(mac))
             {
-                throw new InvalidOperationException(
-                    "无法采集任何硬件标识（CPU/主板/磁盘/MachineGuid/MAC 均失败），无法生成机器码。");
+                throw new InvalidOperationException(LicenseManager.Localization.LicStrings.FingerprintFailed);
             }
             raw = $"fallback|{machineGuid}|{mac}";
         }

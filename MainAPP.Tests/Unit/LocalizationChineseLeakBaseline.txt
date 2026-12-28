@@ -1,10 +1,7 @@
-Kanban.Client/KanbanDataClient.cs	SignalR 连接尚未建立：请先调用 ConnectAsync 并等待成功（回调注册同理）。
 Kanban.Collector.Core/Data/DatabaseProvider.cs	production_logs.db 完整性检查失败：{result}
 Kanban.Collector.Core/Data/DatabaseProvider.cs	quality.db 表 {Table} 的 {Column} 存在重复编号，已为 {Count} 条记录重新编号以建立唯一约束
 Kanban.Collector.Core/Data/DatabaseProvider.cs	数据库 {databasePath} 的旧版表 {userTableName} 结构不完整，无法建立 EF Core 迁移基线。
 Kanban.Collector.Core/Data/DatabaseProvider.cs	请先备份数据库并执行数据迁移或恢复兼容版本。
-Kanban.Collector.Core/Data/DeviceRepository.cs	缺陷
-Kanban.Collector.Core/Data/DeviceRepository.cs	计数报警
 Kanban.Collector.Core/Data/RecipeStore.cs	；
 Kanban.Collector.Core/Localization/ConnectionStatusMessages.cs	... (第{0}次)
 Kanban.Collector.Core/Localization/ConnectionStatusMessages.cs	已连接
@@ -151,7 +148,6 @@ Kanban.Collector.Core/Services/DataSourceReader.cs	reader 不支持{operation}�
 Kanban.Collector.Core/Services/DataSourceReader.cs	reader 不支持回执写入。
 Kanban.Collector.Core/Services/DataSourceReader.cs	reader 不支持触发读取。
 Kanban.Collector.Core/Services/DataSourceReader.cs	reader 不支持该值类型。
-Kanban.Collector.Core/Services/DataSourceReader.cs	、
 Kanban.Collector.Core/Services/DataSourceReader.cs	值类型 {value.DataType}
 Kanban.Collector.Core/Services/DataSourceReader.cs	地址不可读: {address}
 Kanban.Collector.Core/Services/DataSourceReader.cs	地址格式无效（需要{expectedType}）: {address}
@@ -161,10 +157,7 @@ Kanban.Collector.Core/Services/DataSourceReader.cs	触发读取
 Kanban.Collector.Core/Services/DataSourceReader.cs	读取值无效。
 Kanban.Collector.Core/Services/DefectHistoryStore.cs	缺陷历史快照
 Kanban.Collector.Core/Services/DefectHistoryStore.cs	缺陷快照
-Kanban.Collector.Core/Services/DeviceAdapter.cs	, matches.Select(adapter => adapter.GetType().Name))}。
-Kanban.Collector.Core/Services/DeviceAdapter.cs	PLC 品牌 {brand} 注册了多个适配器：{string.Join(
 Kanban.Collector.Core/Services/DeviceAdapter.cs	、
-Kanban.Collector.Core/Services/DeviceAdapter.cs	以下协议/PLC 品牌组合注册了多个适配器：{detail}。每个组合只能注册一个适配器。
 Kanban.Collector.Core/Services/DeviceStatusTracker.cs	待机
 Kanban.Collector.Core/Services/DeviceStatusTracker.cs	报警
 Kanban.Collector.Core/Services/DeviceStatusTracker.cs	离线
@@ -1975,11 +1968,11 @@ MainAPP/Services/LocalLlama/AssistantTools.cs	[分页] 缩小 period / device / 
 MainAPP/Services/LocalLlama/AssistantTools.cs	[摘要] 共 {lines.Count} 行。
 MainAPP/Services/LocalLlama/AssistantTools.cs	]，最多 60 项。
 MainAPP/Services/LocalLlama/AssistantTools.cs	{item.Prefix} {item.Count} 条
-MainAPP/Services/LocalLlama/AssistantTools.cs	{tool} 查询失败：{ex.Message}
-MainAPP/Services/LocalLlama/AssistantTools.cs	{tool} 查询条件无效：{ex.Message}
-MainAPP/Services/LocalLlama/AssistantTools.cs	{tool} 查询超时：源数据在规定时间内没有返回，请缩小时间范围或关键词后重试。
-MainAPP/Services/LocalLlama/AssistantTools.cs	{tool} 没有权限访问这项数据。
-MainAPP/Services/LocalLlama/AssistantTools.cs	{tool} 联网查询失败：网络或服务不可用（{ex.Message}）。
+MainAPP/Services/LocalLlama/AssistantTools.cs	{tool} 查询失败 / Query failed: {ex.Message}
+MainAPP/Services/LocalLlama/AssistantTools.cs	{tool} 查询条件无效 / Invalid query condition: {ex.Message}
+MainAPP/Services/LocalLlama/AssistantTools.cs	{tool} 查询超时 / Query timed out: source data did not return in time; narrow the time range or keywords
+MainAPP/Services/LocalLlama/AssistantTools.cs	{tool} 没有权限访问这项数据 / Permission denied for this data.
+MainAPP/Services/LocalLlama/AssistantTools.cs	{tool} 联网查询失败（网络或服务不可用）/ Web query failed: network or service unavailable ({ex.Message}).
 MainAPP/Services/LocalLlama/AssistantTools.cs	、
 MainAPP/Services/LocalLlama/AssistantTools.cs	。
 MainAPP/Services/LocalLlama/AssistantTools.cs	主要记录：

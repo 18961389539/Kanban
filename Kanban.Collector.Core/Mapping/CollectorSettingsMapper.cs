@@ -1,4 +1,4 @@
-using Kanban.Localization;
+﻿using Kanban.Localization;
 using System.Collections.ObjectModel;
 using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
@@ -100,7 +100,7 @@ public static class CollectorSettingsMapper
         if (dto.PlcBrand.HasValue)
         {
             if (!Enum.IsDefined(typeof(PlcBrand), dto.PlcBrand.Value))
-                throw new ArgumentOutOfRangeException(nameof(dto.PlcBrand), dto.PlcBrand.Value, "不支持的 PLC 品牌");
+                throw new ArgumentOutOfRangeException(nameof(dto.PlcBrand), dto.PlcBrand.Value, ServerText.Get("Map_UnsupportedPlcBrand", "不支持的 PLC 品牌"));
             target.PlcConfig.Brand = (PlcBrand)dto.PlcBrand.Value;
         }
         if (!string.IsNullOrWhiteSpace(dto.PlcProtocolKey))
@@ -117,7 +117,7 @@ public static class CollectorSettingsMapper
             if (siemens.DataFormat.HasValue)
             {
                 if (!Enum.IsDefined(typeof(PlcDataFormat), siemens.DataFormat.Value))
-                    throw new ArgumentOutOfRangeException(nameof(dto.Siemens), siemens.DataFormat.Value, "不支持的 Siemens 数据格式");
+                    throw new ArgumentOutOfRangeException(nameof(dto.Siemens), siemens.DataFormat.Value, ServerText.Get("Map_UnsupportedSiemensFormat", "不支持的 Siemens 数据格式"));
                 target.PlcConfig.Siemens.DataFormat = (PlcDataFormat)siemens.DataFormat.Value;
             }
             if (siemens.BatchInt32Limit.HasValue) target.PlcConfig.Siemens.BatchInt32Limit = siemens.BatchInt32Limit.Value;
@@ -132,7 +132,7 @@ public static class CollectorSettingsMapper
             if (modbus.DataFormat.HasValue)
             {
                 if (!Enum.IsDefined(typeof(PlcDataFormat), modbus.DataFormat.Value))
-                    throw new ArgumentOutOfRangeException(nameof(dto.ModbusTcp), modbus.DataFormat.Value, "不支持的 Modbus 数据格式");
+                    throw new ArgumentOutOfRangeException(nameof(dto.ModbusTcp), modbus.DataFormat.Value, ServerText.Get("Map_UnsupportedModbusFormat", "不支持的 Modbus 数据格式"));
                 target.PlcConfig.ModbusTcp.DataFormat = (PlcDataFormat)modbus.DataFormat.Value;
             }
             if (modbus.BatchInt32Limit.HasValue) target.PlcConfig.ModbusTcp.BatchInt32Limit = modbus.BatchInt32Limit.Value;
@@ -224,7 +224,7 @@ public static class CollectorSettingsMapper
         if (dto.PlcBrand.HasValue)
         {
             if (!Enum.IsDefined(typeof(PlcBrand), dto.PlcBrand.Value))
-                throw new ArgumentOutOfRangeException(nameof(dto.PlcBrand), dto.PlcBrand.Value, "不支持的 PLC 品牌");
+                throw new ArgumentOutOfRangeException(nameof(dto.PlcBrand), dto.PlcBrand.Value, ServerText.Get("Map_UnsupportedPlcBrand", "不支持的 PLC 品牌"));
             plc.Brand = (PlcBrand)dto.PlcBrand.Value;
         }
         if (!string.IsNullOrWhiteSpace(dto.ProtocolKey)) plc.ProtocolKey = dto.ProtocolKey;
@@ -240,7 +240,7 @@ public static class CollectorSettingsMapper
             if (siemens.DataFormat.HasValue)
             {
                 if (!Enum.IsDefined(typeof(PlcDataFormat), siemens.DataFormat.Value))
-                    throw new ArgumentOutOfRangeException(nameof(dto.Siemens), siemens.DataFormat.Value, "不支持的 Siemens 数据格式");
+                    throw new ArgumentOutOfRangeException(nameof(dto.Siemens), siemens.DataFormat.Value, ServerText.Get("Map_UnsupportedSiemensFormat", "不支持的 Siemens 数据格式"));
                 plc.Siemens.DataFormat = (PlcDataFormat)siemens.DataFormat.Value;
             }
             if (siemens.BatchInt32Limit.HasValue) plc.Siemens.BatchInt32Limit = siemens.BatchInt32Limit.Value;
@@ -255,7 +255,7 @@ public static class CollectorSettingsMapper
             if (modbus.DataFormat.HasValue)
             {
                 if (!Enum.IsDefined(typeof(PlcDataFormat), modbus.DataFormat.Value))
-                    throw new ArgumentOutOfRangeException(nameof(dto.ModbusTcp), modbus.DataFormat.Value, "不支持的 Modbus 数据格式");
+                    throw new ArgumentOutOfRangeException(nameof(dto.ModbusTcp), modbus.DataFormat.Value, ServerText.Get("Map_UnsupportedModbusFormat", "不支持的 Modbus 数据格式"));
                 plc.ModbusTcp.DataFormat = (PlcDataFormat)modbus.DataFormat.Value;
             }
             if (modbus.BatchInt32Limit.HasValue) plc.ModbusTcp.BatchInt32Limit = modbus.BatchInt32Limit.Value;
@@ -287,14 +287,14 @@ public static class CollectorSettingsMapper
         if (dto.Series.HasValue)
         {
             if (!Enum.IsDefined(typeof(InovancePlcSeries), dto.Series.Value))
-                throw new ArgumentOutOfRangeException(nameof(dto.Series), dto.Series.Value, "不支持的汇川系列");
+                throw new ArgumentOutOfRangeException(nameof(dto.Series), dto.Series.Value, ServerText.Get("Map_UnsupportedInovanceSeries", "不支持的汇川系列"));
             plc.Inovance.Series = (InovancePlcSeries)dto.Series.Value;
         }
         if (dto.Station.HasValue) plc.Inovance.Station = dto.Station.Value;
         if (dto.DataFormat.HasValue)
         {
             if (!Enum.IsDefined(typeof(PlcDataFormat), dto.DataFormat.Value))
-                throw new ArgumentOutOfRangeException(nameof(dto.DataFormat), dto.DataFormat.Value, "不支持的汇川数据格式");
+                throw new ArgumentOutOfRangeException(nameof(dto.DataFormat), dto.DataFormat.Value, ServerText.Get("Map_UnsupportedInovanceFormat", "不支持的汇川数据格式"));
             plc.Inovance.DataFormat = (PlcDataFormat)dto.DataFormat.Value;
         }
         if (dto.BatchInt32Limit.HasValue) plc.Inovance.BatchInt32Limit = dto.BatchInt32Limit.Value;

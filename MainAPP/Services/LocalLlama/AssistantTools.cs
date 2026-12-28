@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.IO;
 using System.Net.Http;
 using System.Text.Json;
@@ -807,14 +807,14 @@ public sealed class AssistantToolBroker : IAssistantToolBroker, IAssistantEviden
     internal static string DescribeFailure(string tool, Exception ex, CancellationToken cancellationToken)
     {
         if (ex is TimeoutException || ex is TaskCanceledException && !cancellationToken.IsCancellationRequested)
-            return $"{tool} 查询超时：源数据在规定时间内没有返回，请缩小时间范围或关键词后重试。";
+            return $"{tool} 查询超时 / Query timed out: source data did not return in time; narrow the time range or keywords and retry.";
         if (ex is HttpRequestException)
-            return $"{tool} 联网查询失败：网络或服务不可用（{ex.Message}）。";
+            return $"{tool} 联网查询失败（网络或服务不可用）/ Web query failed: network or service unavailable ({ex.Message}).";
         if (ex is UnauthorizedAccessException)
-            return $"{tool} 没有权限访问这项数据。";
+            return $"{tool} 没有权限访问这项数据 / Permission denied for this data.";
         if (ex is ArgumentException or InvalidOperationException)
-            return $"{tool} 查询条件无效：{ex.Message}";
-        return $"{tool} 查询失败：{ex.Message}";
+            return $"{tool} 查询条件无效 / Invalid query condition: {ex.Message}";
+        return $"{tool} 查询失败 / Query failed: {ex.Message}";
     }
 
     private UserRole CurrentRole

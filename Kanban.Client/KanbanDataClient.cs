@@ -1,4 +1,4 @@
-using Kanban.Contracts.Abstractions;
+﻿using Kanban.Contracts.Abstractions;
 using Kanban.Contracts.Dtos;
 using Kanban.Contracts.Serialization;
 using Microsoft.AspNetCore.SignalR.Client;
@@ -212,11 +212,8 @@ public sealed class KanbanDataClient : IAsyncDisposable, IKanbanMonitoringClient
     private void EnsureConnected()
     {
         if (_connection is not { State: HubConnectionState.Connected })
-            throw new InvalidOperationException(NotConnectedMessage);
+            throw new KanbanNotConnectedException();
     }
-
-    /// <summary>连接未建立异常消息（供调用方按消息特征识别"连接未就绪"瞬态，避免硬编码中文）。</summary>
-    public const string NotConnectedMessage = "SignalR 连接尚未建立：请先调用 ConnectAsync 并等待成功（回调注册同理）。";
 
     /// <summary>校验连接已建立（供依赖连接状态的服务端调用使用）。</summary>
     public void EnsureConnectionEstablished() => EnsureConnected();

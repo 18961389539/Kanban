@@ -1,6 +1,7 @@
-using System.IO;
+﻿using System.IO;
 using System.Security.Cryptography;
 using System.Text;
+using LicenseManager.Localization;
 
 namespace LicenseManager.Crypto;
 
@@ -48,8 +49,7 @@ public static class LicenseSigningKey
 
         if (!File.Exists(path))
         {
-            throw new InvalidOperationException(
-                $"签发私钥不存在：{path}。请先在签发机初始化 license-signing-key.pem。");
+            throw new InvalidOperationException(LicStrings.SigningKeyMissing(path));
         }
 
         var signer = ECDsa.Create();
@@ -61,8 +61,7 @@ public static class LicenseSigningKey
             var actualPublicKey = signer.ExportSubjectPublicKeyInfo();
             if (!CryptographicOperations.FixedTimeEquals(actualPublicKey, expectedPublicKey))
             {
-                throw new InvalidOperationException(
-                    "签发私钥与客户端内置公钥不匹配。请恢复正确的 license-signing-key.pem，或重新发布包含匹配公钥的客户端。");
+                throw new InvalidOperationException(LicStrings.SigningKeyMismatch);
             }
 
             return signer;
@@ -70,7 +69,7 @@ public static class LicenseSigningKey
         catch (Exception ex)
         {
             signer.Dispose();
-            throw new InvalidOperationException($"签发私钥无法加载：{path}。", ex);
+            throw new InvalidOperationException(LicStrings.SigningKeyLoadFailed(path), ex);
         }
     }
 }

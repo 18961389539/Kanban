@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Linq;
 using Kanban.Collector.Core.Services;
 using Microsoft.Data.Sqlite;
@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Serilog;
 using System.Data.Common;
+using Kanban.Collector.Core.Localization;
 
 namespace Kanban.Collector.Core.Data;
 
@@ -185,7 +186,7 @@ public class DatabaseProvider(AppSettings appSettings)
             {
                 verifyConnection.Open();
                 if (!TableExists(verifyConnection, userTableName))
-                    throw new InvalidOperationException($"数据库 {databasePath} 迁移后缺少关键表 {userTableName}，已停止启动以避免数据写入异常。");
+                    throw new InvalidOperationException(ServerText.Format("Db_MigrationMissingTable", "数据库 {0} 迁移后缺少关键表 {1}，已停止启动以避免数据写入异常。", databasePath, userTableName));
             }
 
             // 迁移可能被“事后修改”（例如把新列手工补进 InitialSchema 迁移）：

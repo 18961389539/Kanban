@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
@@ -394,7 +394,7 @@ public class DeviceRepository : IDeviceRepository
                     }
                     catch (Exception ex) when (ex is FormatException or InvalidOperationException or KeyNotFoundException)
                     {
-                        throw new InvalidDataException($"数据源「{source.Name}」旧版字段迁移失败", ex);
+                        throw new InvalidDataException(ServerText.Format("Dev_DataSourceLegacyMigrateFailed", "数据源「{0}」旧版字段迁移失败", source.Name), ex);
                     }
                 }
             }
@@ -418,11 +418,11 @@ public class DeviceRepository : IDeviceRepository
                     ? $"{device.Id}_{alarm.PlcAddress}"
                     : Guid.NewGuid().ToString("N");
             if (!alarmIds.Add(alarm.Id))
-                throw new InvalidDataException($"设备「{device.Name}」报警 Id 无效或重复");
+                throw new InvalidDataException(ServerText.Format("Dev_AlarmIdInvalid", "设备「{0}」报警 Id 无效或重复", device.Name));
         }
 
-        ValidateChildIds(device.Defects, "缺陷", device.Name, x => x.Id = Guid.NewGuid().ToString("N"), x => x.DeviceId = device.Id);
-        ValidateChildIds(device.CounterAlarms, "计数报警", device.Name, x => x.Id = Guid.NewGuid().ToString("N"), x => x.DeviceId = device.Id);
+        ValidateChildIds(device.Defects, isCounterAlarm: false, device.Name, x => x.Id = Guid.NewGuid().ToString("N"), x => x.DeviceId = device.Id);
+        ValidateChildIds(device.CounterAlarms, isCounterAlarm: true, device.Name, x => x.Id = Guid.NewGuid().ToString("N"), x => x.DeviceId = device.Id);
 
         var sourceIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var source in device.Sources)
@@ -430,18 +430,18 @@ public class DeviceRepository : IDeviceRepository
             source.DeviceId = device.Id;
             if (string.IsNullOrWhiteSpace(source.Id)) source.Id = Guid.NewGuid().ToString("N");
             if (!sourceIds.Add(source.Id))
-                throw new InvalidDataException($"设备「{device.Name}」采集源 Id 无效或重复");
+                throw new InvalidDataException(ServerText.Format("Dev_SourceIdInvalid", "设备「{0}」采集源 Id 无效或重复", device.Name));
             var valueIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var value in source.Values)
             {
                 if (string.IsNullOrWhiteSpace(value.Id)) value.Id = Guid.NewGuid().ToString("N");
                 if (!valueIds.Add(value.Id))
-                    throw new InvalidDataException($"采集源「{source.Name}」值项 Id 无效或重复");
+                    throw new InvalidDataException(ServerText.Format("Dev_SourceValueIdInvalid", "采集源「{0}」值项 Id 无效或重复", source.Name));
             }
         }
     }
 
-    private static void ValidateChildIds<T>(IEnumerable<T> items, string kind, string deviceName, Action<T> assignId, Action<T> assignDevice)
+    private static void ValidateChildIds<T>(IEnumerable<T> items, bool isCounterAlarm, string deviceName, Action<T> assignId, Action<T> assignDevice)
         where T : class
     {
         var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -460,7 +460,12 @@ public class DeviceRepository : IDeviceRepository
                 id = item switch { Defect d => d.Id, CounterAlarm c => c.Id, _ => string.Empty };
             }
             if (!ids.Add(id))
-                throw new InvalidDataException($"设备「{deviceName}」{kind} Id 无效或重复");
+            {
+                var kind = isCounterAlarm
+                    ? ServerText.Get("Dev_KindCounterAlarm", "计数报警")
+                    : ServerText.Get("Dev_KindDefect", "缺陷");
+                throw new InvalidDataException(ServerText.Format("Dev_ChildIdInvalid", "设备「{0}」{1} Id 无效或重复", deviceName, kind));
+            }
         }
     }
 

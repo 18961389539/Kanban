@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Runtime.CompilerServices;
@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
+using MainAPP.Resources;
 
 namespace MainAPP.Services;
 
@@ -38,12 +39,12 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
             .SendAsync(httpRequest, cancellationToken)
             .ConfigureAwait(false);
         if (!response.IsSuccessStatusCode)
-            throw new InvalidOperationException($"HTTP {(int)response.StatusCode}");
+            throw new AssistantUserException(string.Format(Strings.Assistant_Error_HttpStatus, (int)response.StatusCode));
 
         var body = await response.Content.ReadFromJsonAsync<ChatResponse>(cancellationToken).ConfigureAwait(false);
         var text = body?.Choices?.FirstOrDefault()?.Message?.Content?.Trim();
         if (string.IsNullOrEmpty(text))
-            throw new InvalidOperationException("模型没有返回文字");
+            throw new AssistantUserException(Strings.Assistant_Error_NoReply);
         return text;
     }
 
@@ -59,7 +60,7 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
             .SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
             .ConfigureAwait(false);
         if (!response.IsSuccessStatusCode)
-            throw new InvalidOperationException($"HTTP {(int)response.StatusCode}");
+            throw new AssistantUserException(string.Format(Strings.Assistant_Error_HttpStatus, (int)response.StatusCode));
 
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
         using var reader = new StreamReader(stream, Encoding.UTF8);
@@ -99,7 +100,7 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
             .SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
             .ConfigureAwait(false);
         if (!response.IsSuccessStatusCode)
-            throw new InvalidOperationException($"HTTP {(int)response.StatusCode}");
+            throw new AssistantUserException(string.Format(Strings.Assistant_Error_HttpStatus, (int)response.StatusCode));
 
         var held = new StringBuilder();
         var raw = new StringBuilder();
