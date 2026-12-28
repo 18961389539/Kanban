@@ -13,7 +13,7 @@
     <UserControl.Resources>
         <Style x:Key="RecessedProgressBar" TargetType="ProgressBar">
             <Setter Property="Height" Value="7" />
-            <Setter Property="Margin" Value="0,6,0,0" />
+            <Setter Property="Margin" Value="0,7,0,0" />
             <Setter Property="Maximum" Value="1" />
             <Setter Property="Background" Value="#070B11" />
             <Setter Property="BorderThickness" Value="0" />
@@ -37,16 +37,17 @@
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
+        <!--  图例文字层级（对齐 0915）：运行/报警/待机/离线 名称 15px Bold，时长 20px Bold，占比 13px  -->
         <Style x:Key="LegendLabel" TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
-            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeKpiLabel}" />
+            <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
         </Style>
         <Style x:Key="LegendDuration" TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="FontFamily" Value="Consolas" />
-            <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeKpiSm}" />
             <Setter Property="FontWeight" Value="Bold" />
         </Style>
         <Style x:Key="LegendPct" TargetType="TextBlock">
@@ -55,23 +56,12 @@
             <Setter Property="FontSize" Value="{DynamicResource FontSizeHint}" />
             <Setter Property="Foreground" Value="{StaticResource ThirdlyTextBrush}" />
         </Style>
-        <Style x:Key="CycleRowLabel" TargetType="TextBlock">
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
-            <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
-        </Style>
-        <Style x:Key="CycleRowValue" TargetType="TextBlock">
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="FontFamily" Value="Consolas" />
-            <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
-            <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
-        </Style>
     </UserControl.Resources>
     <!--
         主页仪表板卡片 1：设备状态。
         DataContext 由父级 HomeView 传入 HomeViewModel。
         共享样式（DashboardCard/CardTitleIcon/CardTitleText）从全局资源字典 HomeResources.xaml 查找。
+        外观对齐 0915：环形图中心显示当前状态；右侧四行图例 + 设备健康 + 总时长；当前速度已移至「当前生产进度状态」卡。
     -->
     <Border Style="{StaticResource DashboardCard}"
             ToolTipService.InitialShowDelay="300"
@@ -82,7 +72,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
-            <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid Grid.Row="0" Margin="0,0,0,16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" MinWidth="0" />
                     <ColumnDefinition Width="Auto" />
@@ -90,15 +80,6 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <materialIcons:MaterialIcon Style="{StaticResource CardTitleIcon}" Kind="Harddisk" />
                     <TextBlock Style="{StaticResource CardTitleText}" Text="{x:Static resources:Strings.Lbl_DeviceStatus}" />
-                    <!-- 当前状态放到标题旁，避免与环形图「时长占比」中心文案抢语义 -->
-                    <Border Margin="10,0,0,0" Style="{StaticResource HeaderChip}"
-                            ToolTip="{x:Static resources:Strings.Lbl_CurrentStatus}">
-                        <TextBlock VerticalAlignment="Center" FontSize="{DynamicResource FontSizeCaption}"
-                                   FontWeight="Bold"
-                                   Foreground="{Binding RealtimeStatus, Converter={StaticResource StateToBrushConverter}}"
-                                   Text="{Binding StatusDisplayText}"
-                                   TextTrimming="CharacterEllipsis" />
-                    </Border>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                     <!-- 当前班次 -->
@@ -139,100 +120,10 @@
             </Grid>
 
             <Grid Grid.Row="1">
-                <!-- 左列：当前速度条 + 环形时长；右列：时长图例 + 节拍 -->
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-
-                <DockPanel Grid.Column="0" LastChildFill="True">
-                    <Grid DockPanel.Dock="Top"
-                          Margin="0,0,12,8"
-                          ToolTip="{Binding SpeedAchievementTooltip}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock VerticalAlignment="Center"
-                                       FontSize="{DynamicResource FontSizeCaption}"
-                                       Foreground="{StaticResource ThirdlyTextBrush}"
-                                       Text="{x:Static resources:Strings.Lbl_CurrentSpeed}" />
-                            <controls:KpiScopeChip Kind="Realtime" />
-                        </StackPanel>
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"
-                                    ToolTip="{Binding RealtimeSpeedTooltip}">
-                            <TextBlock FontSize="{DynamicResource FontSizeKpiSm}" FontWeight="Bold"
-                                       Foreground="{Binding SpeedAchievementRate, Converter={StaticResource RatioThreshold}}"
-                                       Text="{Binding RealtimeSpeedDisplay}" />
-                            <TextBlock Margin="6,0,0,0" VerticalAlignment="Bottom"
-                                       FontSize="{DynamicResource FontSizeCaption}"
-                                       Foreground="{StaticResource ThirdlyTextBrush}"
-                                       Text="{x:Static resources:Strings.Lbl_PcsH}" />
-                            <TextBlock Margin="10,0,0,0" VerticalAlignment="Bottom"
-                                       FontSize="{DynamicResource FontSizeCaption}"
-                                       Foreground="{StaticResource ThirdlyTextBrush}"
-                                       Text="{Binding SpeedAchievementRate, StringFormat={}{0:P0}}" />
-                        </StackPanel>
-                        <ProgressBar Grid.Row="1" Grid.ColumnSpan="2"
-                                     Style="{StaticResource RecessedProgressBar}"
-                                     Foreground="{Binding SpeedAchievementRate, Converter={StaticResource RatioThreshold}}"
-                                     Value="{Binding SpeedAchievementRate, Mode=OneWay}" />
-                    </Grid>
-
-                    <Grid>
-                        <Grid>
-                            <Grid.Style>
-                                <Style TargetType="Grid">
-                                    <Setter Property="Visibility" Value="Visible" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding StatusPieChart}" Value="{x:Null}">
-                                            <Setter Property="Visibility" Value="Collapsed" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Grid.Style>
-                            <oxy:PlotView Model="{Binding StatusPieChart}" Background="Transparent" />
-                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
-                                        IsHitTestVisible="False">
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
-                                               FontSize="{DynamicResource FontSizeHint}"
-                                               Foreground="{StaticResource ThirdlyTextBrush}"
-                                               Text="{x:Static resources:Strings.Web_Hq_StatusPie}" />
-                                    <controls:KpiScopeChip Kind="Shift" />
-                                </StackPanel>
-                                <TextBlock Margin="0,4,0,0"
-                                           HorizontalAlignment="Center"
-                                           FontFamily="Consolas"
-                                           FontSize="{DynamicResource FontSizeKpiXs}"
-                                           FontWeight="Bold"
-                                           Foreground="{StaticResource PrimaryTextBrush}"
-                                           Text="{Binding StatusDurationTotalFormatted}" />
-                            </StackPanel>
-                        </Grid>
-                        <controls:EmptyState IconKind="ChartDonut" Message="{x:Static resources:Strings.Lbl_NoStatusData}" HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <controls:EmptyState.Style>
-                                <Style TargetType="controls:EmptyState">
-                                    <Setter Property="Visibility" Value="Collapsed" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding StatusPieChart}" Value="{x:Null}">
-                                            <Setter Property="Visibility" Value="Visible" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </controls:EmptyState.Style>
-                        </controls:EmptyState>
-                    </Grid>
-                </DockPanel>
-
-                <StackPanel Grid.Column="1" MinWidth="228" Margin="4,0,0,0" VerticalAlignment="Center">
-                    <StackPanel.Style>
-                        <Style TargetType="StackPanel">
+                <!--  内凹工艺台：左环形仪表（中心显示当前状态）+ 右图例  -->
+                <Grid>
+                    <Grid.Style>
+                        <Style TargetType="Grid">
                             <Setter Property="Visibility" Value="Visible" />
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding StatusPieChart}" Value="{x:Null}">
@@ -240,184 +131,185 @@
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
-                    </StackPanel.Style>
-                    <Border Style="{StaticResource KpiCardSecondary}">
-                        <StackPanel>
-                            <StackPanel Margin="0,0,0,8" ToolTip="{Binding RunTimeTooltip}">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Ellipse Width="10" Height="10" Margin="0,0,8,0" VerticalAlignment="Center"
-                                                 Fill="{StaticResource SuccessBrush}" />
-                                        <TextBlock Style="{StaticResource LegendLabel}" Text="{x:Static resources:Strings.Lbl_Running}" />
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                                        <TextBlock Style="{StaticResource LegendDuration}"
-                                                   Foreground="{StaticResource SuccessBrush}"
-                                                   Text="{Binding RunTimeFormatted}" />
-                                        <TextBlock Style="{StaticResource LegendPct}"
-                                                   Text="{Binding RunTimeRatio, StringFormat={}{0:P0}}" />
-                                    </StackPanel>
-                                </Grid>
-                                <ProgressBar Style="{StaticResource RecessedProgressBar}"
-                                             Foreground="{StaticResource SuccessBrush}"
-                                             Value="{Binding RunTimeRatio, Mode=OneWay}" />
-                            </StackPanel>
-                            <StackPanel Margin="0,0,0,8" ToolTip="{Binding AlarmTimeTooltip}">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Ellipse Width="10" Height="10" Margin="0,0,8,0" VerticalAlignment="Center"
-                                                 Fill="{StaticResource StatusAlarmBrush}" />
-                                        <TextBlock Style="{StaticResource LegendLabel}" Text="{x:Static resources:Strings.Lbl_Alarm}" />
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                                        <TextBlock Style="{StaticResource LegendDuration}"
-                                                   Foreground="{StaticResource StatusAlarmBrush}"
-                                                   Text="{Binding AlarmTimeFormatted}" />
-                                        <TextBlock Style="{StaticResource LegendPct}"
-                                                   Text="{Binding AlarmTimeRatio, StringFormat={}{0:P0}}" />
-                                    </StackPanel>
-                                </Grid>
-                                <ProgressBar Style="{StaticResource RecessedProgressBar}"
-                                             Foreground="{StaticResource StatusAlarmBrush}"
-                                             Value="{Binding AlarmTimeRatio, Mode=OneWay}" />
-                            </StackPanel>
-                            <StackPanel Margin="0,0,0,8" ToolTip="{Binding PausedTimeTooltip}">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Ellipse Width="10" Height="10" Margin="0,0,8,0" VerticalAlignment="Center"
-                                                 Fill="{StaticResource StatusPauseBrush}" />
-                                        <TextBlock Style="{StaticResource LegendLabel}" Text="{x:Static resources:Strings.Lbl_Standby}" />
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                                        <TextBlock Style="{StaticResource LegendDuration}"
-                                                   Foreground="{StaticResource StatusPauseBrush}"
-                                                   Text="{Binding PausedTimeFormatted}" />
-                                        <TextBlock Style="{StaticResource LegendPct}"
-                                                   Text="{Binding PausedTimeRatio, StringFormat={}{0:P0}}" />
-                                    </StackPanel>
-                                </Grid>
-                                <ProgressBar Style="{StaticResource RecessedProgressBar}"
-                                             Foreground="{StaticResource StatusPauseBrush}"
-                                             Value="{Binding PausedTimeRatio, Mode=OneWay}" />
-                            </StackPanel>
-                            <StackPanel ToolTip="{Binding OfflineTimeTooltip}">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Ellipse Width="10" Height="10" Margin="0,0,8,0" VerticalAlignment="Center"
-                                                 Fill="{StaticResource StatusIdleBrush}" />
-                                        <TextBlock Style="{StaticResource LegendLabel}" Text="{x:Static resources:Strings.Status_Offline}" />
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                                        <TextBlock Style="{StaticResource LegendDuration}"
-                                                   Foreground="{StaticResource StatusIdleBrush}"
-                                                   Text="{Binding OfflineTimeFormatted}" />
-                                        <TextBlock Style="{StaticResource LegendPct}"
-                                                   Text="{Binding OfflineTimeRatio, StringFormat={}{0:P0}}" />
-                                    </StackPanel>
-                                </Grid>
-                                <ProgressBar Style="{StaticResource RecessedProgressBar}"
-                                             Foreground="{StaticResource StatusIdleBrush}"
-                                             Value="{Binding OfflineTimeRatio, Mode=OneWay}" />
-                            </StackPanel>
-                            <!--  目标 / 实际周期（2026-09-18 UI 精修）：原两行等权平铺，
-                                  90.00s 与 0.71s 视觉权重相同、落差需读者心算，差值还挤在数值右侧。
-                                  改为「实际为主数值 + 目标降为注脚 + 差值药丸徽章」三段式，竖分隔线分区。  -->
-                            <Border Margin="0,8,0,0" Padding="0,10,0,0"
-                                    BorderBrush="#2D3548" BorderThickness="0,1,0,0">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
+                    </Grid.Style>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
 
-                                    <StackPanel Grid.Column="0" VerticalAlignment="Center"
-                                                ToolTip="{Binding ActualCycleTooltip}">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Style="{StaticResource CycleRowLabel}" VerticalAlignment="Center"
-                                                       Text="{x:Static resources:Strings.Lbl_ActualCycleTime}" />
-                                            <controls:KpiScopeChip Kind="Realtime" />
-                                        </StackPanel>
-                                        <TextBlock Margin="0,2,0,0" VerticalAlignment="Center"
-                                                   FontFamily="Consolas"
-                                                   FontSize="{DynamicResource FontSizeKpiSm}" FontWeight="Bold"
-                                                   Foreground="{StaticResource PrimaryTextBrush}"
-                                                   Text="{Binding ActualCycleDisplay}" />
-                                    </StackPanel>
-
-                                    <Border Grid.Column="1" Width="1" Margin="12,2" Background="{StaticResource DividerBrush}" />
-
-                                    <StackPanel Grid.Column="2" VerticalAlignment="Center"
-                                                ToolTip="{Binding TargetCycleTooltip}">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock FontSize="{DynamicResource FontSizeMicro}" VerticalAlignment="Center"
-                                                       Foreground="{StaticResource ThirdlyTextBrush}"
-                                                       Text="{x:Static resources:Strings.Lbl_TargetCycleTime}" />
-                                            <controls:KpiScopeChip Kind="Realtime" />
-                                        </StackPanel>
-                                        <TextBlock Margin="0,2,0,0" VerticalAlignment="Center"
-                                                   FontFamily="Consolas"
-                                                   FontSize="{DynamicResource FontSizeCaption}"
-                                                   Foreground="{StaticResource SecondaryTextBrush}"
-                                                   Text="{Binding TargetCycleDisplay}" />
-                                    </StackPanel>
-
-                                    <!--  差值药丸：达标绿（快）/ 超差红（慢）；无差值时整块隐藏  -->
-                                    <Border Grid.Column="3" VerticalAlignment="Center" Margin="12,0,0,0"
-                                            Padding="10,4" CornerRadius="12" BorderThickness="1"
-                                            ToolTip="{Binding CycleDiffTooltip}">
-                                        <Border.Style>
-                                            <Style TargetType="Border">
-                                                <Setter Property="Background" Value="{StaticResource StatusRunSoftBrush}" />
-                                                <Setter Property="BorderBrush" Value="{StaticResource SuccessBrush}" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding IsCycleSlow}" Value="True">
-                                                        <Setter Property="Background" Value="{StaticResource StatusAlarmSoftBrush}" />
-                                                        <Setter Property="BorderBrush" Value="{StaticResource DangerBrush}" />
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding CycleDiffText}" Value="">
-                                                        <Setter Property="Visibility" Value="Collapsed" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Border.Style>
-                                        <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center"
-                                                   FontSize="{DynamicResource FontSizeMicro}" FontWeight="Bold"
-                                                   Text="{Binding CycleDiffText}">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock">
-                                                    <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsCycleSlow}" Value="True">
-                                                            <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                    </Border>
-                                </Grid>
-                            </Border>
+                    <Grid Grid.Column="0">
+                        <oxy:PlotView Model="{Binding StatusPieChart}" Background="Transparent" />
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    IsHitTestVisible="False">
+                            <TextBlock HorizontalAlignment="Center"
+                                       FontSize="{DynamicResource FontSizeHint}"
+                                       Foreground="{StaticResource ThirdlyTextBrush}"
+                                       Text="{x:Static resources:Strings.Lbl_CurrentStatus}" />
+                            <TextBlock Margin="0,4,0,0"
+                                       HorizontalAlignment="Center"
+                                       FontSize="{DynamicResource FontSizeKpiSm}"
+                                       FontWeight="Bold"
+                                       Foreground="{Binding RealtimeStatus, Converter={StaticResource StateToBrushConverter}}"
+                                       Text="{Binding StatusDisplayText}"
+                                       TextTrimming="CharacterEllipsis" />
                         </StackPanel>
-                    </Border>
-                </StackPanel>
+                    </Grid>
+
+                    <StackPanel Grid.Column="1" MinWidth="228" Margin="16,0,0,0" VerticalAlignment="Center">
+                        <Border Style="{StaticResource KpiCardSecondary}">
+                            <StackPanel>
+                                <StackPanel Margin="0,0,0,12" ToolTip="{Binding RunTimeTooltip}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="12" Height="12" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                     Fill="{StaticResource SuccessBrush}" />
+                                            <TextBlock Style="{StaticResource LegendLabel}" Text="{x:Static resources:Strings.Lbl_Running}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <TextBlock Style="{StaticResource LegendDuration}"
+                                                       Foreground="{StaticResource SuccessBrush}"
+                                                       Text="{Binding RunTimeFullFormatted}" />
+                                            <TextBlock Style="{StaticResource LegendPct}"
+                                                       Text="{Binding RunTimeRatio, StringFormat={}{0:P0}}" />
+                                        </StackPanel>
+                                    </Grid>
+                                    <ProgressBar Style="{StaticResource RecessedProgressBar}"
+                                                 Foreground="{StaticResource SuccessBrush}"
+                                                 Value="{Binding RunTimeRatio, Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,12" ToolTip="{Binding AlarmTimeTooltip}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="12" Height="12" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                     Fill="{StaticResource StatusAlarmBrush}" />
+                                            <TextBlock Style="{StaticResource LegendLabel}" Text="{x:Static resources:Strings.Lbl_Alarm}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <TextBlock Style="{StaticResource LegendDuration}"
+                                                       Foreground="{StaticResource StatusAlarmBrush}"
+                                                       Text="{Binding AlarmTimeFullFormatted}" />
+                                            <TextBlock Style="{StaticResource LegendPct}"
+                                                       Text="{Binding AlarmTimeRatio, StringFormat={}{0:P0}}" />
+                                        </StackPanel>
+                                    </Grid>
+                                    <ProgressBar Style="{StaticResource RecessedProgressBar}"
+                                                 Foreground="{StaticResource StatusAlarmBrush}"
+                                                 Value="{Binding AlarmTimeRatio, Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,12" ToolTip="{Binding PausedTimeTooltip}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="12" Height="12" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                     Fill="{StaticResource StatusPauseBrush}" />
+                                            <TextBlock Style="{StaticResource LegendLabel}" Text="{x:Static resources:Strings.Lbl_Standby}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <TextBlock Style="{StaticResource LegendDuration}"
+                                                       Foreground="{StaticResource StatusPauseBrush}"
+                                                       Text="{Binding PausedTimeFullFormatted}" />
+                                            <TextBlock Style="{StaticResource LegendPct}"
+                                                       Text="{Binding PausedTimeRatio, StringFormat={}{0:P0}}" />
+                                        </StackPanel>
+                                    </Grid>
+                                    <ProgressBar Style="{StaticResource RecessedProgressBar}"
+                                                 Foreground="{StaticResource StatusPauseBrush}"
+                                                 Value="{Binding PausedTimeRatio, Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,12" ToolTip="{Binding OfflineTimeTooltip}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="12" Height="12" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                     Fill="{StaticResource StatusIdleBrush}" />
+                                            <TextBlock Style="{StaticResource LegendLabel}" Text="{x:Static resources:Strings.Status_Offline}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <TextBlock Style="{StaticResource LegendDuration}"
+                                                       Foreground="{StaticResource StatusIdleBrush}"
+                                                       Text="{Binding OfflineTimeFullFormatted}" />
+                                            <TextBlock Style="{StaticResource LegendPct}"
+                                                       Text="{Binding OfflineTimeRatio, StringFormat={}{0:P0}}" />
+                                        </StackPanel>
+                                    </Grid>
+                                    <ProgressBar Style="{StaticResource RecessedProgressBar}"
+                                                 Foreground="{StaticResource StatusIdleBrush}"
+                                                 Value="{Binding OfflineTimeRatio, Mode=OneWay}" />
+                                </StackPanel>
+                                <!-- 设备健康（自 OEE 卡迁回，对齐 0915 版式） -->
+                                <Border Margin="0,10,0,0" Padding="0,10,0,0"
+                                        BorderBrush="#2D3548" BorderThickness="0,1,0,0"
+                                        ToolTip="{Binding DeviceHealthScoreTooltip}">
+                                    <StackPanel>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock VerticalAlignment="Center" FontSize="{DynamicResource FontSizeKpiLabel}" FontWeight="Bold"
+                                                       Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Home_DeviceHealth}" />
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock VerticalAlignment="Center" FontSize="22" FontWeight="Bold"
+                                                           Foreground="{Binding DeviceHealthBrush}"
+                                                           Text="{Binding DeviceHealthScoreText}" />
+                                                <Border Margin="8,0,0,0" Padding="6,2" CornerRadius="999"
+                                                        Background="{Binding DeviceHealthBrush}">
+                                                    <TextBlock Foreground="White" FontSize="11" FontWeight="Bold"
+                                                               Text="{Binding DeviceHealthLevel}" />
+                                                </Border>
+                                            </StackPanel>
+                                        </Grid>
+                                        <ProgressBar Style="{StaticResource RecessedProgressBar}" Maximum="100"
+                                                     Foreground="{Binding DeviceHealthBrush}"
+                                                     Value="{Binding DeviceHealthScore, Mode=OneWay}" />
+                                    </StackPanel>
+                                </Border>
+                                <!-- 总时长 -->
+                                <Border Margin="0,10,0,0" Padding="0,10,0,0"
+                                        BorderBrush="#2D3548" BorderThickness="0,1,0,0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock VerticalAlignment="Center" FontSize="{DynamicResource FontSizeKpiLabel}" FontWeight="Bold"
+                                                   Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Home_TotalDuration}" />
+                                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeKpiSm}" FontWeight="Bold"
+                                                   Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding TotalTimeFullFormatted}" />
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <!-- 空状态：StatusPieChart 为 null 时显示 -->
+                <controls:EmptyState IconKind="ChartDonut" Message="{x:Static resources:Strings.Lbl_NoStatusData}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <controls:EmptyState.Style>
+                        <Style TargetType="controls:EmptyState">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding StatusPieChart}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </controls:EmptyState.Style>
+                </controls:EmptyState>
             </Grid>
         </Grid>
     </Border>
