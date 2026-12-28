@@ -450,6 +450,8 @@ public static class AssistantToolCatalog
         Tool(UserRole.Engineer, "read_export", "读取导出文件", "读取一个导出文件的内容：CSV、JSON、TXT、MD 等文本文件显示开头若干行，可用关键词筛选；PDF 等非文本文件只返回文件名、大小和修改时间。只读。", ExportName, Keyword),
         Tool(null, "read_manual", "使用手册", "读取内置用户使用手册：留空列出手册目录；带 topic 按章节标题或正文关键词返回匹配的章节内容。所有角色可读。", ManualTopic),
         Tool(null, AssistantActionPolicy.ToolSearchKnowledge, AssistantKnowledgeVocabulary.ToolTitleSearch, AssistantKnowledgeVocabulary.ToolDescSearch, KnowledgeQuery, KnowledgeDevice, KnowledgeModel, KnowledgeVersion, KnowledgeDocType),
+        Tool(null, "query_maintenance_assistant", "设备维修知识助手", "结合设备型号、报警代码、适用手册版本与历史维修案例给出带依据和适用条件的维修建议。", KnowledgeQuery, KnowledgeDevice, KnowledgeModel, KnowledgeVersion),
+        Tool(null, "query_line_bottleneck", "整线瓶颈分析", "结合设备拓扑、运行状态、报警时序、过站记录、缓存区状态和末站产量分析整线瓶颈、等待上游、缓存区收益及优先改善设备。", Period),
         Tool(null, AssistantActionPolicy.ToolListKnowledge, AssistantKnowledgeVocabulary.ToolTitleList, AssistantKnowledgeVocabulary.ToolDescList, KnowledgeDevice, KnowledgeModel, KnowledgeVersion, KnowledgeDocType),
         Tool(UserRole.Engineer, AssistantActionPolicy.ToolImportKnowledge, AssistantKnowledgeVocabulary.ToolTitleImport, AssistantKnowledgeVocabulary.ToolDescImport, KnowledgePath, KnowledgeDevice, KnowledgeModel, KnowledgeVersion, KnowledgeDocType, KnowledgeTitle),
         Tool(UserRole.Engineer, AssistantActionPolicy.ToolDeleteKnowledge, AssistantKnowledgeVocabulary.ToolTitleDelete, AssistantKnowledgeVocabulary.ToolDescDelete, KnowledgeId),
@@ -646,6 +648,8 @@ public sealed class AssistantToolBroker : IAssistantToolBroker, IAssistantEviden
     private readonly AssistantReportRepository? _reports;
     private readonly ProductionLossAnalyzer? _lossAnalysis;
     private readonly QualityAnalysisService? _qualityAnalysis;
+    private readonly DeviceMaintenanceAssistantService? _maintenanceAssistant;
+    private readonly LineBottleneckAnalyzerService? _lineBottleneck;
 
     public AssistantToolBroker(
         IAssistantQueryEngine engine,
@@ -662,7 +666,9 @@ public sealed class AssistantToolBroker : IAssistantToolBroker, IAssistantEviden
         FaultExperienceService? faultExperience = null,
         AssistantReportRepository? reports = null,
         ProductionLossAnalyzer? lossAnalysis = null,
-        QualityAnalysisService? qualityAnalysis = null)
+        QualityAnalysisService? qualityAnalysis = null,
+        DeviceMaintenanceAssistantService? maintenanceAssistant = null,
+        LineBottleneckAnalyzerService? lineBottleneck = null)
     {
         _engine = engine;
         _facts = facts;
@@ -679,6 +685,8 @@ public sealed class AssistantToolBroker : IAssistantToolBroker, IAssistantEviden
         _reports = reports;
         _lossAnalysis = lossAnalysis;
         _qualityAnalysis = qualityAnalysis;
+        _maintenanceAssistant = maintenanceAssistant;
+        _lineBottleneck = lineBottleneck;
     }
 
     public IReadOnlyList<AssistantToolSpec> Tools => AssistantToolCatalog.ForRole(CurrentRole);
@@ -781,6 +789,8 @@ public sealed class AssistantToolBroker : IAssistantToolBroker, IAssistantEviden
                 or AssistantActionPolicy.ToolCreateFollowupTask => ExecuteAction(name, argumentsJson, now, selectedDeviceName, cancellationToken),
             "read_log" or "list_exports" or "read_export" or "read_manual" => ReadFile(name, argumentsJson),
             AssistantActionPolicy.ToolSearchKnowledge => SearchKnowledge(argumentsJson, selectedDeviceName),
+            "query_maintenance_assistant" => QueryMaintenanceAssistant(argumentsJson, now, selectedDeviceName),
+            "query_line_bottleneck" => QueryLineBottleneck(argumentsJson, now),
             AssistantActionPolicy.ToolListKnowledge => ListKnowledge(argumentsJson, selectedDeviceName),
             AssistantActionPolicy.ToolQueryFaultExperience => QueryFaultExperience(now, period, device, selectedDeviceName),
             AssistantActionPolicy.ToolListFaultCases => ListFaultCases(argumentsJson, now, selectedDeviceName),
@@ -907,6 +917,38 @@ public sealed class AssistantToolBroker : IAssistantToolBroker, IAssistantEviden
             Arg(argumentsJson, "version"),
             docType));
         return AssistantKnowledgeVocabulary.FormatSearchResult(result);
+    }
+
+    private string QueryMaintenanceAssistant(string argumentsJson, DateTime now, string? selectedDeviceName)
+    {
+        if (_maintenanceAssistant == null)
+            return AssistantKnowledgeVocabulary.NotConfigured;
+        var result = _maintenanceAssistant.Assist(new MaintenanceAssistRequest(
+            Query: Arg(argumentsJson, "query"),
+            DeviceName: Arg(argumentsJson, "device"),
+            SelectedDeviceName: selectedDeviceName,
+            DeviceModel: Arg(argumentsJson, "model"),
+            Version: Arg(argumentsJson, "version")), now);
+        return result.FormatReport();
+    }
+
+    private string QueryLineBottleneck(string argumentsJson, DateTime now)
+    {
+        if (_lineBottleneck == null)
+            return "整线瓶颈分析服务未配置。";
+        var period = Arg(argumentsJson, "period");
+        var from = now.Date;
+        var to = now;
+        if (!string.IsNullOrWhiteSpace(period))
+        {
+            var windows = AssistantQuery.ReadWindows(period, now);
+            if (windows.Count > 0)
+            {
+                from = windows.Min(w => w.From);
+                to = windows.Max(w => w.To);
+            }
+        }
+        return _lineBottleneck.Analyze(new LineBottleneckRequest(from, to)).FormatReport();
     }
 
     private string ListKnowledge(string argumentsJson, string? selectedDeviceName)

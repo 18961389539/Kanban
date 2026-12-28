@@ -189,6 +189,18 @@ public partial class MainWindowViewModel : ObservableObject, INavigationService,
         });
     }
 
+    private void OnMonitoringEventUpdated(AnomalyEvent evt)
+    {
+        UiDispatcher.Dispatch(() =>
+        {
+            if (_activeAnomaly is not null && string.Equals(_activeAnomaly.Id, evt.Id, StringComparison.Ordinal))
+            {
+                _activeAnomaly = evt;
+                NotifyActiveAnomalyChanged();
+            }
+        });
+    }
+
     private void DismissActiveAnomaly()
     {
         _activeAnomaly = null;
@@ -580,7 +592,10 @@ public partial class MainWindowViewModel : ObservableObject, INavigationService,
         _acquisitionService = acquisitionService;
         _monitoring = monitoring;
         if (_monitoring is not null)
+        {
             _monitoring.EventDetected += OnMonitoringEventDetected;
+            _monitoring.EventUpdated += OnMonitoringEventUpdated;
+        }
 
         // 页面 ViewModel 懒加载（2026-08-11 启动优化）：
         // 各页面 VM 只在首次进入页面时才创建（NavigationPage.ViewModel 是 Lazy，触发点
@@ -737,7 +752,10 @@ public partial class MainWindowViewModel : ObservableObject, INavigationService,
         _staleCheckTimer.Dispose();
         _carouselTimer.Dispose();
         if (_monitoring is not null)
+        {
             _monitoring.EventDetected -= OnMonitoringEventDetected;
+            _monitoring.EventUpdated -= OnMonitoringEventUpdated;
+        }
         AppSettings.PropertyChanged -= OnAppSettingsPropertyChanged;
         ConnectionManager.ConnectionStateChanged -= OnConnectionStateChanged;
         ConnectionManager.PropertyChanged -= OnConnectionManagerPropertyChanged;

@@ -21,6 +21,20 @@ public sealed record QualityAnalysisOptions(
     string? Status = null,
     int MaxRows = 10);
 
+/// <summary>质量数据读取覆盖情况（数据库总数 / 实际读取 / 条件匹配 / 页面展示 / 覆盖率）。</summary>
+public sealed record QualityDataCoverage(
+    int InspectionsTotalInDb,
+    int InspectionsLoaded,
+    int NcrsTotalInDb,
+    int NcrsLoaded,
+    int SnEventsTotalInDb,
+    int SnEventsLoaded)
+{
+    public int TotalInDb => InspectionsTotalInDb + NcrsTotalInDb + SnEventsTotalInDb;
+    public int LoadedCount => InspectionsLoaded + NcrsLoaded + SnEventsLoaded;
+    public double CoverageRate => TotalInDb > 0 ? Math.Min(1.0, (double)LoadedCount / TotalInDb) : 1.0;
+}
+
 /// <summary>一次质量分析所需的归一化数据快照（由数据加载器从各单源服务读取）。</summary>
 public sealed record QualityRecordSet(
     IReadOnlyList<ProductionLog> ProductionLogs,
@@ -33,7 +47,8 @@ public sealed record QualityRecordSet(
     IReadOnlyList<SnEventRecord> SnEvents,
     QualityOverviewDto? Overview,
     IReadOnlyList<string> KnowledgeHints,
-    string? Problem = null);
+    string? Problem = null,
+    QualityDataCoverage? Coverage = null);
 
 /// <summary>一组良率/不良率统计切片。</summary>
 public sealed record QualityRateSlice(

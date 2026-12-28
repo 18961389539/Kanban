@@ -564,9 +564,10 @@ public partial class OverviewViewModel : ObservableObject, IDisposable, INavigat
             chartService ?? new ProductionReviewChartService(),
             new OverviewDashboardService(
                 new ProductionReviewDataService(historyService),
-                new ProductionReviewMetricsService(new ProductionReviewDataService(historyService)),
+                new ProductionReviewMetricsService(new ProductionReviewDataService(historyService), appSettings),
                 new ProductionReviewAnalysisService(historyService, null, workOrderRepository),
-                defectHistoryStore: null))
+                defectHistoryStore: null,
+                settings: appSettings))
     {
     }
 

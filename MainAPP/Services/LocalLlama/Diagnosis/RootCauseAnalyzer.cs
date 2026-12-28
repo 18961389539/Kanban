@@ -262,7 +262,11 @@ public sealed class RootCauseAnalyzer
     {
         var candidates = new List<CandidateCause>();
         var exactFeedback = feedback.Where(record => DiagnosisFeedbackStore.IsExactMatch(record, incident)).ToList();
-        var relatedFeedback = feedback.Where(record => !DiagnosisFeedbackStore.IsExactMatch(record, incident)).ToList();
+        var signatureFeedback = feedback.Where(record => DiagnosisFeedbackStore.IsSignatureMatch(record, incident)).ToList();
+        var relatedFeedback = feedback
+            .Where(record => !DiagnosisFeedbackStore.IsExactMatch(record, incident)
+                             && !DiagnosisFeedbackStore.IsSignatureMatch(record, incident))
+            .ToList();
 
         var sequenceEvidence = similar.Count > 0
             ? DiagnosisEvidenceFactory.Sequence(similar.Count, similar[0].Similarity, similar[0].Historical.StartTime)
@@ -330,7 +334,7 @@ public sealed class RootCauseAnalyzer
             primaryEvidence.Add(sequenceEvidence);
         foreach (var record in exactFeedback.Take(2))
             primaryEvidence.Add(DiagnosisEvidenceFactory.Feedback(record));
-        foreach (var record in relatedFeedback.Take(1))
+        foreach (var record in signatureFeedback.Concat(relatedFeedback).Take(2))
             primaryEvidence.Add(DiagnosisEvidenceFactory.RelatedFeedback(record));
         primaryEvidence.AddRange(topology);
 
@@ -356,19 +360,56 @@ public sealed class RootCauseAnalyzer
                 significantPairs,
                 similar.Count,
                 topology.Count,
+                signatureFeedback.Count,
                 relatedFeedback.Count);
             if (primaryEvidence.Count >= 2 && score >= 0.30)
             {
+                var independentDimensions = 0;
+                if (significantPairs >= 1) independentDimensions++;
+                if (similar.Count >= 1) independentDimensions++;
+                if (topology.Count > 0) independentDimensions++;
+                if (signatureFeedback.Count > 0 || relatedFeedback.Count > 0) independentDimensions++;
+
+                var status = independentDimensions >= 2 && score >= 0.65
+                    ? CauseStatus.HighlyCorrelated
+                    : CauseStatus.Suspected;
                 candidates.Add(new CandidateCause
                 {
                     Id = "cause-1",
                     Name = primaryName,
-                    Status = CauseStatus.Suspected,
+                    Status = status,
                     Confidence = score,
                     Score = score,
                     Evidence = primaryEvidence,
                     RecommendedChecks = primaryChecks,
                     Source = "statistics",
+                });
+            }
+
+            // 历史同序列维修经验：仅作候选原因并提高排序权重，不直接自动确认
+            foreach (var hist in signatureFeedback.Take(2))
+            {
+                if (string.IsNullOrWhiteSpace(hist.ConfirmedCause)
+                    || candidates.Any(c => string.Equals(c.Name, hist.ConfirmedCause, StringComparison.OrdinalIgnoreCase)))
+                    continue;
+                var histEvidence = new List<DiagnosisEvidence>
+                {
+                    firstEvidence,
+                    DiagnosisEvidenceFactory.RelatedFeedback(hist),
+                };
+                if (sequenceEvidence != null)
+                    histEvidence.Add(sequenceEvidence);
+                var histScore = Math.Clamp(0.45 + (similar.Count > 0 ? 0.10 : 0) + (significantPairs > 0 ? 0.10 : 0), 0, 0.85);
+                candidates.Add(new CandidateCause
+                {
+                    Id = $"cause-{candidates.Count + 1}",
+                    Name = hist.ConfirmedCause,
+                    Status = CauseStatus.Suspected,
+                    Confidence = histScore,
+                    Score = histScore,
+                    Evidence = histEvidence,
+                    RecommendedChecks = primaryChecks,
+                    Source = "historical_feedback",
                 });
             }
         }
@@ -450,6 +491,7 @@ public sealed class RootCauseAnalyzer
         int significantPairs,
         int similarCount,
         int topologyCount,
+        int signatureFeedbackCount,
         int relatedFeedbackCount)
     {
         var score = 0.25; // 首发报警
@@ -467,9 +509,11 @@ public sealed class RootCauseAnalyzer
             score += 0.05;
         if (topologyCount > 0)
             score += 0.10;
+        if (signatureFeedbackCount > 0)
+            score += 0.12; // 历史同序列经验仅提升排序权重
         if (relatedFeedbackCount > 0)
-            score += 0.10;
-        return Math.Clamp(score, 0, 0.99);
+            score += 0.08;
+        return Math.Clamp(score, 0, 0.95);
     }
 
     private sealed record CausePattern(string Cause, string[] Checks);

@@ -127,7 +127,7 @@ public sealed class QualityAnalysisService
             return problem;
         var items = record.Inspections
             .Where(x => Match(x.ProductCode, options.ProductCode)
-                && Match(x.BatchNo, options.BatchNo)
+                && ExactMatch(x.BatchNo, options.BatchNo)
                 && MatchAny(options.Keyword, x.InspectionNo, x.ProductCode, x.BatchNo, x.Sn, x.Inspector, x.Remark)
                 && MatchStatus(AssistantQualityVocabulary.FormatInspectionStatus(x.Status), options.Status))
             .OrderByDescending(x => x.CreatedAt)
@@ -136,6 +136,11 @@ public sealed class QualityAnalysisService
         {
             Header(options, record),
             Fmt(AssistantQualityVocabulary.InspectionTotal, items.Count, Math.Min(items.Count, options.MaxRows)),
+            FormatCoverage(
+                record.Coverage?.InspectionsTotalInDb ?? record.Inspections.Count,
+                record.Coverage?.InspectionsLoaded ?? record.Inspections.Count,
+                items.Count,
+                Math.Min(items.Count, options.MaxRows)),
         };
         foreach (var item in items.Take(options.MaxRows))
         {
@@ -164,7 +169,7 @@ public sealed class QualityAnalysisService
             return problem;
         var items = record.Nonconformances
             .Where(x => Match(x.ProductCode, options.ProductCode)
-                && Match(x.BatchNo, options.BatchNo)
+                && ExactMatch(x.BatchNo, options.BatchNo)
                 && Match(x.DefectName, options.DefectName)
                 && MatchAny(options.Keyword, x.NcrNo, x.DefectName, x.BatchNo, x.Sn, x.ItemName, x.RootCause, x.Action)
                 && MatchStatus(x.Status.ToString(), options.Status))
@@ -174,6 +179,11 @@ public sealed class QualityAnalysisService
         {
             Header(options, record),
             Fmt(AssistantQualityVocabulary.NcrTotal, items.Count, Math.Min(items.Count, options.MaxRows)),
+            FormatCoverage(
+                record.Coverage?.NcrsTotalInDb ?? record.Nonconformances.Count,
+                record.Coverage?.NcrsLoaded ?? record.Nonconformances.Count,
+                items.Count,
+                Math.Min(items.Count, options.MaxRows)),
         };
         foreach (var item in items.Take(options.MaxRows))
         {
@@ -481,11 +491,115 @@ public sealed class QualityAnalysisService
         var lines = new List<string> { Header(options, record),
             Fmt(AssistantQualityVocabulary.TraceHeader, TraceKey(options)) };
         var timeline = new List<(DateTime Time, string Text)>();
+        var missingKeyKinds = new HashSet<string>(StringComparer.Ordinal);
 
-        foreach (var insp in record.Inspections.Where(x =>
-            Match(x.BatchNo, options.BatchNo) && Match(x.ProductCode, options.ProductCode)
-            && MatchAny(options.Keyword, x.InspectionNo, x.BatchNo, x.Sn, x.ProductCode)))
+        var matchedInspections = record.Inspections.Where(x =>
+            ExactMatch(x.BatchNo, options.BatchNo)
+            && ExactMatch(x.DeviceId, options.DeviceId)
+            && Match(x.ProductCode, options.ProductCode)
+            && (string.IsNullOrWhiteSpace(options.DefectName)
+                || x.Items.Any(i => Match(i.ItemName, options.DefectName)))
+            && MatchTraceKeyword(options.Keyword, x.InspectionNo, x.BatchNo, x.Sn, x.ProductCode))
+            .OrderBy(x => x.CreatedAt)
+            .ToList();
+
+        var matchedNcrs = record.Nonconformances.Where(x =>
+            ExactMatch(x.BatchNo, options.BatchNo)
+            && ExactMatch(x.DeviceId, options.DeviceId)
+            && Match(x.ProductCode, options.ProductCode)
+            && Match(x.DefectName, options.DefectName)
+            && MatchTraceKeyword(options.Keyword, x.NcrNo, x.BatchNo, x.Sn, x.DefectName, x.RootCause))
+            .OrderBy(x => x.CreatedAt)
+            .ToList();
+
+        var linkedInspectionIds = matchedNcrs
+            .Where(n => n.InspectionId.HasValue)
+            .Select(n => n.InspectionId!.Value)
+            .ToHashSet();
+        if (linkedInspectionIds.Count > 0)
         {
+            var existingIds = matchedInspections.Select(x => x.Id).ToHashSet();
+            foreach (var insp in record.Inspections.Where(x =>
+                linkedInspectionIds.Contains(x.Id)
+                && !existingIds.Contains(x.Id)
+                && ExactMatch(x.BatchNo, options.BatchNo)
+                && ExactMatch(x.DeviceId, options.DeviceId)))
+            {
+                matchedInspections.Add(insp);
+            }
+            matchedInspections.Sort((a, b) => a.CreatedAt.CompareTo(b.CreatedAt));
+        }
+
+        var linkedSns = matchedInspections.Select(x => x.Sn)
+            .Concat(matchedNcrs.Select(x => x.Sn))
+            .Where(s => !string.IsNullOrWhiteSpace(s))
+            .Select(s => s!.Trim())
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var linkedWorkOrderIds = matchedInspections
+            .Where(x => x.WorkOrderId.HasValue)
+            .Select(x => x.WorkOrderId!.Value)
+            .ToHashSet();
+
+        var hasOrderCriteria = !string.IsNullOrWhiteSpace(options.ProductCode)
+            || !string.IsNullOrWhiteSpace(options.Keyword);
+        var relevantOrders = record.WorkOrders
+            .Where(x => ExactMatch(x.DeviceId, options.DeviceId)
+                && (linkedWorkOrderIds.Contains(x.Id)
+                    || (!string.IsNullOrWhiteSpace(options.ProductCode) && Match(x.ProductCode, options.ProductCode))
+                    || ExactMatchValue(x.OrderNo, options.Keyword)))
+            .OrderByDescending(x => x.StartedAt ?? x.CreatedAt)
+            .ToList();
+
+        foreach (var order in relevantOrders)
+            linkedWorkOrderIds.Add(order.Id);
+
+        var matchedSnEvents = new List<SnEventRecord>();
+        foreach (var sn in record.SnEvents.OrderBy(x => x.Timestamp))
+        {
+            if (!ExactMatch(sn.DeviceId, options.DeviceId))
+                continue;
+
+            var snText = sn.Sn?.Trim() ?? "";
+            var linkedBySn = snText.Length > 0 && linkedSns.Contains(snText);
+            var linkedByWo = sn.WorkOrderId.HasValue && linkedWorkOrderIds.Contains(sn.WorkOrderId.Value);
+
+            if (!string.IsNullOrWhiteSpace(options.BatchNo))
+            {
+                if (!string.IsNullOrWhiteSpace(sn.BatchNo))
+                {
+                    if (!ExactMatchValue(sn.BatchNo, options.BatchNo))
+                        continue;
+                }
+                else
+                {
+                    missingKeyKinds.Add("条码记录缺少 BatchNo");
+                    if (!linkedBySn && !linkedByWo)
+                        continue;
+                }
+            }
+            else if (!string.IsNullOrWhiteSpace(options.Keyword))
+            {
+                if (!ExactMatchValue(sn.Sn, options.Keyword)
+                    && !ExactMatchValue(sn.BatchNo, options.Keyword)
+                    && !linkedBySn
+                    && !linkedByWo)
+                    continue;
+            }
+            else if (!linkedBySn && !linkedByWo)
+            {
+                if (string.IsNullOrWhiteSpace(sn.BatchNo) && !sn.WorkOrderId.HasValue)
+                    missingKeyKinds.Add("条码记录缺少 BatchNo/WorkOrderId");
+                continue;
+            }
+
+            matchedSnEvents.Add(sn);
+        }
+
+        foreach (var insp in matchedInspections)
+        {
+            if (string.IsNullOrWhiteSpace(insp.Sn) && !insp.WorkOrderId.HasValue)
+                missingKeyKinds.Add("检验单缺少 SN/WorkOrderId");
             var failed = string.Join("/", insp.Items.Where(i => i.Result == QualityInspectionResult.Fail)
                 .Select(i => i.ItemName));
             timeline.Add((insp.CreatedAt, Fmt(AssistantQualityVocabulary.TraceInspection,
@@ -494,18 +608,16 @@ public sealed class QualityAnalysisService
                 AssistantQualityVocabulary.FormatInspectionResult(insp.Result) + (failed.Length > 0 ? "：" + failed : ""))));
         }
 
-        foreach (var ncr in record.Nonconformances.Where(x =>
-            Match(x.BatchNo, options.BatchNo) && Match(x.ProductCode, options.ProductCode)
-            && Match(x.DefectName, options.DefectName)
-            && MatchAny(options.Keyword, x.NcrNo, x.BatchNo, x.Sn, x.DefectName, x.RootCause)))
+        foreach (var ncr in matchedNcrs)
         {
+            if (string.IsNullOrWhiteSpace(ncr.Sn) && !ncr.InspectionId.HasValue)
+                missingKeyKinds.Add("NCR 缺少 SN/InspectionId");
             timeline.Add((ncr.CreatedAt, Fmt(AssistantQualityVocabulary.TraceNcr,
                 ncr.NcrNo, ncr.CreatedAt, ncr.DefectName, ncr.Qty,
                 Blank(ncr.RootCause), Blank(ncr.Action))));
         }
 
-        foreach (var sn in record.SnEvents.Where(x =>
-            MatchAny(options.Keyword, x.Sn, x.BatchNo?.Trim()) || Match(x.BatchNo, x.BatchNo)))
+        foreach (var sn in matchedSnEvents)
         {
             timeline.Add((sn.Timestamp, Fmt(AssistantQualityVocabulary.TraceSn,
                 sn.Sn, sn.Timestamp, DeviceName(record, sn.DeviceId, sn.DeviceName),
@@ -513,8 +625,6 @@ public sealed class QualityAnalysisService
                     ? AssistantQualityVocabulary.ResultOk : AssistantQualityVocabulary.ResultNg)));
         }
 
-        var relevantOrders = record.WorkOrders.Where(x =>
-            Match(x.ProductCode, options.ProductCode) || Match(x.OrderNo, options.Keyword)).ToList();
         foreach (var order in relevantOrders.Take(5))
         {
             timeline.Add((order.StartedAt ?? order.CreatedAt, Fmt(AssistantQualityVocabulary.TraceWorkOrder,
@@ -523,12 +633,41 @@ public sealed class QualityAnalysisService
                 order.CompletedOkCount ?? 0, order.CompletedNgCount ?? 0)));
         }
 
-        var alarmDevices = record.Inspections.Select(x => x.DeviceId)
-            .Concat(record.Nonconformances.Select(x => x.DeviceId)).ToHashSet(StringComparer.Ordinal);
-        foreach (var alarm in record.AlarmEvents.Where(x =>
-            x.EventType == Kanban.Collector.Core.Entities.AlarmEventType.Triggered && alarmDevices.Contains(x.DeviceId)).Take(5))
+        var alarmDevices = matchedInspections.Select(x => x.DeviceId)
+            .Concat(matchedNcrs.Select(x => x.DeviceId))
+            .Concat(matchedSnEvents.Select(x => x.DeviceId))
+            .Concat(relevantOrders.Select(x => x.DeviceId))
+            .Where(id => !string.IsNullOrWhiteSpace(id))
+            .ToHashSet(StringComparer.Ordinal);
+        if (!string.IsNullOrWhiteSpace(options.DeviceId))
+            alarmDevices.Add(options.DeviceId.Trim());
+
+        var directAnchors = matchedInspections.Select(x => (x.DeviceId, Time: x.CreatedAt))
+            .Concat(matchedNcrs.Select(x => (x.DeviceId, Time: x.CreatedAt)))
+            .Concat(matchedSnEvents.Select(x => (x.DeviceId, Time: x.Timestamp)))
+            .ToList();
+
+        var filteredAlarms = record.AlarmEvents
+            .Where(x => x.EventType == Kanban.Collector.Core.Entities.AlarmEventType.Triggered
+                && alarmDevices.Contains(x.DeviceId)
+                && ExactMatch(x.DeviceId, options.DeviceId))
+            .OrderBy(x => x.EventTime)
+            .Take(5)
+            .ToList();
+
+        foreach (var alarm in filteredAlarms)
         {
-            timeline.Add((alarm.EventTime, Fmt(AssistantQualityVocabulary.TraceAlarm,
+            var isDirect = directAnchors.Any(anchor =>
+                    string.Equals(anchor.DeviceId, alarm.DeviceId, StringComparison.Ordinal)
+                    && Math.Abs((alarm.EventTime - anchor.Time).TotalMinutes) <= 30)
+                || relevantOrders.Any(order =>
+                    string.Equals(order.DeviceId, alarm.DeviceId, StringComparison.Ordinal)
+                    && alarm.EventTime >= (order.StartedAt ?? order.CreatedAt)
+                    && alarm.EventTime <= (order.CompletedAt ?? order.PlannedEnd));
+            var template = isDirect
+                ? AssistantQualityVocabulary.TraceAlarmDirect
+                : AssistantQualityVocabulary.TraceAlarmTimeRelated;
+            timeline.Add((alarm.EventTime, Fmt(template,
                 DeviceName(record, alarm.DeviceId, alarm.DeviceName), alarm.EventTime,
                 alarm.AlarmName, Blank(alarm.ShiftName))));
         }
@@ -536,10 +675,19 @@ public sealed class QualityAnalysisService
         if (timeline.Count == 0)
         {
             lines.Add(AssistantQualityVocabulary.TraceEmpty);
+            if (missingKeyKinds.Count > 0)
+                lines.Add(Fmt(AssistantQualityVocabulary.TraceMissingKeysHint, string.Join("、", missingKeyKinds)));
             return string.Join("\n", lines);
         }
 
-        lines.AddRange(timeline.OrderBy(x => x.Time).Take(options.MaxRows).Select(x => x.Text));
+        var displayedTimeline = timeline.OrderBy(x => x.Time).Take(options.MaxRows).ToList();
+        lines.AddRange(displayedTimeline.Select(x => x.Text));
+        var traceTotalInDb = record.Coverage?.TotalInDb ?? (record.Inspections.Count + record.Nonconformances.Count + record.SnEvents.Count);
+        var traceLoaded = record.Coverage?.LoadedCount ?? (record.Inspections.Count + record.Nonconformances.Count + record.SnEvents.Count);
+        var traceMatched = matchedInspections.Count + matchedNcrs.Count + matchedSnEvents.Count;
+        lines.Add(FormatCoverage(traceTotalInDb, traceLoaded, traceMatched, displayedTimeline.Count));
+        if (missingKeyKinds.Count > 0)
+            lines.Add(Fmt(AssistantQualityVocabulary.TraceMissingKeysHint, string.Join("、", missingKeyKinds)));
         lines.Add(AssistantQualityVocabulary.CaveatSnBatch);
         lines.Add(AssistantQualityVocabulary.TraceTimelineNote);
         return string.Join("\n", lines);
@@ -976,7 +1124,7 @@ public sealed class QualityAnalysisService
         var result = new List<MeasurementRow>();
         foreach (var insp in record.Inspections.Where(x => x.Status != QualityInspectionStatus.Void))
         {
-            if (!Match(insp.ProductCode, options.ProductCode) || !Match(insp.BatchNo, options.BatchNo))
+            if (!Match(insp.ProductCode, options.ProductCode) || !ExactMatch(insp.BatchNo, options.BatchNo))
                 continue;
             var deviceName = DeviceName(record, insp.DeviceId, insp.DeviceName);
             if (options.DeviceName is not null && !string.Equals(deviceName, options.DeviceName, StringComparison.Ordinal))
@@ -1070,6 +1218,12 @@ public sealed class QualityAnalysisService
     private static string TraceKey(QualityAnalysisOptions options)
         => options.BatchNo ?? options.ProductCode ?? options.DefectName ?? options.Keyword ?? "";
 
+    private static string FormatCoverage(int totalInDb, int loadedCount, int matchedCount, int displayedCount)
+    {
+        var coverage = totalInDb > 0 ? Math.Min(1.0, (double)loadedCount / totalInDb) : 1.0;
+        return $"数据覆盖：数据库共 {totalInDb} 条，实际读取 {loadedCount} 条（覆盖率 {coverage:P0}），条件匹配 {matchedCount} 条，页面展示 {displayedCount} 条。";
+    }
+
     private static string Blank(string? text) => string.IsNullOrWhiteSpace(text) ? "—" : text.Trim();
 
     private static string Short(string text, int max)
@@ -1079,6 +1233,32 @@ public sealed class QualityAnalysisService
         => string.IsNullOrWhiteSpace(filter)
            || (!string.IsNullOrWhiteSpace(value)
                && value.Contains(filter, StringComparison.OrdinalIgnoreCase));
+
+    private static bool ExactMatch(string? value, string? filter)
+        => string.IsNullOrWhiteSpace(filter)
+           || (!string.IsNullOrWhiteSpace(value)
+               && string.Equals(value.Trim(), filter.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    private static bool ExactMatchValue(string? value, string? filter)
+        => !string.IsNullOrWhiteSpace(filter)
+           && !string.IsNullOrWhiteSpace(value)
+           && string.Equals(value.Trim(), filter.Trim(), StringComparison.OrdinalIgnoreCase);
+
+    private static bool MatchTraceKeyword(
+        string? keyword,
+        string? docNo,
+        string? batchNo,
+        string? sn,
+        params string?[] fuzzyFields)
+    {
+        if (string.IsNullOrWhiteSpace(keyword))
+            return true;
+        return ExactMatchValue(docNo, keyword)
+            || ExactMatchValue(batchNo, keyword)
+            || ExactMatchValue(sn, keyword)
+            || fuzzyFields.Any(v => !string.IsNullOrWhiteSpace(v)
+                && v.Contains(keyword.Trim(), StringComparison.OrdinalIgnoreCase));
+    }
 
     private static bool MatchAny(string? filter, params string?[] values)
         => string.IsNullOrWhiteSpace(filter)

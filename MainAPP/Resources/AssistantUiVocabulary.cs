@@ -144,6 +144,11 @@ public static class AssistantUiVocabulary
         AssistantDiscoveryStatus.Analyzed => DiscoveryStatusAnalyzed,
         AssistantDiscoveryStatus.Ignored => DiscoveryStatusIgnored,
         AssistantDiscoveryStatus.Tracked => DiscoveryStatusTracked,
+        AssistantDiscoveryStatus.NeedMoreInfo => "待补充信息",
+        AssistantDiscoveryStatus.TaskCreated => "已派单",
+        AssistantDiscoveryStatus.Repairing => "处理中",
+        AssistantDiscoveryStatus.Recovered => "已恢复待复核",
+        AssistantDiscoveryStatus.Closed => "已闭环",
         _ => DiscoveryStatusPending,
     };
 
@@ -332,6 +337,11 @@ public enum AssistantDiscoveryStatus
     Analyzed = 1,
     Ignored = 2,
     Tracked = 3,
+    NeedMoreInfo = 4,
+    TaskCreated = 5,
+    Repairing = 6,
+    Recovered = 7,
+    Closed = 8,
 }
 
 /// <summary>主动发现卡片上一项指标的展示视图。</summary>

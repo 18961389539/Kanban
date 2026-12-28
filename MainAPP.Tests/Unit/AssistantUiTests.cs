@@ -256,6 +256,73 @@ public sealed class AssistantUiTests
     }
 
     [Fact]
+    public void DiscoveryViewModel_ClosedLoopWorkbench_HandlesInsufficientEvidenceAndRecoveryLoop()
+    {
+        var recovered = false;
+        var events = new[]
+        {
+            new AnomalyEvent
+            {
+                Id = "AE-INSUFF",
+                Rule = AnomalyRuleKind.AlarmFrequency,
+                Severity = AnomalySeverity.Medium,
+                DeviceId = "d1",
+                DeviceName = "设备01",
+                Summary = "偶发报警",
+                ActionQuestion = "分析设备01",
+            },
+            new AnomalyEvent
+            {
+                Id = "AE-FULL",
+                Rule = AnomalyRuleKind.LongDowntime,
+                Severity = AnomalySeverity.High,
+                DeviceId = "d2",
+                DeviceName = "设备02",
+                Summary = "停机超过 20 分钟",
+                Explanation = "建议检查夹具气路与到位传感器",
+                Evidence = ["报警夹具超时", "停机 22 分钟"],
+                ActionQuestion = "分析设备02",
+            },
+        };
+        var vm = new AssistantDiscoveryViewModel(
+            clock: () => Now,
+            eventsProvider: () => events,
+            recoveryChecker: _ => recovered);
+
+        var insuffCard = Assert.Single(vm.Cards, c => c.Id == "AE-INSUFF");
+        vm.EvaluateEvidenceCommand.Execute(insuffCard);
+        Assert.Equal(AssistantDiscoveryStatus.NeedMoreInfo, insuffCard.Status);
+        Assert.Contains("证据不足", insuffCard.WorkflowNote);
+
+        var fullCard = Assert.Single(vm.Cards, c => c.Id == "AE-FULL");
+        vm.EvaluateEvidenceCommand.Execute(fullCard);
+        Assert.Equal(AssistantDiscoveryStatus.Analyzed, fullCard.Status);
+        Assert.True(fullCard.CanCreateTask);
+
+        vm.CreateTaskCommand.Execute(fullCard);
+        Assert.Equal(AssistantDiscoveryStatus.TaskCreated, fullCard.Status);
+        Assert.StartsWith("TASK-", fullCard.LinkedTaskId);
+
+        vm.RecordRepairCommand.Execute(fullCard);
+        Assert.Equal(AssistantDiscoveryStatus.Repairing, fullCard.Status);
+
+        // 未恢复时保持处理中
+        vm.VerifyRecoveryCommand.Execute(fullCard);
+        Assert.Equal(AssistantDiscoveryStatus.Repairing, fullCard.Status);
+        Assert.Contains("未恢复", fullCard.WorkflowNote);
+
+        // 恢复后进入已恢复待复核，最终人工复核闭环
+        recovered = true;
+        vm.VerifyRecoveryCommand.Execute(fullCard);
+        Assert.Equal(AssistantDiscoveryStatus.Recovered, fullCard.Status);
+        Assert.True(fullCard.CanCloseAndAccumulate);
+
+        vm.CloseAndAccumulateCommand.Execute(fullCard);
+        Assert.Equal(AssistantDiscoveryStatus.Closed, fullCard.Status);
+        Assert.Contains("积累", fullCard.WorkflowNote);
+    }
+
+    [Fact]
     public async Task DiagnosisViewModel_RunsAndExportsReport()
     {
         var report = new DiagnosisReport

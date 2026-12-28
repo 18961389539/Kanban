@@ -15,6 +15,14 @@ public static class OeeCalculator
     /// <summary>合格率 = OK / (OK + NG)，委托单源实现（Clamp [0,1]）</summary>
     public static double CalculateQualityRate(int ok, int ng) => OeeFormulas.CalculateQualityRate(ok, ng);
 
+    /// <summary>单台设备理想产量 = 目标产能(件/小时) × 运行时间(小时)，委托单源实现</summary>
+    public static double CalculateIdealOutput(int targetCycle, double runTimeSeconds)
+        => OeeFormulas.CalculateIdealOutput(targetCycle, runTimeSeconds);
+
+    /// <summary>性能率 = 累计实际产量 / 理想产量，委托单源实现（Clamp [0,1]）</summary>
+    public static double CalculatePerformanceRate(int totalOk, int totalNg, double idealOutput)
+        => OeeFormulas.CalculatePerformanceRate(totalOk, totalNg, idealOutput);
+
     /// <summary>性能率 = 累计实际产量 / 理想产量，委托单源实现（Clamp [0,1]）</summary>
     public static double CalculatePerformanceRate(int totalOk, int totalNg, int targetCycle, double runTimeSeconds)
         => OeeFormulas.CalculatePerformanceRate(totalOk, totalNg, targetCycle, runTimeSeconds);
@@ -26,6 +34,12 @@ public static class OeeCalculator
     /// <summary>OEE = 合格率 × 性能率 × 可用率，委托单源实现（Clamp [0,1]）</summary>
     public static double CalculateOee(double qualityRate, double performanceRate, double availabilityRate)
         => OeeFormulas.CalculateOee(qualityRate, performanceRate, availabilityRate);
+
+    /// <summary>多设备汇总 OEE 计算，委托单源实现</summary>
+    public static Kanban.Analysis.GroupOeeResult CalculateGroupOee(
+        IReadOnlyList<Kanban.Analysis.DeviceOeeInput> devices,
+        Kanban.Analysis.ProductionLineTopology topology = Kanban.Analysis.ProductionLineTopology.Parallel)
+        => OeeFormulas.CalculateGroupOee(devices, topology);
 
     /// <summary>
     /// 从状态转换记录中计算各状态累计时长。

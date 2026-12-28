@@ -266,8 +266,9 @@ public sealed class ProductionLossAnalyzer
     }
 
     /// <summary>
-    /// 按报警名称分摊各设备的报警停机损失：同名报警触发次数占比 × 该设备报警损失。
-    /// 有名报警合计不超过全设备报警停机损失，用于排列改善优先级，避免与空闲损失重复计数。
+    /// 按报警名称分摊各设备的报警停机损失：
+    /// 优先按实际停机区间（Triggered→Recovered 配对、合并同报警重叠区间并截断到窗口内）时长占比分摊；
+    /// 当历史缺少恢复事件导致总配对时长为 0 时，回退为按触发次数占比分摊。
     /// </summary>
     private Dictionary<string, decimal> AllocateAlarmLoss(LossWindow window)
     {
@@ -289,6 +290,23 @@ public sealed class ProductionLossAnalyzer
         {
             if (entry.AlarmLoss <= 0 || !events.TryGetValue(entry.DeviceId, out var list))
                 continue;
+            var durationByAlarm = ComputeAlarmDowntimeSeconds(list, window.From, window.To);
+            var totalDuration = durationByAlarm.Values.Sum();
+            if (totalDuration > 0)
+            {
+                foreach (var (alarmName, seconds) in durationByAlarm)
+                {
+                    if (seconds <= 0)
+                        continue;
+                    var share = entry.AlarmLoss * (decimal)(seconds / totalDuration);
+                    if (result.TryGetValue(alarmName, out var existing))
+                        result[alarmName] = R1(existing + share);
+                    else
+                        result[alarmName] = R1(share);
+                }
+                continue;
+            }
+
             var triggered = list.Where(item => item.EventType == AlarmEventType.Triggered
                 && !string.IsNullOrWhiteSpace(item.AlarmName)).ToList();
             if (triggered.Count == 0)
@@ -305,6 +323,97 @@ public sealed class ProductionLossAnalyzer
             }
         }
         return result;
+    }
+
+    private static Dictionary<string, double> ComputeAlarmDowntimeSeconds(
+        IReadOnlyList<AlarmEventRecord> events,
+        DateTime from,
+        DateTime to)
+    {
+        var intervalsByName = new Dictionary<string, List<(DateTime Start, DateTime End)>>(StringComparer.OrdinalIgnoreCase);
+        var activeByKey = new Dictionary<string, (string Name, DateTime Start)>(StringComparer.OrdinalIgnoreCase);
+        var hasRecovered = events.Any(e => e.EventType == AlarmEventType.Recovered);
+
+        foreach (var evt in events.OrderBy(e => e.EventTime))
+        {
+            if (string.IsNullOrWhiteSpace(evt.AlarmName))
+                continue;
+            var name = evt.AlarmName.Trim();
+            var key = string.IsNullOrWhiteSpace(evt.AlarmId) ? name : evt.AlarmId.Trim();
+
+            if (evt.EventType == AlarmEventType.Triggered)
+            {
+                if (!activeByKey.ContainsKey(key))
+                    activeByKey[key] = (name, evt.EventTime);
+            }
+            else if (evt.EventType == AlarmEventType.Recovered)
+            {
+                if (activeByKey.TryGetValue(key, out var active))
+                {
+                    activeByKey.Remove(key);
+                    AddClippedInterval(intervalsByName, active.Name, active.Start, evt.EventTime, from, to);
+                }
+            }
+        }
+
+        // 若存在恢复记录但末尾仍有未恢复报警，截断至窗口终点计入停机时长
+        if (hasRecovered)
+        {
+            foreach (var (_, active) in activeByKey)
+                AddClippedInterval(intervalsByName, active.Name, active.Start, to, from, to);
+        }
+
+        var totals = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (name, rawIntervals) in intervalsByName)
+            totals[name] = MergeAndSumSeconds(rawIntervals);
+        return totals;
+    }
+
+    private static void AddClippedInterval(
+        Dictionary<string, List<(DateTime Start, DateTime End)>> map,
+        string name,
+        DateTime start,
+        DateTime end,
+        DateTime windowFrom,
+        DateTime windowTo)
+    {
+        var s = start < windowFrom ? windowFrom : start;
+        var e = end > windowTo ? windowTo : end;
+        if (e <= s)
+            return;
+        if (!map.TryGetValue(name, out var list))
+        {
+            list = [];
+            map[name] = list;
+        }
+        list.Add((s, e));
+    }
+
+    private static double MergeAndSumSeconds(List<(DateTime Start, DateTime End)> intervals)
+    {
+        if (intervals.Count == 0)
+            return 0;
+        intervals.Sort((a, b) => a.Start.CompareTo(b.Start));
+        double total = 0;
+        var curStart = intervals[0].Start;
+        var curEnd = intervals[0].End;
+        for (var i = 1; i < intervals.Count; i++)
+        {
+            var next = intervals[i];
+            if (next.Start <= curEnd)
+            {
+                if (next.End > curEnd)
+                    curEnd = next.End;
+            }
+            else
+            {
+                total += (curEnd - curStart).TotalSeconds;
+                curStart = next.Start;
+                curEnd = next.End;
+            }
+        }
+        total += (curEnd - curStart).TotalSeconds;
+        return total;
     }
 
     private static decimal R1(decimal value)

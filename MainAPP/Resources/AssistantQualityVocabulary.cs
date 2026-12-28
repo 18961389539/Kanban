@@ -217,6 +217,9 @@ public static class AssistantQualityVocabulary
     public const string TraceWorkOrder = "工单 {0}，{1}，产品 {2}，状态 {3}，合格 {4} / 不良 {5}。";
     public const string TraceSn = "条码 {0}（{1:MM-dd HH:mm}）{2}，{3}，结果 {4}。";
     public const string TraceAlarm = "同期报警 {0}（{1:MM-dd HH:mm}）{2}，{3}。";
+    public const string TraceAlarmDirect = "直接关联报警 {0}（{1:MM-dd HH:mm}）{2}，{3}。";
+    public const string TraceAlarmTimeRelated = "时间相关报警 {0}（{1:MM-dd HH:mm}）{2}，{3}。";
+    public const string TraceMissingKeysHint = "提示：部分记录缺少关联键（{0}），已跳过无法精确关联的记录。";
     public const string TraceEmpty = "没有找到匹配的批次或 SN。";
     public const string TraceNeedKey = "追溯请至少提供 batch（批次号）、product（产品型号）、defect（缺陷名称）或 keyword（SN/单号）之一。";
     public const string TraceTimelineNote = "以上按时间排列的是关联事件，不代表已证实因果；请核对同批次物料、工艺参数与设备状态记录。";

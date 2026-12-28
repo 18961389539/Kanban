@@ -60,7 +60,7 @@ public sealed class AssistantDailyReportService
     }
 }
 
-/// <summary>交接班报告聚合口径：跨报告求和 + 按运行分钟加权的合格率/OEE。</summary>
+/// <summary>交接班报告聚合口径：跨报告累加原始统计量后重新计算合格率/性能率/可用率/OEE。</summary>
 public static class AssistantReportAggregator
 {
     public static AssistantReportMetrics Aggregate(IReadOnlyList<AssistantReportMetrics> parts)
@@ -73,6 +73,7 @@ public static class AssistantReportAggregator
             result.OkCount += item.OkCount;
             result.NgCount += item.NgCount;
             result.Output += item.Output;
+            result.IdealOutput += item.IdealOutput;
             result.AlarmCount += item.AlarmCount;
             result.DowntimeMinutes += item.DowntimeMinutes;
             result.RunMinutes += item.RunMinutes;
@@ -83,7 +84,19 @@ public static class AssistantReportAggregator
             weight += w;
         }
         result.PassRate = Kanban.Collector.Core.Services.OeeCalculator.CalculateQualityRate(result.OkCount, result.NgCount);
-        result.Oee = weight > 0 ? weightedOee / weight : 0;
+        if (result.IdealOutput > 0)
+        {
+            var performance = Kanban.Collector.Core.Services.OeeCalculator.CalculatePerformanceRate(
+                result.OkCount, result.NgCount, result.IdealOutput);
+            var availability = Kanban.Collector.Core.Services.OeeCalculator.CalculateAvailabilityRate(
+                result.RunMinutes, result.AlarmMinutes);
+            result.Oee = Kanban.Collector.Core.Services.OeeCalculator.CalculateOee(
+                result.PassRate, performance, availability);
+        }
+        else
+        {
+            result.Oee = weight > 0 ? weightedOee / weight : 0;
+        }
         return result;
     }
 }

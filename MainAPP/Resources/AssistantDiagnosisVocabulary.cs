@@ -47,8 +47,21 @@ public static class AssistantDiagnosisVocabulary
     public static string ConclusionConfirmed => Strings.AssistantDiag_ConclusionConfirmed;
     public static string DeviceNotFound => Strings.AssistantDiag_DeviceNotFound;
 
-    public static string CauseStatusName(CauseStatus status)
-        => status == CauseStatus.Confirmed ? CauseConfirmed : CauseSuspected;
+    public static string CauseStatusName(CauseStatus status) => status switch
+    {
+        CauseStatus.Confirmed => CauseConfirmed,
+        CauseStatus.HighlyCorrelated => "高度相关",
+        CauseStatus.InsufficientData => "数据不足",
+        _ => CauseSuspected,
+    };
+
+    public static string DiagnosisLevelName(DiagnosisLevel level) => level switch
+    {
+        DiagnosisLevel.Confirmed => "已确认",
+        DiagnosisLevel.HighlyCorrelated => "高度相关",
+        DiagnosisLevel.Suspected => "疑似原因",
+        _ => "数据不足",
+    };
 
     // ── 证据类型 ──
     public static string EvidenceKindFirstOut => Strings.AssistantDiag_EvidenceKindFirstOut;

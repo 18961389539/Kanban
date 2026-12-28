@@ -3,6 +3,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
+using Kanban.Collector.Core.Data;
 using Kanban.Collector.Core.Models;
 using Kanban.Collector.Core.Services;
 using MainAPP.Resources;
@@ -560,6 +561,77 @@ public sealed class KnowledgeTests
         Assert.False(File.Exists(document.StoredPath));
         Assert.NotNull(approvals.Last);
         Assert.Equal(AssistantActionLevel.L2, approvals.Last!.Level);
+    }
+
+    [Fact]
+    public void MaintenanceAssistant_IdentifiesModel_MatchesAlarmCode_CitesPageAndSection_ExcludesOldVersions_AndFindsHistory()
+    {
+        using var fixture = new Fixture();
+        var devices = new DeviceRepository(fixture.Settings);
+        var robot = new Device { Id = "dev-robot", Name = "ABB机器人工作站", MachineType = "IRB 6700" };
+        devices.Devices.Add(robot);
+
+        // 导入不同型号和不同版本的手册
+        var oldAlarmPath = fixture.WriteFile("PLC报警代码表_V1.txt", "第1章 旧版气压报警\nE-1023 气压低报警：旧版检查步骤（已废弃）。");
+        var newAlarmPath = fixture.WriteFile("PLC报警代码表_V2.txt", TxtAlarmTable);
+        var otherModelPath = fixture.WriteBytes("冲压机手册.pdf", BuildPdf(["JH21-160 冲压机报警手册", "E-1023 冲压机离合器气压异常，检查双联阀。"]));
+        var robotPdfPath = fixture.WriteBytes("ABB操作手册.pdf", BuildPdf(
+            ["IRB 6700 Overview and Safety"],
+            ["Chapter 3 Air Supply E-1023 Low air pressure: check regulator and main air supply."]));
+
+        fixture.Service.Import(new KnowledgeImportRequest(oldAlarmPath, "customer-a", "PLC 报警代码表", KnowledgeDocType.PlcAlarmTable, "ABB机器人工作站", "IRB 6700", "V1.0"), Now.AddDays(-10));
+        fixture.Service.Import(new KnowledgeImportRequest(newAlarmPath, "customer-a", "PLC 报警代码表", KnowledgeDocType.PlcAlarmTable, "ABB机器人工作站", "IRB 6700", "V2.1"), Now);
+        fixture.Service.Import(new KnowledgeImportRequest(otherModelPath, "customer-a", "冲压机手册", KnowledgeDocType.PlcAlarmTable, "冲压机1", "JH21-160", "V1.0"), Now);
+        fixture.Service.Import(new KnowledgeImportRequest(robotPdfPath, "customer-a", "ABB 操作手册", KnowledgeDocType.RobotManual, "ABB机器人工作站", "IRB 6700", "V2.1"), Now);
+
+        // 写入一条已确认的历史维修案例
+        var faultStore = new FaultCaseStore(fixture.Settings);
+        faultStore.AddCase(new FaultCaseRecord
+        {
+            CaseId = "FC-20261220-001",
+            CustomerId = "customer-a",
+            DeviceId = robot.Id,
+            DeviceName = robot.Name,
+            DeviceModel = robot.MachineType,
+            IncidentId = "INC-1",
+            IncidentSignature = "E-1023",
+            FirstOutAlarmId = "E-1023",
+            FirstOutAlarmName = "气压低报警",
+            OccurredAt = Now.AddDays(-3),
+            Status = FaultCaseStatus.Confirmed,
+            ActualCause = "过滤减压阀膜片老化泄漏",
+            Solution = "更换过滤减压阀并校验 0.6 MPa 压力",
+        }, [], []);
+
+        var assistant = new DeviceMaintenanceAssistantService(fixture.Service, devices, faultStore);
+        var result = assistant.Assist(new MaintenanceAssistRequest(
+            Query: "E-1023 气压低怎么排查",
+            DeviceName: "ABB机器人工作站"), Now);
+
+        // 1. 自动识别设备型号和对应手册
+        Assert.Equal("IRB 6700", result.DeviceModel);
+        Assert.Equal("E-1023", result.MatchedAlarmCode);
+
+        // 2. 自动排除不适用的型号与旧版本手册
+        Assert.Contains(result.ExcludedManuals, e => e.Document.Title == "冲压机手册" && e.Reason.Contains("型号不匹配"));
+        Assert.Contains(result.ExcludedManuals, e => e.Document.Title == "PLC 报警代码表" && e.Document.Version == "V1.0" && e.Reason.Contains("替代"));
+        Assert.DoesNotContain(result.ManualHits, h => h.Document.Version == "V1.0");
+        Assert.DoesNotContain(result.ManualHits, h => h.Document.DeviceModel == "JH21-160");
+
+        // 3. 自动定位页码与章节
+        Assert.Contains(result.ManualHits, h => h.Document.Title == "ABB 操作手册" && h.PageNumber == 2);
+        Assert.Contains(result.ManualHits, h => h.Document.Title == "PLC 报警代码表" && h.Section.Contains("气压系统报警"));
+
+        // 4. 自动检索历史维修案例
+        Assert.Contains(result.HistoricalCases, c => c.CaseId == "FC-20261220-001");
+
+        // 5. 展示维修建议的依据和适用条件
+        Assert.NotEmpty(result.Recommendations);
+        var report = result.FormatReport();
+        Assert.Contains("依据：", report, StringComparison.Ordinal);
+        Assert.Contains("适用条件：", report, StringComparison.Ordinal);
+        Assert.Contains("IRB 6700", report, StringComparison.Ordinal);
+        Assert.Contains("FC-20261220-001", report, StringComparison.Ordinal);
     }
 
     // ──────────── 测试夹具与文件构造 ────────────

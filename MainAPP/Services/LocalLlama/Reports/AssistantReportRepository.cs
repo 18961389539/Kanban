@@ -23,6 +23,8 @@ public sealed class AssistantReportMetrics
     public int NgCount { get; set; }
     /// <summary>合格率 0..1。</summary>
     public double PassRate { get; set; }
+    /// <summary>理想产量（件，逐台独立计算后按产线拓扑汇总，供日报/周报按原始统计量重算 OEE）。</summary>
+    public double IdealOutput { get; set; }
     /// <summary>综合 OEE 0..1（按全厂合格率 × 性能率 × 开动率汇总）。</summary>
     public double Oee { get; set; }
     /// <summary>停机分钟 = 报警时长 + 待机时长（不含离线）。</summary>

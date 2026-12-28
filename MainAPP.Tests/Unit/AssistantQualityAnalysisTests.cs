@@ -344,6 +344,159 @@ public sealed class AssistantQualityAnalysisTests : IDisposable
         Assert.Contains(AssistantQualityVocabulary.TraceNeedKey, result, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void TraceDefectBatch_ExactBatchMatch_IsolatesB01FromB010AndB02()
+    {
+        var data = FixtureData.Create();
+        var t = new DateTime(2026, 12, 22, 10, 0, 0);
+        data.Record = data.Record with
+        {
+            Inspections =
+            [
+                new QualityInspectionDto
+                {
+                    Id = 1, InspectionNo = "QI-B01", DeviceId = "dA", DeviceName = "设备A",
+                    WorkOrderId = 11, ProductCode = "P-01", BatchNo = "B01", Sn = "SN-B01",
+                    SampleSize = 5, Result = QualityInspectionResult.Fail, CreatedAt = t,
+                },
+                new QualityInspectionDto
+                {
+                    Id = 2, InspectionNo = "QI-B010", DeviceId = "dA", DeviceName = "设备A",
+                    WorkOrderId = 12, ProductCode = "P-01", BatchNo = "B010", Sn = "SN-B010",
+                    SampleSize = 5, Result = QualityInspectionResult.Fail, CreatedAt = t.AddMinutes(5),
+                },
+                new QualityInspectionDto
+                {
+                    Id = 3, InspectionNo = "QI-B02", DeviceId = "dB", DeviceName = "设备B",
+                    WorkOrderId = 13, ProductCode = "P-02", BatchNo = "B02", Sn = "SN-B02",
+                    SampleSize = 5, Result = QualityInspectionResult.Fail, CreatedAt = t.AddMinutes(10),
+                },
+            ],
+            Nonconformances =
+            [
+                new NonconformanceDto
+                {
+                    Id = 1, NcrNo = "NCR-B01", DeviceId = "dA", DeviceName = "设备A",
+                    BatchNo = "B01", ProductCode = "P-01", Sn = "SN-B01", DefectName = "划痕", Qty = 1, CreatedAt = t.AddMinutes(1),
+                },
+                new NonconformanceDto
+                {
+                    Id = 2, NcrNo = "NCR-B010", DeviceId = "dA", DeviceName = "设备A",
+                    BatchNo = "B010", ProductCode = "P-01", Sn = "SN-B010", DefectName = "划痕", Qty = 1, CreatedAt = t.AddMinutes(6),
+                },
+                new NonconformanceDto
+                {
+                    Id = 3, NcrNo = "NCR-B02", DeviceId = "dB", DeviceName = "设备B",
+                    BatchNo = "B02", ProductCode = "P-02", Sn = "SN-B02", DefectName = "破损", Qty = 1, CreatedAt = t.AddMinutes(11),
+                },
+            ],
+            SnEvents =
+            [
+                new SnEventRecord { Id = 1, Sn = "SN-B01", BatchNo = "B01", DeviceId = "dA", DeviceName = "设备A", Result = 1, Timestamp = t.AddMinutes(2) },
+                new SnEventRecord { Id = 2, Sn = "SN-B010", BatchNo = "B010", DeviceId = "dA", DeviceName = "设备A", Result = 1, Timestamp = t.AddMinutes(7) },
+                new SnEventRecord { Id = 3, Sn = "SN-B02", BatchNo = "B02", DeviceId = "dB", DeviceName = "设备B", Result = 1, Timestamp = t.AddMinutes(12) },
+            ],
+            WorkOrders =
+            [
+                new WorkOrder { Id = 11, OrderNo = "WO-B01", DeviceId = "dA", DeviceName = "设备A", ProductCode = "P-01", Status = Kanban.Collector.Core.Entities.WorkOrderStatus.Running, CreatedAt = t.AddHours(-1) },
+                new WorkOrder { Id = 12, OrderNo = "WO-B010", DeviceId = "dA", DeviceName = "设备A", ProductCode = "P-01", Status = Kanban.Collector.Core.Entities.WorkOrderStatus.Running, CreatedAt = t.AddHours(-1) },
+                new WorkOrder { Id = 99, OrderNo = "WO-OTHER", DeviceId = "dB", DeviceName = "设备B", ProductCode = "P-99", Status = Kanban.Collector.Core.Entities.WorkOrderStatus.Running, CreatedAt = t.AddHours(-1) },
+            ],
+        };
+
+        var service = NewService(data);
+        var result = service.Execute(
+            AssistantQualityVocabulary.ToolTraceBatch,
+            "{\"period\":\"最近3天\",\"batch\":\"B01\",\"max_rows\":30}", Now, null);
+
+        Assert.Contains("QI-B01", result, StringComparison.Ordinal);
+        Assert.Contains("NCR-B01", result, StringComparison.Ordinal);
+        Assert.Contains("SN-B01", result, StringComparison.Ordinal);
+        Assert.Contains("WO-B01", result, StringComparison.Ordinal);
+
+        Assert.DoesNotContain("B010", result, StringComparison.Ordinal);
+        Assert.DoesNotContain("B02", result, StringComparison.Ordinal);
+        Assert.DoesNotContain("WO-OTHER", result, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TraceDefectBatch_LinksSnAndWorkOrderViaInspection_AndHintsMissingBatchKey()
+    {
+        var data = FixtureData.Create();
+        var t = new DateTime(2026, 12, 22, 10, 0, 0);
+        data.Record = data.Record with
+        {
+            Inspections =
+            [
+                new QualityInspectionDto
+                {
+                    Id = 1, InspectionNo = "QI-101", DeviceId = "dA", DeviceName = "设备A",
+                    WorkOrderId = 101, ProductCode = "P-01", BatchNo = "B01", Sn = "SN-LINKED",
+                    SampleSize = 3, Result = QualityInspectionResult.Fail, CreatedAt = t,
+                },
+            ],
+            Nonconformances = [],
+            SnEvents =
+            [
+                new SnEventRecord { Id = 1, Sn = "SN-LINKED", BatchNo = null, WorkOrderId = 101, DeviceId = "dA", DeviceName = "设备A", Result = 1, Timestamp = t.AddMinutes(1) },
+                new SnEventRecord { Id = 2, Sn = "SN-UNRELATED", BatchNo = null, WorkOrderId = 999, DeviceId = "dA", DeviceName = "设备A", Result = 0, Timestamp = t.AddMinutes(2) },
+            ],
+            WorkOrders =
+            [
+                new WorkOrder { Id = 101, OrderNo = "WO-101", DeviceId = "dA", DeviceName = "设备A", ProductCode = "P-01", Status = Kanban.Collector.Core.Entities.WorkOrderStatus.Running, CreatedAt = t.AddHours(-1) },
+            ],
+        };
+
+        var service = NewService(data);
+        var result = service.Execute(
+            AssistantQualityVocabulary.ToolTraceBatch,
+            "{\"period\":\"最近3天\",\"batch\":\"B01\",\"max_rows\":20}", Now, null);
+
+        Assert.Contains("SN-LINKED", result, StringComparison.Ordinal);
+        Assert.Contains("WO-101", result, StringComparison.Ordinal);
+        Assert.DoesNotContain("SN-UNRELATED", result, StringComparison.Ordinal);
+        Assert.Contains("提示：", result, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TraceDefectBatch_DistinguishesDirectAndTimeRelatedAlarms()
+    {
+        var data = FixtureData.Create();
+        var t = new DateTime(2026, 12, 22, 10, 0, 0);
+        data.Record = data.Record with
+        {
+            Inspections =
+            [
+                new QualityInspectionDto
+                {
+                    Id = 1, InspectionNo = "QI-01", DeviceId = "dA", DeviceName = "设备A",
+                    ProductCode = "P-01", BatchNo = "B01", Sn = "SN-01",
+                    SampleSize = 1, Result = QualityInspectionResult.Fail, CreatedAt = t,
+                },
+            ],
+            Nonconformances = [],
+            SnEvents = [],
+            WorkOrders = [],
+            AlarmEvents =
+            [
+                new AlarmEventRecord { DeviceId = "dA", DeviceName = "设备A", AlarmName = "直接报警", EventType = Kanban.Collector.Core.Entities.AlarmEventType.Triggered, EventTime = t.AddMinutes(10) },
+                new AlarmEventRecord { DeviceId = "dA", DeviceName = "设备A", AlarmName = "远时报警", EventType = Kanban.Collector.Core.Entities.AlarmEventType.Triggered, EventTime = t.AddHours(4) },
+                new AlarmEventRecord { DeviceId = "dB", DeviceName = "设备B", AlarmName = "无关设备报警", EventType = Kanban.Collector.Core.Entities.AlarmEventType.Triggered, EventTime = t.AddMinutes(5) },
+            ],
+        };
+
+        var service = NewService(data);
+        var result = service.Execute(
+            AssistantQualityVocabulary.ToolTraceBatch,
+            "{\"period\":\"最近3天\",\"batch\":\"B01\",\"max_rows\":20}", Now, null);
+
+        Assert.Contains("直接关联报警", result, StringComparison.Ordinal);
+        Assert.Contains("直接报警", result, StringComparison.Ordinal);
+        Assert.Contains("时间相关报警", result, StringComparison.Ordinal);
+        Assert.Contains("远时报警", result, StringComparison.Ordinal);
+        Assert.DoesNotContain("无关设备报警", result, StringComparison.Ordinal);
+    }
+
     // ──────────── 验收 10：不良率升高综合排查（8 步） ────────────
 
     [Fact]
@@ -518,6 +671,43 @@ public sealed class AssistantQualityAnalysisTests : IDisposable
             add { }
             remove { }
         }
+    }
+
+    [Fact]
+    public void QueryInspections_ReportsDataCoverageSummary_WhenExceeding200()
+    {
+        var data = FixtureData.Create();
+        var t = new DateTime(2026, 12, 22, 10, 0, 0);
+        var inspections = Enumerable.Range(1, 450)
+            .Select(i => new QualityInspectionDto
+            {
+                Id = i,
+                InspectionNo = $"QI-{i:0000}",
+                DeviceId = "dA",
+                DeviceName = "设备A",
+                ProductCode = "P-01",
+                BatchNo = i <= 120 ? "B01" : "B02",
+                SampleSize = 5,
+                Result = QualityInspectionResult.Pass,
+                CreatedAt = t.AddMinutes(i),
+            })
+            .ToList();
+        data.Record = data.Record with
+        {
+            Inspections = inspections,
+            Coverage = new QualityDataCoverage(450, 450, 0, 0, 0, 0),
+        };
+
+        var service = NewService(data);
+        var result = service.Execute(
+            AssistantQualityVocabulary.ToolQueryInspections,
+            "{\"period\":\"最近3天\",\"batch\":\"B01\",\"limit\":\"20\"}", Now, null);
+
+        Assert.Contains("数据库共 450 条", result, StringComparison.Ordinal);
+        Assert.Contains("实际读取 450 条", result, StringComparison.Ordinal);
+        Assert.Contains("覆盖率 100%", result, StringComparison.Ordinal);
+        Assert.Contains("条件匹配 120 条", result, StringComparison.Ordinal);
+        Assert.Contains("页面展示 20 条", result, StringComparison.Ordinal);
     }
 
     private sealed class FakeQualityData : IQualityAnalysisData

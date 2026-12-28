@@ -109,17 +109,20 @@ public sealed class OverviewDashboardService : IOverviewDashboardService
     private readonly IProductionReviewMetricsService _metricsService;
     private readonly IProductionReviewAnalysisService _analysisService;
     private readonly IDefectHistoryReader? _defectHistoryStore;
+    private readonly AppSettings? _settings;
 
     public OverviewDashboardService(
         IProductionReviewDataService dataService,
         IProductionReviewMetricsService metricsService,
         IProductionReviewAnalysisService analysisService,
-        IDefectHistoryReader? defectHistoryStore = null)
+        IDefectHistoryReader? defectHistoryStore = null,
+        AppSettings? settings = null)
     {
         _dataService = dataService;
         _metricsService = metricsService;
         _analysisService = analysisService;
         _defectHistoryStore = defectHistoryStore;
+        _settings = settings;
     }
 
     /// <inheritdoc />
@@ -161,6 +164,7 @@ public sealed class OverviewDashboardService : IOverviewDashboardService
         var bucketNg = new int[buckets.Length];
 
         List<DeviceOverviewSummary> deviceSummaries = [];
+        List<Kanban.Analysis.DeviceOeeInput> deviceOeeInputs = [];
 
         int totalOk = 0, totalNg = 0;
         double totalRunSec = 0, totalAlarmSec = 0, totalPauseSec = 0;
@@ -277,6 +281,13 @@ public sealed class OverviewDashboardService : IOverviewDashboardService
             double devPerformance = OeeCalculator.CalculatePerformanceRate(devOk, devNg, targetCycle, runSec);
             double devAvailability = OeeCalculator.CalculateAvailabilityRate(runSec, alarmSec);
             double devOee = OeeCalculator.CalculateOee(devQuality, devPerformance, devAvailability);
+            deviceOeeInputs.Add(new Kanban.Analysis.DeviceOeeInput(
+                devOk,
+                devNg,
+                targetCycle,
+                runSec,
+                alarmSec,
+                pauseSec));
 
             deviceSummaries.Add(new DeviceOverviewSummary
             {
@@ -297,17 +308,24 @@ public sealed class OverviewDashboardService : IOverviewDashboardService
             });
         }
 
-        // ── 全厂 OEE 加权（用总产量和总时长计算，非各设备 OEE 平均）──
-        double quality = OeeCalculator.CalculateQualityRate(totalOk, totalNg);
-        // 性能率需要全厂 TargetCycle 加权，简化用所有设备 TargetCycle 的均值
+        // ── 全厂 OEE 汇总：逐台计算理想产量后按产线拓扑汇总原始统计量，再统一计算四率 ──
+        var topology = _settings?.LineTopology ?? Kanban.Analysis.ProductionLineTopology.Parallel;
+        var groupOee = OeeCalculator.CalculateGroupOee(deviceOeeInputs, topology);
+        totalOk = groupOee.Ok;
+        totalNg = groupOee.Ng;
+        double quality = groupOee.QualityRate;
+        double performance = groupOee.PerformanceRate;
+        double availability = groupOee.AvailabilityRate;
+        double oee = groupOee.Oee;
         double avgTargetCycle = devices.Count > 0
             ? devices.Average(d => d.TargetCycle)
             : 0;
-        double performance = OeeCalculator.CalculatePerformanceRate(totalOk, totalNg, (int)avgTargetCycle, totalRunSec);
-        double availability = OeeCalculator.CalculateAvailabilityRate(totalRunSec, totalAlarmSec);
-        double oee = OeeCalculator.CalculateOee(quality, performance, availability);
         var effectiveTo = to > now ? now : to;
-        var targetOutput = (int)Math.Max(0, Math.Round(avgTargetCycle * Math.Max(0, (effectiveTo - from).TotalHours)));
+        var windowHours = Math.Max(0, (effectiveTo - from).TotalHours);
+        double rawTargetOutput = topology == Kanban.Analysis.ProductionLineTopology.Serial
+            ? (devices.Where(d => d.TargetCycle > 0).Select(d => (double)d.TargetCycle).DefaultIfEmpty(0).Min() * windowHours)
+            : devices.Where(d => d.TargetCycle > 0).Sum(d => d.TargetCycle * windowHours);
+        var targetOutput = (int)Math.Max(0, Math.Round(rawTargetOutput));
         var outputAchievementRate = targetOutput > 0
             ? Math.Clamp((double)(totalOk + totalNg) / targetOutput, 0, 1)
             : 0;

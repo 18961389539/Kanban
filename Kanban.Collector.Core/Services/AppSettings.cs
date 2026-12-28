@@ -112,6 +112,15 @@ public partial class AppSettings : ObservableObject
     [JsonIgnore]
     public string SettingsFilePath => GetFilePath(SettingsFileName);
 
+    private Kanban.Analysis.ProductionLineTopology _lineTopology = Kanban.Analysis.ProductionLineTopology.Parallel;
+
+    /// <summary>多设备产线拓扑口径：Parallel（独立并行，默认）或 Serial（串联工位）。</summary>
+    public Kanban.Analysis.ProductionLineTopology LineTopology
+    {
+        get => _lineTopology;
+        set => SetProperty(ref _lineTopology, value);
+    }
+
     private PlcConfig _plcConfig = new();
 
     /// <summary>

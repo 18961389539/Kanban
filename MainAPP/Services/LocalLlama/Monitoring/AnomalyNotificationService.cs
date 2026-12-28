@@ -117,6 +117,10 @@ public sealed class AnomalyNotificationService
             LlmEndpoint.ResolveProtocol(aiModel));
     }
 
+    /// <summary>立即生成规则兜底解释事件，不等待大模型。</summary>
+    public AnomalyEvent WithRuleFallback(AnomalyEvent evt)
+        => string.IsNullOrWhiteSpace(evt.Explanation) ? WithFallback(evt) : evt;
+
     private static AnomalyEvent WithFallback(AnomalyEvent evt)
         => evt with
         {

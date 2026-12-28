@@ -20,19 +20,28 @@ public partial class AssistantDiscoveryViewModel : ObservableObject
     private readonly Func<DateTime> _clock;
     private readonly Func<IReadOnlyList<AnomalyEvent>>? _eventsProvider;
     private readonly Action<AnomalyEvent>? _ignoreHandler;
+    private readonly IAssistantActionService? _actions;
+    private readonly FaultExperienceService? _faultExperience;
+    private readonly Func<string, bool>? _recoveryChecker;
 
     public AssistantDiscoveryViewModel(
         AssistantMonitoringService? monitoring = null,
         DeviceRepository? devices = null,
         Func<DateTime>? clock = null,
         Func<IReadOnlyList<AnomalyEvent>>? eventsProvider = null,
-        Action<AnomalyEvent>? ignoreHandler = null)
+        Action<AnomalyEvent>? ignoreHandler = null,
+        IAssistantActionService? actions = null,
+        FaultExperienceService? faultExperience = null,
+        Func<string, bool>? recoveryChecker = null)
     {
         _monitoring = monitoring;
         _devices = devices;
         _clock = clock ?? (() => DateTime.Now);
         _eventsProvider = eventsProvider;
         _ignoreHandler = ignoreHandler;
+        _actions = actions;
+        _faultExperience = faultExperience;
+        _recoveryChecker = recoveryChecker;
         if (monitoring != null)
         {
             monitoring.EventDetected += OnMonitoringEvent;
@@ -113,6 +122,129 @@ public partial class AssistantDiscoveryViewModel : ObservableObject
         {
             card.IsBusy = false;
         }
+    }
+
+    [RelayCommand]
+    private void EvaluateEvidence(AssistantDiscoveryCard? card)
+    {
+        if (card is null || card.IsIgnored || card.IsClosed)
+            return;
+        if (!card.IsEvidenceSufficient)
+        {
+            card.SetStatus(AssistantDiscoveryStatus.NeedMoreInfo);
+            card.WorkflowNote = "证据不足，请补充现场现象、报警代码或最近操作记录。";
+            return;
+        }
+
+        card.SetStatus(AssistantDiscoveryStatus.Analyzed);
+        card.WorkflowNote = card.HasExplanation
+            ? $"已生成排查建议：{card.Explanation}"
+            : "证据充分，已生成排查建议，请人工确认并创建处理任务。";
+    }
+
+    [RelayCommand]
+    private void CreateTask(AssistantDiscoveryCard? card)
+    {
+        if (card is null || !card.CanCreateTask)
+            return;
+        var now = _clock();
+        if (_faultExperience != null && string.IsNullOrWhiteSpace(card.LinkedCaseId))
+        {
+            var report = _faultExperience.Analyze(now, card.DeviceName, null, card.DeviceName);
+            if (report.Case != null)
+                card.LinkedCaseId = report.Case.CaseId;
+        }
+
+        if (string.IsNullOrWhiteSpace(card.LinkedTaskId))
+        {
+            var suffix = card.Id.Length > 6 ? card.Id[^6..] : card.Id;
+            card.LinkedTaskId = $"TASK-{now:yyyyMMddHHmm}-{suffix}";
+        }
+
+        card.SetStatus(AssistantDiscoveryStatus.TaskCreated);
+        card.WorkflowNote = $"已确认并创建任务 {card.LinkedTaskId}，等待维修人员处理。";
+    }
+
+    [RelayCommand]
+    private void RecordRepair(AssistantDiscoveryCard? card)
+    {
+        if (card is null || !card.CanRecordRepair)
+            return;
+        var actionText = string.IsNullOrWhiteSpace(card.RepairSummary)
+            ? (card.HasExplanation ? card.Explanation : $"现场排查处理：{card.Title}")
+            : card.RepairSummary.Trim();
+
+        if (_faultExperience != null && !string.IsNullOrWhiteSpace(card.LinkedCaseId))
+        {
+            _faultExperience.RecordRepairAction(
+                card.LinkedCaseId,
+                card.DeviceName,
+                card.DeviceName,
+                actionText,
+                "现场工程师",
+                null,
+                null,
+                UserRole.Engineer,
+                _clock());
+        }
+
+        card.RepairSummary = actionText;
+        card.SetStatus(AssistantDiscoveryStatus.Repairing);
+        card.WorkflowNote = $"维修处理中：{actionText}";
+    }
+
+    [RelayCommand]
+    private void VerifyRecovery(AssistantDiscoveryCard? card)
+    {
+        if (card is null || !card.CanVerifyRecovery)
+            return;
+
+        var recovered = CheckDeviceRecovered(card.DeviceId);
+        if (!recovered)
+        {
+            card.SetStatus(AssistantDiscoveryStatus.Repairing);
+            card.WorkflowNote = "自动检查未恢复：设备尚未恢复正常运行，请继续排查处理。";
+            return;
+        }
+
+        card.SetStatus(AssistantDiscoveryStatus.Recovered);
+        card.WorkflowNote = "自动检查已恢复：设备运行正常，请人工复核关闭并积累维修经验。";
+    }
+
+    [RelayCommand]
+    private void CloseAndAccumulate(AssistantDiscoveryCard? card)
+    {
+        if (card is null || !card.CanCloseAndAccumulate)
+            return;
+
+        var solution = string.IsNullOrWhiteSpace(card.RepairSummary) ? card.Explanation : card.RepairSummary;
+        var cause = string.IsNullOrWhiteSpace(card.Title) ? card.Summary : card.Title;
+        if (_faultExperience != null && !string.IsNullOrWhiteSpace(card.LinkedCaseId))
+        {
+            _faultExperience.RecordRepairResult(
+                card.LinkedCaseId,
+                card.DeviceName,
+                card.DeviceName,
+                cause,
+                solution,
+                recoveryVerified: true,
+                downtimeMinutes: null,
+                notes: card.WorkflowNote,
+                role: UserRole.Engineer,
+                now: _clock());
+        }
+
+        card.SetStatus(AssistantDiscoveryStatus.Closed);
+        card.WorkflowNote = "事件已人工复核关闭，并已积累至历史维修经验。";
+    }
+
+    private bool CheckDeviceRecovered(string deviceId)
+    {
+        if (_recoveryChecker != null)
+            return _recoveryChecker(deviceId);
+        if (_devices != null && _devices.RuntimeMap.TryGetValue(deviceId, out var runtime))
+            return runtime.StatusWord == (int)DeviceStatus.Running;
+        return false;
     }
 
     [RelayCommand]

@@ -18,11 +18,26 @@ public enum DiagnosisConclusion
     Determined = 2,
 }
 
-/// <summary>候选原因状态：推测原因与已确认原因严格区分。</summary>
+/// <summary>诊断结果四级置信等级：数据不足 / 疑似原因 / 高度相关 / 已确认。</summary>
+public enum DiagnosisLevel
+{
+    /// <summary>缺少判断依据。</summary>
+    InsufficientData = 0,
+    /// <summary>规则或报警时序支持。</summary>
+    Suspected = 1,
+    /// <summary>多项独立证据支持。</summary>
+    HighlyCorrelated = 2,
+    /// <summary>本次故障经过人工确认。</summary>
+    Confirmed = 3,
+}
+
+/// <summary>候选原因状态：区分数据不足、推测/疑似原因、高度相关与人工已确认。</summary>
 public enum CauseStatus
 {
+    InsufficientData = -1,
     Suspected = 0,
     Confirmed = 1,
+    HighlyCorrelated = 2,
 }
 
 /// <summary>故障事件时间轴条目类型。</summary>
@@ -104,6 +119,15 @@ public sealed record DiagnosisReport
     public bool IsSufficient => Conclusion == DiagnosisConclusion.Determined;
     public bool HasConfirmedCause => Candidates.Any(candidate => candidate.Status == CauseStatus.Confirmed);
     public CandidateCause? PrimaryCandidate => Candidates.FirstOrDefault();
+    public DiagnosisLevel Level => Conclusion != DiagnosisConclusion.Determined || PrimaryCandidate == null
+        ? DiagnosisLevel.InsufficientData
+        : PrimaryCandidate.Status switch
+        {
+            CauseStatus.Confirmed => DiagnosisLevel.Confirmed,
+            CauseStatus.HighlyCorrelated => DiagnosisLevel.HighlyCorrelated,
+            CauseStatus.Suspected => DiagnosisLevel.Suspected,
+            _ => DiagnosisLevel.InsufficientData,
+        };
 
     public static DiagnosisReport NoIncident(DateTime from, DateTime to, DateTime now, string deviceName = "")
         => new()
@@ -229,9 +253,19 @@ public sealed class DiagnosisFeedbackStore
         }
     }
 
+    /// <summary>
+    /// 仅当反馈记录明确指向本次故障事件编号（IncidentId）时，才视为本次故障已人工确认；
+    /// 历史同序列签名/同首发报警仅作历史经验参考，不得直接自动确认本次故障。
+    /// </summary>
     public static bool IsExactMatch(DiagnosisFeedbackRecord record, AlarmIncident incident)
-        => (!string.IsNullOrEmpty(record.IncidentId) && string.Equals(record.IncidentId, incident.Id, StringComparison.OrdinalIgnoreCase))
-           || (!string.IsNullOrEmpty(record.Signature) && string.Equals(record.Signature, incident.Signature, StringComparison.Ordinal));
+        => !string.IsNullOrEmpty(record.IncidentId)
+           && string.Equals(record.IncidentId, incident.Id, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>历史同报警序列签名反馈（非本次故障事件）。</summary>
+    public static bool IsSignatureMatch(DiagnosisFeedbackRecord record, AlarmIncident incident)
+        => !IsExactMatch(record, incident)
+           && !string.IsNullOrEmpty(record.Signature)
+           && string.Equals(record.Signature, incident.Signature, StringComparison.Ordinal);
 
     private FeedbackData Load()
     {

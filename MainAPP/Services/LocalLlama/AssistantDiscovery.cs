@@ -93,13 +93,39 @@ public sealed partial class AssistantDiscoveryCard : ObservableObject
     [ObservableProperty]
     private bool _isBusy;
 
+    [ObservableProperty]
+    private string _workflowNote = "";
+
+    [ObservableProperty]
+    private string _linkedTaskId = "";
+
+    [ObservableProperty]
+    private string _linkedCaseId = "";
+
+    [ObservableProperty]
+    private string _repairSummary = "";
+
     public string StatusKey => Status.ToString();
 
     public bool IsIgnored => Status == AssistantDiscoveryStatus.Ignored;
 
-    public bool CanAnalyze => !IsBusy && !IsIgnored && !string.IsNullOrWhiteSpace(ActionQuestion);
+    public bool IsClosed => Status == AssistantDiscoveryStatus.Closed;
 
-    public bool CanIgnore => Source != null && !IsBusy && !IsIgnored;
+    public bool HasWorkflowNote => !string.IsNullOrWhiteSpace(WorkflowNote);
+
+    public bool IsEvidenceSufficient => Evidence.Count >= 2 || HasExplanation;
+
+    public bool CanAnalyze => !IsBusy && !IsIgnored && !IsClosed && !string.IsNullOrWhiteSpace(ActionQuestion);
+
+    public bool CanIgnore => Source != null && !IsBusy && !IsIgnored && !IsClosed;
+
+    public bool CanCreateTask => !IsBusy && !IsIgnored && !IsClosed && Status is AssistantDiscoveryStatus.Pending or AssistantDiscoveryStatus.Analyzed or AssistantDiscoveryStatus.NeedMoreInfo;
+
+    public bool CanRecordRepair => !IsBusy && !IsIgnored && !IsClosed && Status == AssistantDiscoveryStatus.TaskCreated;
+
+    public bool CanVerifyRecovery => !IsBusy && !IsIgnored && !IsClosed && Status is AssistantDiscoveryStatus.TaskCreated or AssistantDiscoveryStatus.Repairing;
+
+    public bool CanCloseAndAccumulate => !IsBusy && !IsIgnored && !IsClosed && Status == AssistantDiscoveryStatus.Recovered;
 
     public string ToggleText => IsExpanded ? AssistantUiVocabulary.DiscoveryCollapse : AssistantUiVocabulary.DiscoveryExpand;
 
@@ -113,15 +139,26 @@ public sealed partial class AssistantDiscoveryCard : ObservableObject
     {
         OnPropertyChanged(nameof(StatusKey));
         OnPropertyChanged(nameof(IsIgnored));
+        OnPropertyChanged(nameof(IsClosed));
         OnPropertyChanged(nameof(CanAnalyze));
         OnPropertyChanged(nameof(CanIgnore));
+        OnPropertyChanged(nameof(CanCreateTask));
+        OnPropertyChanged(nameof(CanRecordRepair));
+        OnPropertyChanged(nameof(CanVerifyRecovery));
+        OnPropertyChanged(nameof(CanCloseAndAccumulate));
     }
 
     partial void OnIsBusyChanged(bool value)
     {
         OnPropertyChanged(nameof(CanAnalyze));
         OnPropertyChanged(nameof(CanIgnore));
+        OnPropertyChanged(nameof(CanCreateTask));
+        OnPropertyChanged(nameof(CanRecordRepair));
+        OnPropertyChanged(nameof(CanVerifyRecovery));
+        OnPropertyChanged(nameof(CanCloseAndAccumulate));
     }
+
+    partial void OnWorkflowNoteChanged(string value) => OnPropertyChanged(nameof(HasWorkflowNote));
 
     partial void OnIsExpandedChanged(bool value) => OnPropertyChanged(nameof(ToggleText));
 }

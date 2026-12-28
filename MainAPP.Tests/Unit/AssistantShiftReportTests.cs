@@ -433,4 +433,152 @@ public sealed class AssistantShiftReportTests
             IReadOnlyList<AssistantToolSpec> tools, bool allowTools, CancellationToken cancellationToken = default)
             => throw new NotSupportedException();
     }
+
+    // ── 多设备 OEE 计算验收测试 ──
+
+    [Fact]
+    public void ComputeWindow_TwoFullLoadParallelDevices_Calculates100PercentOee()
+    {
+        using var fixture = new Fixture();
+        var deviceB = new Device { Id = "dev-b", Name = "设备B", TargetCycle = 100 };
+        fixture.Devices.Devices.Add(deviceB);
+        fixture.Device.TargetCycle = 100;
+
+        var start = new DateTime(2026, 12, 20, 8, 0, 0);
+        var end = start.AddHours(1);
+        AddDeviceWindow(fixture, fixture.Device, start, end, ok: 100, ng: 0, alarmMinutes: 0, "白班");
+        AddDeviceWindow(fixture, deviceB, start, end, ok: 100, ng: 0, alarmMinutes: 0, "白班");
+
+        var stats = fixture.ShiftService.ComputeWindow(start, end);
+
+        Assert.Equal(200, stats.Metrics.Output);
+        Assert.Equal(200.0, stats.Metrics.IdealOutput, 6);
+        Assert.Equal(1.0, stats.Metrics.PassRate, 6);
+        Assert.Equal(1.0, stats.Metrics.Oee, 6);
+    }
+
+    [Fact]
+    public void ComputeWindow_SwappingDeviceOrder_ProducesIdenticalMetrics()
+    {
+        using var fixture1 = new Fixture();
+        using var fixture2 = new Fixture();
+        var a1 = fixture1.Device;
+        a1.TargetCycle = 100;
+        var b1 = new Device { Id = "dev-b", Name = "设备B", TargetCycle = 200 };
+        fixture1.Devices.Devices.Add(b1);
+
+        fixture2.Devices.Devices.Remove(fixture2.Device);
+        var b2 = new Device { Id = "dev-b", Name = "设备B", TargetCycle = 200 };
+        var a2 = new Device { Id = a1.Id, Name = a1.Name, TargetCycle = 100 };
+        fixture2.Devices.Devices.Add(b2);
+        fixture2.Devices.Devices.Add(a2);
+
+        var start = new DateTime(2026, 12, 20, 8, 0, 0);
+        var end = start.AddHours(2);
+        AddDeviceWindow(fixture1, a1, start, end, ok: 180, ng: 20, alarmMinutes: 15, "白班");
+        AddDeviceWindow(fixture1, b1, start, end, ok: 300, ng: 10, alarmMinutes: 30, "白班");
+        AddDeviceWindow(fixture2, b2, start, end, ok: 300, ng: 10, alarmMinutes: 30, "白班");
+        AddDeviceWindow(fixture2, a2, start, end, ok: 180, ng: 20, alarmMinutes: 15, "白班");
+
+        var s1 = fixture1.ShiftService.ComputeWindow(start, end);
+        var s2 = fixture2.ShiftService.ComputeWindow(start, end);
+
+        Assert.Equal(s1.Metrics.Output, s2.Metrics.Output);
+        Assert.Equal(s1.Metrics.IdealOutput, s2.Metrics.IdealOutput, 9);
+        Assert.Equal(s1.Metrics.PassRate, s2.Metrics.PassRate, 9);
+        Assert.Equal(s1.Metrics.Oee, s2.Metrics.Oee, 9);
+    }
+
+    [Fact]
+    public void ComputeWindow_SerialTopology_UsesSerialProductionAccounting()
+    {
+        using var fixture = new Fixture();
+        fixture.Settings.LineTopology = Kanban.Analysis.ProductionLineTopology.Serial;
+        fixture.Device.TargetCycle = 100;
+        var station2 = new Device { Id = "dev-b", Name = "工位2", TargetCycle = 100 };
+        fixture.Devices.Devices.Add(station2);
+
+        var start = new DateTime(2026, 12, 20, 8, 0, 0);
+        var end = start.AddHours(1);
+        AddDeviceWindow(fixture, fixture.Device, start, end, ok: 100, ng: 0, alarmMinutes: 0, "白班");
+        AddDeviceWindow(fixture, station2, start, end, ok: 98, ng: 2, alarmMinutes: 0, "白班");
+
+        var stats = fixture.ShiftService.ComputeWindow(start, end);
+
+        Assert.Equal(98, stats.Metrics.OkCount);
+        Assert.Equal(2, stats.Metrics.NgCount);
+        Assert.Equal(100, stats.Metrics.Output);
+        Assert.Equal(100.0, stats.Metrics.IdealOutput, 6);
+        Assert.Equal(0.98, stats.Metrics.Oee, 6);
+    }
+
+    [Fact]
+    public void DailyAggregator_SplitTimeRangeAndReaggregate_MatchesFullWindowWithin01PercentagePoint()
+    {
+        using var fixture = new Fixture();
+        fixture.Device.TargetCycle = 100;
+        var deviceB = new Device { Id = "dev-b", Name = "设备B", TargetCycle = 150 };
+        fixture.Devices.Devices.Add(deviceB);
+
+        var t0 = new DateTime(2026, 12, 20, 8, 0, 0);
+        var t1 = new DateTime(2026, 12, 20, 12, 0, 0);
+        var t2 = new DateTime(2026, 12, 20, 16, 0, 0);
+
+        // 第一段 [t0, t1]: 无报警满负荷
+        AddDeviceWindow(fixture, fixture.Device, t0, t1, ok: 400, ng: 0, alarmMinutes: 0, "白班");
+        AddDeviceWindow(fixture, deviceB, t0, t1, ok: 600, ng: 0, alarmMinutes: 0, "白班");
+
+        // 第二段 [t1, t2]: 有报警和不良
+        AddDeviceWindow(fixture, fixture.Device, t1, t2, ok: 280, ng: 20, alarmMinutes: 60, "夜班");
+        AddDeviceWindow(fixture, deviceB, t1, t2, ok: 400, ng: 20, alarmMinutes: 30, "夜班");
+
+        var part1 = fixture.ShiftService.ComputeWindow(t0, t1).Metrics;
+        var part2 = fixture.ShiftService.ComputeWindow(t1, t2).Metrics;
+        var aggregated = AssistantReportAggregator.Aggregate([part1, part2]);
+        var full = fixture.ShiftService.ComputeWindow(t0, t2).Metrics;
+
+        var diffPercentagePoints = Math.Abs(aggregated.Oee - full.Oee) * 100.0;
+        Assert.True(diffPercentagePoints <= 0.1, $"Split-and-reaggregate OEE diff was {diffPercentagePoints:F4}pp");
+    }
+
+    private static void AddDeviceWindow(
+        Fixture fixture,
+        Device device,
+        DateTime start,
+        DateTime end,
+        int ok,
+        int ng,
+        double alarmMinutes,
+        string shiftName)
+    {
+        fixture.Memory.ProductionLogs.Add(new ProductionLog
+        {
+            DeviceId = device.Id, DeviceName = device.Name, ShiftName = shiftName,
+            Timestamp = start.AddMinutes(1), OkProduction = 0, NgProduction = 0,
+        });
+        fixture.Memory.ProductionLogs.Add(new ProductionLog
+        {
+            DeviceId = device.Id, DeviceName = device.Name, ShiftName = shiftName,
+            Timestamp = end.AddMinutes(-1), OkProduction = ok, NgProduction = ng,
+        });
+        fixture.Memory.StatusTransitions.Add(new StatusTransitionRecord
+        {
+            DeviceId = device.Id, DeviceName = device.Name, ShiftName = shiftName,
+            EventTime = start, PreviousState = 0, CurrentState = (int)DeviceStatus.Running,
+        });
+        if (alarmMinutes > 0)
+        {
+            var alarmStart = end.AddMinutes(-alarmMinutes);
+            fixture.Memory.StatusTransitions.Add(new StatusTransitionRecord
+            {
+                DeviceId = device.Id, DeviceName = device.Name, ShiftName = shiftName,
+                EventTime = alarmStart, PreviousState = (int)DeviceStatus.Running, CurrentState = (int)DeviceStatus.Alarm,
+            });
+            fixture.Memory.StatusTransitions.Add(new StatusTransitionRecord
+            {
+                DeviceId = device.Id, DeviceName = device.Name, ShiftName = shiftName,
+                EventTime = end, PreviousState = (int)DeviceStatus.Alarm, CurrentState = (int)DeviceStatus.Running,
+            });
+        }
+    }
 }

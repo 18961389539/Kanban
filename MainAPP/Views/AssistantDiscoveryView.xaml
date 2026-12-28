@@ -205,10 +205,18 @@
                                                 Text="{Binding Explanation}"
                                                 TextWrapping="Wrap"
                                                 Visibility="{Binding HasExplanation, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                            <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                                            <TextBlock
+                                                Margin="0,6,0,0"
+                                                FontSize="{DynamicResource FontSizeHint}"
+                                                FontWeight="SemiBold"
+                                                Foreground="{StaticResource PrimaryTextBrush}"
+                                                Text="{Binding WorkflowNote}"
+                                                TextWrapping="Wrap"
+                                                Visibility="{Binding HasWorkflowNote, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                            <WrapPanel Margin="0,8,0,0" Orientation="Horizontal">
                                                 <Button
                                                     MinHeight="26"
-                                                    Margin="0,0,8,0"
+                                                    Margin="0,0,8,4"
                                                     Padding="10,0"
                                                     Command="{Binding DataContext.AnalyzeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                     CommandParameter="{Binding}"
@@ -217,13 +225,50 @@
                                                     Visibility="{Binding CanAnalyze, Converter={StaticResource BooleanToVisibilityConverter}}" />
                                                 <Button
                                                     MinHeight="26"
+                                                    Margin="0,0,8,4"
+                                                    Padding="10,0"
+                                                    Command="{Binding DataContext.CreateTaskCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}"
+                                                    Content="确认建单"
+                                                    Style="{StaticResource ButtonDefault}"
+                                                    Visibility="{Binding CanCreateTask, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                <Button
+                                                    MinHeight="26"
+                                                    Margin="0,0,8,4"
+                                                    Padding="10,0"
+                                                    Command="{Binding DataContext.RecordRepairCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}"
+                                                    Content="记录处理"
+                                                    Style="{StaticResource ButtonDefault}"
+                                                    Visibility="{Binding CanRecordRepair, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                <Button
+                                                    MinHeight="26"
+                                                    Margin="0,0,8,4"
+                                                    Padding="10,0"
+                                                    Command="{Binding DataContext.VerifyRecoveryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}"
+                                                    Content="检查恢复"
+                                                    Style="{StaticResource ButtonPrimary}"
+                                                    Visibility="{Binding CanVerifyRecovery, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                <Button
+                                                    MinHeight="26"
+                                                    Margin="0,0,8,4"
+                                                    Padding="10,0"
+                                                    Command="{Binding DataContext.CloseAndAccumulateCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}"
+                                                    Content="复核闭环"
+                                                    Style="{StaticResource ButtonPrimary}"
+                                                    Visibility="{Binding CanCloseAndAccumulate, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                <Button
+                                                    MinHeight="26"
+                                                    Margin="0,0,0,4"
                                                     Padding="10,0"
                                                     Command="{Binding DataContext.IgnoreCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                     CommandParameter="{Binding}"
                                                     Content="{x:Static appres:AssistantUiVocabulary.DiscoveryIgnore}"
                                                     Style="{StaticResource ButtonDefault}"
                                                     Visibility="{Binding CanIgnore, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                            </StackPanel>
+                                            </WrapPanel>
                                         </StackPanel>
                                     </Border>
                                 </StackPanel>

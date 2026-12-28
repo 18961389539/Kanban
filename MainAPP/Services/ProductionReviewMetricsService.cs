@@ -61,10 +61,14 @@ public interface IProductionReviewMetricsService
 public sealed class ProductionReviewMetricsService : IProductionReviewMetricsService
 {
     private readonly IProductionReviewDataService _reviewDataService;
+    private readonly AppSettings? _settings;
 
-    public ProductionReviewMetricsService(IProductionReviewDataService reviewDataService)
+    public ProductionReviewMetricsService(
+        IProductionReviewDataService reviewDataService,
+        AppSettings? settings = null)
     {
         _reviewDataService = reviewDataService;
+        _settings = settings;
     }
 
     public ProductionReviewRangeMetrics CalculateRangeMetrics(Device device, DateTime from, DateTime to)
@@ -196,8 +200,7 @@ public sealed class ProductionReviewMetricsService : IProductionReviewMetricsSer
         if (shifts.Count == 0) return [];
 
         List<ProductionReviewShiftComparison> result = [];
-        // 节拍口径与主 OEE 一致（OverviewViewModel 用 devices.Average，P2-16 统一）
-        var avgTargetCycle = devices.Count > 0 ? devices.Average(d => d.TargetCycle) : 0;
+        var topology = _settings?.LineTopology ?? Kanban.Analysis.ProductionLineTopology.Parallel;
 
         // 每设备排序一次，供各班次×天区间复用（P2-16：原来每区间重复 Where+OrderByDescending 线性扫描）
         var sortedTransitionsByDevice = statusTransitionsByDevice.ToDictionary(
@@ -206,26 +209,21 @@ public sealed class ProductionReviewMetricsService : IProductionReviewMetricsSer
 
         foreach (var shift in shifts)
         {
-            int shiftOk = 0;
-            int shiftNg = 0;
             int shiftAlarmCount = 0;
-            double runSeconds = 0;
-            double alarmSeconds = 0;
-            // 目标产量（件）：avgTargetCycle(件/秒) × 时段时长(秒)，与达成率分母同量纲——
-            // 命名曾误作 targetSeconds（2026-08-16 修正）。
-            double targetOutput = 0;
+            var deviceOeeInputs = new List<Kanban.Analysis.DeviceOeeInput>(devices.Count);
+            double parallelTargetOutput = 0;
+            double? minSerialTargetOutput = null;
 
             foreach (var device in devices)
             {
+                int devOk = 0, devNg = 0;
                 if (productionLogsByDevice.TryGetValue(device.Id, out var logs) && logs.Count > 0)
                 {
                     var inWindow = logs
                         .Where(log => log.Timestamp >= windowFrom && log.ShiftName == shift.Name)
                         .ToList();
                     var baseline = logs.Where(log => log.Timestamp < windowFrom).ToList();
-                    var (ok, ng) = HistoryQueryHelper.SumWindowProduction(inWindow, baseline, windowFrom);
-                    shiftOk += ok;
-                    shiftNg += ng;
+                    (devOk, devNg) = HistoryQueryHelper.SumWindowProduction(inWindow, baseline, windowFrom);
                 }
 
                 if (alarmEventsByDevice.TryGetValue(device.Id, out var alarms))
@@ -234,51 +232,64 @@ public sealed class ProductionReviewMetricsService : IProductionReviewMetricsSer
                         alarm.ShiftName == shift.Name && alarm.EventType == AlarmEventType.Triggered);
                 }
 
-                if (!sortedTransitionsByDevice.TryGetValue(device.Id, out var transitions)) continue;
-                for (var day = windowFrom.Date.AddDays(-1); day <= windowTo.Date; day = day.AddDays(1))
+                double devRunSeconds = 0, devAlarmSeconds = 0, devTargetHours = 0;
+                if (sortedTransitionsByDevice.TryGetValue(device.Id, out var transitions))
                 {
-                    var shiftRange = shift.ResolveRange(day + shift.StartTime + TimeSpan.FromMinutes(1));
-                    var rangeFrom = shiftRange.Start < windowFrom ? windowFrom : shiftRange.Start;
-                    var rangeTo = shiftRange.End > windowTo ? windowTo : shiftRange.End;
-                    if (rangeTo <= rangeFrom) continue;
+                    for (var day = windowFrom.Date.AddDays(-1); day <= windowTo.Date; day = day.AddDays(1))
+                    {
+                        var shiftRange = shift.ResolveRange(day + shift.StartTime + TimeSpan.FromMinutes(1));
+                        var rangeFrom = shiftRange.Start < windowFrom ? windowFrom : shiftRange.Start;
+                        var rangeTo = shiftRange.End > windowTo ? windowTo : shiftRange.End;
+                        if (rangeTo <= rangeFrom) continue;
 
-                    // 已排序列表：用二分定位区间起点，只遍历区间内事件（避免全量 Where）
-                    var startIdx = LowerBound(transitions, rangeFrom);
-                    var rangeTransitions = new List<StatusTransitionRecord>();
-                    for (var i = startIdx; i < transitions.Count && transitions[i].EventTime <= rangeTo; i++)
-                        rangeTransitions.Add(transitions[i]);
-                    var previous = startIdx > 0 ? transitions[startIdx - 1] : null;
-                    var initialState = previous?.CurrentState ?? (int)DeviceStatus.Offline;
-                    var durations = OeeCalculator.CalculateStateDurations(
-                        rangeTransitions,
-                        rangeFrom,
-                        rangeTo,
-                        initialState);
-                    runSeconds += durations.RunTime;
-                    alarmSeconds += durations.AlarmTime;
-                    targetOutput += avgTargetCycle * Math.Max(0, (rangeTo - rangeFrom).TotalHours);
+                        // 已排序列表：用二分定位区间起点，只遍历区间内事件（避免全量 Where）
+                        var startIdx = LowerBound(transitions, rangeFrom);
+                        var rangeTransitions = new List<StatusTransitionRecord>();
+                        for (var i = startIdx; i < transitions.Count && transitions[i].EventTime <= rangeTo; i++)
+                            rangeTransitions.Add(transitions[i]);
+                        var previous = startIdx > 0 ? transitions[startIdx - 1] : null;
+                        var initialState = previous?.CurrentState ?? (int)DeviceStatus.Offline;
+                        var durations = OeeCalculator.CalculateStateDurations(
+                            rangeTransitions,
+                            rangeFrom,
+                            rangeTo,
+                            initialState);
+                        devRunSeconds += durations.RunTime;
+                        devAlarmSeconds += durations.AlarmTime;
+                        devTargetHours += Math.Max(0, (rangeTo - rangeFrom).TotalHours);
+                    }
+                }
+
+                deviceOeeInputs.Add(new Kanban.Analysis.DeviceOeeInput(
+                    devOk,
+                    devNg,
+                    device.TargetCycle,
+                    devRunSeconds,
+                    devAlarmSeconds));
+
+                if (device.TargetCycle > 0 && devTargetHours > 0)
+                {
+                    var devTarget = device.TargetCycle * devTargetHours;
+                    parallelTargetOutput += devTarget;
+                    minSerialTargetOutput = minSerialTargetOutput.HasValue
+                        ? Math.Min(minSerialTargetOutput.Value, devTarget)
+                        : devTarget;
                 }
             }
 
-            var quality = OeeCalculator.CalculateQualityRate(shiftOk, shiftNg);
-            // (int)avgTargetCycle：CalculatePerformanceRate 形参为 int（节拍为整数值域），
-            // 均值小数部分截断，误差 <1 件/秒，可接受。
-            var performance = OeeCalculator.CalculatePerformanceRate(
-                shiftOk,
-                shiftNg,
-                (int)avgTargetCycle,
-                runSeconds);
-            var availability = OeeCalculator.CalculateAvailabilityRate(runSeconds, alarmSeconds);
-            var total = shiftOk + shiftNg;
+            var groupOee = OeeCalculator.CalculateGroupOee(deviceOeeInputs, topology);
+            var targetOutput = topology == Kanban.Analysis.ProductionLineTopology.Serial
+                ? (minSerialTargetOutput ?? 0)
+                : parallelTargetOutput;
             result.Add(new ProductionReviewShiftComparison(
                 shift.Name,
-                shiftOk,
-                shiftNg,
+                groupOee.Ok,
+                groupOee.Ng,
                 shiftAlarmCount,
-                OeeCalculator.CalculateOee(quality, performance, availability),
-                runSeconds / 3600.0,
-                alarmSeconds / 3600.0,
-                targetOutput > 0 ? Math.Clamp(total / targetOutput, 0, 1) : 0));
+                groupOee.Oee,
+                groupOee.RunTimeSeconds / 3600.0,
+                groupOee.AlarmTimeSeconds / 3600.0,
+                targetOutput > 0 ? Math.Clamp(groupOee.Output / targetOutput, 0, 1) : 0));
         }
         return result;
     }

@@ -14,9 +14,8 @@ namespace MainAPP.Services;
 /// </summary>
 public sealed class QualityAnalysisDataLoader : IQualityAnalysisData
 {
-    private const int MaxInspectionRows = 200;
-    private const int MaxNcrRows = 200;
-    private const int MaxSnRows = 200;
+    private const int PageBatchSize = 200;
+    private const int MaxPagesPerQuery = 100;
 
     private readonly IQualityService _quality;
     private readonly IProductionHistoryReader _production;
@@ -83,26 +82,11 @@ public sealed class QualityAnalysisDataLoader : IQualityAnalysisData
             alarms = alarms.Where(a => idSet.Contains(a.DeviceId)).ToList();
         }
 
-        var inspections = _quality.QueryInspectionsAsync(new QualityInspectionQueryRequest
-        {
-            From = options.From,
-            To = options.To,
-            DeviceId = singleId,
-            PageSize = MaxInspectionRows,
-        }).GetAwaiter().GetResult().Items;
-
-        var ncrs = _quality.QueryNonconformancesAsync(new NonconformanceQueryRequest
-        {
-            From = options.From,
-            To = options.To,
-            DeviceId = singleId,
-            PageSize = MaxNcrRows,
-        }).GetAwaiter().GetResult().Items;
+        var (inspections, inspectionsTotal) = LoadAllInspections(options.From, options.To, singleId);
+        var (ncrs, ncrsTotal) = LoadAllNcrs(options.From, options.To, singleId);
 
         var orders = _orders.GetSnapshot().ToList();
-        var snEvents = _serials is null
-            ? []
-            : _serials.QueryByTimeRange(singleId, options.From, options.To, 1, MaxSnRows).Items;
+        var (snEvents, snTotal) = LoadAllSnEvents(singleId, options.From, options.To);
 
         var overview = _quality.GetOverviewAsync(new QualityOverviewRequest
         {
@@ -111,9 +95,87 @@ public sealed class QualityAnalysisDataLoader : IQualityAnalysisData
             DeviceId = singleId,
         }).GetAwaiter().GetResult();
 
+        var coverage = new QualityDataCoverage(
+            inspectionsTotal,
+            inspections.Count,
+            ncrsTotal,
+            ncrs.Count,
+            snTotal,
+            snEvents.Count);
+
         return new QualityRecordSet(
             logs, defectBounds, alarms, inspections, ncrs, orders, devices, snEvents,
-            overview, SearchKnowledge(options));
+            overview, SearchKnowledge(options), Coverage: coverage);
+    }
+
+    private (List<QualityInspectionDto> Items, int Total) LoadAllInspections(DateTime from, DateTime to, string? deviceId)
+    {
+        var items = new List<QualityInspectionDto>();
+        var total = 0;
+        for (var page = 1; page <= MaxPagesPerQuery; page++)
+        {
+            var response = _quality.QueryInspectionsAsync(new QualityInspectionQueryRequest
+            {
+                From = from,
+                To = to,
+                DeviceId = deviceId,
+                Page = page,
+                PageSize = PageBatchSize,
+            }).GetAwaiter().GetResult();
+            if (page == 1)
+                total = response.Total;
+            if (response.Items.Count == 0)
+                break;
+            items.AddRange(response.Items);
+            if (items.Count >= response.Total || response.Items.Count < PageBatchSize)
+                break;
+        }
+        return (items, Math.Max(total, items.Count));
+    }
+
+    private (List<NonconformanceDto> Items, int Total) LoadAllNcrs(DateTime from, DateTime to, string? deviceId)
+    {
+        var items = new List<NonconformanceDto>();
+        var total = 0;
+        for (var page = 1; page <= MaxPagesPerQuery; page++)
+        {
+            var response = _quality.QueryNonconformancesAsync(new NonconformanceQueryRequest
+            {
+                From = from,
+                To = to,
+                DeviceId = deviceId,
+                Page = page,
+                PageSize = PageBatchSize,
+            }).GetAwaiter().GetResult();
+            if (page == 1)
+                total = response.Total;
+            if (response.Items.Count == 0)
+                break;
+            items.AddRange(response.Items);
+            if (items.Count >= response.Total || response.Items.Count < PageBatchSize)
+                break;
+        }
+        return (items, Math.Max(total, items.Count));
+    }
+
+    private (List<SnEventRecord> Items, int Total) LoadAllSnEvents(string? deviceId, DateTime from, DateTime to)
+    {
+        if (_serials is null)
+            return ([], 0);
+        var items = new List<SnEventRecord>();
+        var total = 0;
+        for (var page = 1; page <= MaxPagesPerQuery; page++)
+        {
+            var response = _serials.QueryByTimeRange(deviceId, from, to, page, PageBatchSize);
+            if (page == 1)
+                total = response.Total;
+            if (response.Items.Count == 0)
+                break;
+            items.AddRange(response.Items);
+            if (items.Count >= response.Total || response.Items.Count < PageBatchSize)
+                break;
+        }
+        return (items, Math.Max(total, items.Count));
     }
 
     /// <summary>检索带原因分析的历史 NCR（不限时间窗，用于追溯相似历史质量问题）。</summary>
@@ -123,7 +185,7 @@ public sealed class QualityAnalysisDataLoader : IQualityAnalysisData
         {
             Keyword = keyword,
             DeviceId = deviceId,
-            PageSize = Math.Clamp(limit <= 0 ? 20 : limit, 1, MaxNcrRows),
+            PageSize = Math.Clamp(limit <= 0 ? 20 : limit, 1, PageBatchSize),
         }).GetAwaiter().GetResult();
         return response.Items;
     }

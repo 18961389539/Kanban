@@ -132,6 +132,163 @@ public sealed class ProductionLossTests
         Assert.Contains("单件贡献利润", text);
     }
 
+    [Fact]
+    public void Rank_AllocatesAlarmLossByActualDowntime_RatherThanTriggerCount()
+    {
+        using var fixture = new Fixture();
+        fixture.Device.TargetCycle = 60; // 60 件/小时
+        var dayStart = Now.Date.AddDays(-1);
+        var dayEnd = Now.Date;
+        fixture.History.ProductionLogs.Add(new ProductionLog
+        {
+            DeviceId = fixture.Device.Id, DeviceName = fixture.Device.Name, ShiftName = "白班",
+            Timestamp = dayStart.AddMinutes(5), OkProduction = 0, NgProduction = 0,
+        });
+        fixture.History.ProductionLogs.Add(new ProductionLog
+        {
+            DeviceId = fixture.Device.Id, DeviceName = fixture.Device.Name, ShiftName = "白班",
+            Timestamp = dayEnd.AddMinutes(-1), OkProduction = 1408, NgProduction = 0,
+        });
+
+        // 总停机时间：90秒（光电传感器异常 9次×10秒） + 1800秒（机械夹具卡死 1次×30分钟） = 1890秒
+        var cursor = dayStart.AddHours(1);
+        fixture.History.StatusTransitions.Add(new StatusTransitionRecord
+        {
+            DeviceId = fixture.Device.Id, DeviceName = fixture.Device.Name, ShiftName = "白班",
+            EventTime = dayStart, PreviousState = 0, CurrentState = (int)DeviceStatus.Running,
+        });
+        void AddAlarmWithDuration(string alarmId, string alarmName, TimeSpan duration)
+        {
+            fixture.History.StatusTransitions.Add(new StatusTransitionRecord
+            {
+                DeviceId = fixture.Device.Id, DeviceName = fixture.Device.Name, ShiftName = "白班",
+                EventTime = cursor, PreviousState = (int)DeviceStatus.Running, CurrentState = (int)DeviceStatus.Alarm,
+            });
+            fixture.History.AlarmEvents.Add(new AlarmEventRecord
+            {
+                DeviceId = fixture.Device.Id, DeviceName = fixture.Device.Name, ShiftName = "白班",
+                AlarmId = alarmId, AlarmName = alarmName, EventType = AlarmEventType.Triggered, EventTime = cursor,
+            });
+            cursor = cursor.Add(duration);
+            fixture.History.AlarmEvents.Add(new AlarmEventRecord
+            {
+                DeviceId = fixture.Device.Id, DeviceName = fixture.Device.Name, ShiftName = "白班",
+                AlarmId = alarmId, AlarmName = alarmName, EventType = AlarmEventType.Recovered, EventTime = cursor,
+            });
+            fixture.History.StatusTransitions.Add(new StatusTransitionRecord
+            {
+                DeviceId = fixture.Device.Id, DeviceName = fixture.Device.Name, ShiftName = "白班",
+                EventTime = cursor, PreviousState = (int)DeviceStatus.Alarm, CurrentState = (int)DeviceStatus.Running,
+            });
+            cursor = cursor.AddMinutes(5);
+        }
+
+        for (var i = 0; i < 9; i++)
+            AddAlarmWithDuration("AL-PHOTO", "光电传感器异常", TimeSpan.FromSeconds(10));
+        AddAlarmWithDuration("AL-CLAMP", "机械夹具卡死", TimeSpan.FromMinutes(30));
+
+        var ranking = fixture.Analyzer.Rank(Now, "昨天", null, null);
+        var clamp = Assert.Single(ranking.Opportunities, o => o.Name == "机械夹具卡死");
+        var photo = Assert.Single(ranking.Opportunities, o => o.Name == "光电传感器异常");
+
+        Assert.Equal(30.0m, clamp.DailyTheoreticalLoss);
+        Assert.Equal(1.5m, photo.DailyTheoreticalLoss);
+        Assert.True(clamp.DailyRecoverableOutput > photo.DailyRecoverableOutput);
+    }
+
+    [Fact]
+    public void LineBottleneckAnalyzer_IdentifiesUpstreamCause_WaitingDownstream_BufferBenefit_AndMissingData()
+    {
+        using var fixture = new Fixture();
+        fixture.Settings.LineTopology = Kanban.Analysis.ProductionLineTopology.Serial;
+        fixture.Device.Name = "上料工位";
+        fixture.Device.TargetCycle = 100;
+        var station2 = new Device { Id = "dev-2", Name = "装配工位", TargetCycle = 100 };
+        fixture.Devices.Devices.Add(station2);
+
+        var start = Now.AddHours(-4);
+        var end = Now;
+
+        // 上料工位运行 3h 产出 300 件（运行期节拍 100/h 达标），报警 1h
+        fixture.History.ProductionLogs.Add(new ProductionLog
+        {
+            DeviceId = fixture.Device.Id, DeviceName = fixture.Device.Name, ShiftName = "白班",
+            Timestamp = start.AddMinutes(1), OkProduction = 0, NgProduction = 0,
+        });
+        fixture.History.ProductionLogs.Add(new ProductionLog
+        {
+            DeviceId = fixture.Device.Id, DeviceName = fixture.Device.Name, ShiftName = "白班",
+            Timestamp = end.AddMinutes(-1), OkProduction = 300, NgProduction = 0,
+        });
+        fixture.History.StatusTransitions.Add(new StatusTransitionRecord
+        {
+            DeviceId = fixture.Device.Id, DeviceName = fixture.Device.Name, ShiftName = "白班",
+            EventTime = start, PreviousState = 0, CurrentState = (int)DeviceStatus.Running,
+        });
+        fixture.History.StatusTransitions.Add(new StatusTransitionRecord
+        {
+            DeviceId = fixture.Device.Id, DeviceName = fixture.Device.Name, ShiftName = "白班",
+            EventTime = start.AddHours(2), PreviousState = (int)DeviceStatus.Running, CurrentState = (int)DeviceStatus.Alarm,
+        });
+        fixture.History.StatusTransitions.Add(new StatusTransitionRecord
+        {
+            DeviceId = fixture.Device.Id, DeviceName = fixture.Device.Name, ShiftName = "白班",
+            EventTime = start.AddHours(3), PreviousState = (int)DeviceStatus.Alarm, CurrentState = (int)DeviceStatus.Running,
+        });
+        fixture.History.AlarmEvents.Add(new AlarmEventRecord
+        {
+            DeviceId = fixture.Device.Id, DeviceName = fixture.Device.Name, ShiftName = "白班",
+            AlarmId = "AL-FEED", AlarmName = "上料卡料", EventType = AlarmEventType.Triggered, EventTime = start.AddHours(2),
+        });
+
+        // 装配工位（末站）运行 3h 产出 300 件（运行期节拍 100/h 达标），但在上料报警的 1h 内处于 Paused（等待上游）
+        fixture.History.ProductionLogs.Add(new ProductionLog
+        {
+            DeviceId = station2.Id, DeviceName = station2.Name, ShiftName = "白班",
+            Timestamp = start.AddMinutes(1), OkProduction = 0, NgProduction = 0,
+        });
+        fixture.History.ProductionLogs.Add(new ProductionLog
+        {
+            DeviceId = station2.Id, DeviceName = station2.Name, ShiftName = "白班",
+            Timestamp = end.AddMinutes(-1), OkProduction = 300, NgProduction = 0,
+        });
+        fixture.History.StatusTransitions.Add(new StatusTransitionRecord
+        {
+            DeviceId = station2.Id, DeviceName = station2.Name, ShiftName = "白班",
+            EventTime = start, PreviousState = 0, CurrentState = (int)DeviceStatus.Running,
+        });
+        fixture.History.StatusTransitions.Add(new StatusTransitionRecord
+        {
+            DeviceId = station2.Id, DeviceName = station2.Name, ShiftName = "白班",
+            EventTime = start.AddHours(2), PreviousState = (int)DeviceStatus.Running, CurrentState = (int)DeviceStatus.Paused,
+        });
+        fixture.History.StatusTransitions.Add(new StatusTransitionRecord
+        {
+            DeviceId = station2.Id, DeviceName = station2.Name, ShiftName = "白班",
+            EventTime = start.AddHours(3), PreviousState = (int)DeviceStatus.Paused, CurrentState = (int)DeviceStatus.Running,
+        });
+
+        var analyzer = new LineBottleneckAnalyzerService(fixture.Settings, fixture.Devices, fixture.History);
+        var result = analyzer.Analyze(new LineBottleneckRequest(start, end));
+
+        Assert.True(result.AllStationsMeetCycle);
+        Assert.Equal(300, result.LineOutput);
+        Assert.Equal(400.0, result.LineTargetOutput, 1);
+        Assert.Equal("上料工位", result.TopLossStation?.DeviceName);
+        Assert.Equal("上料工位", result.HighestRoiStation?.DeviceName);
+        Assert.Equal("装配工位", result.MostWaitingUpstreamStation?.DeviceName);
+        Assert.Equal(3600.0, result.MostWaitingUpstreamStation!.WaitingUpstreamSeconds, 1);
+        Assert.True(result.BufferRecommended);
+        Assert.NotEmpty(result.MissingDataNotices);
+
+        var report = result.FormatReport();
+        Assert.Contains("各工位运行期节拍均已达标，但整线产量未达标", report);
+        Assert.Contains("上料工位", report);
+        Assert.Contains("装配工位 等待上游最频繁", report);
+        Assert.Contains("缓存区", report);
+        Assert.Contains("数据完整性提示", report);
+    }
+
     // ── 经济收益估算：268 × 3 × 26 = 20,904 元/月，且强调理论≠实际利润 ──
 
     [Fact]

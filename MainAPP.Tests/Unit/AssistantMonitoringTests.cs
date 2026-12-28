@@ -388,8 +388,13 @@ public sealed class AssistantMonitoringTests
         var evt = Assert.Single(fixture.Raised);
         Assert.False(evt.UsedLlm);
         Assert.Equal(AssistantMonitoringVocabulary.FallbackExplanation(AnomalyRuleKind.ProductionDrop), evt.Explanation);
+        Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(1), $"规则提醒发布耗时过长：{stopwatch.Elapsed}");
+
+        await fixture.Service.WaitForExplanationQueueAsync(TimeSpan.FromSeconds(2));
         Assert.Equal(1, chat.Calls);
-        Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(5), $"检测耗时过长：{stopwatch.Elapsed}");
+        var stored = Assert.Single(fixture.Service.GetRecentEvents());
+        Assert.False(stored.UsedLlm);
+        Assert.Equal(AssistantMonitoringVocabulary.FallbackExplanation(AnomalyRuleKind.ProductionDrop), stored.Explanation);
     }
 
     [Fact]
@@ -408,19 +413,70 @@ public sealed class AssistantMonitoringTests
         Assert.Empty(fixture.Raised);
         Assert.Equal(0, chat.Calls);
 
-        // 出现异常后才调用一次大模型解释
+        // 出现异常后立即发布规则提醒，并在后台异步补充大模型解释
         using var anomalyFixture = new Fixture(chat);
         anomalyFixture.Settings.AiModel.Enabled = true;
         anomalyFixture.Settings.AiModel.EndpointUrl = "http://127.0.0.1:11434/v1";
         anomalyFixture.AddProductionDropHistory();
         anomalyFixture.AddProductionDropCurrent(dropTo: 76);
         anomalyFixture.EnableOnly(AnomalyRuleKind.ProductionDrop);
-        await anomalyFixture.Service.RunOnceAsync(Now);
+        AnomalyEvent? updated = null;
+        anomalyFixture.Service.EventUpdated += evt => updated = evt;
 
-        var evt = Assert.Single(anomalyFixture.Raised);
-        Assert.True(evt.UsedLlm);
-        Assert.Equal("建议优先检查夹具气路与到位传感器。", evt.Explanation);
+        await anomalyFixture.Service.RunOnceAsync(Now);
+        var immediate = Assert.Single(anomalyFixture.Raised);
+        Assert.False(immediate.UsedLlm);
+
+        await anomalyFixture.Service.WaitForExplanationQueueAsync(TimeSpan.FromSeconds(2));
+        Assert.NotNull(updated);
+        Assert.True(updated!.UsedLlm);
+        Assert.Equal("建议优先检查夹具气路与到位传感器。", updated.Explanation);
+        var stored = Assert.Single(anomalyFixture.Service.GetRecentEvents());
+        Assert.True(stored.UsedLlm);
+        Assert.Equal("建议优先检查夹具气路与到位传感器。", stored.Explanation);
         Assert.Equal(1, chat.Calls);
+    }
+
+    [Fact]
+    public async Task SlowOrTimeoutLlm_PublishesRuleNotificationsWithinOneSecond_ForTenAnomalies()
+    {
+        var chat = new FakeChat(delay: TimeSpan.FromSeconds(2), error: new TimeoutException("LLM timeout"));
+        using var fixture = new Fixture(chat);
+        fixture.Settings.AiModel.Enabled = true;
+        fixture.Settings.AiModel.EndpointUrl = "http://127.0.0.1:11434/v1";
+        fixture.EnableOnly(AnomalyRuleKind.AlarmFrequency);
+
+        // 构造 10 台设备同时触发高频报警异常
+        fixture.Devices.Devices.Clear();
+        for (var d = 1; d <= 10; d++)
+        {
+            var dev = new Device { Id = $"dev-{d}", Name = $"设备{d:00}", TargetCycle = 100 };
+            fixture.Devices.Devices.Add(dev);
+            for (var i = 0; i < 5; i++)
+            {
+                fixture.Memory.AlarmEvents.Add(new AlarmEventRecord
+                {
+                    DeviceId = dev.Id,
+                    DeviceName = dev.Name,
+                    AlarmId = "A1",
+                    AlarmName = "夹具到位超时",
+                    EventType = AlarmEventType.Triggered,
+                    EventTime = Now.AddMinutes(-9 + i),
+                });
+            }
+        }
+
+        var stopwatch = Stopwatch.StartNew();
+        await fixture.Service.RunOnceAsync(Now);
+        stopwatch.Stop();
+
+        Assert.Equal(10, fixture.Raised.Count);
+        Assert.All(fixture.Raised, evt =>
+        {
+            Assert.False(evt.UsedLlm);
+            Assert.Equal(AssistantMonitoringVocabulary.FallbackExplanation(evt.Rule), evt.Explanation);
+        });
+        Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(1), $"10 个异常发布耗时超过 1 秒：{stopwatch.Elapsed}");
     }
 
     // ──────────── 验收：支持关闭主动监测 ────────────
@@ -704,21 +760,25 @@ public sealed class AssistantMonitoringTests
     {
         private readonly string? _reply;
         private readonly Exception? _error;
+        private readonly TimeSpan _delay;
 
-        public FakeChat(string? reply = null, Exception? error = null)
+        public FakeChat(string? reply = null, Exception? error = null, TimeSpan delay = default)
         {
             _reply = reply;
             _error = error;
+            _delay = delay;
         }
 
         public int Calls { get; private set; }
 
-        public Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
+        public async Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
         {
             Calls++;
+            if (_delay > TimeSpan.Zero)
+                await Task.Delay(_delay, cancellationToken).ConfigureAwait(false);
             if (_error is not null)
                 throw _error;
-            return Task.FromResult(_reply ?? string.Empty);
+            return _reply ?? string.Empty;
         }
 
         public IAsyncEnumerable<string> StreamAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)

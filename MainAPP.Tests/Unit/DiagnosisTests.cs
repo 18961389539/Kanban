@@ -127,11 +127,13 @@ public sealed class DiagnosisTests
         {
             Assert.True(candidate.Evidence.Count >= 2, $"{candidate.Name} 证据不足");
             Assert.All(candidate.Evidence, evidence => Assert.False(string.IsNullOrWhiteSpace(evidence.Description)));
-            Assert.Equal(CauseStatus.Suspected, candidate.Status);
+            Assert.NotEqual(CauseStatus.Confirmed, candidate.Status);
             Assert.NotEmpty(candidate.RecommendedChecks);
         });
 
         var primary = report.PrimaryCandidate!;
+        Assert.Equal(CauseStatus.HighlyCorrelated, primary.Status);
+        Assert.Equal(DiagnosisLevel.HighlyCorrelated, report.Level);
         Assert.Equal(AssistantDiagnosisVocabulary.CausePressureLow, primary.Name);
         Assert.Contains(primary.Evidence, evidence => evidence.Kind == DiagnosisEvidenceKind.FirstOut);
         Assert.Contains(primary.Evidence, evidence => evidence.Kind == DiagnosisEvidenceKind.TimeOrder);
@@ -254,7 +256,8 @@ public sealed class DiagnosisTests
 
         var before = fixture.Analyzer.AnalyzeRange(IncidentStart.AddHours(-1), Now, Now, fixture.Device.Id);
         Assert.False(before.HasConfirmedCause);
-        Assert.Equal(CauseStatus.Suspected, before.PrimaryCandidate!.Status);
+        Assert.NotEqual(CauseStatus.Confirmed, before.PrimaryCandidate!.Status);
+        Assert.Equal(DiagnosisLevel.HighlyCorrelated, before.Level);
 
         var target = fixture.Analyzer.ResolveFeedbackTarget(fixture.Device.Id, before.IncidentId, Now);
         Assert.Equal("INC-dev-robot-20261223102301", target.IncidentId);
@@ -461,6 +464,89 @@ public sealed class DiagnosisTests
         Assert.Contains("推测原因", text);
         Assert.Contains("证据：", text);
         Assert.Contains("当前证据支持优先排查", text);
+    }
+
+    [Fact]
+    public void SameSignatureSecondIncident_IsNotAutoConfirmed_AndHistoricalFeedbackOnlyBoostsRanking()
+    {
+        using var fixture = new Fixture();
+        var firstTime = IncidentStart.AddDays(-1);
+        fixture.AddStandardIncident(firstTime);
+        var firstIncident = fixture.Analyzer
+            .BuildIncidents(fixture.Device.Id, fixture.Device.Name, firstTime.AddHours(-1), firstTime.AddHours(1))
+            .Single();
+
+        // 第一次故障人工确认：减压阀损坏
+        fixture.Feedback.Add(new DiagnosisFeedbackRecord
+        {
+            DeviceId = fixture.Device.Id,
+            DeviceName = fixture.Device.Name,
+            IncidentId = firstIncident.Id,
+            Signature = firstIncident.Signature,
+            FirstOutAlarmId = firstIncident.FirstOutAlarmId,
+            FirstOutAlarmName = firstIncident.FirstOutAlarmName,
+            ConfirmedCause = "减压阀损坏",
+            ReportedBy = "维修工张三",
+            ReportedAt = firstTime.AddMinutes(10),
+        }, firstTime.AddMinutes(10));
+
+        // 第二次故障：报警序列完全相同，但尚未人工确认（实际可能是气压传感器异常）
+        fixture.AddStandardIncident(IncidentStart);
+        var report = fixture.Analyzer.AnalyzeRange(IncidentStart.AddHours(-1), Now, Now, fixture.Device.Id);
+
+        Assert.Equal(DiagnosisConclusion.Determined, report.Conclusion);
+        Assert.False(report.HasConfirmedCause);
+        Assert.NotEqual(DiagnosisLevel.Confirmed, report.Level);
+        Assert.All(report.Candidates, c =>
+        {
+            Assert.NotEqual(CauseStatus.Confirmed, c.Status);
+            Assert.True(c.Confidence < 1.0, $"未确认候选置信度不应达到 100%：{c.Confidence}");
+        });
+        Assert.Contains(report.Candidates, c => c.Name == "减压阀损坏" && c.Status != CauseStatus.Confirmed);
+    }
+
+    [Fact]
+    public void DiagnosisLevel_CoversAllFourLevels()
+    {
+        using var fixture = new Fixture();
+        // 1. 数据不足：单条无明显规律的报警
+        var t1 = IncidentStart.AddDays(-5);
+        fixture.AddAlarm(t1, "A-UNK", "未知信号报警");
+        var insufficient = fixture.Analyzer.AnalyzeRange(t1.AddMinutes(-5), t1.AddMinutes(5), Now, fixture.Device.Id);
+        Assert.Equal(DiagnosisConclusion.Insufficient, insufficient.Conclusion);
+        Assert.Equal(DiagnosisLevel.InsufficientData, insufficient.Level);
+
+        // 2. 疑似原因：仅有规则和报警时序支持（无多维统计证据）
+        var t2 = IncidentStart.AddDays(-3);
+        fixture.AddAlarm(t2, "A-TEMP", "温度过高报警");
+        fixture.AddAlarm(t2.AddSeconds(3), "A-STOP", "自动循环停止");
+        var suspected = fixture.Analyzer.AnalyzeRange(t2.AddMinutes(-5), t2.AddMinutes(5), Now, fixture.Device.Id);
+        Assert.Equal(DiagnosisConclusion.Determined, suspected.Conclusion);
+        Assert.Equal(DiagnosisLevel.Suspected, suspected.Level);
+
+        // 3. 高度相关：多项独立证据支持
+        for (var offset = 1; offset <= 2; offset++)
+            fixture.AddStandardIncident(IncidentStart.AddDays(-offset));
+        fixture.AddStandardIncident(IncidentStart);
+        var correlated = fixture.Analyzer.AnalyzeRange(IncidentStart.AddHours(-1), Now, Now, fixture.Device.Id);
+        Assert.Equal(DiagnosisLevel.HighlyCorrelated, correlated.Level);
+
+        // 4. 已确认：本次故障经过人工确认
+        var target = fixture.Analyzer.ResolveFeedbackTarget(fixture.Device.Id, correlated.IncidentId, Now);
+        fixture.Feedback.Add(new DiagnosisFeedbackRecord
+        {
+            DeviceId = fixture.Device.Id,
+            DeviceName = fixture.Device.Name,
+            IncidentId = target.IncidentId,
+            Signature = target.Signature,
+            FirstOutAlarmId = target.FirstOutAlarmId,
+            FirstOutAlarmName = target.FirstOutAlarmName,
+            ConfirmedCause = "气压传感器异常",
+            ReportedBy = "维修工李四",
+            ReportedAt = Now.AddMinutes(1),
+        }, Now.AddMinutes(1));
+        var confirmed = fixture.Analyzer.AnalyzeRange(IncidentStart.AddHours(-1), Now, Now, fixture.Device.Id);
+        Assert.Equal(DiagnosisLevel.Confirmed, confirmed.Level);
     }
 
     [Fact]

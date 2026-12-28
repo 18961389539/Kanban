@@ -69,7 +69,8 @@ public static class MainAppServiceCollectionExtensions
             sp.GetRequiredService<IProductionReviewDataService>(),
             sp.GetRequiredService<IProductionReviewMetricsService>(),
             sp.GetRequiredService<IProductionReviewAnalysisService>(),
-            sp.GetRequiredService<DefectHistoryStore>()));
+            sp.GetRequiredService<DefectHistoryStore>(),
+            sp.GetRequiredService<AppSettings>()));
         services.AddSingleton<ProductionDailyReportService>();
         services.AddSingleton<GpuUsageMonitor>();
         services.AddSingleton<SystemResourceMonitor>();
@@ -140,6 +141,11 @@ public static class MainAppServiceCollectionExtensions
         // 资料按客户编号严格隔离，检索完全离线，结果带文件名称与页码/章节出处。
         services.AddSingleton<KnowledgeStore>();
         services.AddSingleton(sp => new KnowledgeBaseService(sp.GetRequiredService<KnowledgeStore>()));
+        services.AddSingleton(sp => new DeviceMaintenanceAssistantService(
+            sp.GetRequiredService<KnowledgeBaseService>(),
+            sp.GetService<DeviceRepository>(),
+            sp.GetService<FaultCaseStore>(),
+            sp.GetService<IAlarmHistoryService>()));
         // ──────────── AI 历史维修经验自动积累（P1-02）────────────
         // 独立 SQLite 库 AI/repair_experience.db：AI_FaultCases / AI_FaultEvidence / AI_RepairActions /
         // AI_RepairResults / AI_CaseFeedback / AI_CaseSimilarity / AI_KnowledgeVersion。
@@ -176,6 +182,11 @@ public static class MainAppServiceCollectionExtensions
             sp.GetRequiredService<IAlarmHistoryService>(),
             sp.GetRequiredService<DeviceRepository>(),
             sp.GetRequiredService<AppSettings>()));
+        services.AddSingleton(sp => new LineBottleneckAnalyzerService(
+            sp.GetRequiredService<AppSettings>(),
+            sp.GetRequiredService<DeviceRepository>(),
+            sp.GetRequiredService<IHistoryService>(),
+            sp.GetService<ISnEventStore>()));
         // P1-05：AI 质量分析（10 个专项工具 + 不良率升高综合排查），只读、复用现有单源服务。
         services.AddSingleton<IQualityAnalysisData>(sp => new QualityAnalysisDataLoader(
             sp.GetRequiredService<IQualityService>(),
@@ -204,7 +215,9 @@ public static class MainAppServiceCollectionExtensions
             sp.GetRequiredService<FaultExperienceService>(),
             reports: sp.GetRequiredService<AssistantReportRepository>(),
             lossAnalysis: sp.GetRequiredService<ProductionLossAnalyzer>(),
-            qualityAnalysis: sp.GetRequiredService<QualityAnalysisService>()));
+            qualityAnalysis: sp.GetRequiredService<QualityAnalysisService>(),
+            maintenanceAssistant: sp.GetService<DeviceMaintenanceAssistantService>(),
+            lineBottleneck: sp.GetService<LineBottleneckAnalyzerService>()));
         services.AddSingleton<IAssistantToolBroker>(sp => sp.GetRequiredService<AssistantToolBroker>());
         services.AddSingleton(sp => new AssistantSqlExecutor(
             sp.GetRequiredService<AppSettings>(),

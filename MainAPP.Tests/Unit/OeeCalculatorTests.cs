@@ -166,4 +166,82 @@ public class OeeCalculatorTests
         var oee = OeeCalculator.CalculateOee(q, p, a);
         Assert.InRange(oee, 0.77, 0.78);
     }
+
+    // ──────────── 多设备汇总 OEE（并行 / 串联） ────────────
+
+    [Fact]
+    public void GroupOee_TwoFullLoadParallelDevices_Returns100Percent()
+    {
+        var devices = new[]
+        {
+            new Kanban.Analysis.DeviceOeeInput(100, 0, 100, 3600, 0),
+            new Kanban.Analysis.DeviceOeeInput(100, 0, 100, 3600, 0),
+        };
+
+        var result = OeeCalculator.CalculateGroupOee(devices, Kanban.Analysis.ProductionLineTopology.Parallel);
+
+        Assert.Equal(200, result.Ok);
+        Assert.Equal(0, result.Ng);
+        Assert.Equal(200, result.Output);
+        Assert.Equal(200.0, result.IdealOutput, 6);
+        Assert.Equal(1.0, result.QualityRate, 6);
+        Assert.Equal(1.0, result.PerformanceRate, 6);
+        Assert.Equal(1.0, result.AvailabilityRate, 6);
+        Assert.Equal(1.0, result.Oee, 6);
+    }
+
+    [Fact]
+    public void GroupOee_DifferentTargetAndRuntime_SumsPerDeviceIdealOutput()
+    {
+        var devices = new[]
+        {
+            new Kanban.Analysis.DeviceOeeInput(100, 0, 100, 3600, 0),
+            new Kanban.Analysis.DeviceOeeInput(100, 0, 200, 1800, 0),
+        };
+
+        var result = OeeCalculator.CalculateGroupOee(devices, Kanban.Analysis.ProductionLineTopology.Parallel);
+
+        Assert.Equal(200.0, result.IdealOutput, 6);
+        Assert.Equal(1.0, result.PerformanceRate, 6);
+        Assert.Equal(1.0, result.Oee, 6);
+    }
+
+    [Fact]
+    public void GroupOee_SwappingDeviceOrder_DoesNotAffectResult()
+    {
+        var a = new Kanban.Analysis.DeviceOeeInput(95, 5, 100, 3600, 300);
+        var b = new Kanban.Analysis.DeviceOeeInput(180, 20, 250, 2700, 900);
+
+        foreach (var topology in new[]
+        {
+            Kanban.Analysis.ProductionLineTopology.Parallel,
+            Kanban.Analysis.ProductionLineTopology.Serial,
+        })
+        {
+            var forward = OeeCalculator.CalculateGroupOee([a, b], topology);
+            var reversed = OeeCalculator.CalculateGroupOee([b, a], topology);
+
+            Assert.Equal(forward.Ok, reversed.Ok);
+            Assert.Equal(forward.Ng, reversed.Ng);
+            Assert.Equal(forward.IdealOutput, reversed.IdealOutput, 9);
+            Assert.Equal(forward.Oee, reversed.Oee, 9);
+        }
+    }
+
+    [Fact]
+    public void GroupOee_SerialTopology_DoesNotDoubleCountOutput()
+    {
+        var station1 = new Kanban.Analysis.DeviceOeeInput(100, 0, 100, 3600, 0);
+        var station2 = new Kanban.Analysis.DeviceOeeInput(98, 2, 100, 3600, 0);
+
+        var result = OeeCalculator.CalculateGroupOee([station1, station2], Kanban.Analysis.ProductionLineTopology.Serial);
+
+        Assert.Equal(98, result.Ok);
+        Assert.Equal(2, result.Ng);
+        Assert.Equal(100, result.Output);
+        Assert.Equal(100.0, result.IdealOutput, 6);
+        Assert.Equal(0.98, result.QualityRate, 6);
+        Assert.Equal(1.0, result.PerformanceRate, 6);
+        Assert.Equal(0.98, result.Oee, 6);
+    }
 }

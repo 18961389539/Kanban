@@ -183,8 +183,7 @@ public sealed class AssistantShiftReportService
             return stats;
 
         var devices = _devices.GetDevicesSnapshot();
-        var totalTargetCycle = 0;
-        double totalRun = 0, totalAlarm = 0, totalPaused = 0;
+        var deviceOeeInputs = new List<Kanban.Analysis.DeviceOeeInput>(devices.Count);
         var ok = 0;
         var ng = 0;
         var alarmCount = 0;
@@ -209,7 +208,6 @@ public sealed class AssistantShiftReportService
                     DeviceName = device.Name,
                     TargetCycle = device.TargetCycle,
                 };
-                totalTargetCycle += device.TargetCycle;
 
                 var logs = _history.QueryProductionLogs(from.AddDays(-1), to, device.Id);
                 var inWindow = logs.Where(log => log.Timestamp >= from && log.Timestamp <= to).ToList();
@@ -218,16 +216,18 @@ public sealed class AssistantShiftReportService
                 deviceStats.Ok = deviceOk;
                 deviceStats.Ng = deviceNg;
                 deviceStats.PassRate = OeeCalculator.CalculateQualityRate(deviceOk, deviceNg);
-                ok += deviceOk;
-                ng += deviceNg;
 
                 var transitions = _history.QueryStatusTransitions(device.Id, from, to);
                 var initialState = _history.GetLatestStatusBefore(device.Id, from)?.CurrentState
                     ?? (int)DeviceStatus.Offline;
                 var durations = OeeCalculator.CalculateStateDurations(transitions, from, to, initialState);
-                totalRun += durations.RunTime;
-                totalAlarm += durations.AlarmTime;
-                totalPaused += durations.PausedTime;
+                deviceOeeInputs.Add(new Kanban.Analysis.DeviceOeeInput(
+                    deviceOk,
+                    deviceNg,
+                    device.TargetCycle,
+                    durations.RunTime,
+                    durations.AlarmTime,
+                    durations.PausedTime));
 
                 var alarms = _history.QueryAlarmEvents(from, to, device.Id);
                 var triggered = alarms.Where(item => item.EventType == AlarmEventType.Triggered).ToList();
@@ -249,23 +249,31 @@ public sealed class AssistantShiftReportService
             }
         }
 
-        var quality = OeeCalculator.CalculateQualityRate(ok, ng);
-        var performance = OeeCalculator.CalculatePerformanceRate(ok, ng, totalTargetCycle, totalRun);
-        var availability = OeeCalculator.CalculateAvailabilityRate(totalRun, totalAlarm);
+        var groupOee = devices.Count == 0
+            ? new Kanban.Analysis.GroupOeeResult(
+                ok, ng, ok + ng, 0, 0, 0, 0,
+                OeeCalculator.CalculateQualityRate(ok, ng), 0, 0, 0)
+            : OeeCalculator.CalculateGroupOee(deviceOeeInputs, _settings.LineTopology);
         stats.Metrics = new AssistantReportMetrics
         {
-            Output = ok + ng,
-            OkCount = ok,
-            NgCount = ng,
-            PassRate = quality,
-            Oee = OeeCalculator.CalculateOee(quality, performance, availability),
-            DowntimeMinutes = (totalAlarm + totalPaused) / 60.0,
+            Output = groupOee.Output,
+            OkCount = groupOee.Ok,
+            NgCount = groupOee.Ng,
+            IdealOutput = groupOee.IdealOutput,
+            PassRate = groupOee.QualityRate,
+            Oee = groupOee.Oee,
+            DowntimeMinutes = (groupOee.AlarmTimeSeconds + groupOee.PausedTimeSeconds) / 60.0,
             AlarmCount = alarmCount,
-            RunMinutes = totalRun / 60.0,
-            AlarmMinutes = totalAlarm / 60.0,
-            PausedMinutes = totalPaused / 60.0,
+            RunMinutes = groupOee.RunTimeSeconds / 60.0,
+            AlarmMinutes = groupOee.AlarmTimeSeconds / 60.0,
+            PausedMinutes = groupOee.PausedTimeSeconds / 60.0,
         };
-        stats.WorkOrderIssues = BuildWorkOrderIssues(from, to, quality, totalRun, totalAlarm + totalPaused);
+        stats.WorkOrderIssues = BuildWorkOrderIssues(
+            from,
+            to,
+            groupOee.QualityRate,
+            groupOee.RunTimeSeconds,
+            groupOee.AlarmTimeSeconds + groupOee.PausedTimeSeconds);
         if (stats.WorkOrderIssues.Count > 0)
             stats.HasData = true;
         return stats;

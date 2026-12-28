@@ -76,6 +76,7 @@ public sealed partial class AssistantFactSheet
 
         var lines = new List<string> { $"{period} 的 OEE（窗口差分 + 状态时长，和 OEE 历史查询同一套口径）：" };
         var listed = 0;
+        var deviceOeeInputs = new List<Kanban.Analysis.DeviceOeeInput>();
         foreach (var device in devices.OrderBy(item => item.Name, StringComparer.Ordinal))
         {
             if (string.IsNullOrWhiteSpace(device.Name))
@@ -104,12 +105,23 @@ public sealed partial class AssistantFactSheet
             var target = device.TargetCycle > 0 ? $"{device.TargetCycle} 件/小时" : "未设";
             lines.Add($"{device.Name.Trim()}：综合 OEE {Percent(oee)}（{OeeBand(oee)}），良品率 {Percent(quality)}（{QualityBand(quality)}），性能率 {Percent(performance)}，开动率 {Percent(availability)}，合格 {ok} 件，不良 {ng} 件，运行 {Hours(durations.RunTime)} 小时，报警 {Hours(durations.AlarmTime)} 小时，目标产能 {target}。");
             AddOeeEvidence(evidence, device.Name.Trim(), from, effectiveTo, ok, ng, quality, performance, availability, oee, durations.RunTime, durations.AlarmTime, device.TargetCycle);
+            deviceOeeInputs.Add(new Kanban.Analysis.DeviceOeeInput(
+                ok, ng, device.TargetCycle, durations.RunTime, durations.AlarmTime, durations.PausedTime));
             listed++;
         }
 
         if (listed == 0)
             return $"{period} 没有可算 OEE 的设备。";
-        lines.Add("综合 OEE = 良品率 × 性能率 × 开动率；开动率 = 运行 ÷（运行 + 报警），不含待机和离线；性能率按目标产能和运行小时折算；这里不汇总全厂 OEE。");
+        if (listed > 1)
+        {
+            var groupOee = OeeCalculator.CalculateGroupOee(deviceOeeInputs, _settings.LineTopology);
+            var topologyLabel = _settings.LineTopology == Kanban.Analysis.ProductionLineTopology.Serial ? "串联工位" : "独立并行";
+            lines.Add($"全厂汇总（{topologyLabel}）：综合 OEE {Percent(groupOee.Oee)}（{OeeBand(groupOee.Oee)}），良品率 {Percent(groupOee.QualityRate)}（{QualityBand(groupOee.QualityRate)}），性能率 {Percent(groupOee.PerformanceRate)}，开动率 {Percent(groupOee.AvailabilityRate)}，合格 {groupOee.Ok} 件，不良 {groupOee.Ng} 件，理想产量 {groupOee.IdealOutput:0.#} 件，运行 {Hours(groupOee.RunTimeSeconds)} 小时，报警 {Hours(groupOee.AlarmTimeSeconds)} 小时。");
+            AddOeeEvidence(evidence, "全厂", from, effectiveTo, groupOee.Ok, groupOee.Ng,
+                groupOee.QualityRate, groupOee.PerformanceRate, groupOee.AvailabilityRate,
+                groupOee.Oee, groupOee.RunTimeSeconds, groupOee.AlarmTimeSeconds, 0);
+        }
+        lines.Add("综合 OEE = 良品率 × 性能率 × 开动率；开动率 = 运行 ÷（运行 + 报警），不含待机和离线；多设备汇总逐台独立计算理想产量后再按产线拓扑汇总。");
         return string.Join("\n", lines);
     }
 

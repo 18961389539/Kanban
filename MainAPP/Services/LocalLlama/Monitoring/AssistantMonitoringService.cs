@@ -1,3 +1,4 @@
+using System.Threading.Channels;
 using Kanban.Collector.Core.Data;
 using Kanban.Collector.Core.Services;
 using Serilog;
@@ -22,8 +23,17 @@ public sealed class AssistantMonitoringService : IDisposable
     private readonly object _eventsLock = new();
     private readonly List<AnomalyEvent> _recentEvents = [];
     private readonly Dictionary<string, BaselineNotice> _notices = new(StringComparer.Ordinal);
+    private readonly Channel<AnomalyEvent> _explainQueue = Channel.CreateBounded<AnomalyEvent>(
+        new BoundedChannelOptions(50)
+        {
+            FullMode = BoundedChannelFullMode.DropOldest,
+            SingleReader = true,
+        });
     private CancellationTokenSource? _cancellation;
+    private CancellationTokenSource? _explainCancellation;
     private Task? _worker;
+    private Task? _explainWorker;
+    private int _pendingExplanations;
     private int _disposed;
 
     public AssistantMonitoringService(
@@ -59,6 +69,9 @@ public sealed class AssistantMonitoringService : IDisposable
     /// <summary>新的异常提醒已生成（后台线程触发）。</summary>
     public event Action<AnomalyEvent>? EventDetected;
 
+    /// <summary>已有异常补充了大模型解释后触发（后台线程触发）。</summary>
+    public event Action<AnomalyEvent>? EventUpdated;
+
     /// <summary>最近事件或基线提示发生变化。</summary>
     public event Action? EventsChanged;
 
@@ -76,12 +89,19 @@ public sealed class AssistantMonitoringService : IDisposable
     public async Task StopAsync()
     {
         Task? worker;
+        Task? explainWorker;
         lock (_lifecycleLock)
         {
             worker = _worker;
             _worker = null;
             _cancellation?.Cancel();
+
+            explainWorker = _explainWorker;
+            _explainWorker = null;
+            _explainCancellation?.Cancel();
         }
+
+        _explainQueue.Writer.TryComplete();
 
         if (worker is not null)
         {
@@ -98,10 +118,27 @@ public sealed class AssistantMonitoringService : IDisposable
             }
         }
 
+        if (explainWorker is not null)
+        {
+            try
+            {
+                await explainWorker.WaitAsync(TimeSpan.FromSeconds(2)).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+            }
+            catch (TimeoutException)
+            {
+                Log.Warning("Proactive monitoring explanation worker stop timed out");
+            }
+        }
+
         lock (_lifecycleLock)
         {
             _cancellation?.Dispose();
             _cancellation = null;
+            _explainCancellation?.Dispose();
+            _explainCancellation = null;
         }
     }
 
@@ -158,17 +195,20 @@ public sealed class AssistantMonitoringService : IDisposable
                     if (!_deduplicator.ShouldNotify(candidate, now, suppression))
                         continue;
 
-                    var enriched = await _notifications.ExplainAsync(candidate, cancellationToken).ConfigureAwait(false);
-                    AddEvent(enriched);
-                    _notifications.Publish(enriched);
+                    // 规则命中后立即发布本地规则提醒，不等待大模型解释，避免超时拖慢基础监测。
+                    var immediate = _notifications.WithRuleFallback(candidate);
+                    AddEvent(immediate);
+                    _notifications.Publish(immediate);
                     try
                     {
-                        EventDetected?.Invoke(enriched);
+                        EventDetected?.Invoke(immediate);
                     }
                     catch (Exception ex)
                     {
                         Log.Warning(ex, "Monitoring event subscriber failed for {Device}", device.Name);
                     }
+
+                    EnqueueExplanation(immediate);
                 }
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -241,6 +281,93 @@ public sealed class AssistantMonitoringService : IDisposable
                 _recentEvents.RemoveRange(MaxRecentEvents, _recentEvents.Count - MaxRecentEvents);
         }
         EventsChanged?.Invoke();
+    }
+
+    private void UpdateEvent(AnomalyEvent enriched)
+    {
+        var updated = false;
+        lock (_eventsLock)
+        {
+            var index = _recentEvents.FindIndex(item => string.Equals(item.Id, enriched.Id, StringComparison.Ordinal));
+            if (index >= 0)
+            {
+                var existing = _recentEvents[index];
+                _recentEvents[index] = enriched with { IsIgnored = existing.IsIgnored };
+                updated = true;
+            }
+        }
+        if (!updated)
+            return;
+        EventsChanged?.Invoke();
+        try
+        {
+            EventUpdated?.Invoke(enriched);
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "Monitoring event update subscriber failed for {Device}", enriched.DeviceName);
+        }
+    }
+
+    private void EnqueueExplanation(AnomalyEvent evt)
+    {
+        if (Volatile.Read(ref _disposed) != 0)
+            return;
+        EnsureExplanationWorkerStarted();
+        Interlocked.Increment(ref _pendingExplanations);
+        if (!_explainQueue.Writer.TryWrite(evt))
+            Interlocked.Decrement(ref _pendingExplanations);
+    }
+
+    private void EnsureExplanationWorkerStarted()
+    {
+        lock (_lifecycleLock)
+        {
+            if (_explainWorker is not null || Volatile.Read(ref _disposed) != 0)
+                return;
+            _explainCancellation = new CancellationTokenSource();
+            var token = _explainCancellation.Token;
+            _explainWorker = Task.Run(() => ProcessExplanationQueueAsync(token), token);
+        }
+    }
+
+    private async Task ProcessExplanationQueueAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await foreach (var evt in _explainQueue.Reader.ReadAllAsync(cancellationToken).ConfigureAwait(false))
+            {
+                try
+                {
+                    var enriched = await _notifications.ExplainAsync(evt, cancellationToken).ConfigureAwait(false);
+                    if (enriched.UsedLlm)
+                        UpdateEvent(enriched);
+                }
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                {
+                    break;
+                }
+                catch (Exception ex)
+                {
+                    Log.Warning(ex, "Background anomaly explanation failed for {Device}", evt.DeviceName);
+                }
+                finally
+                {
+                    Interlocked.Decrement(ref _pendingExplanations);
+                }
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+        }
+    }
+
+    /// <summary>等待后台解释队列清空（供单元测试确定性验证异步解释结果）。</summary>
+    internal async Task WaitForExplanationQueueAsync(TimeSpan timeout)
+    {
+        var deadline = DateTime.UtcNow + timeout;
+        while (Volatile.Read(ref _pendingExplanations) > 0 && DateTime.UtcNow < deadline)
+            await Task.Delay(15).ConfigureAwait(false);
     }
 
     private void UpdateNotices(string deviceId, IReadOnlyList<BaselineNotice> notices)
