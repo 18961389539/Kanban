@@ -223,8 +223,7 @@ public sealed class AssistantConversation
                 toolStatuses.Add(status);
                 if (status != "duplicate")
                 {
-                    var toolTitle = AssistantToolCatalog.All.FirstOrDefault(tool =>
-                        string.Equals(tool.Name, call.Name, StringComparison.OrdinalIgnoreCase))?.Title ?? call.Name;
+                    var toolTitle = AssistantToolCatalog.DisplayTitle(call.Name);
                     toolRecords?.Add(new AssistantToolRecord(call.Name, toolTitle, call.ArgumentsJson, result, status));
                     emit(new AssistantStreamEvent(AssistantStreamKind.Progress, call.Name));
                 }

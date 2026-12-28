@@ -132,10 +132,14 @@ public partial class AiModelConfig : ObservableObject
         if (!string.Equals(configured, DefaultReasoningEffort, StringComparison.Ordinal))
             return configured;
         var text = question ?? "";
-        if (ContainsAny(text, "根因", "原因", "诊断", "排查", "方案", "评估", "为什么会", "为什么", "怎么解决", "分析一下")
+        if (ContainsAny(text, "根因", "原因", "诊断", "排查", "方案", "评估", "为什么会", "为什么", "怎么解决", "分析一下",
+                "root cause", "why", "diagnos", "investigat", "troubleshoot", "cause", "reason", "how to fix", "analyze", "analysis",
+                "causa", "por que", "porque", "diagnóstico", "investigar", "analisar", "análise", "solução")
             || distinctToolKinds >= 4)
             return "high";
-        if (ContainsAny(text, "对比", "比较", "环比", "同比", "趋势", "跨月", "全年", "排名", "最低", "最差", "统计", "联网", "标准", "规范", "资料"))
+        if (ContainsAny(text, "对比", "比较", "环比", "同比", "趋势", "跨月", "全年", "排名", "最低", "最差", "统计", "联网", "标准", "规范", "资料",
+                "compare", "comparison", "trend", "versus", "vs ", "rank", "lowest", "worst", "statistic", "standard", "web search", "search online",
+                "comparar", "comparação", "tendência", "ranking", "pior", "estatística", "padrão", "pesquisar", "pesquisa"))
             return "medium";
         return "low";
     }

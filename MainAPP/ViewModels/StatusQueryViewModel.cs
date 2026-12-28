@@ -284,7 +284,7 @@ public partial class StatusQueryViewModel : ObservableObject
                 parts.Add(string.Format(Strings.Prompt_AlarmRatioAboveThreshold, alarmRatio, HighPauseRatioThreshold));
         }
 
-        return parts.Count > 0 ? string.Join("，", parts) : null;
+        return parts.Count > 0 ? string.Join(Strings.Common_CommaSeparator, parts) : null;
     }
 
     private static IEnumerable<(DateTime Date, double RunHours, double AlarmHours, double PauseHours)>

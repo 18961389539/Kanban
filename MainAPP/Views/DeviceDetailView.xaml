@@ -213,7 +213,7 @@
                            Text="{Binding DataScopeText}" />
                 <TextBlock VerticalAlignment="Center" FontSize="{DynamicResource FontSizeMicro}"
                            Foreground="{StaticResource ThirdlyTextBrush}"
-                           Text="{Binding LastUpdateTime, Converter={StaticResource LocFormatConverter}, ConverterParameter=F249}" />
+                           Text="{Binding LastUpdateTime, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_LastRefresh}" />
                 <TextBlock VerticalAlignment="Center" Margin="12,0,0,0" MaxWidth="160" FontSize="{DynamicResource FontSizeHint}"
                            Foreground="{StaticResource SecondaryTextBrush}" TextTrimming="CharacterEllipsis"
                            Text="{Binding RefreshStatusText}" ToolTip="{Binding RefreshStatusText}" />
@@ -295,7 +295,7 @@
                             </Grid.RowDefinitions>
                             <TextBlock Grid.Row="0" Grid.Column="0" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Msg_TargetOutputPcsH}" />
                             <TextBlock Grid.Row="0" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeMicro}" FontFamily="Consolas" FontWeight="Bold"
-                                       Text="{Binding TargetCycle, Converter={StaticResource LocFormatConverter}, ConverterParameter=F246}"
+                                       Text="{Binding TargetCycle, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_PcsH}"
                                        ToolTip="{Binding TargetCycleTooltip}" />
                             <TextBlock Grid.Row="1" Grid.Column="0" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Lbl_Recipe}" />
                             <TextBlock Grid.Row="1" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeMicro}" FontWeight="Bold"
@@ -307,7 +307,7 @@
                                     <TextBlock FontSize="{DynamicResource FontSizeCaption}" FontFamily="Consolas" Foreground="{StaticResource SecondaryTextBrush}"
                                                Text="{Binding NgCountAddress, StringFormat=NG: {0}}" />
                                     <TextBlock FontSize="{DynamicResource FontSizeCaption}" FontFamily="Consolas" Foreground="{StaticResource SecondaryTextBrush}"
-                                               Text="{Binding StatusAddress, Converter={StaticResource LocFormatConverter}, ConverterParameter=F253}" />
+                                               Text="{Binding StatusAddress, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Status2}" />
                                 </StackPanel>
                             </Expander>
                         </Grid>
@@ -338,7 +338,7 @@
                             <TextBlock Grid.Row="2" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeCaption}" FontWeight="Bold"
                                        Foreground="{Binding PlcStatusWord, Converter={StaticResource StateToBrushConverter}}"
                                        Text="{Binding StatusText}"
-                                       ToolTip="{Binding PlcStatusWord, Converter={StaticResource LocFormatConverter}, ConverterParameter=F289}" />
+                                       ToolTip="{Binding PlcStatusWord, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_StatusWord}" />
                         </Grid>
                     </StackPanel>
                 </Border>
@@ -405,11 +405,11 @@
                             </Grid.RowDefinitions>
                             <TextBlock Grid.Row="0" Grid.Column="0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Ln_ActualCapacity}" />
                             <TextBlock Grid.Row="0" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeMicro}" FontFamily="Consolas" FontWeight="Bold"
-                                       Text="{Binding ActualCycleRate, Converter={StaticResource LocFormatConverter}, ConverterParameter=F267}"
+                                       Text="{Binding ActualCycleRate, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_PcsH2}"
                                        ToolTip="{Binding ActualCapacityTooltip}" />
                             <TextBlock Grid.Row="1" Grid.Column="0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Msg_TargetOutputPcsH}" />
                             <TextBlock Grid.Row="1" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeMicro}" FontFamily="Consolas" FontWeight="Bold"
-                                       Text="{Binding TargetCycle, Converter={StaticResource LocFormatConverter}, ConverterParameter=F246}"
+                                       Text="{Binding TargetCycle, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_PcsH}"
                                        ToolTip="{Binding TargetCycleTooltip}" />
                             <TextBlock Grid.Row="2" Grid.Column="0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Lbl_Gap}" />
                             <TextBlock Grid.Row="2" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource FontSizeMicro}" FontFamily="Consolas" FontWeight="Bold"
@@ -435,10 +435,10 @@
                             <TextBlock DockPanel.Dock="Left" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Lbl_RunWindowDueActual}" />
                             <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
                                 <TextBlock FontSize="{DynamicResource FontSizeMicro}" FontFamily="Consolas" Foreground="{StaticResource SecondaryTextBrush}"
-                                           Text="{Binding TheoreticalOutput, Converter={StaticResource LocFormatConverter}, ConverterParameter=F245}" />
+                                           Text="{Binding TheoreticalOutput, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Pcs7}" />
                                 <TextBlock Margin="4,0,4,0" FontSize="{DynamicResource FontSizeMicro}" Foreground="{StaticResource ThirdlyTextBrush}" Text="/" />
                                 <TextBlock FontSize="{DynamicResource FontSizeMicro}" FontFamily="Consolas" FontWeight="Bold"
-                                           Text="{Binding ActualTotalOutput, Converter={StaticResource LocFormatConverter}, ConverterParameter=F245}" />
+                                           Text="{Binding ActualTotalOutput, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Pcs7}" />
                             </StackPanel>
                         </DockPanel>
                         <TextBlock Margin="0,6,0,0" FontSize="{DynamicResource FontSizeHint}" Foreground="{StaticResource ThirdlyTextBrush}"
@@ -805,7 +805,7 @@
                         <DockPanel>
                             <DockPanel DockPanel.Dock="Top" Margin="16,12,16,8" LastChildFill="False">
                                 <Border Style="{StaticResource ChartCardTitleBar}" />
-                                <TextBlock Style="{StaticResource SectionTitleText}" Text="{Binding HourlyRangeText, Converter={StaticResource LocFormatConverter}, ConverterParameter=F268}" />
+                                <TextBlock Style="{StaticResource SectionTitleText}" Text="{Binding HourlyRangeText, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_HourlyOutput}" />
                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                     <Button Margin="4,0,0,0" Padding="8,2" Content="8h"
                                             Command="{Binding SetHourlyRangeCommand}" CommandParameter="8" />
@@ -955,13 +955,13 @@
                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                     <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeMicro}"
                                                Foreground="{StaticResource ThirdlyTextBrush}"
-                                               Text="{Binding DefectTotal, Converter={StaticResource LocFormatConverter}, ConverterParameter=F266}" />
+                                               Text="{Binding DefectTotal, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Total2}" />
                                     <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeMicro}"
                                                Foreground="{StaticResource ThirdlyTextBrush}"
-                                               Text="{Binding DefectTypeCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F269}" />
+                                               Text="{Binding DefectTypeCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Type}" />
                                     <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeMicro}"
                                                Foreground="{StaticResource SecondaryTextBrush}"
-                                               Text="{Binding TopDefectText, Converter={StaticResource LocFormatConverter}, ConverterParameter=F270}" />
+                                               Text="{Binding TopDefectText, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Main}" />
                                 </StackPanel>
                             </DockPanel>
                             <Grid MinHeight="180" Margin="8,8,8,16">

@@ -10,6 +10,7 @@ using HandyControl.Data;
 using LicenseManager.Models;
 using LicenseManager.Services;
 using Kanban.Client;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
 using Kanban.Contracts.Display;
 using MainAPP.Models;
@@ -85,7 +86,7 @@ public partial class MainWindowViewModel : ObservableObject, INavigationService,
 
     /// <summary>PLC 是否正在尝试连接，用于区分连接中与已断开。</summary>
     public bool IsPlcConnecting => IsPlcDisconnected
-        && ConnectionManager.ConnectionStatus.StartsWith(PlcConnectionManager.ConnectingStatusPrefix, StringComparison.Ordinal);
+        && ConnectionManager.ConnectionStatus.StartsWith(ConnectionStatusMessages.ConnectingPrefix, StringComparison.Ordinal);
 
     /// <summary>当前是否为 Remote 模式（横幅文案区分 PLC 与采集服务）。</summary>
     public bool IsRemoteDataMode => AppSettings.DataMode == KanbanDataMode.Remote;

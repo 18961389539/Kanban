@@ -429,7 +429,7 @@ public partial class DeviceDetailViewModel : ObservableObject, IDisposable, INav
             .Select(s => new OxyPlot.DataPoint(OxyPlot.Axes.DateTimeAxis.ToDouble(s.Timestamp), s.NumericValue!.Value))
             .ToList();
 
-        var model = new PlotModel { Title = $"{row.DisplayName}（{row.Value.Unit}）", TextColor = OxyColors.Gray };
+        var model = new PlotModel { Title = string.Format(Strings.Prompt_ChartTitleWithUnit, row.DisplayName, row.Value.Unit), TextColor = OxyColors.Gray };
         model.Axes.Add(new OxyPlot.Axes.DateTimeAxis { Position = OxyPlot.Axes.AxisPosition.Bottom, StringFormat = "HH:mm" });
         model.Axes.Add(new OxyPlot.Axes.LinearAxis { Position = OxyPlot.Axes.AxisPosition.Left });
         model.Series.Add(new LineSeries

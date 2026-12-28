@@ -110,7 +110,7 @@ public sealed class CollectorReadinessCheck : IHealthCheck
                     if (hist.DataSourceRecoveryFileBytes > MaxRecoveryFileBytes)
                         details.Add(ServerText.Format("Sv_Rc_RecoveryDataSource", "数据源快照 {0}MB", hist.DataSourceRecoveryFileBytes / (1024 * 1024)));
                     return Task.FromResult(HealthCheckResult.Degraded(
-                        ServerText.Format("Sv_Rc_RecoveryBacklog", "恢复文件 {0} 超过回放上限，历史数据积压中", string.Join("、", details))));
+                        ServerText.Format("Sv_Rc_RecoveryBacklog", "恢复文件 {0} 超过回放上限，历史数据积压中", string.Join(ServerText.Get("Common_ListSeparator", "、"), details))));
                 }
             }
             catch (Exception ex)
@@ -196,7 +196,7 @@ public sealed class CollectorReadinessCheck : IHealthCheck
         if (unhealthy.Count == 0)
             return null;
 
-        var description = string.Join("；", unhealthy);
+        var description = string.Join(ServerText.Get("Common_ClauseSeparator", "；"), unhealthy);
         return unhealthy.Count == configuredProfiles.Count
             ? HealthCheckResult.Unhealthy(ServerText.Format("Sv_Rc_AllProfilesUnhealthy", "所有 {0} 个 PLC profile 均不健康：{1}", configuredProfiles.Count, description))
             : HealthCheckResult.Degraded(ServerText.Format("Sv_Rc_SomeProfilesUnhealthy", "部分 PLC profile 不健康（{0}/{1}）：{2}", unhealthy.Count, configuredProfiles.Count, description));

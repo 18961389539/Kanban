@@ -179,7 +179,7 @@
                         <TextBlock
                             FontSize="{DynamicResource FontSizeCaption}"
                             Foreground="{StaticResource ThirdlyTextBrush}"
-                            Text="{Binding ActiveLastUpdateTime, Converter={StaticResource LocFormatConverter}, ConverterParameter=F716}" />
+                            Text="{Binding ActiveLastUpdateTime, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_LiveRefresh}" />
                         <TextBlock
                             FontSize="{DynamicResource FontSizeCaption}"
                             Foreground="{StaticResource ThirdlyTextBrush}"
@@ -612,7 +612,7 @@
                             <!-- P0-3 修复：事件流总数 + 截断提示（超 500 条合并项时告知还有更多） -->
                             <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeMicro}" FontWeight="Medium"
                                        Foreground="{StaticResource ThirdlyTextBrush}"
-                                       Text="{Binding RecentEventTotalCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=K919}" />
+                                       Text="{Binding RecentEventTotalCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Lbl_Total2}" />
                             <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeMicro}" FontWeight="Medium"
                                        Foreground="{StaticResource WarningBrush}"
                                        Text="{Binding RecentEventTruncationHint}"

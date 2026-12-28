@@ -316,19 +316,19 @@
                         <Border Style="{StaticResource KpiCard}" ToolTip="{Binding ProductionQuery.TotalOutputTooltip}" ToolTipService.ShowDuration="30000">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static resources:Strings.Lbl_TotalOutput2}" />
-                                <TextBlock Margin="0,6,0,0" Style="{StaticResource KpiValueText}" Foreground="{StaticResource PrimaryBrush}" Text="{Binding ProductionQuery.TotalProduction, Converter={StaticResource LocFormatConverter}, ConverterParameter=F244}" />
+                                <TextBlock Margin="0,6,0,0" Style="{StaticResource KpiValueText}" Foreground="{StaticResource PrimaryBrush}" Text="{Binding ProductionQuery.TotalProduction, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Pcs}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource KpiCard}" ToolTip="{Binding ProductionQuery.OkTooltip}" ToolTipService.ShowDuration="30000">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static resources:Strings.Lbl_TotalOKOutput}" />
-                                <TextBlock Margin="0,6,0,0" Style="{StaticResource KpiValueText}" Foreground="{StaticResource StatusRunBrush}" Text="{Binding ProductionQuery.TotalOk, Converter={StaticResource LocFormatConverter}, ConverterParameter=F244}" />
+                                <TextBlock Margin="0,6,0,0" Style="{StaticResource KpiValueText}" Foreground="{StaticResource StatusRunBrush}" Text="{Binding ProductionQuery.TotalOk, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Pcs}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource KpiCard}" ToolTip="{Binding ProductionQuery.NgTooltip}" ToolTipService.ShowDuration="30000">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static resources:Strings.Lbl_TotalNGOutput}" />
-                                <TextBlock Margin="0,6,0,0" Style="{StaticResource KpiValueText}" Foreground="{StaticResource DangerBrush}" Text="{Binding ProductionQuery.TotalNg, Converter={StaticResource LocFormatConverter}, ConverterParameter=F244}" />
+                                <TextBlock Margin="0,6,0,0" Style="{StaticResource KpiValueText}" Foreground="{StaticResource DangerBrush}" Text="{Binding ProductionQuery.TotalNg, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Pcs}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource KpiCard}" ToolTip="{Binding ProductionQuery.QualityTooltip}" ToolTipService.ShowDuration="30000">
@@ -605,19 +605,19 @@
                         <Border Style="{StaticResource KpiCard}" ToolTip="{Binding AlarmQuery.TriggerTooltip}" ToolTipService.ShowDuration="30000">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static resources:Strings.Lbl_TriggeredCount}" />
-                                <TextBlock Margin="0,6,0,0" Style="{StaticResource KpiValueText}" Foreground="{StaticResource DangerBrush}" Text="{Binding AlarmQuery.AlarmTriggerCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F291}" />
+                                <TextBlock Margin="0,6,0,0" Style="{StaticResource KpiValueText}" Foreground="{StaticResource DangerBrush}" Text="{Binding AlarmQuery.AlarmTriggerCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Times4}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource KpiCard}" ToolTip="{Binding AlarmQuery.RecoverTooltip}" ToolTipService.ShowDuration="30000">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static resources:Strings.Lbl_RecoveredCount}" />
-                                <TextBlock Margin="0,6,0,0" Style="{StaticResource KpiValueText}" Foreground="{StaticResource StatusRunBrush}" Text="{Binding AlarmQuery.AlarmRecoverCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F291}" />
+                                <TextBlock Margin="0,6,0,0" Style="{StaticResource KpiValueText}" Foreground="{StaticResource StatusRunBrush}" Text="{Binding AlarmQuery.AlarmRecoverCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Times4}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource KpiCard}" ToolTip="{Binding AlarmQuery.PendingTooltip}" ToolTipService.ShowDuration="30000">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static resources:Strings.Lbl_PendingRecovery}" />
-                                <TextBlock Margin="0,6,0,0" Style="{StaticResource KpiValueText}" Foreground="{StaticResource StatusPauseBrush}" Text="{Binding AlarmQuery.AlarmPendingCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F291}" />
+                                <TextBlock Margin="0,6,0,0" Style="{StaticResource KpiValueText}" Foreground="{StaticResource StatusPauseBrush}" Text="{Binding AlarmQuery.AlarmPendingCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Times4}" />
                             </StackPanel>
                         </Border>
                         <!-- 平均恢复耗时（MTTR）：无配对样本时不显示 -->
@@ -812,13 +812,13 @@
                         <Border Style="{StaticResource KpiCardSecondary}" ToolTip="{Binding OeeQuery.OkTooltip}" ToolTipService.ShowDuration="30000">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource HintText}" Text="{x:Static resources:Strings.Lbl_OKOutput}" />
-                                <TextBlock Margin="0,4,0,0" Style="{StaticResource KpiValueXs}" Text="{Binding OeeQuery.OeeOkProduction, Converter={StaticResource LocFormatConverter}, ConverterParameter=F245}" />
+                                <TextBlock Margin="0,4,0,0" Style="{StaticResource KpiValueXs}" Text="{Binding OeeQuery.OeeOkProduction, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Pcs7}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource KpiCardSecondary}" ToolTip="{Binding OeeQuery.NgTooltip}" ToolTipService.ShowDuration="30000">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource HintText}" Text="{x:Static resources:Strings.Lbl_NGOutput}" />
-                                <TextBlock Margin="0,4,0,0" Style="{StaticResource KpiValueXs}" Text="{Binding OeeQuery.OeeNgProduction, Converter={StaticResource LocFormatConverter}, ConverterParameter=F245}" />
+                                <TextBlock Margin="0,4,0,0" Style="{StaticResource KpiValueXs}" Text="{Binding OeeQuery.OeeNgProduction, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Pcs7}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource KpiCardSecondary}" ToolTip="{Binding OeeQuery.RunTimeTooltip}" ToolTipService.ShowDuration="30000">
@@ -830,7 +830,7 @@
                         <Border Style="{StaticResource KpiCardSecondary}" ToolTip="{Binding OeeQuery.TargetCycleTooltip}" ToolTipService.ShowDuration="30000">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource HintText}" Text="{x:Static resources:Strings.Msg_TargetOutputPcsH}" />
-                                <TextBlock Margin="0,4,0,0" Style="{StaticResource KpiValueXs}" Text="{Binding OeeQuery.OeeTargetCycle, Converter={StaticResource LocFormatConverter}, ConverterParameter=F246}" />
+                                <TextBlock Margin="0,4,0,0" Style="{StaticResource KpiValueXs}" Text="{Binding OeeQuery.OeeTargetCycle, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_PcsH}" />
                             </StackPanel>
                         </Border>
                     </UniformGrid>

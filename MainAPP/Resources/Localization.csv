@@ -2114,6 +2114,82 @@ Wpf,Web_LastShiftLine,{0}：OK {1}（{2}）· NG {3}（{4}）,{0}: OK {1} ({2}) 
 Wpf,Web_ConnLost,连接中断，正在重连…,"Connection lost, reconnecting…",接続が切れました。再接続中…,"Conexão perdida, reconectando…"
 Wpf,Web_ConnStale,数据停滞 {0}s，采集服务可能卡死,Data stalled for {0}s; the collection service may be stuck,データが {0}s 停滞しています。収集サービスが停止している可能性があります,Dados parados há {0}s; o serviço de coleta pode estar travado
 Wpf,Web_RecipeInfo,配方 {0}：{1},Recipe {0}: {1},レシピ {0}：{1},Receita {0}: {1}
+Wpf,Common_ListSeparator,、,", ",、,", "
+Wpf,Common_ClauseSeparator,；,; ,；,; 
+Wpf,Common_CommaSeparator,，,", ",、,", "
+Wpf,Common_ColonSeparator,：,: ,：,: 
+Wpf,Prompt_ChartTitleWithUnit,{0}（{1}）,{0} ({1}),{0}（{1}）,{0} ({1})
+Wpf,Help_ZoomOut,减小字号,Zoom out,文字を縮小,Diminuir fonte
+Wpf,Help_ZoomIn,增大字号,Zoom in,文字を拡大,Aumentar fonte
+Wpf,Help_BackToTop,回到顶部,Back to top,トップへ戻る,Voltar ao topo
+Wpf,Help_BackToTopShort,▲ 顶部,▲ Top,▲ トップ,▲ Topo
+Wpf,Help_BackToTopFooter,▲ 返回顶部,▲ Back to top,▲ トップへ戻る,▲ Voltar ao topo
+Wpf,Msg_SingleInstanceMutexFailed,无法建立 MainAPP 全局单实例互斥体：{0},Failed to create the MainAPP global single-instance mutex: {0},MainAPP のグローバル単一インスタンス用ミューテックスを作成できません：{0},Falha ao criar o mutex global de instância única do MainAPP: {0}
+Wpf,Assistant_SysLang,请始终使用简体中文回答；图表标题、表格和说明也使用简体中文。专有名词、设备名、工单号与 SQL 保持原样。,"Always respond in English; also use English for chart titles, tables, and explanations. Keep proper nouns, device names, work order IDs, and SQL as-is.",常に日本語で回答してください。グラフのタイトル、表、説明も日本語で記述してください。固有名詞、設備名、作業指示番号、SQL はそのままにしてください。,"Responda sempre em português (Brasil); use também português nos títulos de gráficos, tabelas e explicações. Mantenha nomes próprios, nomes de dispositivos, números de ordem e SQL como estão."
+Wpf,AssistantToolTitle_render_chart,图表,Chart,グラフ,Gráfico
+Wpf,AssistantToolTitle_query_output,产量,Output,生産量,Produção
+Wpf,AssistantToolTitle_query_alarm_duration,报警时长,Alarm duration,アラーム時間,Duração de alarmes
+Wpf,AssistantToolTitle_query_oee,OEE,OEE,OEE,OEE
+Wpf,AssistantToolTitle_query_downtime,停机,Downtime,停止時間,Tempo parado
+Wpf,AssistantToolTitle_query_alarm_diagnosis,报警根因,Alarm root cause,アラームの根本原因,Causa raiz dos alarmes
+Wpf,AssistantToolTitle_query_shift_report,交接班报告,Shift handover report,シフト引継ぎレポート,Relatório de passagem de turno
+Wpf,AssistantToolTitle_export_shift_report,导出交接班报告,Export shift report,シフト引継ぎレポートをエクスポート,Exportar relatório de turno
+Wpf,AssistantToolTitle_list_alarms,报警记录,Alarm history,アラーム履歴,Histórico de alarmes
+Wpf,AssistantToolTitle_list_status,状态记录,Status history,状態履歴,Histórico de status
+Wpf,AssistantToolTitle_list_defects,缺陷,Defects,不良,Defeitos
+Wpf,AssistantToolTitle_query_quality_overview,质量概览,Quality overview,品質概要,Visão geral da qualidade
+Wpf,AssistantToolTitle_query_inspections,检验记录,Inspections,検査記録,Inspeções
+Wpf,AssistantToolTitle_query_ncr,不合格品报告,Nonconformance reports,不適合品報告,Relatórios de não conformidade
+Wpf,AssistantToolTitle_analyze_defect_pareto,缺陷帕累托,Defect Pareto,不良パレート,Pareto de defeitos
+Wpf,AssistantToolTitle_analyze_quality_trend,良率趋势,Yield trend,良品率トレンド,Tendência de qualidade
+Wpf,AssistantToolTitle_analyze_spc,SPC 异常解释,SPC explanation,SPC 異常解説,Explicação SPC
+Wpf,AssistantToolTitle_analyze_cpk,过程能力,Process capability,工程能力,Capacidade do processo
+Wpf,AssistantToolTitle_compare_recipe_quality,配方质量对比,Recipe quality comparison,レシピ品質比較,Comparação de qualidade por receita
+Wpf,AssistantToolTitle_compare_shift_quality,班次质量对比,Shift quality comparison,シフト品質比較,Comparação de qualidade por turno
+Wpf,AssistantToolTitle_trace_defect_batch,不良批次追溯,Defect batch traceability,不良ロットのトレーサビリティ,Rastreabilidade de lote com defeito
+Wpf,AssistantToolTitle_diagnose_defect_rate_rise,不良率升高排查,Defect rate increase diagnosis,不良率上昇の原因調査,Diagnóstico de aumento da taxa de defeitos
+Wpf,AssistantToolTitle_list_work_orders,工单,Work orders,作業指示,Ordens de produção
+Wpf,AssistantToolTitle_list_snapshots,产量快照,Output snapshots,生産量スナップショット,Instantâneos de produção
+Wpf,AssistantToolTitle_list_runtime,当前运行,Current runtime,現在の稼働状況,Execução atual
+Wpf,AssistantToolTitle_list_barcodes,条码,Barcodes,バーコード,Códigos de barras
+Wpf,AssistantToolTitle_list_accounts,账号,Accounts,アカウント,Contas
+Wpf,AssistantToolTitle_list_audit,审计,Audit log,監査ログ,Registro de auditoria
+Wpf,AssistantToolTitle_list_addresses,设备地址,Device addresses,設備アドレス,Endereços de dispositivos
+Wpf,AssistantToolTitle_list_device_config,设备配置,Device configuration,設備設定,Configuração de dispositivos
+Wpf,AssistantToolTitle_list_recipes,配方,Recipes,レシピ,Receitas
+Wpf,AssistantToolTitle_list_config,系统配置,System configuration,システム設定,Configuração do sistema
+Wpf,AssistantToolTitle_read_log,运行日志,Runtime logs,実行ログ,Logs de execução
+Wpf,AssistantToolTitle_list_exports,导出文件,Exported files,エクスポートファイル,Arquivos exportados
+Wpf,AssistantToolTitle_read_export,读取导出文件,Read exported file,エクスポートファイルを読む,Ler arquivo exportado
+Wpf,AssistantToolTitle_read_manual,使用手册,User manual,使用マニュアル,Manual do usuário
+Wpf,AssistantToolTitle_search_knowledge,知识库检索,Knowledge search,ナレッジ検索,Pesquisa na base de conhecimento
+Wpf,AssistantToolTitle_list_knowledge,知识库目录,Knowledge catalog,ナレッジ一覧,Catálogo da base de conhecimento
+Wpf,AssistantToolTitle_import_knowledge,导入知识库资料,Import knowledge document,ナレッジ資料をインポート,Importar documento de conhecimento
+Wpf,AssistantToolTitle_delete_knowledge,删除知识库资料,Delete knowledge document,ナレッジ資料を削除,Excluir documento de conhecimento
+Wpf,AssistantToolTitle_query_fault_experience,故障维修经验,Fault repair experience,故障修理の経験,Experiência em reparos de falhas
+Wpf,AssistantToolTitle_list_fault_cases,故障案例列表,Fault case list,故障事例一覧,Lista de casos de falha
+Wpf,AssistantToolTitle_record_repair_action,记录维修措施,Record repair action,修理措置を記録,Registrar ação de reparo
+Wpf,AssistantToolTitle_record_repair_result,记录维修结果,Record repair result,修理結果を記録,Registrar resultado do reparo
+Wpf,AssistantToolTitle_submit_case_feedback,故障案例反馈,Fault case feedback,故障事例フィードバック,Comentários sobre caso de falha
+Wpf,AssistantToolTitle_query_sql,SQL 查询,SQL query,SQL クエリ,Consulta SQL
+Wpf,AssistantToolTitle_create_maintenance_order,维修工单,Maintenance order,修理作業指示,Ordem de manutenção
+Wpf,AssistantToolTitle_add_maintenance_note,维修备注,Maintenance note,修理メモ,Nota de manutenção
+Wpf,AssistantToolTitle_create_quality_investigation,质量调查,Quality investigation,品質調査,Investigação de qualidade
+Wpf,AssistantToolTitle_save_analysis_report,分析报告,Analysis report,分析レポート,Relatório de análise
+Wpf,AssistantToolTitle_submit_diagnosis_feedback,提交根因反馈,Submit diagnosis feedback,根本原因フィードバックを送信,Enviar feedback do diagnóstico
+Wpf,AssistantToolTitle_create_followup_task,跟进任务,Follow-up task,フォローアップタスク,Tarefa de acompanhamento
+Wpf,AssistantToolTitle_web_search,联网搜索,Web search,ウェブ検索,Pesquisa na web
+Wpf,AssistantToolTitle_web_fetch,网页读取,Web page fetch,ウェブページ取得,Ler página da web
+Wpf,AssistantToolTitle_save_memory,记住信息,Save memory,情報を記憶,Salvar informação
+Wpf,AssistantToolTitle_follow_topic,持续关注,Follow topic,継続的に監視,Acompanhar tópico
+Wpf,AssistantToolTitle_list_memories,查看记忆,List memories,記憶一覧,Listar memórias
+Wpf,AssistantToolTitle_forget_memory,删除记忆,Delete memory,記憶を削除,Excluir memória
+Wpf,AssistantToolTitle_analyze_capacity_loss,产能损失分析,Capacity loss analysis,能力損失分析,Análise de perda de capacidade
+Wpf,AssistantToolTitle_analyze_quality_loss,质量损失分析,Quality loss analysis,品質損失分析,Análise de perda de qualidade
+Wpf,AssistantToolTitle_analyze_speed_loss,速度损失分析,Speed loss analysis,速度損失分析,Análise de perda de velocidade
+Wpf,AssistantToolTitle_analyze_idle_loss,空闲损失分析,Idle loss analysis,停止損失分析,Análise de perda por ociosidade
+Wpf,AssistantToolTitle_rank_improvement_opportunities,改善机会排名,Improvement ranking,改善機会ランキング,Ranking de oportunidades de melhoria
+Wpf,AssistantToolTitle_estimate_improvement_benefit,改善收益估算,Benefit estimate,改善効果の見積もり,Estimativa de benefícios
 Core,PlcIpEmpty,PLC IP 地址为空,PLC IP address is empty,PLC IP アドレスが空です,Endereço IP do PLC está vazio
 Core,PlcIpInvalid,PLC IP 地址 '{0}' 不是合法的 IPv4 地址,PLC IP address '{0}' is not a valid IPv4 address,PLC IP アドレス '{0}' は有効な IPv4 アドレスではありません,Endereço IP do PLC '{0}' não é um endereço IPv4 válido
 Core,PlcPortOutOfRange,PLC 端口 {0} 不在合法范围 (1-65535),PLC port {0} is out of range (1-65535),PLC ポート {0} が範囲外です (1-65535),Porta do PLC {0} fora da faixa (1-65535)
@@ -3439,3 +3515,24 @@ Core,Sv_Cs_Label_Alarm,报警,Alarm,アラーム,Alarme
 Core,Sv_Cs_UnsupportedLanguage,不支持的界面语言,Unsupported UI language,サポートされていない表示言語,Idioma de interface sem suporte
 Wpf,Settings_AiContextTokensPlaceholder,0 = 自动推断,0 = auto,0 = 自動推定,0 = automático
 Wpf,Web_QueryConnUnavailable,查询连接暂不可用（上次连接失败），请稍后重试,Query connection is temporarily unavailable (last connection failed); please try again later,照会接続を一時的に利用できません（前回の接続に失敗）。後でもう一度お試しください,A conexão de consulta está temporariamente indisponível (última conexão falhou); tente novamente mais tarde
+Core,Common_ListSeparator,、,", ",、,", "
+Core,Common_ClauseSeparator,；,; ,；,; 
+Core,Sv_Diag_AllDevicesReadFailed,所有设备读取失败,All devices failed to read,すべてのデバイスの読み取りに失敗しました,Falha ao ler todos os dispositivos
+Core,Sv_Diag_PlcNotConnected,PLC 未连接,PLC not connected,PLC 未接続,PLC não conectado
+Core,Sv_Addr_InvalidFormat,无法识别的地址格式: {0},Unrecognized address format: {0},認識できないアドレス形式: {0},Formato de endereço não reconhecido: {0}
+Core,Sv_Addr_KeyenceInvalid,不是有效的 Keyence MC 地址（如 DM100/MR100/D100/M100）: {0},Not a valid Keyence MC address (e.g. DM100/MR100/D100/M100): {0},有効な Keyence MC アドレスではありません（例: DM100/MR100/D100/M100）: {0},Endereço MC Keyence inválido (ex.: DM100/MR100/D100/M100): {0}
+Core,Sv_Addr_KeyenceOutOfRange,Keyence 地址超出有效范围: {0},Keyence address is out of range: {0},Keyence アドレスが有効範囲を超えています: {0},Endereço Keyence fora do intervalo válido: {0}
+Core,Sv_Addr_OmronBitUnsupported,欧姆龙地址区域 {0} 不支持位读取,Omron address area {0} does not support bit reads,オムロンのアドレス領域 {0} はビット読み取りに対応していません,A área de endereço Omron {0} não suporta leitura de bits
+Core,Sv_Addr_OmronInvalid,不是有效的欧姆龙 FINS 地址: {0},Not a valid Omron FINS address: {0},有効なオムロン FINS アドレスではありません: {0},Endereço FINS Omron inválido: {0}
+Core,Sv_Addr_AllenBradleyInvalid,不是有效的罗克韦尔标签地址: {0},Not a valid Rockwell tag address: {0},有効なロックウェルタグアドレスではありません: {0},Endereço de tag Rockwell inválido: {0}
+Core,Sv_Addr_AllenBradleyScalarOffset,罗克韦尔标量标签 {0} 不能按偏移推进,Rockwell scalar tag {0} cannot be advanced by an offset,ロックウェルのスカラータグ {0} はオフセットで進められません,A tag escalar Rockwell {0} não pode ser avançada por deslocamento
+Core,Recipe_ItemPrefix,参数[{0}],Parameter [{0}],パラメータ[{0}],Parâmetro [{0}]
+Core,Dsv_TimedSuffix,{0}（定时采集）,{0} (scheduled),{0}（定期収集）,{0} (coleta agendada)
+Core,Sv_Diag_ProfileReadFailed,profile 采集失败,Profile acquisition failed,プロファイルの収集に失敗しました,Falha na coleta do perfil
+Core,Shift_DefaultDay,白班,Day shift,昼勤,Turno diurno
+Core,Shift_DefaultNight,夜班,Night shift,夜勤,Turno noturno
+Core,Shift_DefaultName,默认班次,Default shift,デフォルトシフト,Turno padrão
+Core,User_DefaultAdminName,管理员,Administrator,管理者,Administrador
+Core,User_DefaultEngineerName,工程师,Engineer,技術者,Engenheiro
+Core,User_DefaultOperatorName,操作员,Operator,オペレーター,Operador
+Core,Dsv_LegacyDefaultName,值1,Value 1,値1,Valor 1

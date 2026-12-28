@@ -1,6 +1,7 @@
 using System;
 using LicenseManager.Services;
 using Kanban.Collector.Core.Data;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
 using Kanban.Collector.Core.Services;
 using MainAPP.Tests;
@@ -550,6 +551,54 @@ public class MainWindowViewModelTests : IDisposable
         // 目标页即当前页（原地重进）不触发拦截，避免无意义弹窗
         vm.Navigate(NavigationPageCatalog.DeviceManager.Key);
         Assert.Empty(_dialog.ShowCalls);
+    }
+
+    // ───────────── 连接状态横幅：非中文界面也识别连接中 ─────────────
+
+    [Fact]
+    public void ConnectionStatus_LocalizedDefaults_ForInitialAndRemoteStates()
+    {
+        try
+        {
+            ConnectionStatusMessages.ApplyLanguage("en-US");
+
+            Assert.Equal("Disconnected", _conn.ConnectionStatus);
+
+            // 未构造 VM（无 ConnectionStateChanged 订阅），不会触碰 UI 通知路径
+            _conn.SyncRemoteReconnecting(1);
+            Assert.Equal("Connecting", ConnectionStatusMessages.ConnectingPrefix);
+            Assert.StartsWith(ConnectionStatusMessages.ConnectingPrefix, _conn.ConnectionStatus);
+
+            _conn.SyncRemoteConnected();
+            Assert.Equal("Connected", _conn.ConnectionStatus);
+        }
+        finally
+        {
+            ConnectionStatusMessages.Override();
+        }
+    }
+
+    [Fact]
+    public void IsPlcConnecting_UsesLocalizedConnectingPrefix()
+    {
+        try
+        {
+            ConnectionStatusMessages.ApplyLanguage("en-US");
+            var vm = NewVm();
+
+            Assert.False(vm.IsPlcConnecting);
+
+            // 模拟重连中状态（与 PlcConnectionManager.SyncRemoteReconnecting 写入的文本同构）
+            _conn.ConnectionStatus =
+                $"{ConnectionStatusMessages.ConnectingPrefix}{string.Format(ConnectionStatusMessages.RemoteConnecting, 1)}";
+
+            Assert.StartsWith("Connecting", _conn.ConnectionStatus);
+            Assert.True(vm.IsPlcConnecting);
+        }
+        finally
+        {
+            ConnectionStatusMessages.Override();
+        }
     }
 
     // ───────────── 展示模式管理员恢复（ExitViewer，Ctrl+Shift+S） ─────────────

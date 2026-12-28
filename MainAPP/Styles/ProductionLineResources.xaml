@@ -192,7 +192,7 @@
                                 <StackPanel>
                                     <TextBlock Style="{StaticResource MiniStatLabel}" Text="{x:Static resources:Strings.Lbl_OK2}" />
                                     <TextBlock Style="{StaticResource MiniStatValue}" Foreground="{StaticResource SuccessBrush}"
-                                               Text="{Binding Runtime.TotalOkProduction, Converter={StaticResource LocFormatConverter}, ConverterParameter=F315}" />
+                                               Text="{Binding Runtime.TotalOkProduction, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Text}" />
                                 </StackPanel>
                             </Border>
                             <Border Grid.Column="1" Style="{StaticResource MiniStatCell}" Margin="0,0,2,0"
@@ -200,7 +200,7 @@
                                 <StackPanel>
                                     <TextBlock Style="{StaticResource MiniStatLabel}" Text="{x:Static resources:Strings.Lbl_NG}" />
                                     <TextBlock Style="{StaticResource MiniStatValue}" Foreground="{StaticResource DangerBrush}"
-                                               Text="{Binding Runtime.TotalNgProduction, Converter={StaticResource LocFormatConverter}, ConverterParameter=F316}" />
+                                               Text="{Binding Runtime.TotalNgProduction, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Text2}" />
                                 </StackPanel>
                             </Border>
                             <Border Grid.Column="2" Style="{StaticResource MiniStatCell}" Margin="0,0,2,0"
@@ -208,7 +208,7 @@
                                 <StackPanel>
                                     <TextBlock Style="{StaticResource MiniStatLabel}" Text="{x:Static resources:Strings.Lbl_Total}" />
                                     <TextBlock Style="{StaticResource MiniStatValue}" Foreground="{StaticResource PrimaryTextBrush}"
-                                               Text="{Binding TotalOutput, Converter={StaticResource LocFormatConverter}, ConverterParameter=F315}" />
+                                               Text="{Binding TotalOutput, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Text}" />
                                 </StackPanel>
                             </Border>
                         </Grid>

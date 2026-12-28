@@ -161,6 +161,15 @@ public class DeviceConfigValidatorTests
     }
 
     [Fact]
+    public void CollectValidationErrors_OverlappingDWordAddresses_ReportsError()
+    {
+        var device = ValidDevice("设备1", "D100");
+        device.NgCountAddress = "D1001"; // D1000 占 2 个字，与 D1001 重叠
+        var errors = DeviceConfigValidator.CollectValidationErrors(new[] { device });
+        Assert.Contains(errors, e => e.Message.Contains("重叠"));
+    }
+
+    [Fact]
     public void CollectValidationErrors_MissingAddress_ReportsError()
     {
         var device = ValidDevice("设备1", "D100");

@@ -7753,6 +7753,310 @@ public static class LocalizationCatalog
         {
             ["zh-CN"] = "配方 {0}：{1}", ["en-US"] = "Recipe {0}: {1}", ["ja-JP"] = "レシピ {0}：{1}", ["pt-BR"] = "Receita {0}: {1}"
         },
+        ["Wpf|Common_ListSeparator"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "、", ["en-US"] = ", ", ["ja-JP"] = "、", ["pt-BR"] = ", "
+        },
+        ["Wpf|Common_ClauseSeparator"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "；", ["en-US"] = "; ", ["ja-JP"] = "；", ["pt-BR"] = "; "
+        },
+        ["Wpf|Common_CommaSeparator"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "，", ["en-US"] = ", ", ["ja-JP"] = "、", ["pt-BR"] = ", "
+        },
+        ["Wpf|Common_ColonSeparator"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "：", ["en-US"] = ": ", ["ja-JP"] = "：", ["pt-BR"] = ": "
+        },
+        ["Wpf|Prompt_ChartTitleWithUnit"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}（{1}）", ["en-US"] = "{0} ({1})", ["ja-JP"] = "{0}（{1}）", ["pt-BR"] = "{0} ({1})"
+        },
+        ["Wpf|Help_ZoomOut"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "减小字号", ["en-US"] = "Zoom out", ["ja-JP"] = "文字を縮小", ["pt-BR"] = "Diminuir fonte"
+        },
+        ["Wpf|Help_ZoomIn"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "增大字号", ["en-US"] = "Zoom in", ["ja-JP"] = "文字を拡大", ["pt-BR"] = "Aumentar fonte"
+        },
+        ["Wpf|Help_BackToTop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "回到顶部", ["en-US"] = "Back to top", ["ja-JP"] = "トップへ戻る", ["pt-BR"] = "Voltar ao topo"
+        },
+        ["Wpf|Help_BackToTopShort"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "▲ 顶部", ["en-US"] = "▲ Top", ["ja-JP"] = "▲ トップ", ["pt-BR"] = "▲ Topo"
+        },
+        ["Wpf|Help_BackToTopFooter"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "▲ 返回顶部", ["en-US"] = "▲ Back to top", ["ja-JP"] = "▲ トップへ戻る", ["pt-BR"] = "▲ Voltar ao topo"
+        },
+        ["Wpf|Msg_SingleInstanceMutexFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "无法建立 MainAPP 全局单实例互斥体：{0}", ["en-US"] = "Failed to create the MainAPP global single-instance mutex: {0}", ["ja-JP"] = "MainAPP のグローバル単一インスタンス用ミューテックスを作成できません：{0}", ["pt-BR"] = "Falha ao criar o mutex global de instância única do MainAPP: {0}"
+        },
+        ["Wpf|Assistant_SysLang"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请始终使用简体中文回答；图表标题、表格和说明也使用简体中文。专有名词、设备名、工单号与 SQL 保持原样。", ["en-US"] = "Always respond in English; also use English for chart titles, tables, and explanations. Keep proper nouns, device names, work order IDs, and SQL as-is.", ["ja-JP"] = "常に日本語で回答してください。グラフのタイトル、表、説明も日本語で記述してください。固有名詞、設備名、作業指示番号、SQL はそのままにしてください。", ["pt-BR"] = "Responda sempre em português (Brasil); use também português nos títulos de gráficos, tabelas e explicações. Mantenha nomes próprios, nomes de dispositivos, números de ordem e SQL como estão."
+        },
+        ["Wpf|AssistantToolTitle_render_chart"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "图表", ["en-US"] = "Chart", ["ja-JP"] = "グラフ", ["pt-BR"] = "Gráfico"
+        },
+        ["Wpf|AssistantToolTitle_query_output"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "产量", ["en-US"] = "Output", ["ja-JP"] = "生産量", ["pt-BR"] = "Produção"
+        },
+        ["Wpf|AssistantToolTitle_query_alarm_duration"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警时长", ["en-US"] = "Alarm duration", ["ja-JP"] = "アラーム時間", ["pt-BR"] = "Duração de alarmes"
+        },
+        ["Wpf|AssistantToolTitle_query_oee"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "OEE", ["en-US"] = "OEE", ["ja-JP"] = "OEE", ["pt-BR"] = "OEE"
+        },
+        ["Wpf|AssistantToolTitle_query_downtime"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "停机", ["en-US"] = "Downtime", ["ja-JP"] = "停止時間", ["pt-BR"] = "Tempo parado"
+        },
+        ["Wpf|AssistantToolTitle_query_alarm_diagnosis"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警根因", ["en-US"] = "Alarm root cause", ["ja-JP"] = "アラームの根本原因", ["pt-BR"] = "Causa raiz dos alarmes"
+        },
+        ["Wpf|AssistantToolTitle_query_shift_report"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "交接班报告", ["en-US"] = "Shift handover report", ["ja-JP"] = "シフト引継ぎレポート", ["pt-BR"] = "Relatório de passagem de turno"
+        },
+        ["Wpf|AssistantToolTitle_export_shift_report"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出交接班报告", ["en-US"] = "Export shift report", ["ja-JP"] = "シフト引継ぎレポートをエクスポート", ["pt-BR"] = "Exportar relatório de turno"
+        },
+        ["Wpf|AssistantToolTitle_list_alarms"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警记录", ["en-US"] = "Alarm history", ["ja-JP"] = "アラーム履歴", ["pt-BR"] = "Histórico de alarmes"
+        },
+        ["Wpf|AssistantToolTitle_list_status"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "状态记录", ["en-US"] = "Status history", ["ja-JP"] = "状態履歴", ["pt-BR"] = "Histórico de status"
+        },
+        ["Wpf|AssistantToolTitle_list_defects"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺陷", ["en-US"] = "Defects", ["ja-JP"] = "不良", ["pt-BR"] = "Defeitos"
+        },
+        ["Wpf|AssistantToolTitle_query_quality_overview"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "质量概览", ["en-US"] = "Quality overview", ["ja-JP"] = "品質概要", ["pt-BR"] = "Visão geral da qualidade"
+        },
+        ["Wpf|AssistantToolTitle_query_inspections"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检验记录", ["en-US"] = "Inspections", ["ja-JP"] = "検査記録", ["pt-BR"] = "Inspeções"
+        },
+        ["Wpf|AssistantToolTitle_query_ncr"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不合格品报告", ["en-US"] = "Nonconformance reports", ["ja-JP"] = "不適合品報告", ["pt-BR"] = "Relatórios de não conformidade"
+        },
+        ["Wpf|AssistantToolTitle_analyze_defect_pareto"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺陷帕累托", ["en-US"] = "Defect Pareto", ["ja-JP"] = "不良パレート", ["pt-BR"] = "Pareto de defeitos"
+        },
+        ["Wpf|AssistantToolTitle_analyze_quality_trend"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "良率趋势", ["en-US"] = "Yield trend", ["ja-JP"] = "良品率トレンド", ["pt-BR"] = "Tendência de qualidade"
+        },
+        ["Wpf|AssistantToolTitle_analyze_spc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "SPC 异常解释", ["en-US"] = "SPC explanation", ["ja-JP"] = "SPC 異常解説", ["pt-BR"] = "Explicação SPC"
+        },
+        ["Wpf|AssistantToolTitle_analyze_cpk"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "过程能力", ["en-US"] = "Process capability", ["ja-JP"] = "工程能力", ["pt-BR"] = "Capacidade do processo"
+        },
+        ["Wpf|AssistantToolTitle_compare_recipe_quality"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "配方质量对比", ["en-US"] = "Recipe quality comparison", ["ja-JP"] = "レシピ品質比較", ["pt-BR"] = "Comparação de qualidade por receita"
+        },
+        ["Wpf|AssistantToolTitle_compare_shift_quality"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次质量对比", ["en-US"] = "Shift quality comparison", ["ja-JP"] = "シフト品質比較", ["pt-BR"] = "Comparação de qualidade por turno"
+        },
+        ["Wpf|AssistantToolTitle_trace_defect_batch"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不良批次追溯", ["en-US"] = "Defect batch traceability", ["ja-JP"] = "不良ロットのトレーサビリティ", ["pt-BR"] = "Rastreabilidade de lote com defeito"
+        },
+        ["Wpf|AssistantToolTitle_diagnose_defect_rate_rise"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不良率升高排查", ["en-US"] = "Defect rate increase diagnosis", ["ja-JP"] = "不良率上昇の原因調査", ["pt-BR"] = "Diagnóstico de aumento da taxa de defeitos"
+        },
+        ["Wpf|AssistantToolTitle_list_work_orders"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单", ["en-US"] = "Work orders", ["ja-JP"] = "作業指示", ["pt-BR"] = "Ordens de produção"
+        },
+        ["Wpf|AssistantToolTitle_list_snapshots"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "产量快照", ["en-US"] = "Output snapshots", ["ja-JP"] = "生産量スナップショット", ["pt-BR"] = "Instantâneos de produção"
+        },
+        ["Wpf|AssistantToolTitle_list_runtime"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前运行", ["en-US"] = "Current runtime", ["ja-JP"] = "現在の稼働状況", ["pt-BR"] = "Execução atual"
+        },
+        ["Wpf|AssistantToolTitle_list_barcodes"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "条码", ["en-US"] = "Barcodes", ["ja-JP"] = "バーコード", ["pt-BR"] = "Códigos de barras"
+        },
+        ["Wpf|AssistantToolTitle_list_accounts"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "账号", ["en-US"] = "Accounts", ["ja-JP"] = "アカウント", ["pt-BR"] = "Contas"
+        },
+        ["Wpf|AssistantToolTitle_list_audit"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "审计", ["en-US"] = "Audit log", ["ja-JP"] = "監査ログ", ["pt-BR"] = "Registro de auditoria"
+        },
+        ["Wpf|AssistantToolTitle_list_addresses"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备地址", ["en-US"] = "Device addresses", ["ja-JP"] = "設備アドレス", ["pt-BR"] = "Endereços de dispositivos"
+        },
+        ["Wpf|AssistantToolTitle_list_device_config"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备配置", ["en-US"] = "Device configuration", ["ja-JP"] = "設備設定", ["pt-BR"] = "Configuração de dispositivos"
+        },
+        ["Wpf|AssistantToolTitle_list_recipes"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "配方", ["en-US"] = "Recipes", ["ja-JP"] = "レシピ", ["pt-BR"] = "Receitas"
+        },
+        ["Wpf|AssistantToolTitle_list_config"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "系统配置", ["en-US"] = "System configuration", ["ja-JP"] = "システム設定", ["pt-BR"] = "Configuração do sistema"
+        },
+        ["Wpf|AssistantToolTitle_read_log"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "运行日志", ["en-US"] = "Runtime logs", ["ja-JP"] = "実行ログ", ["pt-BR"] = "Logs de execução"
+        },
+        ["Wpf|AssistantToolTitle_list_exports"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出文件", ["en-US"] = "Exported files", ["ja-JP"] = "エクスポートファイル", ["pt-BR"] = "Arquivos exportados"
+        },
+        ["Wpf|AssistantToolTitle_read_export"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "读取导出文件", ["en-US"] = "Read exported file", ["ja-JP"] = "エクスポートファイルを読む", ["pt-BR"] = "Ler arquivo exportado"
+        },
+        ["Wpf|AssistantToolTitle_read_manual"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "使用手册", ["en-US"] = "User manual", ["ja-JP"] = "使用マニュアル", ["pt-BR"] = "Manual do usuário"
+        },
+        ["Wpf|AssistantToolTitle_search_knowledge"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "知识库检索", ["en-US"] = "Knowledge search", ["ja-JP"] = "ナレッジ検索", ["pt-BR"] = "Pesquisa na base de conhecimento"
+        },
+        ["Wpf|AssistantToolTitle_list_knowledge"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "知识库目录", ["en-US"] = "Knowledge catalog", ["ja-JP"] = "ナレッジ一覧", ["pt-BR"] = "Catálogo da base de conhecimento"
+        },
+        ["Wpf|AssistantToolTitle_import_knowledge"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导入知识库资料", ["en-US"] = "Import knowledge document", ["ja-JP"] = "ナレッジ資料をインポート", ["pt-BR"] = "Importar documento de conhecimento"
+        },
+        ["Wpf|AssistantToolTitle_delete_knowledge"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "删除知识库资料", ["en-US"] = "Delete knowledge document", ["ja-JP"] = "ナレッジ資料を削除", ["pt-BR"] = "Excluir documento de conhecimento"
+        },
+        ["Wpf|AssistantToolTitle_query_fault_experience"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障维修经验", ["en-US"] = "Fault repair experience", ["ja-JP"] = "故障修理の経験", ["pt-BR"] = "Experiência em reparos de falhas"
+        },
+        ["Wpf|AssistantToolTitle_list_fault_cases"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障案例列表", ["en-US"] = "Fault case list", ["ja-JP"] = "故障事例一覧", ["pt-BR"] = "Lista de casos de falha"
+        },
+        ["Wpf|AssistantToolTitle_record_repair_action"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "记录维修措施", ["en-US"] = "Record repair action", ["ja-JP"] = "修理措置を記録", ["pt-BR"] = "Registrar ação de reparo"
+        },
+        ["Wpf|AssistantToolTitle_record_repair_result"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "记录维修结果", ["en-US"] = "Record repair result", ["ja-JP"] = "修理結果を記録", ["pt-BR"] = "Registrar resultado do reparo"
+        },
+        ["Wpf|AssistantToolTitle_submit_case_feedback"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障案例反馈", ["en-US"] = "Fault case feedback", ["ja-JP"] = "故障事例フィードバック", ["pt-BR"] = "Comentários sobre caso de falha"
+        },
+        ["Wpf|AssistantToolTitle_query_sql"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "SQL 查询", ["en-US"] = "SQL query", ["ja-JP"] = "SQL クエリ", ["pt-BR"] = "Consulta SQL"
+        },
+        ["Wpf|AssistantToolTitle_create_maintenance_order"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修工单", ["en-US"] = "Maintenance order", ["ja-JP"] = "修理作業指示", ["pt-BR"] = "Ordem de manutenção"
+        },
+        ["Wpf|AssistantToolTitle_add_maintenance_note"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修备注", ["en-US"] = "Maintenance note", ["ja-JP"] = "修理メモ", ["pt-BR"] = "Nota de manutenção"
+        },
+        ["Wpf|AssistantToolTitle_create_quality_investigation"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "质量调查", ["en-US"] = "Quality investigation", ["ja-JP"] = "品質調査", ["pt-BR"] = "Investigação de qualidade"
+        },
+        ["Wpf|AssistantToolTitle_save_analysis_report"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分析报告", ["en-US"] = "Analysis report", ["ja-JP"] = "分析レポート", ["pt-BR"] = "Relatório de análise"
+        },
+        ["Wpf|AssistantToolTitle_submit_diagnosis_feedback"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "提交根因反馈", ["en-US"] = "Submit diagnosis feedback", ["ja-JP"] = "根本原因フィードバックを送信", ["pt-BR"] = "Enviar feedback do diagnóstico"
+        },
+        ["Wpf|AssistantToolTitle_create_followup_task"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "跟进任务", ["en-US"] = "Follow-up task", ["ja-JP"] = "フォローアップタスク", ["pt-BR"] = "Tarefa de acompanhamento"
+        },
+        ["Wpf|AssistantToolTitle_web_search"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "联网搜索", ["en-US"] = "Web search", ["ja-JP"] = "ウェブ検索", ["pt-BR"] = "Pesquisa na web"
+        },
+        ["Wpf|AssistantToolTitle_web_fetch"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "网页读取", ["en-US"] = "Web page fetch", ["ja-JP"] = "ウェブページ取得", ["pt-BR"] = "Ler página da web"
+        },
+        ["Wpf|AssistantToolTitle_save_memory"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "记住信息", ["en-US"] = "Save memory", ["ja-JP"] = "情報を記憶", ["pt-BR"] = "Salvar informação"
+        },
+        ["Wpf|AssistantToolTitle_follow_topic"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "持续关注", ["en-US"] = "Follow topic", ["ja-JP"] = "継続的に監視", ["pt-BR"] = "Acompanhar tópico"
+        },
+        ["Wpf|AssistantToolTitle_list_memories"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "查看记忆", ["en-US"] = "List memories", ["ja-JP"] = "記憶一覧", ["pt-BR"] = "Listar memórias"
+        },
+        ["Wpf|AssistantToolTitle_forget_memory"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "删除记忆", ["en-US"] = "Delete memory", ["ja-JP"] = "記憶を削除", ["pt-BR"] = "Excluir memória"
+        },
+        ["Wpf|AssistantToolTitle_analyze_capacity_loss"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "产能损失分析", ["en-US"] = "Capacity loss analysis", ["ja-JP"] = "能力損失分析", ["pt-BR"] = "Análise de perda de capacidade"
+        },
+        ["Wpf|AssistantToolTitle_analyze_quality_loss"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "质量损失分析", ["en-US"] = "Quality loss analysis", ["ja-JP"] = "品質損失分析", ["pt-BR"] = "Análise de perda de qualidade"
+        },
+        ["Wpf|AssistantToolTitle_analyze_speed_loss"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "速度损失分析", ["en-US"] = "Speed loss analysis", ["ja-JP"] = "速度損失分析", ["pt-BR"] = "Análise de perda de velocidade"
+        },
+        ["Wpf|AssistantToolTitle_analyze_idle_loss"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "空闲损失分析", ["en-US"] = "Idle loss analysis", ["ja-JP"] = "停止損失分析", ["pt-BR"] = "Análise de perda por ociosidade"
+        },
+        ["Wpf|AssistantToolTitle_rank_improvement_opportunities"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "改善机会排名", ["en-US"] = "Improvement ranking", ["ja-JP"] = "改善機会ランキング", ["pt-BR"] = "Ranking de oportunidades de melhoria"
+        },
+        ["Wpf|AssistantToolTitle_estimate_improvement_benefit"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "改善收益估算", ["en-US"] = "Benefit estimate", ["ja-JP"] = "改善効果の見積もり", ["pt-BR"] = "Estimativa de benefícios"
+        },
         ["Core|PlcIpEmpty"] = new Dictionary<string, string>
         {
             ["zh-CN"] = "PLC IP 地址为空", ["en-US"] = "PLC IP address is empty", ["ja-JP"] = "PLC IP アドレスが空です", ["pt-BR"] = "Endereço IP do PLC está vazio"
@@ -12973,6 +13277,90 @@ public static class LocalizationCatalog
         {
             ["zh-CN"] = "查询连接暂不可用（上次连接失败），请稍后重试", ["en-US"] = "Query connection is temporarily unavailable (last connection failed); please try again later", ["ja-JP"] = "照会接続を一時的に利用できません（前回の接続に失敗）。後でもう一度お試しください", ["pt-BR"] = "A conexão de consulta está temporariamente indisponível (última conexão falhou); tente novamente mais tarde"
         },
+        ["Core|Common_ListSeparator"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "、", ["en-US"] = ", ", ["ja-JP"] = "、", ["pt-BR"] = ", "
+        },
+        ["Core|Common_ClauseSeparator"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "；", ["en-US"] = "; ", ["ja-JP"] = "；", ["pt-BR"] = "; "
+        },
+        ["Core|Sv_Diag_AllDevicesReadFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "所有设备读取失败", ["en-US"] = "All devices failed to read", ["ja-JP"] = "すべてのデバイスの読み取りに失敗しました", ["pt-BR"] = "Falha ao ler todos os dispositivos"
+        },
+        ["Core|Sv_Diag_PlcNotConnected"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "PLC 未连接", ["en-US"] = "PLC not connected", ["ja-JP"] = "PLC 未接続", ["pt-BR"] = "PLC não conectado"
+        },
+        ["Core|Sv_Addr_InvalidFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "无法识别的地址格式: {0}", ["en-US"] = "Unrecognized address format: {0}", ["ja-JP"] = "認識できないアドレス形式: {0}", ["pt-BR"] = "Formato de endereço não reconhecido: {0}"
+        },
+        ["Core|Sv_Addr_KeyenceInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不是有效的 Keyence MC 地址（如 DM100/MR100/D100/M100）: {0}", ["en-US"] = "Not a valid Keyence MC address (e.g. DM100/MR100/D100/M100): {0}", ["ja-JP"] = "有効な Keyence MC アドレスではありません（例: DM100/MR100/D100/M100）: {0}", ["pt-BR"] = "Endereço MC Keyence inválido (ex.: DM100/MR100/D100/M100): {0}"
+        },
+        ["Core|Sv_Addr_KeyenceOutOfRange"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "Keyence 地址超出有效范围: {0}", ["en-US"] = "Keyence address is out of range: {0}", ["ja-JP"] = "Keyence アドレスが有効範囲を超えています: {0}", ["pt-BR"] = "Endereço Keyence fora do intervalo válido: {0}"
+        },
+        ["Core|Sv_Addr_OmronBitUnsupported"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "欧姆龙地址区域 {0} 不支持位读取", ["en-US"] = "Omron address area {0} does not support bit reads", ["ja-JP"] = "オムロンのアドレス領域 {0} はビット読み取りに対応していません", ["pt-BR"] = "A área de endereço Omron {0} não suporta leitura de bits"
+        },
+        ["Core|Sv_Addr_OmronInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不是有效的欧姆龙 FINS 地址: {0}", ["en-US"] = "Not a valid Omron FINS address: {0}", ["ja-JP"] = "有効なオムロン FINS アドレスではありません: {0}", ["pt-BR"] = "Endereço FINS Omron inválido: {0}"
+        },
+        ["Core|Sv_Addr_AllenBradleyInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不是有效的罗克韦尔标签地址: {0}", ["en-US"] = "Not a valid Rockwell tag address: {0}", ["ja-JP"] = "有効なロックウェルタグアドレスではありません: {0}", ["pt-BR"] = "Endereço de tag Rockwell inválido: {0}"
+        },
+        ["Core|Sv_Addr_AllenBradleyScalarOffset"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "罗克韦尔标量标签 {0} 不能按偏移推进", ["en-US"] = "Rockwell scalar tag {0} cannot be advanced by an offset", ["ja-JP"] = "ロックウェルのスカラータグ {0} はオフセットで進められません", ["pt-BR"] = "A tag escalar Rockwell {0} não pode ser avançada por deslocamento"
+        },
+        ["Core|Recipe_ItemPrefix"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "参数[{0}]", ["en-US"] = "Parameter [{0}]", ["ja-JP"] = "パラメータ[{0}]", ["pt-BR"] = "Parâmetro [{0}]"
+        },
+        ["Core|Dsv_TimedSuffix"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}（定时采集）", ["en-US"] = "{0} (scheduled)", ["ja-JP"] = "{0}（定期収集）", ["pt-BR"] = "{0} (coleta agendada)"
+        },
+        ["Core|Sv_Diag_ProfileReadFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "profile 采集失败", ["en-US"] = "Profile acquisition failed", ["ja-JP"] = "プロファイルの収集に失敗しました", ["pt-BR"] = "Falha na coleta do perfil"
+        },
+        ["Core|Shift_DefaultDay"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "白班", ["en-US"] = "Day shift", ["ja-JP"] = "昼勤", ["pt-BR"] = "Turno diurno"
+        },
+        ["Core|Shift_DefaultNight"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "夜班", ["en-US"] = "Night shift", ["ja-JP"] = "夜勤", ["pt-BR"] = "Turno noturno"
+        },
+        ["Core|Shift_DefaultName"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "默认班次", ["en-US"] = "Default shift", ["ja-JP"] = "デフォルトシフト", ["pt-BR"] = "Turno padrão"
+        },
+        ["Core|User_DefaultAdminName"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "管理员", ["en-US"] = "Administrator", ["ja-JP"] = "管理者", ["pt-BR"] = "Administrador"
+        },
+        ["Core|User_DefaultEngineerName"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工程师", ["en-US"] = "Engineer", ["ja-JP"] = "技術者", ["pt-BR"] = "Engenheiro"
+        },
+        ["Core|User_DefaultOperatorName"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "操作员", ["en-US"] = "Operator", ["ja-JP"] = "オペレーター", ["pt-BR"] = "Operador"
+        },
+        ["Core|Dsv_LegacyDefaultName"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "值1", ["en-US"] = "Value 1", ["ja-JP"] = "値1", ["pt-BR"] = "Valor 1"
+        },
         };
 
     private static readonly Dictionary<string, Dictionary<string, string>> LanguageNames =
@@ -13071,7 +13459,7 @@ namespace MainAPP.Resources
 /// 多语言资源强类型访问。译文在 <see cref="Kanban.Localization.LocalizationCatalog"/>，
 /// 本类只保留当前文化和启动覆盖回调。
 /// WARNING: AUTO-GENERATED by ci/generate_localization.py. DO NOT EDIT MANUALLY.
-/// All 3014 Wpf keys come from MainAPP/Resources/Localization.csv.
+/// All 3090 Wpf keys come from MainAPP/Resources/Localization.csv.
 /// </summary>
 public static class Strings
 {
@@ -13116,6 +13504,70 @@ public static class Strings
     public static string AssistantSr_UiTypeDaily => S("AssistantSr_UiTypeDaily", "AssistantSr_UiTypeDaily");
     public static string AssistantSr_UiTypeShift => S("AssistantSr_UiTypeShift", "AssistantSr_UiTypeShift");
     public static string AssistantSr_UiTypeWeekly => S("AssistantSr_UiTypeWeekly", "AssistantSr_UiTypeWeekly");
+    public static string AssistantToolTitle_add_maintenance_note => S("AssistantToolTitle_add_maintenance_note", "AssistantToolTitle_add_maintenance_note");
+    public static string AssistantToolTitle_analyze_capacity_loss => S("AssistantToolTitle_analyze_capacity_loss", "AssistantToolTitle_analyze_capacity_loss");
+    public static string AssistantToolTitle_analyze_cpk => S("AssistantToolTitle_analyze_cpk", "AssistantToolTitle_analyze_cpk");
+    public static string AssistantToolTitle_analyze_defect_pareto => S("AssistantToolTitle_analyze_defect_pareto", "AssistantToolTitle_analyze_defect_pareto");
+    public static string AssistantToolTitle_analyze_idle_loss => S("AssistantToolTitle_analyze_idle_loss", "AssistantToolTitle_analyze_idle_loss");
+    public static string AssistantToolTitle_analyze_quality_loss => S("AssistantToolTitle_analyze_quality_loss", "AssistantToolTitle_analyze_quality_loss");
+    public static string AssistantToolTitle_analyze_quality_trend => S("AssistantToolTitle_analyze_quality_trend", "AssistantToolTitle_analyze_quality_trend");
+    public static string AssistantToolTitle_analyze_spc => S("AssistantToolTitle_analyze_spc", "AssistantToolTitle_analyze_spc");
+    public static string AssistantToolTitle_analyze_speed_loss => S("AssistantToolTitle_analyze_speed_loss", "AssistantToolTitle_analyze_speed_loss");
+    public static string AssistantToolTitle_compare_recipe_quality => S("AssistantToolTitle_compare_recipe_quality", "AssistantToolTitle_compare_recipe_quality");
+    public static string AssistantToolTitle_compare_shift_quality => S("AssistantToolTitle_compare_shift_quality", "AssistantToolTitle_compare_shift_quality");
+    public static string AssistantToolTitle_create_followup_task => S("AssistantToolTitle_create_followup_task", "AssistantToolTitle_create_followup_task");
+    public static string AssistantToolTitle_create_maintenance_order => S("AssistantToolTitle_create_maintenance_order", "AssistantToolTitle_create_maintenance_order");
+    public static string AssistantToolTitle_create_quality_investigation => S("AssistantToolTitle_create_quality_investigation", "AssistantToolTitle_create_quality_investigation");
+    public static string AssistantToolTitle_delete_knowledge => S("AssistantToolTitle_delete_knowledge", "AssistantToolTitle_delete_knowledge");
+    public static string AssistantToolTitle_diagnose_defect_rate_rise => S("AssistantToolTitle_diagnose_defect_rate_rise", "AssistantToolTitle_diagnose_defect_rate_rise");
+    public static string AssistantToolTitle_estimate_improvement_benefit => S("AssistantToolTitle_estimate_improvement_benefit", "AssistantToolTitle_estimate_improvement_benefit");
+    public static string AssistantToolTitle_export_shift_report => S("AssistantToolTitle_export_shift_report", "AssistantToolTitle_export_shift_report");
+    public static string AssistantToolTitle_follow_topic => S("AssistantToolTitle_follow_topic", "AssistantToolTitle_follow_topic");
+    public static string AssistantToolTitle_forget_memory => S("AssistantToolTitle_forget_memory", "AssistantToolTitle_forget_memory");
+    public static string AssistantToolTitle_import_knowledge => S("AssistantToolTitle_import_knowledge", "AssistantToolTitle_import_knowledge");
+    public static string AssistantToolTitle_list_accounts => S("AssistantToolTitle_list_accounts", "AssistantToolTitle_list_accounts");
+    public static string AssistantToolTitle_list_addresses => S("AssistantToolTitle_list_addresses", "AssistantToolTitle_list_addresses");
+    public static string AssistantToolTitle_list_alarms => S("AssistantToolTitle_list_alarms", "AssistantToolTitle_list_alarms");
+    public static string AssistantToolTitle_list_audit => S("AssistantToolTitle_list_audit", "AssistantToolTitle_list_audit");
+    public static string AssistantToolTitle_list_barcodes => S("AssistantToolTitle_list_barcodes", "AssistantToolTitle_list_barcodes");
+    public static string AssistantToolTitle_list_config => S("AssistantToolTitle_list_config", "AssistantToolTitle_list_config");
+    public static string AssistantToolTitle_list_defects => S("AssistantToolTitle_list_defects", "AssistantToolTitle_list_defects");
+    public static string AssistantToolTitle_list_device_config => S("AssistantToolTitle_list_device_config", "AssistantToolTitle_list_device_config");
+    public static string AssistantToolTitle_list_exports => S("AssistantToolTitle_list_exports", "AssistantToolTitle_list_exports");
+    public static string AssistantToolTitle_list_fault_cases => S("AssistantToolTitle_list_fault_cases", "AssistantToolTitle_list_fault_cases");
+    public static string AssistantToolTitle_list_knowledge => S("AssistantToolTitle_list_knowledge", "AssistantToolTitle_list_knowledge");
+    public static string AssistantToolTitle_list_memories => S("AssistantToolTitle_list_memories", "AssistantToolTitle_list_memories");
+    public static string AssistantToolTitle_list_recipes => S("AssistantToolTitle_list_recipes", "AssistantToolTitle_list_recipes");
+    public static string AssistantToolTitle_list_runtime => S("AssistantToolTitle_list_runtime", "AssistantToolTitle_list_runtime");
+    public static string AssistantToolTitle_list_snapshots => S("AssistantToolTitle_list_snapshots", "AssistantToolTitle_list_snapshots");
+    public static string AssistantToolTitle_list_status => S("AssistantToolTitle_list_status", "AssistantToolTitle_list_status");
+    public static string AssistantToolTitle_list_work_orders => S("AssistantToolTitle_list_work_orders", "AssistantToolTitle_list_work_orders");
+    public static string AssistantToolTitle_query_alarm_diagnosis => S("AssistantToolTitle_query_alarm_diagnosis", "AssistantToolTitle_query_alarm_diagnosis");
+    public static string AssistantToolTitle_query_alarm_duration => S("AssistantToolTitle_query_alarm_duration", "AssistantToolTitle_query_alarm_duration");
+    public static string AssistantToolTitle_query_downtime => S("AssistantToolTitle_query_downtime", "AssistantToolTitle_query_downtime");
+    public static string AssistantToolTitle_query_fault_experience => S("AssistantToolTitle_query_fault_experience", "AssistantToolTitle_query_fault_experience");
+    public static string AssistantToolTitle_query_inspections => S("AssistantToolTitle_query_inspections", "AssistantToolTitle_query_inspections");
+    public static string AssistantToolTitle_query_ncr => S("AssistantToolTitle_query_ncr", "AssistantToolTitle_query_ncr");
+    public static string AssistantToolTitle_query_oee => S("AssistantToolTitle_query_oee", "AssistantToolTitle_query_oee");
+    public static string AssistantToolTitle_query_output => S("AssistantToolTitle_query_output", "AssistantToolTitle_query_output");
+    public static string AssistantToolTitle_query_quality_overview => S("AssistantToolTitle_query_quality_overview", "AssistantToolTitle_query_quality_overview");
+    public static string AssistantToolTitle_query_shift_report => S("AssistantToolTitle_query_shift_report", "AssistantToolTitle_query_shift_report");
+    public static string AssistantToolTitle_query_sql => S("AssistantToolTitle_query_sql", "AssistantToolTitle_query_sql");
+    public static string AssistantToolTitle_rank_improvement_opportunities => S("AssistantToolTitle_rank_improvement_opportunities", "AssistantToolTitle_rank_improvement_opportunities");
+    public static string AssistantToolTitle_read_export => S("AssistantToolTitle_read_export", "AssistantToolTitle_read_export");
+    public static string AssistantToolTitle_read_log => S("AssistantToolTitle_read_log", "AssistantToolTitle_read_log");
+    public static string AssistantToolTitle_read_manual => S("AssistantToolTitle_read_manual", "AssistantToolTitle_read_manual");
+    public static string AssistantToolTitle_record_repair_action => S("AssistantToolTitle_record_repair_action", "AssistantToolTitle_record_repair_action");
+    public static string AssistantToolTitle_record_repair_result => S("AssistantToolTitle_record_repair_result", "AssistantToolTitle_record_repair_result");
+    public static string AssistantToolTitle_render_chart => S("AssistantToolTitle_render_chart", "AssistantToolTitle_render_chart");
+    public static string AssistantToolTitle_save_analysis_report => S("AssistantToolTitle_save_analysis_report", "AssistantToolTitle_save_analysis_report");
+    public static string AssistantToolTitle_save_memory => S("AssistantToolTitle_save_memory", "AssistantToolTitle_save_memory");
+    public static string AssistantToolTitle_search_knowledge => S("AssistantToolTitle_search_knowledge", "AssistantToolTitle_search_knowledge");
+    public static string AssistantToolTitle_submit_case_feedback => S("AssistantToolTitle_submit_case_feedback", "AssistantToolTitle_submit_case_feedback");
+    public static string AssistantToolTitle_submit_diagnosis_feedback => S("AssistantToolTitle_submit_diagnosis_feedback", "AssistantToolTitle_submit_diagnosis_feedback");
+    public static string AssistantToolTitle_trace_defect_batch => S("AssistantToolTitle_trace_defect_batch", "AssistantToolTitle_trace_defect_batch");
+    public static string AssistantToolTitle_web_fetch => S("AssistantToolTitle_web_fetch", "AssistantToolTitle_web_fetch");
+    public static string AssistantToolTitle_web_search => S("AssistantToolTitle_web_search", "AssistantToolTitle_web_search");
     public static string AssistantUi_ActionComparePreviousShift => S("AssistantUi_ActionComparePreviousShift", "AssistantUi_ActionComparePreviousShift");
     public static string AssistantUi_ActionCreateFollowUpTask => S("AssistantUi_ActionCreateFollowUpTask", "AssistantUi_ActionCreateFollowUpTask");
     public static string AssistantUi_ActionExportReport => S("AssistantUi_ActionExportReport", "AssistantUi_ActionExportReport");
@@ -13352,6 +13804,7 @@ public static class Strings
     public static string Assistant_Send => S("Assistant_Send", "Assistant_Send");
     public static string Assistant_Stop => S("Assistant_Stop", "Assistant_Stop");
     public static string Assistant_Stopped => S("Assistant_Stopped", "Assistant_Stopped");
+    public static string Assistant_SysLang => S("Assistant_SysLang", "Assistant_SysLang");
     public static string Assistant_Title => S("Assistant_Title", "Assistant_Title");
     public static string Assistant_TooLong => S("Assistant_TooLong", "Assistant_TooLong");
     public static string Assistant_Transcript => S("Assistant_Transcript", "Assistant_Transcript");
@@ -13383,8 +13836,12 @@ public static class Strings
     public static string Audit_Detail_RoleMustChangePwd => S("Audit_Detail_RoleMustChangePwd", "Audit_Detail_RoleMustChangePwd");
     public static string Audit_Detail_SnQuery => S("Audit_Detail_SnQuery", "Audit_Detail_SnQuery");
     public static string Audit_Detail_WoAdd => S("Audit_Detail_WoAdd", "Audit_Detail_WoAdd");
+    public static string Common_ClauseSeparator => S("Common_ClauseSeparator", "Common_ClauseSeparator");
+    public static string Common_ColonSeparator => S("Common_ColonSeparator", "Common_ColonSeparator");
+    public static string Common_CommaSeparator => S("Common_CommaSeparator", "Common_CommaSeparator");
     public static string Common_Hide => S("Common_Hide", "Common_Hide");
     public static string Common_Language => S("Common_Language", "Common_Language");
+    public static string Common_ListSeparator => S("Common_ListSeparator", "Common_ListSeparator");
     public static string Common_RestartRequired => S("Common_RestartRequired", "Common_RestartRequired");
     public static string Common_Save => S("Common_Save", "Common_Save");
     public static string Common_Show => S("Common_Show", "Common_Show");
@@ -13595,6 +14052,11 @@ public static class Strings
     public static string F_DevicesSaved => S("F_DevicesSaved", "F_DevicesSaved");
     public static string F_QueryFailed => S("F_QueryFailed", "F_QueryFailed");
     public static string F_ShiftConfigChanged => S("F_ShiftConfigChanged", "F_ShiftConfigChanged");
+    public static string Help_BackToTop => S("Help_BackToTop", "Help_BackToTop");
+    public static string Help_BackToTopFooter => S("Help_BackToTopFooter", "Help_BackToTopFooter");
+    public static string Help_BackToTopShort => S("Help_BackToTopShort", "Help_BackToTopShort");
+    public static string Help_ZoomIn => S("Help_ZoomIn", "Help_ZoomIn");
+    public static string Help_ZoomOut => S("Help_ZoomOut", "Help_ZoomOut");
     public static string Hh_BoardHint => S("Hh_BoardHint", "Hh_BoardHint");
     public static string Hh_BoardMeta => S("Hh_BoardMeta", "Hh_BoardMeta");
     public static string Hh_BoardTitle => S("Hh_BoardTitle", "Hh_BoardTitle");
@@ -14809,6 +15271,7 @@ public static class Strings
     public static string Msg_ShiftConfigurationChanged => S("Msg_ShiftConfigurationChanged", "Msg_ShiftConfigurationChanged");
     public static string Msg_ShiftOKNGTotalQualityAlarms => S("Msg_ShiftOKNGTotalQualityAlarms", "Msg_ShiftOKNGTotalQualityAlarms");
     public static string Msg_ShiftOutputComparison => S("Msg_ShiftOutputComparison", "Msg_ShiftOutputComparison");
+    public static string Msg_SingleInstanceMutexFailed => S("Msg_SingleInstanceMutexFailed", "Msg_SingleInstanceMutexFailed");
     public static string Msg_SpeedPcsH => S("Msg_SpeedPcsH", "Msg_SpeedPcsH");
     public static string Msg_StartCannotEnd => S("Msg_StartCannotEnd", "Msg_StartCannotEnd");
     public static string Msg_StartOrder => S("Msg_StartOrder", "Msg_StartOrder");
@@ -14912,6 +15375,7 @@ public static class Strings
     public static string Prompt_CSVFileEmptyHasNoData => S("Prompt_CSVFileEmptyHasNoData", "Prompt_CSVFileEmptyHasNoData");
     public static string Prompt_CSVHasRowsTotalRowsFailed => S("Prompt_CSVHasRowsTotalRowsFailed", "Prompt_CSVHasRowsTotalRowsFailed");
     public static string Prompt_ChainTriggerTimesWithin5Minute => S("Prompt_ChainTriggerTimesWithin5Minute", "Prompt_ChainTriggerTimesWithin5Minute");
+    public static string Prompt_ChartTitleWithUnit => S("Prompt_ChartTitleWithUnit", "Prompt_ChartTitleWithUnit");
     public static string Prompt_ChooseImportModeYesReplaceClear => S("Prompt_ChooseImportModeYesReplaceClear", "Prompt_ChooseImportModeYesReplaceClear");
     public static string Prompt_ClearCurrentValueCounterAlarmReset => S("Prompt_ClearCurrentValueCounterAlarmReset", "Prompt_ClearCurrentValueCounterAlarmReset");
     public static string Prompt_ClearError => S("Prompt_ClearError", "Prompt_ClearError");

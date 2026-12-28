@@ -39,8 +39,8 @@ public static class AssistantPrompt
     /// </summary>
     public const string Format = "回答用简洁的 Markdown 排版：可用标题、列表、表格、**加粗**、`行内代码` 和代码块；不要输出 HTML 或内联样式。数值只能取自工具查询结果；趋势对比适合用表格，需要成图时调用 render_chart 工具，不要用字符画图。";
 
-    /// <summary>实际发给模型的系统提示词：基础约束 + 排版约定。</summary>
-    public static string FullSystem => System + "\n" + Format;
+    /// <summary>实际发给模型的系统提示词：基础约束 + 排版约定 + 当前界面语言指令（模型用界面语言作答）。</summary>
+    public static string FullSystem => System + "\n" + Format + "\n" + MainAPP.Resources.Strings.Assistant_SysLang;
 
     /// <summary>
     /// 按字符计 token。中文、数字和 JSON 标点在这块模型上接近一字一词，英文会估多。

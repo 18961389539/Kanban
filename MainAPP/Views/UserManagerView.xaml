@@ -469,7 +469,7 @@
                             </Style>
                         </Button.Style>
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="＋ " /><TextBlock Text="{x:Static resources:Strings.Msg_AddUser}" />
+                            <TextBlock Text="+ " /><TextBlock Text="{x:Static resources:Strings.Msg_AddUser}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>

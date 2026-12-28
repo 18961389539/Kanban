@@ -41,7 +41,7 @@
                             </Style>
                         </Border.Style>
                         <TextBlock FontSize="{DynamicResource FontSizeCaption}" FontWeight="Bold" Foreground="White"
-                                   Text="{Binding ActiveAlarmTotalCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F291}" />
+                                   Text="{Binding ActiveAlarmTotalCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Times4}" />
                     </Border>
                     <!-- 截断提示：活跃报警超过主页展示上限时显示 -->
                     <TextBlock Margin="8,0,0,0" VerticalAlignment="Center"

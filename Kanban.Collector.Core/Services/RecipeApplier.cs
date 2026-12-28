@@ -36,7 +36,7 @@ public sealed class RecipeApplier(IServiceProvider services)
 
         if (recipe.LoadErrors.Count > 0)
             return new RecipeApplyResultDto(false,
-                string.Format(RecipeValidationMessages.RecipeLoadInvalid, string.Join("；", recipe.LoadErrors)),
+                string.Format(RecipeValidationMessages.RecipeLoadInvalid, string.Join(ServerText.Get("Common_ClauseSeparator", "；"), recipe.LoadErrors)),
                 itemResults);
 
         var connectionManager = services.GetRequiredService<PlcConnectionManager>();
@@ -47,7 +47,7 @@ public sealed class RecipeApplier(IServiceProvider services)
 
         var preErrors = RecipeValidator.Validate(recipe);
         if (preErrors.Count > 0)
-            return new RecipeApplyResultDto(false, string.Join("；", preErrors), itemResults);
+            return new RecipeApplyResultDto(false, string.Join(ServerText.Get("Common_ClauseSeparator", "；"), preErrors), itemResults);
 
         if (IsDeviceRunning(device))
             return new RecipeApplyResultDto(false, RecipeValidationMessages.RecipeDeviceRunning, itemResults);
@@ -220,7 +220,7 @@ public sealed class RecipeApplier(IServiceProvider services)
     private static string WithRollback(string rolledBackMessage, List<string> failedRollback)
         => failedRollback.Count == 0
             ? rolledBackMessage
-            : string.Format(RecipeValidationMessages.RecipeRollbackIncomplete, string.Join("、", failedRollback));
+            : string.Format(RecipeValidationMessages.RecipeRollbackIncomplete, string.Join(ServerText.Get("Common_ListSeparator", "、"), failedRollback));
 
     private static bool TryRead(IDeviceAdapter adapter, RecipeItem item, out string value, out string error)
     {
@@ -255,7 +255,7 @@ public sealed class RecipeApplier(IServiceProvider services)
                 value = rs.Content;
                 return true;
             default:
-                error = $"不支持的数据类型 {item.DataType}";
+                error = string.Format(RecipeValidationMessages.RecipeUnsupportedType, item.DataType);
                 return false;
         }
     }

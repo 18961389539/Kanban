@@ -5,6 +5,7 @@ Kanban.Collector.Core/Data/DatabaseProvider.cs	数据库 {databasePath} 的旧�
 Kanban.Collector.Core/Data/DatabaseProvider.cs	请先备份数据库并执行数据迁移或恢复兼容版本。
 Kanban.Collector.Core/Data/DeviceRepository.cs	缺陷
 Kanban.Collector.Core/Data/DeviceRepository.cs	计数报警
+Kanban.Collector.Core/Data/RecipeStore.cs	；
 Kanban.Collector.Core/Localization/ConnectionStatusMessages.cs	... (第{0}次)
 Kanban.Collector.Core/Localization/ConnectionStatusMessages.cs	已连接
 Kanban.Collector.Core/Localization/ConnectionStatusMessages.cs	未连接
@@ -136,27 +137,21 @@ Kanban.Collector.Core/Models/AiModelConfig.cs	诊断
 Kanban.Collector.Core/Models/AiModelConfig.cs	资料
 Kanban.Collector.Core/Models/AiModelConfig.cs	趋势
 Kanban.Collector.Core/Models/AiModelConfig.cs	跨月
-Kanban.Collector.Core/Models/DataSource.cs	{Name}（定时采集）
-Kanban.Collector.Core/Models/DataSource.cs	值1
-Kanban.Collector.Core/Models/ShiftConfig.cs	默认班次
-Kanban.Collector.Core/Services/AcquisitionDiagnosticsStore.cs	PLC 未连接
-Kanban.Collector.Core/Services/AcquisitionDiagnosticsStore.cs	所有设备读取失败
 Kanban.Collector.Core/Services/AlarmHistoryStore.cs	报警事件
 Kanban.Collector.Core/Services/AlarmStateTracker.cs	恢复
 Kanban.Collector.Core/Services/AlarmStateTracker.cs	触发
-Kanban.Collector.Core/Services/AllenBradleyAddressCodec.cs	不是有效的罗克韦尔标签地址: {address}
-Kanban.Collector.Core/Services/AllenBradleyAddressCodec.cs	地址不能为空
 Kanban.Collector.Core/Services/AppSettings.Persistence.cs	settings.json 版本 {0} 高于当前程序支持的版本 {1}，请升级程序后再使用此配置文件。原文件已保留。
 Kanban.Collector.Core/Services/AppSettings.Persistence.cs	夜班
 Kanban.Collector.Core/Services/AppSettings.Persistence.cs	白班
 Kanban.Collector.Core/Services/AppSettings.Persistence.cs	配置文件 settings.json 损坏（{0}），已备份为 settings.json.corrupt。已恢复为默认设置，请重新保存配置。
 Kanban.Collector.Core/Services/AppSettings.Validation.cs	连接档案 '{profileId}'：{message}
-Kanban.Collector.Core/Services/AppSettings.cs	生产看板
 Kanban.Collector.Core/Services/AuditService.cs	审计
+Kanban.Collector.Core/Services/DataSourceReader.cs	, matches.Select(registration => registration.OriginalReader.GetType().Name))}。
 Kanban.Collector.Core/Services/DataSourceReader.cs	reader 不支持{operation}。
 Kanban.Collector.Core/Services/DataSourceReader.cs	reader 不支持回执写入。
 Kanban.Collector.Core/Services/DataSourceReader.cs	reader 不支持触发读取。
 Kanban.Collector.Core/Services/DataSourceReader.cs	reader 不支持该值类型。
+Kanban.Collector.Core/Services/DataSourceReader.cs	、
 Kanban.Collector.Core/Services/DataSourceReader.cs	值类型 {value.DataType}
 Kanban.Collector.Core/Services/DataSourceReader.cs	地址不可读: {address}
 Kanban.Collector.Core/Services/DataSourceReader.cs	地址格式无效（需要{expectedType}）: {address}
@@ -166,7 +161,9 @@ Kanban.Collector.Core/Services/DataSourceReader.cs	触发读取
 Kanban.Collector.Core/Services/DataSourceReader.cs	读取值无效。
 Kanban.Collector.Core/Services/DefectHistoryStore.cs	缺陷历史快照
 Kanban.Collector.Core/Services/DefectHistoryStore.cs	缺陷快照
+Kanban.Collector.Core/Services/DeviceAdapter.cs	, matches.Select(adapter => adapter.GetType().Name))}。
 Kanban.Collector.Core/Services/DeviceAdapter.cs	PLC 品牌 {brand} 注册了多个适配器：{string.Join(
+Kanban.Collector.Core/Services/DeviceAdapter.cs	、
 Kanban.Collector.Core/Services/DeviceAdapter.cs	以下协议/PLC 品牌组合注册了多个适配器：{detail}。每个组合只能注册一个适配器。
 Kanban.Collector.Core/Services/DeviceStatusTracker.cs	待机
 Kanban.Collector.Core/Services/DeviceStatusTracker.cs	报警
@@ -178,21 +175,9 @@ Kanban.Collector.Core/Services/DeviceStatusTracker.cs	离线(采集空窗)
 Kanban.Collector.Core/Services/DeviceStatusTracker.cs	运行
 Kanban.Collector.Core/Services/HslAllenBradleyDriver.cs	强迫关闭
 Kanban.Collector.Core/Services/HslAllenBradleyDriver.cs	远程关闭
-Kanban.Collector.Core/Services/KeyenceAddressCodec.cs	Keyence 地址超出有效范围: {address}
-Kanban.Collector.Core/Services/KeyenceAddressCodec.cs	不是有效的 Keyence MC 地址（如 DM100/MR100/D100/M100）: {address}
-Kanban.Collector.Core/Services/KeyenceAddressCodec.cs	地址不能为空
-Kanban.Collector.Core/Services/OmronAddressCodec.cs	不是有效的欧姆龙 FINS 地址: {address}
-Kanban.Collector.Core/Services/OmronAddressCodec.cs	地址不能为空
-Kanban.Collector.Core/Services/OmronAddressCodec.cs	欧姆龙地址区域 {area} 不支持位读取
-Kanban.Collector.Core/Services/PlcAddressParser.cs	地址不能为空
-Kanban.Collector.Core/Services/PlcAddressParser.cs	无法识别的地址格式: {trimmed}
 Kanban.Collector.Core/Services/PlcBrandDescriptors.cs	Omron ReadSplits {config.Omron.ReadSplits} 不在合法范围 (1-999)
-Kanban.Collector.Core/Services/PlcConnectionManager.cs	Collector 已连接
-Kanban.Collector.Core/Services/PlcConnectionManager.cs	未连接
-Kanban.Collector.Core/Services/PlcConnectionManager.cs	正在连接
 Kanban.Collector.Core/Services/PlcDataAcquisitionService.cs	NG数量
 Kanban.Collector.Core/Services/PlcDataAcquisitionService.cs	OK数量
-Kanban.Collector.Core/Services/PlcDataAcquisitionService.cs	PLC 未连接
 Kanban.Collector.Core/Services/PlcDataAcquisitionService.cs	停止采集服务超时（15s），轮询任务可能仍在运行，将交由 GC 回收；
 Kanban.Collector.Core/Services/PlcDataAcquisitionService.cs	全部设备手动清零
 Kanban.Collector.Core/Services/PlcDataAcquisitionService.cs	已禁用本进程内重新启动，待遗留任务退出后自动解除
@@ -208,7 +193,6 @@ Kanban.Collector.Core/Services/PlcErrorClassifier.cs	数量
 Kanban.Collector.Core/Services/PlcErrorClassifier.cs	权限
 Kanban.Collector.Core/Services/PlcErrorClassifier.cs	超时
 Kanban.Collector.Core/Services/PlcErrorClassifier.cs	连接
-Kanban.Collector.Core/Services/PlcRuntimeSession.cs	profile 采集失败
 Kanban.Collector.Core/Services/PlcScanPipeline.cs	可能原因：PLC 干扰、寄存器未初始化、或 DWord 地址未按 2 字对齐导致字重叠。本次保持上次可信值。
 Kanban.Collector.Core/Services/PlcScanPipeline.cs	忽略异常读值：设备 {Device} 的 {Item} 地址 {Address} 读到 {Value}（上次可信值 {Last}）。
 Kanban.Collector.Core/Services/PlcScanPipeline.cs	无
@@ -218,14 +202,9 @@ Kanban.Collector.Core/Services/PlcScanPipeline.cs	计数报警
 Kanban.Collector.Core/Services/ProductionBaselineStore.cs	产量计数器回退/清零：key={Key} 旧基线={Baseline} 新值={Raw} 作废累计={Lost}，当班差分将归零重计。
 Kanban.Collector.Core/Services/ProductionBaselineStore.cs	若非班次切换清零，请检查 PLC 计数器位宽（回绕）或是否有外部清零写入
 Kanban.Collector.Core/Services/ProductionHistoryStore.cs	生产快照
-Kanban.Collector.Core/Services/RecipeApplier.cs	不支持的数据类型 {item.DataType}
-Kanban.Collector.Core/Services/RecipeValidator.cs	参数[{i + 1}]
 Kanban.Collector.Core/Services/StatusTransitionHistoryStore.cs	状态转换
 Kanban.Collector.Core/Services/StatusTransitionHistoryStore.cs	状态转换记录
 Kanban.Collector.Core/Services/UnsupportedSettingsVersionException.cs	settings.json 版本 {version} 高于当前支持版本 {currentVersion}。
-Kanban.Collector.Core/Services/UserStore.cs	工程师
-Kanban.Collector.Core/Services/UserStore.cs	操作员
-Kanban.Collector.Core/Services/UserStore.cs	管理员
 Kanban.Collector/Hubs/KanbanHub.cs	SN 追溯查询失败 Sn={Sn} WorkOrderId={WorkOrderId}
 Kanban.Collector/Hubs/KanbanHub.cs	SPC 控制图查询失败 DeviceId={DeviceId} Item={Item}
 Kanban.Collector/Hubs/KanbanHub.cs	不良处置单查询失败
@@ -235,6 +214,7 @@ Kanban.Collector/Hubs/KanbanHub.cs	质量概览查询失败
 Kanban.Collector/Program.cs	Kanban.Collector 已在运行（单实例保护），本实例退出。
 Kanban.Collector/Services/ConfigSyncHandler.cs	失败
 Kanban.Collector/Services/ConfigSyncHandler.cs	成功
+Kanban.Collector/Services/ConfigSyncHandler.cs	（{result.Message}）
 Kanban.Collector/Services/HistoryQueryHandler.cs	历史查询时间范围 {From:o}~{To:o} 超过上限 {Days} 天，已截断为最近窗口（防全表扫描）
 Kanban.Collector/Services/HistoryQueryHandler.cs	批量历史查询子查询数 {Count} 超过上限 {Max}，已截断处理（防资源耗尽）
 Kanban.Contracts/Text/GbkMojibake.cs	夜班
@@ -276,7 +256,6 @@ MainAPP/App.xaml.cs	关窗预算已耗尽：释放 Host 仅保留 2s 尝试窗�
 MainAPP/App.xaml.cs	后台初始化失败: {ex.Message}
 MainAPP/App.xaml.cs	已加载本地化覆盖：{localizationOverride.AppliedCount} 项
 MainAPP/App.xaml.cs	授权检查完成：{licenseStatus}
-MainAPP/App.xaml.cs	无法建立 MainAPP 全局单实例互斥体：{ex.Message}
 MainAPP/App.xaml.cs	无法建立全局单实例互斥体：{_singleInstanceError}
 MainAPP/App.xaml.cs	本地化覆盖文件无效，已回退内置资源：{string.Join(
 MainAPP/App.xaml.cs	检测到已有实例在运行，禁止多开，准备退出
@@ -290,6 +269,7 @@ MainAPP/App.xaml.cs	退出清理失败: {ex.Message}
 MainAPP/App.xaml.cs	释放 Host 失败: {ex.Message}
 MainAPP/App.xaml.cs	释放 Host 超时（>{disposeSlice.TotalSeconds:0}s）：Store 排空未完成，未落盘数据可能丢失
 MainAPP/App.xaml.cs	默认以管理员自动登录：{adminUser.Username}
+MainAPP/Resources/AssistantActionVocabulary.cs	- {0}：{1} → {2}
 MainAPP/Resources/AssistantActionVocabulary.cs	AI 默认只读，不能直接写入数据库 {0}。{1}
 MainAPP/Resources/AssistantActionVocabulary.cs	AI 默认只读，通用 SQL 写入已停用。
 MainAPP/Resources/AssistantActionVocabulary.cs	【{0}】需要人工确认
@@ -425,6 +405,7 @@ MainAPP/Resources/AssistantActionVocabulary.cs	需要人工确认。
 MainAPP/Resources/AssistantActionVocabulary.cs	需要人工确认，但当前没有可用的确认界面，操作未执行。
 MainAPP/Resources/AssistantActionVocabulary.cs	高
 MainAPP/Resources/AssistantActionVocabulary.cs	（无字段变化）
+MainAPP/Resources/AssistantActionVocabulary.cs	；
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	PLC 或控制系统异常
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	{0:HH:mm:ss} 恢复 {1}
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	{0:HH:mm:ss} 报警 {1}（+{2:0.#}秒）
@@ -602,7 +583,9 @@ MainAPP/Resources/AssistantDiagnosisVocabulary.cs	驱动或电机过载
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	（备注：{0}）
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	，无后续报警
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	，比后续报警早 {0:0.#} 秒
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	；
 MainAPP/Resources/AssistantEvidenceVocabulary.cs	@"(?<num>-?\d+(?:\.\d+)?)\s*(?<unit>个百分点|百分点|％|%|件/小时|件每小时|小时|分钟|件|个|次|名|位)?
+MainAPP/Resources/AssistantEvidenceVocabulary.cs	@"[。！？；;\n，,]
 MainAPP/Resources/AssistantEvidenceVocabulary.cs	@"\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?|\d{1,2}月\d{1,2}日|\d{1,2}:\d{2}(?::\d{2})?
 MainAPP/Resources/AssistantEvidenceVocabulary.cs	OEE 损失
 MainAPP/Resources/AssistantEvidenceVocabulary.cs	OEE损失
@@ -706,6 +689,7 @@ MainAPP/Resources/AssistantEvidenceVocabulary.cs	这台
 MainAPP/Resources/AssistantEvidenceVocabulary.cs	这段时间没有查到可用数据，不能给出结论，也没有编造数值。
 MainAPP/Resources/AssistantEvidenceVocabulary.cs	选中设备
 MainAPP/Resources/AssistantEvidenceVocabulary.cs	额定产能
+MainAPP/Resources/AssistantEvidenceVocabulary.cs	％
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	- {0} {1}（{2}，案例 {3}，相似度 {4:0%}）
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	- {0} {1}（耗时{2}分钟，案例 {3}，相似度 {4:0%}）
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	- {0}次为{1}
@@ -855,8 +839,10 @@ MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	需要填写维修措施
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	需要填写解决方法。
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	需要提供案例编号，或提供设备名取最新待确认案例。
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	首发报警相同，报警序列相似度 {0:0%}
+MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	（{0}）
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	（以上结论由 AI 根据历史维修记录自动生成，当前状态为待确认；维修完成后请记录实际原因与解决方法，经确认后才会转为正式维修经验。）
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	（只显示最近 {0} 条）
+MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	，
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	，报警序列完全一致
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	，报警序列相似度 {0:0%}
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	@"^第[一二三四五六七八九十百零〇0-9]+[章节篇部分]|^\d+(\.\d+){1,3}[\s、.]+\S|^[一二三四五六七八九十]+、
@@ -874,6 +860,7 @@ MainAPP/Resources/AssistantKnowledgeVocabulary.cs	fmea分析
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	plc报警
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	{0}. {1}｜《{2}》 文件：{3}｜类型：{4}｜设备：{5}｜型号：{6}｜版本：{7}｜{8} 个片段｜导入于 {9}
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	{0}. 《{1}》 {2}（文件：{3}）
+MainAPP/Resources/AssistantKnowledgeVocabulary.cs	、
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	不支持的资料类型「{0}」，可选：{1}。
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	作业指导书
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	其他资料
@@ -983,8 +970,13 @@ MainAPP/Resources/AssistantKnowledgeVocabulary.cs	需要提供要导入的文件
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	验收
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	验收报告
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	验收文件
+MainAPP/Resources/AssistantKnowledgeVocabulary.cs	（
+MainAPP/Resources/AssistantKnowledgeVocabulary.cs	（{0}）
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	（以上内容来自设备知识库；回答时请注明文件名称和页码或章节，资料未提及的内容不要编造。）
+MainAPP/Resources/AssistantKnowledgeVocabulary.cs	）
+MainAPP/Resources/AssistantKnowledgeVocabulary.cs	，
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	，只显示前 {0} 段
+MainAPP/Resources/AssistantKnowledgeVocabulary.cs	｜
 MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	- {0}：合格 {1} 件，不良 {2} 件（不良率 {3}），质量损失 {4} 件。
 MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	- {0}：报警 {1:0.##} 小时 / 待机 {2:0.##} 小时，空闲损失 {3} 件（报警 {4} + 待机 {5}）。
 MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	- {0}：理论 {1} 件 / 实际合格 {2} 件，产能损失 {3} 件（空闲 {4}、速度 {5}、质量 {6}；目标产能 {7} 件/小时）。
@@ -1005,6 +997,8 @@ MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	{0} 质量损失分析（�
 MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	{0} 速度损失分析（设备 {1} 台，运行 {2:0.##} 小时）：
 MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	{0}.{1}（可恢复 {2} 件/日，{3}）
 MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	| 优先级 | 改善项目 | 每日理论损失(件) | 预计可恢复比例 | 每日可恢复产量(件) |
+MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	、
+MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	。
 MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	主要改善机会：
 MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	产能损失分析
 MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	件
@@ -1055,6 +1049,10 @@ MainAPP/Resources/AssistantMemoryVocabulary.cs	- {id} {device} {topic}（关注�
 MainAPP/Resources/AssistantMemoryVocabulary.cs	[查询时间 {0:yyyy-MM-dd HH:mm:ss}；数据时效：历史数据（截至查询时间已入库的记录），有效期至 {1:yyyy-MM-dd HH:mm:ss}，过期需重新查询]
 MainAPP/Resources/AssistantMemoryVocabulary.cs	[查询时间 {0:yyyy-MM-dd HH:mm:ss}；数据时效：同时包含当前实时状态与截至查询时间的历史记录，实时部分仅查询时刻有效，再次引用必须重新查询；有效期至 {1:yyyy-MM-dd 
 MainAPP/Resources/AssistantMemoryVocabulary.cs	[查询时间 {0:yyyy-MM-dd HH:mm:ss}；数据时效：实时状态，仅查询时刻有效，再次引用必须重新查询；有效期至 {1:yyyy-MM-dd HH:mm:ss}]
+MainAPP/Resources/AssistantMemoryVocabulary.cs	{device}：{content}
+MainAPP/Resources/AssistantMemoryVocabulary.cs	{id} [{label}] {device}{content}（{extra}）
+MainAPP/Resources/AssistantMemoryVocabulary.cs	{label}：{message}
+MainAPP/Resources/AssistantMemoryVocabulary.cs	{topic}：{content}
 MainAPP/Resources/AssistantMemoryVocabulary.cs	}；留空按设备与主题自动生成。
 MainAPP/Resources/AssistantMemoryVocabulary.cs	【关注任务最新查询（查询时间 {now:yyyy-MM-dd HH:mm:ss}；有效期至 {validUntil:yyyy-MM-dd HH:mm:ss}；实时状态只代表查询时刻）】
 MainAPP/Resources/AssistantMemoryVocabulary.cs	【关注任务（短期记忆，到期作废；用户询问进展时必须重新调用查询工具获取最新数据，不能沿用旧结果）】
@@ -1163,6 +1161,7 @@ MainAPP/Resources/AssistantMemoryVocabulary.cs	那个问题
 MainAPP/Resources/AssistantMemoryVocabulary.cs	长期有效
 MainAPP/Resources/AssistantMemoryVocabulary.cs	饼图
 MainAPP/Resources/AssistantMemoryVocabulary.cs	饼状图
+MainAPP/Resources/AssistantMemoryVocabulary.cs	，
 MainAPP/Resources/AssistantMonitoringVocabulary.cs	OEE 异常
 MainAPP/Resources/AssistantMonitoringVocabulary.cs	严重
 MainAPP/Resources/AssistantMonitoringVocabulary.cs	个百分点
@@ -1235,6 +1234,7 @@ MainAPP/Resources/AssistantMonitoringVocabulary.cs	通信异常
 MainAPP/Resources/AssistantMonitoringVocabulary.cs	重复触发次数
 MainAPP/Resources/AssistantMonitoringVocabulary.cs	长时间停机
 MainAPP/Resources/AssistantMonitoringVocabulary.cs	高
+MainAPP/Resources/AssistantMonitoringVocabulary.cs	；
 MainAPP/Resources/AssistantQualityVocabulary.cs	1. 近 {0} 天不良率趋势
 MainAPP/Resources/AssistantQualityVocabulary.cs	2. 不良类型排名
 MainAPP/Resources/AssistantQualityVocabulary.cs	3. 设备对比
@@ -1260,6 +1260,7 @@ MainAPP/Resources/AssistantQualityVocabulary.cs	{0}/{1} {2} 样本 / {3} 判异
 MainAPP/Resources/AssistantQualityVocabulary.cs	{0}（{1:yyyy-MM-dd}）{2}，{3}，原因：{4}；措施：{5}。
 MainAPP/Resources/AssistantQualityVocabulary.cs	{0}（不良率 {1:0.0%}，{2}/{3} 件）
 MainAPP/Resources/AssistantQualityVocabulary.cs	{0}：不良率 {1:0.0%}（95% 区间 {2:0.0%}~{3:0.0%}），不良 {4} / 总 {5} 件
+MainAPP/Resources/AssistantQualityVocabulary.cs	、
 MainAPP/Resources/AssistantQualityVocabulary.cs	一般
 MainAPP/Resources/AssistantQualityVocabulary.cs	上升 {0:0.00} 个百分点
 MainAPP/Resources/AssistantQualityVocabulary.cs	下降 {0:0.00} 个百分点
@@ -1644,6 +1645,7 @@ MainAPP/Resources/AssistantShiftReportVocabulary.cs	请选择左侧的一份报�
 MainAPP/Resources/AssistantShiftReportVocabulary.cs	近7天
 MainAPP/Resources/AssistantShiftReportVocabulary.cs	还没有可导出的交接班报告。
 MainAPP/Resources/AssistantShiftReportVocabulary.cs	还没有生成交接班报告。
+MainAPP/Resources/AssistantShiftReportVocabulary.cs	；
 MainAPP/Resources/AssistantToolSelectionVocabulary.cs	不良
 MainAPP/Resources/AssistantToolSelectionVocabulary.cs	不良率升高
 MainAPP/Resources/AssistantToolSelectionVocabulary.cs	交接
@@ -1683,6 +1685,8 @@ MainAPP/Services/ChartService.cs	停机时长(分钟)
 MainAPP/Services/LocalLlama/AssistantAnswerCheck.cs	@"设备[：:]\s*([^\s　]+)
 MainAPP/Services/LocalLlama/AssistantAnswerCheck.cs	指标「{alias}」未在查询结果中出现。
 MainAPP/Services/LocalLlama/AssistantAnswerCheck.cs	设备「{name}」未在查询结果中出现。
+MainAPP/Services/LocalLlama/AssistantChartFactory.cs	:[...]}。
+MainAPP/Services/LocalLlama/AssistantChartFactory.cs	:[10,20]}。
 MainAPP/Services/LocalLlama/AssistantChartFactory.cs	labels 不能为空。
 MainAPP/Services/LocalLlama/AssistantChartFactory.cs	labels 最多 {MaxPoints} 个类目，现在有 {labels.Count} 个，请先汇总。
 MainAPP/Services/LocalLlama/AssistantChartFactory.cs	labels 里有空类目。
@@ -1691,6 +1695,8 @@ MainAPP/Services/LocalLlama/AssistantChartFactory.cs	series 最多 {MaxSeries} �
 MainAPP/Services/LocalLlama/AssistantChartFactory.cs	series 的每一项都要是 {\
 MainAPP/Services/LocalLlama/AssistantChartFactory.cs	series 需要 JSON 数组，每项形如 {\
 MainAPP/Services/LocalLlama/AssistantChartFactory.cs	type 只能是 line、bar 或 pie。
+MainAPP/Services/LocalLlama/AssistantChartFactory.cs	《
+MainAPP/Services/LocalLlama/AssistantChartFactory.cs	》
 MainAPP/Services/LocalLlama/AssistantChartFactory.cs	参数不是有效的 JSON。
 MainAPP/Services/LocalLlama/AssistantChartFactory.cs	参数必须是 JSON 对象。
 MainAPP/Services/LocalLlama/AssistantChartFactory.cs	图表没有生成：
@@ -1726,6 +1732,13 @@ MainAPP/Services/LocalLlama/AssistantConversation.cs	没有配置
 MainAPP/Services/LocalLlama/AssistantConversation.cs	禁止
 MainAPP/Services/LocalLlama/AssistantConversation.cs	联网查询失败
 MainAPP/Services/LocalLlama/AssistantConversation.cs	超时
+MainAPP/Services/LocalLlama/AssistantConversation.cs	；
+MainAPP/Services/LocalLlama/AssistantEvidenceFormatter.cs	, ids)}）
+MainAPP/Services/LocalLlama/AssistantEvidenceFormatter.cs	{store.DeviceDisplayName(item.Key)}：{facts}。
+MainAPP/Services/LocalLlama/AssistantEvidenceFormatter.cs	、
+MainAPP/Services/LocalLlama/AssistantEvidenceFormatter.cs	（{AssistantEvidenceText.EvidenceTag} {string.Join(
+MainAPP/Services/LocalLlama/AssistantEvidenceFormatter.cs	，
+MainAPP/Services/LocalLlama/AssistantFactSheet.Alarm.cs	, active)}。
 MainAPP/Services/LocalLlama/AssistantFactSheet.Alarm.cs	, shown)}。这是触发次数，不是当前还没恢复的条数。
 MainAPP/Services/LocalLlama/AssistantFactSheet.Alarm.cs	{group.Name} {group.Count} 次
 MainAPP/Services/LocalLlama/AssistantFactSheet.Alarm.cs	{period}没有报警记录。
@@ -1740,15 +1753,19 @@ MainAPP/Services/LocalLlama/AssistantFactSheet.Alarm.cs	当前没有未恢复报
 MainAPP/Services/LocalLlama/AssistantFactSheet.Alarm.cs	恢复
 MainAPP/Services/LocalLlama/AssistantFactSheet.Alarm.cs	报警记录 {alarm.DeviceName} {alarm.AlarmName}{address} {alarm.EventTime:yyyy-MM-dd HH:mm} {kind}。
 MainAPP/Services/LocalLlama/AssistantFactSheet.Alarm.cs	触发
+MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	)}。
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	)}，报警声音{(settings.EnableAlarmSound ?
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	)}，生成时刻 {Clock(settings.AutomaticDailyReportTime)}，{(settings.AutomaticDailyReportIsMaster ?
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	)}，界面缩放 {settings.UiScale * 100:0}%，轮播{(settings.IsDisplayCarouselActive ?
+MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	, parts)}。
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	AI 模型：{AiModelText()}
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	PLC 连接 {Blank(profile.Name)}：{BrandText(config.Brand)}，{Blank(config.IpAddress)}:{config.Port}，超时 {c
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	{Blank(shift.Name)} {Clock(shift.StartTime)} 至 {Clock(shift.EndTime)}
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	{device.Name.Trim()} 的地址：{string.Join(
+MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	{device.Name.Trim()}：{string.Join(
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	{period}没有审计记录。
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	{state}，机器码 {machine}
+MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	、
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	三菱
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	不良计数
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	不限
@@ -1822,7 +1839,9 @@ MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	阈值：综合 OEE {P
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	高
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	，校验未通过（{recipe.LoadErrorSummary}）
 MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	，范围 {BoundText(item.Min)}~{BoundText(item.Max)}
+MainAPP/Services/LocalLlama/AssistantFactSheet.Devices.cs	；
 MainAPP/Services/LocalLlama/AssistantFactSheet.Production.cs	)}{top.Alarm}，累计 {Hours(top.Seconds)} 小时（同一条报警触发到恢复配对求和，未恢复算到查询结束）。
+MainAPP/Services/LocalLlama/AssistantFactSheet.Production.cs	, names)}。
 MainAPP/Services/LocalLlama/AssistantFactSheet.Production.cs	, offline)}。这是现在的状态原因。
 MainAPP/Services/LocalLlama/AssistantFactSheet.Production.cs	{Math.Max(0, (int)Math.Round(remain.TotalMinutes))} 分钟
 MainAPP/Services/LocalLlama/AssistantFactSheet.Production.cs	{device.Name.Trim()}：停机 {Hours(alarm + paused)} 小时（报警 {Hours(alarm)} 小时，待机 {Hours(paused)} 小时），运行 {H
@@ -1878,10 +1897,12 @@ MainAPP/Services/LocalLlama/AssistantFactSheet.Production.cs	，按已运行小�
 MainAPP/Services/LocalLlama/AssistantFactSheet.Production.cs	，按已运行小时额定 {ideal:0} 件，还差 {pieces} 件
 MainAPP/Services/LocalLlama/AssistantFactSheet.Production.cs	，运行不足 5 秒，没有当前节拍
 MainAPP/Services/LocalLlama/AssistantFactSheet.Quality.cs	, names)}。这是种类，不是件数。
+MainAPP/Services/LocalLlama/AssistantFactSheet.Quality.cs	, shown)}。
 MainAPP/Services/LocalLlama/AssistantFactSheet.Quality.cs	{name.Trim()} {level}{count} 件
 MainAPP/Services/LocalLlama/AssistantFactSheet.Quality.cs	{period}没有新增缺陷件数。
 MainAPP/Services/LocalLlama/AssistantFactSheet.Quality.cs	{period}没有条码记录。
 MainAPP/Services/LocalLlama/AssistantFactSheet.Quality.cs	{period}缺陷新增（窗口差分，不是累计末值）：{string.Join(
+MainAPP/Services/LocalLlama/AssistantFactSheet.Quality.cs	、
 MainAPP/Services/LocalLlama/AssistantFactSheet.Quality.cs	一般
 MainAPP/Services/LocalLlama/AssistantFactSheet.Quality.cs	不良
 MainAPP/Services/LocalLlama/AssistantFactSheet.Quality.cs	严重
@@ -1962,11 +1983,15 @@ MainAPP/Services/LocalLlama/AssistantFactSheet.cs	没有这个查询。
 MainAPP/Services/LocalLlama/AssistantFactSheet.cs	这台
 MainAPP/Services/LocalLlama/AssistantFactSheet.cs	这次没有查到。
 MainAPP/Services/LocalLlama/AssistantFactSheet.cs	选中设备
+MainAPP/Services/LocalLlama/AssistantFactSheet.cs	；
+MainAPP/Services/LocalLlama/AssistantFileReader.cs	, LogDates(files).Take(14))}。
+MainAPP/Services/LocalLlama/AssistantFileReader.cs	, filter)}）
 MainAPP/Services/LocalLlama/AssistantFileReader.cs	\n（只列了前 {MaxListedFiles} 个。）
 MainAPP/Services/LocalLlama/AssistantFileReader.cs	\n（后面还有，未全部列出。）
 MainAPP/Services/LocalLlama/AssistantFileReader.cs	\n（手册还有相关内容，未全部列出。）
 MainAPP/Services/LocalLlama/AssistantFileReader.cs	yyyy年M月d日
 MainAPP/Services/LocalLlama/AssistantFileReader.cs	{bytes} 字节
+MainAPP/Services/LocalLlama/AssistantFileReader.cs	{entry.Label}/{entry.File.Name}，{SizeText(entry.File.Length)}，{entry.File.LastWriteTime:yyyy-MM-dd H
 MainAPP/Services/LocalLlama/AssistantFileReader.cs	{info}。文件是空的。
 MainAPP/Services/LocalLlama/AssistantFileReader.cs	{info}。文件里没有包含“{key}”的行。
 MainAPP/Services/LocalLlama/AssistantFileReader.cs	{info}。这是 {kind} 文件，只能看到文件信息，不能读出文字内容。
@@ -2019,6 +2044,7 @@ MainAPP/Services/LocalLlama/AssistantFileReader.cs	请问
 MainAPP/Services/LocalLlama/AssistantFileReader.cs	调试
 MainAPP/Services/LocalLlama/AssistantFileReader.cs	错误
 MainAPP/Services/LocalLlama/AssistantFileReader.cs	需要文件名，例如 Exports/xxx.csv。
+MainAPP/Services/LocalLlama/AssistantFileReader.cs	（{string.Join(
 MainAPP/Services/LocalLlama/AssistantPrompt.cs	\n（已截断）
 MainAPP/Services/LocalLlama/AssistantPrompt.cs	你是这块生产看板的问答助手。需要数据时自己调用工具。
 MainAPP/Services/LocalLlama/AssistantPrompt.cs	回答用简洁的 Markdown 排版：可用标题、列表、表格、**加粗**、`行内代码` 和代码块；不要输出 HTML 或内联样式。数值只能取自工具查询结果；趋势对比适合用表格，需要成图时调用 rend
@@ -2030,6 +2056,7 @@ MainAPP/Services/LocalLlama/AssistantQuery.cs	@"(?<m>\d{1,2})月(?<d>\d{1,2})日
 MainAPP/Services/LocalLlama/AssistantQuery.cs	@"(?<n>\d+)天前
 MainAPP/Services/LocalLlama/AssistantQuery.cs	@"(?<y>\d{4})年(?<m>\d{1,2})月
 MainAPP/Services/LocalLlama/AssistantQuery.cs	@"(?<y>\d{4})年(?<m>\d{1,2})月(?<d>\d{1,2})日
+MainAPP/Services/LocalLlama/AssistantQuery.cs	{Clock(window)}，{ScopeName(scope)}
 MainAPP/Services/LocalLlama/AssistantQuery.cs	{Clock(window)}，{ScopeName(scope)}：合格 {ok} 件，不良 {ng} 件，合计 {total} 件
 MainAPP/Services/LocalLlama/AssistantQuery.cs	{Clock(window)}，{ScopeName(scope)}：这次没有查到。
 MainAPP/Services/LocalLlama/AssistantQuery.cs	{Clock(window)}，合格率最低的是 {string.Join(
@@ -2105,6 +2132,7 @@ MainAPP/Services/LocalLlama/AssistantQuery.cs	这是班次窗口差分，不是�
 MainAPP/Services/LocalLlama/AssistantQuery.cs	这是窗口差分。
 MainAPP/Services/LocalLlama/AssistantQuery.cs	选中的设备
 MainAPP/Services/LocalLlama/AssistantQuery.cs	选中设备
+MainAPP/Services/LocalLlama/AssistantReportService.cs	
 MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	<blob {bytes.Length} 字节>
 MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	SQL 不能为空。
 MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	SQL 执行失败：
@@ -2112,6 +2140,8 @@ MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	SQL 里有未闭合的引号
 MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	SQL 里有未闭合的方括号。
 MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	SQL 里有未闭合的注释。
 MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	UPDATE / DELETE 必须带 WHERE 条件。
+MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	、
+MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	。
 MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	一次只能执行一条 SQL 语句。
 MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	写入只支持 INSERT / UPDATE / DELETE / REPLACE 单条语句。
 MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	写入完成，影响 {affected} 行。
@@ -2125,6 +2155,7 @@ MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	查询语句不允许包含 
 MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	没有这个数据库。可选：
 MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	（共 {rows} 行）
 MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	（只列前 {MaxReadRows} 行，结果还没跑完）
+MainAPP/Services/LocalLlama/AssistantSqlExecutor.cs	）。
 MainAPP/Services/LocalLlama/AssistantTools.cs	:[数值...]}，values 与 labels 等长，最多 6 个序列。数值必须来自本次查询结果，不得编造。
 MainAPP/Services/LocalLlama/AssistantTools.cs	JSON 字符串数组（或 JSON 数组），横轴类目或饼图分片名，如 [\
 MainAPP/Services/LocalLlama/AssistantTools.cs	JSON 数组，每项 {\
@@ -2141,6 +2172,8 @@ MainAPP/Services/LocalLlama/AssistantTools.cs	{tool} 查询条件无效：{ex.Me
 MainAPP/Services/LocalLlama/AssistantTools.cs	{tool} 查询超时：源数据在规定时间内没有返回，请缩小时间范围或关键词后重试。
 MainAPP/Services/LocalLlama/AssistantTools.cs	{tool} 没有权限访问这项数据。
 MainAPP/Services/LocalLlama/AssistantTools.cs	{tool} 联网查询失败：网络或服务不可用（{ex.Message}）。
+MainAPP/Services/LocalLlama/AssistantTools.cs	、
+MainAPP/Services/LocalLlama/AssistantTools.cs	。
 MainAPP/Services/LocalLlama/AssistantTools.cs	主要记录：
 MainAPP/Services/LocalLlama/AssistantTools.cs	产量
 MainAPP/Services/LocalLlama/AssistantTools.cs	产量快照
@@ -2232,10 +2265,12 @@ MainAPP/Services/LocalLlama/AssistantWebTools.cs	网页：{uri}\n标题：{title
 MainAPP/Services/LocalLlama/AssistantWebTools.cs	联网搜索失败，稍后再试。
 MainAPP/Services/LocalLlama/AssistantWebTools.cs	请提供搜索关键词。
 MainAPP/Services/LocalLlama/AssistantWebTools.cs	（网页没有可读取的正文。）
+MainAPP/Services/LocalLlama/FaultExperience/FaultExperienceService.cs	、
 MainAPP/Services/LocalLlama/Monitoring/AnomalyNotificationService.cs	分析异常事件原因
-MainAPP/Services/MarkdownHelpRenderer.cs	减小字号
-MainAPP/Services/MarkdownHelpRenderer.cs	回到顶部
-MainAPP/Services/MarkdownHelpRenderer.cs	增大字号
+MainAPP/Services/LocalLlama/Quality/QualityAnalysisService.cs	{hypothesis.Title}：{hypothesis.Evidence} {hypothesis.Verification}
+MainAPP/Services/LocalLlama/Quality/QualityAnalysisService.cs	：
+MainAPP/Services/LocalLlama/Quality/QualityAnalysisService.cs	；
+MainAPP/Services/RecipeJsonIOService.cs	；
 MainAPP/Services/RemoteAuditService.cs	远程审计
 MainAPP/Services/RemoteRuntimeSink.cs	元数据
 MainAPP/Services/RemoteRuntimeSink.cs	报警

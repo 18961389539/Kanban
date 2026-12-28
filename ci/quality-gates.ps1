@@ -19,6 +19,11 @@ try {
     & "$repoRoot\bin-shim\python.cmd" "$PSScriptRoot\generate_localization.py" --check --coverage-report --max-wpf-english-fallback-ratio $MaxWpfEnglishFallbackRatio --max-wpf-english-fallback-count $MaxWpfEnglishFallbackCount
     if ($LASTEXITCODE -ne 0) { throw "localization generation check failed" }
 
+    # 键引用审计：代码/XAML 引用的 Wpf/Core 键必须存在于 CSV（旧脚本未接入门禁，42 个旧数字键因此漏网）。
+    Write-Host "==> localization key references exist in CSV"
+    & "$repoRoot\bin-shim\python.cmd" "$PSScriptRoot\audit_missing_localization_keys.py"
+    if ($LASTEXITCODE -ne 0) { throw "referenced localization keys missing from Localization.csv" }
+
     # 分层守卫：XAML/Razor/AssistantUiVocabulary 零容忍；其余生产代码按 baseline 只拦新增。
     Write-Host "==> hardcoded Chinese display strings (strict + baseline guard)"
     & "$repoRoot\bin-shim\python.cmd" "$PSScriptRoot\scan_chinese_leaks.py" --check

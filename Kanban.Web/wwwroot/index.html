@@ -1,10 +1,47 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>生产看板</title>
+    <title>Kanban</title>
+    <script>
+        // 壳层启动前的语言兜底：WASM 加载完成前 / 启动失败时按浏览器语言选择中文、英文、日文、葡文。
+        (function () {
+            var raw = (navigator.language || 'zh-CN').toLowerCase();
+            var code = raw.indexOf('zh') === 0 ? 'zh' : raw.indexOf('ja') === 0 ? 'ja' : raw.indexOf('pt') === 0 ? 'pt' : 'en';
+            var tables = {
+                zh: {
+                    lang: 'zh-CN',
+                    title: '生产看板',
+                    error: '发生未处理错误（页面功能不受影响时可忽略；详情见浏览器控制台）',
+                    reload: '重新加载'
+                },
+                en: {
+                    lang: 'en-US',
+                    title: 'Production Dashboard',
+                    error: 'An unhandled error occurred (safe to ignore if the page still works; see browser console).',
+                    reload: 'Reload'
+                },
+                ja: {
+                    lang: 'ja-JP',
+                    title: '生産ダッシュボード',
+                    error: '未処理のエラーが発生しました（ページが正常に動作している場合は無視できます。詳細はブラウザのコンソールを確認してください）。',
+                    reload: '再読み込み'
+                },
+                pt: {
+                    lang: 'pt-BR',
+                    title: 'Painel de Produção',
+                    error: 'Ocorreu um erro não tratado (pode ignorar se a página continuar funcionando; veja o console do navegador).',
+                    reload: 'Recarregar'
+                }
+            };
+            var table = tables[code];
+            document.documentElement.lang = table.lang;
+            document.title = table.title;
+            window.__kanbanShellTexts = table;
+        })();
+    </script>
     <base href="/" />
     <link rel="preload" id="webassembly" />
     <link rel="stylesheet" href="css/app.css" />
@@ -33,15 +70,12 @@
         <span class="dismiss" onclick="document.getElementById('blazor-error-ui').style.display='none'">🗙</span>
     </div>
     <script>
-        // 错误横幅轻量语言检测：WASM 启动失败时 Blazor 本地化不可用，
-        // 只能按浏览器语言做 zh/非zh 兜底（ja/pt 回退英文）。
+        // 错误横幅文案跟随壳层语言兜底（WASM 启动失败时 Blazor 本地化不可用）。
         (function () {
-            var lang = (navigator.language || 'zh-CN').toLowerCase();
-            if (lang.indexOf('zh') !== 0) {
-                document.getElementById('blazor-error-msg').textContent =
-                    'An unhandled error occurred (safe to ignore if the page still works; see browser console).';
-                document.getElementById('blazor-error-reload').textContent = 'Reload';
-            }
+            var texts = window.__kanbanShellTexts;
+            if (!texts) return;
+            document.getElementById('blazor-error-msg').textContent = texts.error;
+            document.getElementById('blazor-error-reload').textContent = texts.reload;
         })();
     </script>
     <script>

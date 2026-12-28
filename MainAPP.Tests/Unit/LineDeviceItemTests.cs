@@ -126,7 +126,8 @@ public class LineDeviceItemTests
         Assert.Equal(1.5, item.ShiftProgressRatio, 3);
         Assert.Equal(1.0, item.ShiftProgressBarValue, 3);
         Assert.StartsWith("3,600 / 2,400", item.ShiftProgressText);
-        Assert.Contains("150", item.ShiftProgressText);
+        Assert.Contains("100%+", item.ShiftProgressText);
+        Assert.Contains("150.0%", item.ShiftProgressFullText);
     }
 
     [Fact]

@@ -436,7 +436,7 @@ public partial class RecipeManagerViewModel : ObservableObject, IDisposable, INa
         var errors = RecipeValidator.Validate(recipe, _recipeStore.Recipes);
         if (errors.Count > 0)
         {
-            _dialog.NotifyWarning(string.Format(Strings.Lbl_RecipeValidationFailed, string.Join("；", errors)));
+            _dialog.NotifyWarning(string.Format(Strings.Lbl_RecipeValidationFailed, string.Join(Strings.Common_ClauseSeparator, errors)));
             return;
         }
 
@@ -566,7 +566,7 @@ public partial class RecipeManagerViewModel : ObservableObject, IDisposable, INa
             }
 
             AuditLog.Record("Recipe.Apply", "Recipe", recipe.Id, succeeded: result.Success,
-                detail: $"{recipe.Name} -> {device.Name}：{result.Message}");
+                detail: $"{recipe.Name} -> {device.Name}{Strings.Common_ColonSeparator}{result.Message}");
 
             if (result.Success)
             {

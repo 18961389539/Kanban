@@ -13,10 +13,10 @@ namespace MainAPP.Converters;
 /// 
 /// 用法：
 ///   <!-- 旧（硬编码中文）：Text="{Binding Count, StringFormat={}{0:N0} 件}" -->
-///   <!-- 新（单值，支持多语言）：Text="{Binding Count, Converter={StaticResource LocFormatConverter}, ConverterParameter=F245}" -->
-///   <!-- 新（多值，支持多语言）：Text 内嵌 MultiBinding Converter={StaticResource LocFormatConverter} ConverterParameter=F292 ... -->
+///   <!-- 新（单值，支持多语言）：Text="{Binding Count, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Pcs7}" -->
+///   <!-- 新（多值，支持多语言）：Text 内嵌 MultiBinding Converter={StaticResource LocFormatConverter} ConverterParameter=Prompt_PcsHS ... -->
 /// 
-/// F245 = "{0:N0} 件"（中文）/ "{0:N0} pcs"（English）/ "{0:N0} 個"（日本語）
+/// Prompt_Pcs7 = "{0} 件"（中文）/ "{0} pcs"（English）/ "{0} 個"（日本語）
 /// </summary>
 public class StringFormatConverter : IValueConverter, IMultiValueConverter
 {

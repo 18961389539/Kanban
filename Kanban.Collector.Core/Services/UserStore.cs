@@ -2,6 +2,7 @@ using System.IO;
 using System.Text.Json.Serialization;
 using System.Collections.ObjectModel;
 using System.Text.Json;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
 using Serilog;
 
@@ -249,7 +250,7 @@ public class UserStore
             new User
             {
                 Username = "admin",
-                DisplayName = "管理员",
+                DisplayName = ServerText.Get("User_DefaultAdminName", "管理员"),
                 Role = UserRole.Admin,
                 PasswordHash = PasswordHasher.Hash(DefaultAdminPassword),
                 IsActive = true,
@@ -258,7 +259,7 @@ public class UserStore
             new User
             {
                 Username = "engineer",
-                DisplayName = "工程师",
+                DisplayName = ServerText.Get("User_DefaultEngineerName", "工程师"),
                 Role = UserRole.Engineer,
                 PasswordHash = PasswordHasher.Hash(DefaultEngineerPassword),
                 IsActive = true,
@@ -267,7 +268,7 @@ public class UserStore
             new User
             {
                 Username = "operator",
-                DisplayName = "操作员",
+                DisplayName = ServerText.Get("User_DefaultOperatorName", "操作员"),
                 Role = UserRole.Operator,
                 PasswordHash = string.Empty, // 免密账号
                 IsActive = true,
@@ -289,7 +290,7 @@ public class UserStore
         _users.Add(new User
         {
             Username = "operator",
-            DisplayName = "操作员",
+            DisplayName = ServerText.Get("User_DefaultOperatorName", "操作员"),
             Role = UserRole.Operator,
             PasswordHash = string.Empty, // 免密账号
             IsActive = true,

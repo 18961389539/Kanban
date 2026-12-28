@@ -262,6 +262,9 @@ public sealed class LocalizationGuardTests
         return clean.Length > 100 ? clean[..100] : clean;
     }
 
+    // 汉字 + CJK 标点/全角符号（与 ci/scan_chinese_leaks.py 的 CJK 正则保持一致）。
+    private static readonly Regex LeakMark = new(@"[\u4e00-\u9fff\u3000-\u303f\uff01-\uff5e]");
+
     private static IEnumerable<string> ScanCs(string relPath, string content)
     {
         foreach (var line in content.Split('\n'))
@@ -272,7 +275,7 @@ public sealed class LocalizationGuardTests
                 "ServerText.__FALLBACK__");
             foreach (Match m in Regex.Matches(stripped, "@?\\$?\"[^\"]*\""))
             {
-                if (Regex.IsMatch(m.Value, @"[\u4e00-\u9fff]"))
+                if (LeakMark.IsMatch(m.Value))
                     yield return CleanLiteral(m.Value);
             }
         }
@@ -285,14 +288,14 @@ public sealed class LocalizationGuardTests
         {
             var key = m.Groups[1].Value;
             var val = m.Groups[2].Value;
-            if (Regex.IsMatch(val, @"[\u4e00-\u9fff]") &&
+            if (LeakMark.IsMatch(val) &&
                 !key.StartsWith("x:") && !key.StartsWith("xmlns") && !key.StartsWith("mc:") &&
                 !key.StartsWith("d:") && !key.StartsWith("Style") && !key.StartsWith("Binding"))
                 yield return CleanLiteral(val);
         }
         foreach (var line in Regex.Replace(text, @"<[^>]*>", " ").Split('\n'))
         {
-            if (Regex.IsMatch(line, @"[\u4e00-\u9fff]"))
+            if (LeakMark.IsMatch(line))
                 yield return CleanLiteral(line);
         }
     }
@@ -308,7 +311,7 @@ public sealed class LocalizationGuardTests
                 LogMarkers.Any(m => trimmed.Contains(m)))
                 continue;
             var body = line.Split("//")[0];
-            if (Regex.IsMatch(body, @"[\u4e00-\u9fff]"))
+            if (LeakMark.IsMatch(body))
                 yield return CleanLiteral(body);
         }
     }
@@ -407,6 +410,115 @@ public sealed class LocalizationGuardTests
 
         Assert.True(missing.Count == 0,
             $"Export services must reference resx namespace and call Strings.*:\n{string.Join("\n", missing)}");
+    }
+
+    // ─── 测试 13：XAML 中 LocFormatConverter 的 ConverterParameter 必须是有效 Wpf 键 ───
+    // 回归：575804d 迁移语义键后 42 个旧数字键（F244/K699 等）仍被 XAML 引用，
+    // StringFormatConverter 找不到 key 时回退显示键名本身，界面出现 "F250" 字面量。
+    [Fact]
+    public void Xaml_LocFormatConverter_Keys_Exist_In_Catalog()
+    {
+        var root = RepoRoot();
+        var missing = new List<string>();
+        foreach (var file in Directory.EnumerateFiles(
+                     Path.Combine(root, "MainAPP"), "*.xaml", SearchOption.AllDirectories))
+        {
+            var rel = Path.GetRelativePath(root, file).Replace('\\', '/');
+            if (rel.Contains("/bin/", StringComparison.Ordinal) || rel.Contains("/obj/", StringComparison.Ordinal))
+                continue;
+
+            var lineNumber = 0;
+            foreach (var line in File.ReadLines(file))
+            {
+                lineNumber++;
+                if (!line.Contains("LocFormatConverter", StringComparison.Ordinal) ||
+                    !line.Contains("ConverterParameter=", StringComparison.Ordinal))
+                    continue;
+
+                var match = Regex.Match(line,
+                    "ConverterParameter=(?:\"([A-Za-z_][A-Za-z0-9_]*)\"|([A-Za-z_][A-Za-z0-9_]*))");
+                if (!match.Success) continue;
+
+                var key = match.Groups[1].Success ? match.Groups[1].Value : match.Groups[2].Value;
+                if (!LocalizationCatalog.IsKnownKey("Wpf", key))
+                    missing.Add($"{rel}:{lineNumber}: {key}");
+            }
+        }
+
+        Assert.True(missing.Count == 0,
+            $"XAML LocFormatConverter references missing Wpf keys:\n{string.Join("\n", missing)}");
+    }
+
+    // ─── 测试 14：ServerText / Core 直接引用的键必须存在于 Core 目录 ───
+    [Fact]
+    public void ServerText_Keys_Exist_In_Core_Catalog()
+    {
+        var root = RepoRoot();
+        var dirs = new[] { "MainAPP", "Kanban.Collector", "Kanban.Collector.Core", "Kanban.Web", "Kanban.Client", "Kanban.Contracts" };
+        var pattern = new Regex(@"ServerText\.(?:Get|Format)\(\s*""([A-Za-z_][A-Za-z0-9_]*)""");
+        var missing = new List<string>();
+        foreach (var dir in dirs)
+        {
+            var folder = Path.Combine(root, dir);
+            if (!Directory.Exists(folder)) continue;
+            foreach (var file in Directory.EnumerateFiles(folder, "*.cs", SearchOption.AllDirectories))
+            {
+                var rel = Path.GetRelativePath(root, file).Replace('\\', '/');
+                if (rel.Contains("/bin/", StringComparison.Ordinal) || rel.Contains("/obj/", StringComparison.Ordinal))
+                    continue;
+                foreach (Match match in pattern.Matches(File.ReadAllText(file)))
+                {
+                    var key = match.Groups[1].Value;
+                    if (!LocalizationCatalog.IsKnownKey("Core", key))
+                        missing.Add($"{rel}: {key}");
+                }
+            }
+        }
+        Assert.True(missing.Count == 0,
+            $"ServerText references missing Core keys:\n{string.Join("\n", missing.Take(30))}");
+    }
+
+    // ─── 测试 15：RecipeValidationMessages 属性均有 Core 资源键 ───
+    [Fact]
+    public void RecipeValidationMessages_Properties_Have_Core_Catalog_Keys()
+    {
+        var properties = typeof(Kanban.Collector.Core.Localization.RecipeValidationMessages)
+            .GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)
+            .Where(property => property.PropertyType == typeof(string))
+            .ToList();
+        Assert.True(properties.Count >= 40, $"RecipeValidationMessages 属性数异常: {properties.Count}");
+
+        var missing = properties
+            .Where(property => string.IsNullOrWhiteSpace(LocalizationCatalog.Get("Core", property.Name, "zh-CN")))
+            .Select(property => property.Name)
+            .ToList();
+        Assert.True(missing.Count == 0,
+            $"RecipeValidationMessages properties missing Core keys: {string.Join(", ", missing)}");
+    }
+
+    // ─── 测试 16：Assistant 工具标题均有 Wpf 本地化键 ───
+    [Fact]
+    public void AssistantToolTitles_Have_Wpf_Catalog_Keys()
+    {
+        var missing = MainAPP.Services.AssistantToolCatalog.All
+            .Where(tool => !LocalizationCatalog.IsKnownKey("Wpf", "AssistantToolTitle_" + tool.Name))
+            .Select(tool => tool.Name)
+            .ToList();
+        Assert.True(missing.Count == 0,
+            $"Assistant tool titles missing Wpf keys: {string.Join(", ", missing)}");
+    }
+
+    // ─── 测试 17：中文泄漏基线只允许下降（防止维护模式静默吸收新增泄漏）───
+    [Fact]
+    public void ChineseLeakBaseline_DoesNotGrow()
+    {
+        const int maxBaselineEntries = 2297;
+        var path = Path.Combine(AppContext.BaseDirectory, "LocalizationChineseLeakBaseline.txt");
+        Assert.True(File.Exists(path), $"基线文件不存在: {path}");
+        var count = File.ReadAllLines(path).Count(line => !string.IsNullOrWhiteSpace(line));
+        Assert.True(count <= maxBaselineEntries,
+            $"中文泄漏基线增长到 {count} 条（上限 {maxBaselineEntries}）。" +
+            "基线只允许下降：优先迁移到 CSV，确需保留的固定文案请评审后再下调本常量。");
     }
 
     // ─── 测试 12：Core 共享文案资源名与程序集约定一致（RootNamespace=Kanban.Collector.Core）───

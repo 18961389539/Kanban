@@ -214,7 +214,7 @@ public partial class AppSettings : ObservableObject
     set => SetProperty(ref _uiScale, value);
     }
 
-    private string _appTitle = "生产看板";
+    private string _appTitle = ServerText.Get("Sv_DefaultAppTitle", "生产看板");
 
     /// <summary>
     /// 看板标题（窗口/页面标题，settings.json 可配置）。

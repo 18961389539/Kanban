@@ -311,7 +311,7 @@ public partial class LineDeviceItem : ObservableObject, IDisposable
                 .Select(Services.AlarmNameLocalizer.Resolve)
                 .Where(n => !string.IsNullOrEmpty(n))
                 .ToArray();
-            return names.Length == 0 ? string.Empty : string.Join("、", names);
+            return names.Length == 0 ? string.Empty : string.Join(Strings.Common_ListSeparator, names);
         }
     }
 

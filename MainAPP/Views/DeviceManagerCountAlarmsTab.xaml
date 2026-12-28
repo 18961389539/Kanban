@@ -114,7 +114,7 @@
                                     VerticalAlignment="Center"
                                     FontSize="{DynamicResource FontSizeHint}"
                                     Foreground="{StaticResource SecondaryTextBrush}"
-                                    Text="{Binding CurrentValue, Converter={StaticResource LocFormatConverter}, ConverterParameter=F285}" />
+                                    Text="{Binding CurrentValue, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Current}" />
                                 <TextBlock
                                     Margin="2,0,0,0"
                                     VerticalAlignment="Center"
@@ -126,7 +126,7 @@
                                     VerticalAlignment="Center"
                                     FontSize="{DynamicResource FontSizeHint}"
                                     Foreground="{StaticResource SecondaryTextBrush}"
-                                    Text="{Binding MaxValue, Converter={StaticResource LocFormatConverter}, ConverterParameter=F286}" />
+                                    Text="{Binding MaxValue, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Limit}" />
                                 <TextBlock
                                     Margin="2,0,0,0"
                                     VerticalAlignment="Center"
@@ -301,7 +301,7 @@
                             VerticalAlignment="Center"
                             FontSize="{DynamicResource FontSizeHint}"
                             Foreground="{StaticResource SecondaryTextBrush}"
-                            Text="{Binding MaxValue, Converter={StaticResource LocFormatConverter}, ConverterParameter=F286}" />
+                            Text="{Binding MaxValue, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Limit}" />
                         <TextBlock
                             Margin="2,0,0,0"
                             VerticalAlignment="Center"

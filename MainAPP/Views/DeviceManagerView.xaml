@@ -116,7 +116,7 @@
                         VerticalAlignment="Center"
                         Kind="Alert"
                         Foreground="{StaticResource WarningBrush}"
-                        ToolTip="{Binding AddressConflictCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F290}"
+                        ToolTip="{Binding AddressConflictCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_AddressConflictsDetected}"
                         Visibility="{Binding HasAddressConflicts, Converter={StaticResource BooleanToVisibilityConverter}}" />
                 </DockPanel>
 
@@ -263,7 +263,7 @@
                                     Margin="18,2,0,4"
                                     FontSize="{DynamicResource FontSizeMicro}"
                                     Foreground="{StaticResource ThirdlyTextBrush}"
-                                    Text="{Binding TargetCycle, Converter={StaticResource LocFormatConverter}, ConverterParameter=F246}"
+                                    Text="{Binding TargetCycle, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_PcsH}"
                                     TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                         </DataTemplate>

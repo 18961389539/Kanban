@@ -2,6 +2,7 @@ using System.IO;
 using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
+using MainAPP.Resources;
 
 namespace MainAPP.Services;
 
@@ -327,9 +328,10 @@ internal static class MarkdownHelpRenderer
     private static string WrapHtml(string body, string toc, string title)
     {
         var safeTitle = WebUtility.HtmlEncode(title);
+        var lang = WebUtility.HtmlEncode(Localization.CurrentLanguageCode);
         return $$"""
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -371,16 +373,16 @@ strong { color: #F9FAFB; }
 <body>
 <div class="toolbar">
     <div class="inner">
-        <button onclick="changeFont(-1)" title="减小字号">A−</button>
-        <button onclick="changeFont(1)" title="增大字号">A+</button>
-        <button onclick="backTop()" title="回到顶部">▲ 顶部</button>
+        <button onclick="changeFont(-1)" title="{{Strings.Help_ZoomOut}}">A−</button>
+        <button onclick="changeFont(1)" title="{{Strings.Help_ZoomIn}}">A+</button>
+        <button onclick="backTop()" title="{{Strings.Help_BackToTop}}">{{Strings.Help_BackToTopShort}}</button>
     </div>
 </div>
 <nav class="toc">{{toc}}</nav>
 <div class="main"><div class="main-body">
 {{body}}
 </div></div>
-<div class="back-top"><a href="#" onclick="backTop(); return false;">▲ 返回顶部</a></div>
+<div class="back-top"><a href="#" onclick="backTop(); return false;">{{Strings.Help_BackToTopFooter}}</a></div>
 <script>
 function changeFont(d) {
     var b = document.body;

@@ -1,4 +1,5 @@
 using Kanban.ComponentModel;
+using Kanban.Collector.Core.Localization;
 using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -168,7 +169,7 @@ public partial class DataSource : ObservableObject
 
         var value = new DataSourceValue
         {
-            Name = "值1",
+            Name = ServerText.Get("Dsv_LegacyDefaultName", "值1"),
             PlcAddress = addr.GetString()!,
         };
         if (TryGetString("Unit", out var unit)) value.Unit = unit;
@@ -218,5 +219,5 @@ public partial class DataSource : ObservableObject
     /// 仅用于展示（源表格/详情），配置名 <see cref="Name"/> 不变（需求 2026-08-17）。
     /// </summary>
     [JsonIgnore]
-    public string DisplayName => HasTrigger ? Name : $"{Name}（定时采集）";
+    public string DisplayName => HasTrigger ? Name : ServerText.Format("Dsv_TimedSuffix", "{0}（定时采集）", Name);
 }

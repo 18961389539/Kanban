@@ -44,7 +44,7 @@ public static class RecipeValidator
         for (var i = 0; i < recipe.Items.Count; i++)
         {
             var item = recipe.Items[i];
-            var prefix = $"参数[{i + 1}]";
+            var prefix = ServerText.Format("Recipe_ItemPrefix", "参数[{0}]", i + 1);
 
             if (string.IsNullOrWhiteSpace(item.ParamName))
                 errors.Add(RecipeValidationMessages.RecipeParamNameEmpty);

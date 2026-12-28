@@ -228,7 +228,7 @@ public static class QualityDisplay
 /// 数据访问经 <see cref="IQualityService"/> 兼容 Local 与 Remote 两种运行模式；
 /// 对话框经 <see cref="IQualityDialogService"/> 注入便于测试。
 /// </summary>
-public partial class QualityViewModel : ObservableObject, INavigationPageLifecycle
+public partial class QualityViewModel : ObservableObject, IDisposable, INavigationPageLifecycle
 {
     public const int PageSize = 20;
 
@@ -421,6 +421,15 @@ public partial class QualityViewModel : ObservableObject, INavigationPageLifecyc
     {
         // 离开页面暂停持续仿真，回来后按开关状态恢复
         _simTimer?.Stop();
+    }
+
+    /// <summary>释放事件订阅与仿真定时器（避免 UserSession / DispatcherTimer 泄漏）。</summary>
+    public void Dispose()
+    {
+        _simTimer?.Stop();
+        if (_simTimer is not null)
+            _simTimer.Tick -= OnSimulationTick;
+        _userSession.PropertyChanged -= OnUserSessionPropertyChanged;
     }
 
     // ──────────── 查询 ────────────

@@ -1,3 +1,4 @@
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
 
 namespace Kanban.Collector.Core.Services;
@@ -259,7 +260,7 @@ public sealed class PlcRuntimeSessionManager : IPlcRuntimeSessionManager
                 diagnostics.FailureCount++;
                 diagnostics.LastFailureAt = now;
                 diagnostics.LastFailureMessage = string.IsNullOrWhiteSpace(failureMessage)
-                    ? "profile 采集失败"
+                    ? ServerText.Get("Sv_Diag_ProfileReadFailed", "profile 采集失败")
                     : failureMessage;
             }
         }

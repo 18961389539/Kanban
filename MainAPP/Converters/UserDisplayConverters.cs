@@ -92,7 +92,7 @@ public sealed class UserRiskToTextConverter : IValueConverter
         if (string.IsNullOrEmpty(user.PasswordHash)) parts.Add(Strings.Msg_PasswordlessAccount);
         if (user.LastLoginAt is null && DateTime.Now - user.CreatedAt > NeverLoginThreshold)
             parts.Add(Strings.Msg_NeverLogged);
-        return parts.Count == 0 ? string.Empty : string.Join("、", parts);
+        return parts.Count == 0 ? string.Empty : string.Join(Strings.Common_ListSeparator, parts);
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

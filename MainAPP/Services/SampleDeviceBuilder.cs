@@ -1,4 +1,4 @@
-using Kanban.Collector.Core.Data;
+﻿using Kanban.Collector.Core.Data;
 using Kanban.Collector.Core.Entities;
 using System;
 using System.Collections.Generic;
@@ -57,10 +57,10 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d1, "气泡", "D808", DefectSeverity.Major, DefectCategory.Appearance);
         AddSampleDefect(d1, "黑点", "D810", DefectSeverity.Critical, DefectCategory.Appearance);
         AddSampleCounterAlarm(d1, "连续NG次数", "D300", 10, "个", "连续 NG 超过 10 个时停机检查模具");
-        AddSampleCounterAlarm(d1, "停机次数", "D301", 5, "次", "班次内异常停机超过 5 次需检修");
-        AddSampleCounterAlarm(d1, "模具保养计数", "D302", 10000, "模次", "累计模次达 1 万需保养模具");
-        AddSampleCounterAlarm(d1, "班次产量", "D303", 0, "件", "班次产量计数（阈值 0 表示仅记录不停机）");
-        AddSampleCounterAlarm(d1, "能耗累计", "D304", 0, "kWh", "能耗累计（阈值 0 表示仅记录不停机）");
+        AddSampleCounterAlarm(d1, "停机次数", "D302", 5, "次", "班次内异常停机超过 5 次需检修");
+        AddSampleCounterAlarm(d1, "模具保养计数", "D304", 10000, "模次", "累计模次达 1 万需保养模具");
+        AddSampleCounterAlarm(d1, "班次产量", "D306", 0, "件", "班次产量计数（阈值 0 表示仅记录不停机）");
+        AddSampleCounterAlarm(d1, "能耗累计", "D308", 0, "kWh", "能耗累计（阈值 0 表示仅记录不停机）");
         devices.Add(d1);
 
         // ── 设备 2：注塑机A2（中量配置：7 报警 + 5 缺陷 + 4 计数报警） ──
@@ -89,9 +89,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d2, "尺寸偏小", "D818", DefectSeverity.Critical, DefectCategory.Dimension);
         AddSampleDefect(d2, "缩水", "D820", DefectSeverity.Major, DefectCategory.Appearance);
         AddSampleCounterAlarm(d2, "连续NG次数", "D310", 8, "个", "连续 NG 超过 8 个时停机检查");
-        AddSampleCounterAlarm(d2, "维护计数", "D311", 2000, "次", "累计注塑次数达到 2000 次需保养");
-        AddSampleCounterAlarm(d2, "能耗累计", "D312", 0, "kWh", "能耗累计（阈值 0 表示仅记录不停机）");
-        AddSampleCounterAlarm(d2, "模具保养计数", "D313", 8000, "模次", "累计模次达 8000 需保养模具");
+        AddSampleCounterAlarm(d2, "维护计数", "D312", 2000, "次", "累计注塑次数达到 2000 次需保养");
+        AddSampleCounterAlarm(d2, "能耗累计", "D314", 0, "kWh", "能耗累计（阈值 0 表示仅记录不停机）");
+        AddSampleCounterAlarm(d2, "模具保养计数", "D316", 8000, "模次", "累计模次达 8000 需保养模具");
         devices.Add(d2);
 
         // ── 设备 3：焊接机B1（重配置：8 报警 + 6 缺陷 + 5 计数报警） ──
@@ -123,10 +123,10 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d3, "气孔", "D830", DefectSeverity.Major, DefectCategory.Function);
         AddSampleDefect(d3, "裂纹", "D832", DefectSeverity.Critical, DefectCategory.Function);
         AddSampleCounterAlarm(d3, "虚焊次数", "D320", 3, "次", "单班次虚焊次数超过 3 次需校准参数");
-        AddSampleCounterAlarm(d3, "维护计数", "D321", 5000, "次", "累计焊接次数达到 5000 次需保养");
-        AddSampleCounterAlarm(d3, "电极磨损计数", "D322", 800, "次", "电极焊接达 800 次需修磨");
-        AddSampleCounterAlarm(d3, "焊穿次数", "D323", 2, "次", "单班次焊穿超 2 次需停机");
-        AddSampleCounterAlarm(d3, "电流异常次数", "D324", 3, "次", "单班次电流异常超 3 次需检修");
+        AddSampleCounterAlarm(d3, "维护计数", "D322", 5000, "次", "累计焊接次数达到 5000 次需保养");
+        AddSampleCounterAlarm(d3, "电极磨损计数", "D324", 800, "次", "电极焊接达 800 次需修磨");
+        AddSampleCounterAlarm(d3, "焊穿次数", "D326", 2, "次", "单班次焊穿超 2 次需停机");
+        AddSampleCounterAlarm(d3, "电流异常次数", "D328", 3, "次", "单班次电流异常超 3 次需检修");
         devices.Add(d3);
 
         // ── 设备 4：焊接机B2（中量配置：6 报警 + 5 缺陷 + 5 计数报警） ──
@@ -154,10 +154,10 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d4, "气孔", "D840", DefectSeverity.Major, DefectCategory.Function);
         AddSampleDefect(d4, "裂纹", "D842", DefectSeverity.Critical, DefectCategory.Function);
         AddSampleCounterAlarm(d4, "脱焊次数", "D330", 2, "次", "单班次脱焊次数超 2 次需停机");
-        AddSampleCounterAlarm(d4, "维护计数", "D331", 1000, "次", "累计焊接次数达到 1000 次需保养");
-        AddSampleCounterAlarm(d4, "虚焊次数", "D332", 5, "次", "单班次虚焊次数超 5 次需校准");
-        AddSampleCounterAlarm(d4, "电流异常次数", "D333", 3, "次", "单班次电流异常超 3 次需停机");
-        AddSampleCounterAlarm(d4, "电极磨损计数", "D334", 600, "次", "电极焊接达 600 次需修磨");
+        AddSampleCounterAlarm(d4, "维护计数", "D332", 1000, "次", "累计焊接次数达到 1000 次需保养");
+        AddSampleCounterAlarm(d4, "虚焊次数", "D334", 5, "次", "单班次虚焊次数超 5 次需校准");
+        AddSampleCounterAlarm(d4, "电流异常次数", "D336", 3, "次", "单班次电流异常超 3 次需停机");
+        AddSampleCounterAlarm(d4, "电极磨损计数", "D338", 600, "次", "电极焊接达 600 次需修磨");
         devices.Add(d4);
 
         // ── 设备 5：装配机C1（重配置：7 报警 + 6 缺陷 + 4 计数报警） ──
@@ -187,9 +187,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d5, "错位", "D852", DefectSeverity.Major, DefectCategory.Dimension);
         AddSampleDefect(d5, "损伤", "D854", DefectSeverity.Minor, DefectCategory.Appearance);
         AddSampleCounterAlarm(d5, "错件次数", "D340", 0, "个", "错件计数（阈值 0 表示仅记录不触发）");
-        AddSampleCounterAlarm(d5, "漏装次数", "D341", 0, "个", "漏装计数（阈值 0 表示仅记录不触发）");
-        AddSampleCounterAlarm(d5, "滑丝次数", "D342", 5, "个", "单班次滑丝次数超 5 个需更换螺丝刀头");
-        AddSampleCounterAlarm(d5, "维护计数", "D343", 3000, "次", "累计运行达 3000 次需保养");
+        AddSampleCounterAlarm(d5, "漏装次数", "D342", 0, "个", "漏装计数（阈值 0 表示仅记录不触发）");
+        AddSampleCounterAlarm(d5, "滑丝次数", "D344", 5, "个", "单班次滑丝次数超 5 个需更换螺丝刀头");
+        AddSampleCounterAlarm(d5, "维护计数", "D346", 3000, "次", "累计运行达 3000 次需保养");
         devices.Add(d5);
 
         // ── 设备 6：检测机D1（中量配置：7 报警 + 6 缺陷 + 4 计数报警） ──
@@ -219,9 +219,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d6, "缺件", "D864", DefectSeverity.Critical, DefectCategory.Function);
         AddSampleDefect(d6, "错件", "D866", DefectSeverity.Critical, DefectCategory.Function);
         AddSampleCounterAlarm(d6, "NG连续", "D350", 5, "个", "连续 NG 超过 5 个需复检相机标定");
-        AddSampleCounterAlarm(d6, "复检次数", "D351", 3, "次", "单班次复检超 3 次需校准检测算法");
-        AddSampleCounterAlarm(d6, "设备保养计数", "D352", 720, "h", "累计运行 720 小时需保养");
-        AddSampleCounterAlarm(d6, "剔除次数", "D353", 50, "次", "单班次剔除超 50 次需检查剔除机构");
+        AddSampleCounterAlarm(d6, "复检次数", "D352", 3, "次", "单班次复检超 3 次需校准检测算法");
+        AddSampleCounterAlarm(d6, "设备保养计数", "D354", 720, "h", "累计运行 720 小时需保养");
+        AddSampleCounterAlarm(d6, "剔除次数", "D356", 50, "次", "单班次剔除超 50 次需检查剔除机构");
         devices.Add(d6);
 
         // ── 设备 7：注塑机A3（重配置：7 报警 + 5 缺陷 + 4 计数报警） ──
@@ -251,9 +251,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d7, "气泡", "D874", DefectSeverity.Major, DefectCategory.Appearance);
         AddSampleDefect(d7, "黑点", "D876", DefectSeverity.Critical, DefectCategory.Appearance);
         AddSampleCounterAlarm(d7, "连续NG次数", "D360", 8, "个", "连续 NG 超过 8 个时停机检查");
-        AddSampleCounterAlarm(d7, "停机次数", "D361", 4, "次", "班次内异常停机超 4 次需检修");
-        AddSampleCounterAlarm(d7, "模具保养计数", "D362", 12000, "模次", "累计模次达 1.2 万需保养");
-        AddSampleCounterAlarm(d7, "班次产量", "D363", 0, "件", "班次产量计数（阈值 0 表示仅记录不停机）");
+        AddSampleCounterAlarm(d7, "停机次数", "D362", 4, "次", "班次内异常停机超 4 次需检修");
+        AddSampleCounterAlarm(d7, "模具保养计数", "D364", 12000, "模次", "累计模次达 1.2 万需保养");
+        AddSampleCounterAlarm(d7, "班次产量", "D366", 0, "件", "班次产量计数（阈值 0 表示仅记录不停机）");
         devices.Add(d7);
 
         // ── 设备 8：焊接机B3（中量配置：6 报警 + 4 缺陷 + 4 计数报警） ──
@@ -281,9 +281,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d8, "焊穿", "D882", DefectSeverity.Critical, DefectCategory.Function);
         AddSampleDefect(d8, "焊偏", "D884", DefectSeverity.Major, DefectCategory.Dimension);
         AddSampleCounterAlarm(d8, "虚焊次数", "D370", 4, "次", "单班次虚焊次数超 4 次需校准");
-        AddSampleCounterAlarm(d8, "维护计数", "D371", 4000, "次", "累计焊接次数达 4000 次需保养");
-        AddSampleCounterAlarm(d8, "电极磨损计数", "D372", 700, "次", "电极焊接达 700 次需修磨");
-        AddSampleCounterAlarm(d8, "焊穿次数", "D373", 1, "次", "单班次焊穿超 1 次需停机检修");
+        AddSampleCounterAlarm(d8, "维护计数", "D372", 4000, "次", "累计焊接次数达 4000 次需保养");
+        AddSampleCounterAlarm(d8, "电极磨损计数", "D374", 700, "次", "电极焊接达 700 次需修磨");
+        AddSampleCounterAlarm(d8, "焊穿次数", "D376", 1, "次", "单班次焊穿超 1 次需停机检修");
         devices.Add(d8);
 
         // ── 设备 9：装配机C2（重配置：7 报警 + 5 缺陷 + 4 计数报警） ──
@@ -313,9 +313,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d9, "滑丝", "D892", DefectSeverity.Major, DefectCategory.Function);
         AddSampleDefect(d9, "损伤", "D894", DefectSeverity.Minor, DefectCategory.Appearance);
         AddSampleCounterAlarm(d9, "错件次数", "D380", 0, "个", "错件计数（阈值 0 表示立即停机）");
-        AddSampleCounterAlarm(d9, "漏装次数", "D381", 0, "个", "漏装计数（阈值 0 表示立即停机）");
-        AddSampleCounterAlarm(d9, "滑丝次数", "D382", 3, "个", "单班次滑丝超 3 个需更换螺丝刀头");
-        AddSampleCounterAlarm(d9, "维护计数", "D383", 2500, "次", "累计运行达 2500 次需保养");
+        AddSampleCounterAlarm(d9, "漏装次数", "D382", 0, "个", "漏装计数（阈值 0 表示立即停机）");
+        AddSampleCounterAlarm(d9, "滑丝次数", "D384", 3, "个", "单班次滑丝超 3 个需更换螺丝刀头");
+        AddSampleCounterAlarm(d9, "维护计数", "D386", 2500, "次", "累计运行达 2500 次需保养");
         devices.Add(d9);
 
         // ── 设备 10：检测机D2（中量配置：6 报警 + 5 缺陷 + 4 计数报警） ──
@@ -344,9 +344,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d10, "变形", "D902", DefectSeverity.Critical, DefectCategory.Dimension);
         AddSampleDefect(d10, "缺件", "D904", DefectSeverity.Critical, DefectCategory.Function);
         AddSampleCounterAlarm(d10, "NG连续", "D390", 4, "个", "连续 NG 超过 4 个需复检标定");
-        AddSampleCounterAlarm(d10, "复检次数", "D391", 2, "次", "单班次复检超 2 次需校准");
-        AddSampleCounterAlarm(d10, "设备保养计数", "D392", 600, "h", "累计运行 600 小时需保养");
-        AddSampleCounterAlarm(d10, "剔除次数", "D393", 30, "次", "单班次剔除超 30 次需检查剔除机构");
+        AddSampleCounterAlarm(d10, "复检次数", "D392", 2, "次", "单班次复检超 2 次需校准");
+        AddSampleCounterAlarm(d10, "设备保养计数", "D394", 600, "h", "累计运行 600 小时需保养");
+        AddSampleCounterAlarm(d10, "剔除次数", "D396", 30, "次", "单班次剔除超 30 次需检查剔除机构");
         devices.Add(d10);
 
         // ── 设备 11：CNC加工中心E1（重配置：8 报警 + 6 缺陷 + 5 计数报警） ──
@@ -378,10 +378,10 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d11, "碰伤", "D928", DefectSeverity.Minor, DefectCategory.Appearance);
         AddSampleDefect(d11, "位置度超差", "D930", DefectSeverity.Critical, DefectCategory.Dimension);
         AddSampleCounterAlarm(d11, "刀具寿命计数", "D700", 0, "次", "刀具使用次数（阈值 0 表示仅记录）");
-        AddSampleCounterAlarm(d11, "主轴保养计数", "D701", 2000, "h", "累计运行 2000 小时保养主轴");
-        AddSampleCounterAlarm(d11, "连续NG次数", "D702", 3, "个", "连续 NG 超过 3 个需更换刀具");
-        AddSampleCounterAlarm(d11, "急停次数", "D703", 2, "次", "单班次急停超 2 次需检查");
-        AddSampleCounterAlarm(d11, "班次产量", "D704", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
+        AddSampleCounterAlarm(d11, "主轴保养计数", "D702", 2000, "h", "累计运行 2000 小时保养主轴");
+        AddSampleCounterAlarm(d11, "连续NG次数", "D704", 3, "个", "连续 NG 超过 3 个需更换刀具");
+        AddSampleCounterAlarm(d11, "急停次数", "D706", 2, "次", "单班次急停超 2 次需检查");
+        AddSampleCounterAlarm(d11, "班次产量", "D708", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
         devices.Add(d11);
 
         // ── 设备 12：包装机F1（中量配置：6 报警 + 4 缺陷 + 4 计数报警） ──
@@ -409,9 +409,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d12, "包装破损", "D936", DefectSeverity.Critical, DefectCategory.Packaging);
         AddSampleDefect(d12, "漏封", "D938", DefectSeverity.Major, DefectCategory.Packaging);
         AddSampleCounterAlarm(d12, "连续NG次数", "D710", 5, "个", "连续 NG 超过 5 个需检查封切机构");
-        AddSampleCounterAlarm(d12, "维护计数", "D711", 1500, "次", "累计运行达 1500 次需保养");
-        AddSampleCounterAlarm(d12, "膜卷更换计数", "D712", 0, "卷", "膜卷使用计数（阈值 0 表示仅记录）");
-        AddSampleCounterAlarm(d12, "班次产量", "D713", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
+        AddSampleCounterAlarm(d12, "维护计数", "D712", 1500, "次", "累计运行达 1500 次需保养");
+        AddSampleCounterAlarm(d12, "膜卷更换计数", "D714", 0, "卷", "膜卷使用计数（阈值 0 表示仅记录）");
+        AddSampleCounterAlarm(d12, "班次产量", "D716", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
         devices.Add(d12);
 
         // ── 设备 13：注塑机A4（重配置：7 报警 + 5 缺陷 + 4 计数报警） ──
@@ -441,9 +441,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d13, "气泡", "D946", DefectSeverity.Major, DefectCategory.Appearance);
         AddSampleDefect(d13, "黑点", "D948", DefectSeverity.Critical, DefectCategory.Appearance);
         AddSampleCounterAlarm(d13, "连续NG次数", "D720", 9, "个", "连续 NG 超过 9 个时停机检查");
-        AddSampleCounterAlarm(d13, "停机次数", "D721", 3, "次", "班次内异常停机超 3 次需检修");
-        AddSampleCounterAlarm(d13, "模具保养计数", "D722", 9000, "模次", "累计模次达 9000 需保养");
-        AddSampleCounterAlarm(d13, "班次产量", "D723", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
+        AddSampleCounterAlarm(d13, "停机次数", "D722", 3, "次", "班次内异常停机超 3 次需检修");
+        AddSampleCounterAlarm(d13, "模具保养计数", "D724", 9000, "模次", "累计模次达 9000 需保养");
+        AddSampleCounterAlarm(d13, "班次产量", "D726", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
         devices.Add(d13);
 
         // ── 设备 14：焊接机B4（中量配置：6 报警 + 4 缺陷 + 4 计数报警） ──
@@ -471,9 +471,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d14, "焊偏", "D954", DefectSeverity.Major, DefectCategory.Dimension);
         AddSampleDefect(d14, "气孔", "D956", DefectSeverity.Major, DefectCategory.Function);
         AddSampleCounterAlarm(d14, "虚焊次数", "D730", 3, "次", "单班次虚焊次数超 3 次需校准");
-        AddSampleCounterAlarm(d14, "维护计数", "D731", 6000, "次", "累计焊接次数达 6000 次需保养");
-        AddSampleCounterAlarm(d14, "电极磨损计数", "D732", 900, "次", "电极焊接达 900 次需修磨");
-        AddSampleCounterAlarm(d14, "班次产量", "D733", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
+        AddSampleCounterAlarm(d14, "维护计数", "D732", 6000, "次", "累计焊接次数达 6000 次需保养");
+        AddSampleCounterAlarm(d14, "电极磨损计数", "D734", 900, "次", "电极焊接达 900 次需修磨");
+        AddSampleCounterAlarm(d14, "班次产量", "D736", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
         devices.Add(d14);
 
         // ── 设备 15：装配机C3（重配置：7 报警 + 5 缺陷 + 4 计数报警） ──
@@ -503,9 +503,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d15, "滑丝", "D964", DefectSeverity.Major, DefectCategory.Function);
         AddSampleDefect(d15, "错位", "D966", DefectSeverity.Major, DefectCategory.Dimension);
         AddSampleCounterAlarm(d15, "错件次数", "D740", 0, "个", "错件计数（阈值 0 表示立即停机）");
-        AddSampleCounterAlarm(d15, "漏装次数", "D741", 0, "个", "漏装计数（阈值 0 表示立即停机）");
-        AddSampleCounterAlarm(d15, "滑丝次数", "D742", 4, "个", "单班次滑丝超 4 个需更换螺丝刀头");
-        AddSampleCounterAlarm(d15, "维护计数", "D743", 3500, "次", "累计运行达 3500 次需保养");
+        AddSampleCounterAlarm(d15, "漏装次数", "D742", 0, "个", "漏装计数（阈值 0 表示立即停机）");
+        AddSampleCounterAlarm(d15, "滑丝次数", "D744", 4, "个", "单班次滑丝超 4 个需更换螺丝刀头");
+        AddSampleCounterAlarm(d15, "维护计数", "D746", 3500, "次", "累计运行达 3500 次需保养");
         devices.Add(d15);
 
         // ── 设备 16：检测机D3（中量配置：6 报警 + 5 缺陷 + 4 计数报警） ──
@@ -534,9 +534,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d16, "变形", "D974", DefectSeverity.Critical, DefectCategory.Dimension);
         AddSampleDefect(d16, "错件", "D976", DefectSeverity.Critical, DefectCategory.Function);
         AddSampleCounterAlarm(d16, "NG连续", "D750", 6, "个", "连续 NG 超过 6 个需复检标定");
-        AddSampleCounterAlarm(d16, "复检次数", "D751", 4, "次", "单班次复检超 4 次需校准");
-        AddSampleCounterAlarm(d16, "设备保养计数", "D752", 800, "h", "累计运行 800 小时需保养");
-        AddSampleCounterAlarm(d16, "剔除次数", "D753", 40, "次", "单班次剔除超 40 次需检查剔除机构");
+        AddSampleCounterAlarm(d16, "复检次数", "D752", 4, "次", "单班次复检超 4 次需校准");
+        AddSampleCounterAlarm(d16, "设备保养计数", "D754", 800, "h", "累计运行 800 小时需保养");
+        AddSampleCounterAlarm(d16, "剔除次数", "D756", 40, "次", "单班次剔除超 40 次需检查剔除机构");
         devices.Add(d16);
 
         // ── 设备 17：CNC加工中心E2（重配置：8 报警 + 6 缺陷 + 5 计数报警） ──
@@ -568,10 +568,10 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d17, "碰伤", "D986", DefectSeverity.Minor, DefectCategory.Appearance);
         AddSampleDefect(d17, "同轴度超差", "D988", DefectSeverity.Critical, DefectCategory.Dimension);
         AddSampleCounterAlarm(d17, "刀具寿命计数", "D760", 0, "次", "刀具使用次数（阈值 0 表示仅记录）");
-        AddSampleCounterAlarm(d17, "主轴保养计数", "D761", 1800, "h", "累计运行 1800 小时保养主轴");
-        AddSampleCounterAlarm(d17, "连续NG次数", "D762", 2, "个", "连续 NG 超过 2 个需更换刀具");
-        AddSampleCounterAlarm(d17, "急停次数", "D763", 1, "次", "单班次急停超 1 次需检查");
-        AddSampleCounterAlarm(d17, "班次产量", "D764", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
+        AddSampleCounterAlarm(d17, "主轴保养计数", "D762", 1800, "h", "累计运行 1800 小时保养主轴");
+        AddSampleCounterAlarm(d17, "连续NG次数", "D764", 2, "个", "连续 NG 超过 2 个需更换刀具");
+        AddSampleCounterAlarm(d17, "急停次数", "D766", 1, "次", "单班次急停超 1 次需检查");
+        AddSampleCounterAlarm(d17, "班次产量", "D768", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
         devices.Add(d17);
 
         // ── 设备 18：包装机F2（中量配置：6 报警 + 4 缺陷 + 4 计数报警） ──
@@ -599,9 +599,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d18, "包装破损", "D994", DefectSeverity.Critical, DefectCategory.Packaging);
         AddSampleDefect(d18, "漏封", "D996", DefectSeverity.Major, DefectCategory.Packaging);
         AddSampleCounterAlarm(d18, "连续NG次数", "D770", 4, "个", "连续 NG 超过 4 个需检查封切机构");
-        AddSampleCounterAlarm(d18, "维护计数", "D771", 1200, "次", "累计运行达 1200 次需保养");
-        AddSampleCounterAlarm(d18, "膜卷更换计数", "D772", 0, "卷", "膜卷使用计数（阈值 0 表示仅记录）");
-        AddSampleCounterAlarm(d18, "班次产量", "D773", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
+        AddSampleCounterAlarm(d18, "维护计数", "D772", 1200, "次", "累计运行达 1200 次需保养");
+        AddSampleCounterAlarm(d18, "膜卷更换计数", "D774", 0, "卷", "膜卷使用计数（阈值 0 表示仅记录）");
+        AddSampleCounterAlarm(d18, "班次产量", "D776", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
         devices.Add(d18);
 
         // ── 设备 19：激光打标机G1（中量配置：6 报警 + 4 缺陷 + 4 计数报警） ──
@@ -629,9 +629,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d19, "位置偏移", "D1002", DefectSeverity.Major, DefectCategory.Dimension);
         AddSampleDefect(d19, "标记深浅不一", "D1004", DefectSeverity.Minor, DefectCategory.Appearance);
         AddSampleCounterAlarm(d19, "连续NG次数", "D780", 3, "个", "连续 NG 超过 3 个需检查激光器");
-        AddSampleCounterAlarm(d19, "维护计数", "D781", 2500, "次", "累计运行达 2500 次需保养");
-        AddSampleCounterAlarm(d19, "激光器寿命计数", "D782", 0, "h", "激光器使用小时数（阈值 0 表示仅记录）");
-        AddSampleCounterAlarm(d19, "班次产量", "D783", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
+        AddSampleCounterAlarm(d19, "维护计数", "D782", 2500, "次", "累计运行达 2500 次需保养");
+        AddSampleCounterAlarm(d19, "激光器寿命计数", "D784", 0, "h", "激光器使用小时数（阈值 0 表示仅记录）");
+        AddSampleCounterAlarm(d19, "班次产量", "D786", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
         devices.Add(d19);
 
         // ── 设备 20：清洗机H1（中量配置：6 报警 + 4 缺陷 + 4 计数报警） ──
@@ -659,9 +659,9 @@ public static class SampleDeviceBuilder
         AddSampleDefect(d20, "氧化", "D1010", DefectSeverity.Critical, DefectCategory.Appearance);
         AddSampleDefect(d20, "划伤", "D1012", DefectSeverity.Major, DefectCategory.Appearance);
         AddSampleCounterAlarm(d20, "连续NG次数", "D790", 5, "个", "连续 NG 超过 5 个需检查喷淋");
-        AddSampleCounterAlarm(d20, "维护计数", "D791", 1800, "次", "累计运行达 1800 次需保养");
-        AddSampleCounterAlarm(d20, "滤芯更换计数", "D792", 500, "h", "累计运行 500 小时需更换滤芯");
-        AddSampleCounterAlarm(d20, "班次产量", "D793", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
+        AddSampleCounterAlarm(d20, "维护计数", "D792", 1800, "次", "累计运行达 1800 次需保养");
+        AddSampleCounterAlarm(d20, "滤芯更换计数", "D794", 500, "h", "累计运行 500 小时需更换滤芯");
+        AddSampleCounterAlarm(d20, "班次产量", "D796", 0, "件", "班次产量计数（阈值 0 表示仅记录）");
         devices.Add(d20);
 
         AssertNoDuplicateAddresses(devices);

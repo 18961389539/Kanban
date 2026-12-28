@@ -281,7 +281,7 @@
                                         <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center"
                                                    FontSize="{DynamicResource FontSizeHint}"
                                                    Foreground="{StaticResource ThirdlyTextBrush}"
-                                                   Text="{Binding UpdatedAt, Converter={StaticResource LocFormatConverter}, ConverterParameter=K701}" />
+                                                   Text="{Binding UpdatedAt, Converter={StaticResource LocFormatConverter}, ConverterParameter=Lbl_Updated}" />
                                         <TextBlock FontSize="{DynamicResource FontSizeKpiLabel}" FontWeight="Bold"
                                                    Foreground="{StaticResource PrimaryTextBrush}"
                                                    Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
@@ -306,7 +306,7 @@
                                         <TextBlock Margin="8,0,0,0" VerticalAlignment="Center"
                                                    FontSize="{DynamicResource FontSizeHint}"
                                                    Foreground="{StaticResource ThirdlyTextBrush}"
-                                                   Text="{Binding Items.Count, Converter={StaticResource LocFormatConverter}, ConverterParameter=K699}" />
+                                                   Text="{Binding Items.Count, Converter={StaticResource LocFormatConverter}, ConverterParameter=Lbl_ParamsText}" />
                                     </StackPanel>
                                     <TextBlock Margin="0,4,0,0" FontSize="{DynamicResource FontSizeHint}"
                                                Foreground="{StaticResource DangerBrush}"

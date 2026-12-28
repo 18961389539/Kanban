@@ -281,7 +281,7 @@ public partial class UserManagerViewModel : ObservableObject, IDisposable, INavi
                 parts.Add(Strings.Msg_NeverLogged);
             if (parts.Count > 0)
             {
-                SecurityRisks.Add(new SecurityRiskItem(u, string.Join("、", parts), isDanger));
+                SecurityRisks.Add(new SecurityRiskItem(u, string.Join(Strings.Common_ListSeparator, parts), isDanger));
             }
         }
         OnPropertyChanged(nameof(HasSecurityRisks));

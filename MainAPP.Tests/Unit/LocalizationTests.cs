@@ -2,6 +2,7 @@ using Kanban.Localization;
 using System.Collections.Generic;
 using Kanban.Contracts.Dtos;
 using Kanban.Collector.Core.Localization;
+using Kanban.Collector.Core.Models;
 using Kanban.Collector.Core.Services;
 using Xunit;
 using System.Globalization;
@@ -153,6 +154,87 @@ public class LocalizationTests
         Assert.Equal("Português", Strings.Language_Portuguese);
 
         Localization.Apply(AppLanguage.Zh);
+    }
+
+    [Fact]
+    public void P1_LocalizedRuntimeHelpAndAssistantSurfaces_FollowUiLanguage()
+    {
+        var manualPath = Path.Combine(Path.GetTempPath(), $"KanbanHelp_{Guid.NewGuid():N}.md");
+        File.WriteAllText(manualPath, "# Manual\n\n## 1. Alarm\nCheck first.\n");
+        try
+        {
+            Localization.Apply(AppLanguage.En);
+            ServerText.ApplyLanguage("en-US");
+
+            // Core 运行时默认文案、数据源展示后缀与地址解析错误
+            Assert.Equal("PLC not connected", ServerText.Get("Sv_Diag_PlcNotConnected", "PLC 未连接"));
+            Assert.Equal("T (scheduled)", new DataSource { Name = "T" }.DisplayName);
+            Assert.Equal("Unrecognized address format: BAD", PlcAddressParser.Parse("bad").ErrorMessage);
+
+            // 帮助渲染器的 lang 与工具栏跟随界面语言
+            var html = MarkdownHelpRenderer.RenderFile(manualPath, Path.GetTempPath());
+            Assert.Contains("<html lang=\"en-US\">", html, StringComparison.Ordinal);
+            Assert.Contains("Zoom out", html, StringComparison.Ordinal);
+            Assert.Contains("Back to top", html, StringComparison.Ordinal);
+
+            // AI 助手：工具标题与系统语言指令跟随界面语言
+            Assert.Equal("Chart", AssistantToolCatalog.DisplayTitle("render_chart"));
+            Assert.Contains("Always respond in English", AssistantPrompt.FullSystem, StringComparison.Ordinal);
+
+            // 非中文界面手册回退英文而不是中文（ja/pt 暂无独立手册）
+            Assert.Equal("MainAPP_User_Manual_EN.md",
+                UserManualLocator.ExpectedFileName(new AppSettings { LanguageCode = "ja-JP" }));
+            Assert.Equal("MainAPP_User_Manual_EN.md",
+                UserManualLocator.ExpectedFileName(new AppSettings { LanguageCode = "pt-BR" }));
+            Assert.Equal("MainAPP用户使用手册.md",
+                UserManualLocator.ExpectedFileName(new AppSettings { LanguageCode = "zh-CN" }));
+        }
+        finally
+        {
+            ServerText.ApplyLanguage("zh-CN");
+            Localization.Apply(AppLanguage.Zh);
+            File.Delete(manualPath);
+        }
+    }
+
+    [Fact]
+    public void P2_DefaultData_LocalizesByConfiguredLanguage()
+    {
+        var tempDir = Path.Combine(Path.GetTempPath(), "kanban_p2_defaults_" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(tempDir);
+        try
+        {
+            var settings = new AppSettings { ConfigDirectory = tempDir };
+            Directory.CreateDirectory(Path.GetDirectoryName(settings.SettingsFilePath)!);
+            File.WriteAllText(settings.SettingsFilePath, """{"LanguageCode":"en-US","Shifts":[]}""");
+            settings.Load();
+
+            // 缺省标题与班次随配置语言生成（不依赖 ServerText.ApplyLanguage 的调用时机）
+            Assert.Equal("Production Dashboard", settings.AppTitle);
+            Assert.Equal(new[] { "Day shift", "Night shift" }, settings.Shifts.Select(s => s.Name).ToArray());
+
+            ServerText.ApplyLanguage("en-US");
+            var users = new UserStore(settings);
+            users.Load();
+            Assert.Equal("Administrator", users.Find("admin")!.DisplayName);
+            Assert.Equal("Engineer", users.Find("engineer")!.DisplayName);
+            Assert.Equal("Operator", users.Find("operator")!.DisplayName);
+
+            var source = new DataSource
+            {
+                ExtensionData = new Dictionary<string, System.Text.Json.JsonElement>
+                {
+                    ["PlcAddress"] = System.Text.Json.JsonSerializer.SerializeToElement("D0"),
+                },
+            };
+            source.MigrateLegacySingleValue();
+            Assert.Equal("Value 1", source.Values.Single().Name);
+        }
+        finally
+        {
+            ServerText.ApplyLanguage("zh-CN");
+            try { Directory.Delete(tempDir, true); } catch (IOException) { }
+        }
     }
 
     [Fact]

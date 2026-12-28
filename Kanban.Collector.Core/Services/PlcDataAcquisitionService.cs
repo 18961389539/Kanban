@@ -3,6 +3,7 @@ using System.Diagnostics;
 using Kanban.ComponentModel;
 using Kanban.Contracts.Dtos;
 using Kanban.Collector.Core.Data;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
 using Microsoft.Extensions.Logging;
 using Kanban.Collector.Core.Entities;
@@ -664,7 +665,7 @@ public partial class PlcDataAcquisitionService : ObservableObject, IPlcDataAcqui
                         Array.Empty<string>().ToHashSet(StringComparer.OrdinalIgnoreCase),
                         GetConfiguredReadProfileIds(),
                         noDevicesToRead: false,
-                        failureMessage: "PLC 未连接");
+                        failureMessage: ServerText.Get("Sv_Diag_PlcNotConnected", "PLC 未连接"));
                     // PLC 断线：将所有处于真实状态(1/2/3)的设备标记为离线（state=0），
                     // 历史回溯时计入 OfflineTime 统计，不参与 OEE 运行/报警/待机累计。
                     foreach (var device in _deviceRepository.GetDevicesSnapshot())

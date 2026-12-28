@@ -1,4 +1,5 @@
 using System.Globalization;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
 
 namespace Kanban.Collector.Core.Services;
@@ -19,7 +20,7 @@ internal sealed class AllenBradleyAddressCodec : IPlcAddressCodec
     public PlcAddressParseResult Parse(string? address)
     {
         if (string.IsNullOrWhiteSpace(address))
-            return PlcAddressParseResult.Invalid(address ?? string.Empty, "地址不能为空");
+            return PlcAddressParseResult.Invalid(address ?? string.Empty, ServerText.Get("Sv_Addr_Empty", "地址不能为空"));
         return ParseCache.GetOrAdd(address, static raw => ParseCore(raw));
     }
 
@@ -132,7 +133,7 @@ internal sealed class AllenBradleyAddressCodec : IPlcAddressCodec
                 parsed.Original.AsSpan(close));
         }
 
-        throw new FormatException($"罗克韦尔标量标签 {parsed.Original} 不能按偏移推进");
+        throw new FormatException(ServerText.Format("Sv_Addr_AllenBradleyScalarOffset", "罗克韦尔标量标签 {0} 不能按偏移推进", parsed.Original));
     }
 
     private static string BitGroup(string original)
@@ -191,5 +192,5 @@ internal sealed class AllenBradleyAddressCodec : IPlcAddressCodec
     }
 
     private static PlcAddressParseResult Invalid(string original, string address) =>
-        PlcAddressParseResult.Invalid(original, $"不是有效的罗克韦尔标签地址: {address}");
+        PlcAddressParseResult.Invalid(original, ServerText.Format("Sv_Addr_AllenBradleyInvalid", "不是有效的罗克韦尔标签地址: {0}", address));
 }

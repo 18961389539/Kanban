@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""多语言硬编码中文守卫：扫描全仓生产代码的中文显示串，维护/校验 baseline。
+"""多语言硬编码中文守卫：扫描全仓生产代码的中文/全角标点显示串，维护/校验 baseline。
+
+（CJK 正则同时覆盖汉字与 CJK 标点/全角符号：仅含「（）：、；，」等全角标点的文案同样算漏译。）
 
 分两层（2026-12-28 P2 扩展，覆盖此前只扫 ViewModels/Services/Converters 的盲区）：
 
@@ -32,7 +34,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE_PATH = ROOT / "MainAPP.Tests" / "Unit" / "LocalizationChineseLeakBaseline.txt"
 
-CJK = re.compile(r"[\u4e00-\u9fff]")
+# 汉字 + CJK 标点/全角符号：只含「（）：、；，」等全角标点的文案同样属于漏译，一并扫描。
+CJK = re.compile(r"[\u4e00-\u9fff\u3000-\u303f\uff01-\uff5e]")
 STRING_LIT = re.compile(r'@?\$?"[^"]*"')
 SERVER_TEXT_FALLBACK = re.compile(
     r'ServerText\.(?:Get|Format)\s*\(\s*"[^"]*"\s*,\s*@?\$?"[^"]*"'

@@ -73,7 +73,7 @@
                 <TextBlock Margin="16,0,0,0" VerticalAlignment="Center"
                            FontSize="{DynamicResource FontSizeKpiLabel}"
                            Foreground="{StaticResource SecondaryTextBrush}"
-                           Text="{Binding DeviceCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F248}" />
+                           Text="{Binding DeviceCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_DevicesTotal}" />
             </StackPanel>
             <Grid HorizontalAlignment="Right"
                   ToolTip="{Binding ShiftTooltip}"

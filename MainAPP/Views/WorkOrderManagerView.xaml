@@ -370,13 +370,13 @@
                                         Padding="8,4" Style="{StaticResource ButtonDefault}" />
                                 <Border Padding="6,3" CornerRadius="6" BorderBrush="{StaticResource WarningBrush}" BorderThickness="1">
                                     <TextBlock FontSize="{DynamicResource FontSizeMicro}" FontWeight="Bold" Foreground="{StaticResource WarningBrush}"
-                                               Text="{Binding ScheduleConflictCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F263}" />
+                                               Text="{Binding ScheduleConflictCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Conflict}" />
                                 </Border>
                             </StackPanel>
                             <WrapPanel>
                                 <Border Margin="0,0,6,0" Padding="5,2" CornerRadius="6" Background="{StaticResource RegionBrush}">
                                     <TextBlock FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource SecondaryTextBrush}"
-                                               Text="{Binding FilteredCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F259}" />
+                                               Text="{Binding FilteredCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_ShowingItems}" />
                                 </Border>
                                 <Border Margin="0,0,6,0" Padding="5,2" CornerRadius="6" Background="{StaticResource RegionBrush}">
                                     <TextBlock FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource SecondaryTextBrush}"
@@ -472,7 +472,7 @@
                                         <StackPanel>
                                             <TextBlock FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_PlannedOutput}" />
                                             <TextBlock Margin="0,4,0,0" FontSize="{DynamicResource FontSizeKpiMd22}" FontWeight="Bold"
-                                                       Text="{Binding SelectedWorkOrder.TargetQuantity, Converter={StaticResource LocFormatConverter}, ConverterParameter=F244}" />
+                                                       Text="{Binding SelectedWorkOrder.TargetQuantity, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Pcs}" />
                                         </StackPanel>
                                     </Border>
                                     <Border Grid.Column="2" Style="{StaticResource PageKpiCard}"
@@ -546,7 +546,7 @@
                                         <DockPanel Margin="0,0,0,8">
                                             <TextBlock DockPanel.Dock="Left" FontWeight="Bold" Text="{x:Static resources:Strings.Lbl_SNTraceability}" />
                                             <TextBlock DockPanel.Dock="Right" Foreground="{StaticResource ThirdlyTextBrush}"
-                                                       Text="{Binding SnTotalCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=K919}" />
+                                                       Text="{Binding SnTotalCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Lbl_Total2}" />
                                         </DockPanel>
                                         <Grid MinHeight="120">
                                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -608,7 +608,7 @@
                                             <Button Command="{Binding SnPreviousPageCommand}" Content="{x:Static resources:Strings.Lbl_Previous2}"
                                                     Style="{StaticResource IconButtonDefault}" Tag="{x:Static mi:MaterialIconKind.ChevronLeft}" />
                                             <TextBlock Margin="12,0" VerticalAlignment="Center"
-                                                       Text="{Binding SnPage, Converter={StaticResource LocFormatConverter}, ConverterParameter=K927}" />
+                                                       Text="{Binding SnPage, Converter={StaticResource LocFormatConverter}, ConverterParameter=Lbl_Page}" />
                                             <TextBlock VerticalAlignment="Center" Text="{Binding SnTotalPages, StringFormat={}/ {0}}" />
                                             <Button DockPanel.Dock="Right" Command="{Binding SnNextPageCommand}" Content="{x:Static resources:Strings.Lbl_Next2}"
                                                     Style="{StaticResource IconButtonDefault}" Tag="{x:Static mi:MaterialIconKind.ChevronRight}" />

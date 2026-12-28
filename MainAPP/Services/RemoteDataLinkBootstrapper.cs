@@ -229,6 +229,7 @@ public sealed class RemoteDataLinkBootstrapper(IServiceProvider services) : IAsy
         ConnectionStatusMessages.ApplyLanguage(languageCode);
         ValidationMessages.ApplyLanguage(languageCode);
         RecipeValidationMessages.ApplyLanguage(languageCode);
+        ServerText.ApplyLanguage(languageCode);
         Log.Information("已同步 Collector 权威本地化：语言 {Language}", languageCode);
     }
 

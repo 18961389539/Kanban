@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Kanban.Collector.Core.Localization;
 
 namespace Kanban.Collector.Core.Services;
 
@@ -100,7 +101,7 @@ public static class PlcAddressParser
     {
         if (string.IsNullOrWhiteSpace(address))
         {
-            return PlcAddressParseResult.Invalid(address ?? string.Empty, "地址不能为空");
+            return PlcAddressParseResult.Invalid(address ?? string.Empty, ServerText.Get("Sv_Addr_Empty", "地址不能为空"));
         }
 
         return Cache.GetOrAdd(address, static raw => ParseCore(raw));
@@ -196,7 +197,7 @@ public static class PlcAddressParser
                 int.Parse(modbusDiscrete.Groups["offset"].Value), 1, "DI");
         }
 
-        return PlcAddressParseResult.Invalid(trimmed, $"无法识别的地址格式: {trimmed}");
+        return PlcAddressParseResult.Invalid(trimmed, ServerText.Format("Sv_Addr_InvalidFormat", "无法识别的地址格式: {0}", trimmed));
     }
 
     /// <summary>

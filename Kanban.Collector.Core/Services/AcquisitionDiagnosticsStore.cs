@@ -1,5 +1,6 @@
 using System.Collections.Frozen;
 using System.Diagnostics;
+using Kanban.Collector.Core.Localization;
 
 namespace Kanban.Collector.Core.Services;
 
@@ -113,7 +114,7 @@ internal sealed class AcquisitionDiagnosticsStore
             {
                 _consecutiveFailureCycles++;
                 _lastFailureAt = DateTime.Now;
-                _lastFailureMessage = "所有设备读取失败";
+                _lastFailureMessage = ServerText.Get("Sv_Diag_AllDevicesReadFailed", "所有设备读取失败");
             }
 
             if (successDeviceIds.Count > 0)
@@ -154,7 +155,7 @@ internal sealed class AcquisitionDiagnosticsStore
             _lastCycleSucceeded = false;
             _consecutiveFailureCycles++;
             _lastFailureAt = DateTime.Now;
-            _lastFailureMessage = "PLC 未连接";
+            _lastFailureMessage = ServerText.Get("Sv_Diag_PlcNotConnected", "PLC 未连接");
             _failedCycles++;
         }
     }

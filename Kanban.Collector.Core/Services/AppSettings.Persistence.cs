@@ -65,6 +65,16 @@ public partial class AppSettings
         try
         {
             var json = new SettingsMigrationRunner().Migrate(File.ReadAllText(SettingsFilePath));
+            using var document = JsonDocument.Parse(json);
+            var root = document.RootElement;
+            var hasExplicitTitle = root.ValueKind == JsonValueKind.Object
+                && root.TryGetProperty("AppTitle", out var titleElement)
+                && titleElement.ValueKind == JsonValueKind.String
+                && !string.IsNullOrWhiteSpace(titleElement.GetString());
+            var hasExplicitShifts = root.ValueKind == JsonValueKind.Object
+                && root.TryGetProperty("Shifts", out var shiftsElement)
+                && shiftsElement.ValueKind == JsonValueKind.Array
+                && shiftsElement.GetArrayLength() > 0;
             var settings = JsonSerializer.Deserialize<AppSettings>(json, JsonOptions);
             if (settings != null)
             {
@@ -81,13 +91,17 @@ public partial class AppSettings
                 PlcBatchReadMaxLength = settings.PlcBatchReadMaxLength;
                 PlcBatchReadMaxGapSlots = settings.PlcBatchReadMaxGapSlots;
                 DashboardRefreshIntervalMs = settings.DashboardRefreshIntervalMs;
-                AppTitle = string.IsNullOrWhiteSpace(settings.AppTitle)
-                    ? ServerText.Get("Sv_DefaultAppTitle", "生产看板")
-                    : settings.AppTitle;
                 var legacyLanguage = Enum.IsDefined(settings.Language) ? settings.Language : AppLanguage.Zh;
                 var loadedLanguageCode = LocalizationCatalog.IsSupported(settings.LanguageCode)
                     ? LocalizationCatalog.Normalize(settings.LanguageCode)
                     : LegacyLanguageCode(legacyLanguage);
+                // JSON 缺省 AppTitle 时反序列化会保留构造期默认值，须按原始 JSON 是否存在该字段判断，
+                // 否则 en-US 等非中文配置会拿到构造期中文标题。
+                AppTitle = hasExplicitTitle
+                    ? settings.AppTitle
+                    : LocalizationCatalog.Get("Core", "Sv_DefaultAppTitle", loadedLanguageCode)
+                      ?? LocalizationCatalog.Get("Core", "Sv_DefaultAppTitle", LocalizationCatalog.DefaultLanguage)
+                      ?? string.Empty;
                 Language = LegacyLanguage(loadedLanguageCode);
                 LanguageCode = loadedLanguageCode;
                 IsDarkTheme = settings.IsDarkTheme;
@@ -106,10 +120,11 @@ public partial class AppSettings
                 // 旧配置没有该字段时保持默认（关闭，用内置本地模型），避免升级后问答静默改走远程。
                 AiModel = settings.AiModel?.CreateSnapshot() ?? new AiModelConfig();
                 AssistantShortTermMemoryDays = settings.AssistantShortTermMemoryDays;
-                // 保证至少一个班次：若加载到空集合或 null，回退到默认两个班次
-                Shifts = (settings.Shifts is { Count: > 0 } shifts)
+                // 旧配置缺 Shifts 字段时反序列化会保留构造期中文默认班次，同样按原始 JSON 是否存在判断。
+                // 保证至少一个班次：若加载到空集合或 null，回退到默认两个班次（按配置语言命名）
+                Shifts = hasExplicitShifts && settings.Shifts is { Count: > 0 } shifts
                     ? shifts
-                    : GetDefaultShifts();
+                    : GetDefaultShifts(loadedLanguageCode);
             }
         }
         catch (UnsupportedSettingsVersionException ex)
@@ -161,11 +176,26 @@ public partial class AppSettings
     }
 
     /// <summary>
-    /// 默认班次配置：白班 08:00-20:00 + 夜班 20:00-次日 08:00（跨天）
+    /// 默认班次配置：白班 08:00-20:00 + 夜班 20:00-次日 08:00（跨天）。
+    /// languageCode 为空时使用默认语言（zh-CN）。
     /// </summary>
-    internal static ObservableCollection<ShiftConfig> GetDefaultShifts() => new()
+    internal static ObservableCollection<ShiftConfig> GetDefaultShifts(string? languageCode = null)
     {
-        new ShiftConfig { Name = "白班", StartTime = new TimeSpan(8, 0, 0), EndTime = new TimeSpan(20, 0, 0) },
-        new ShiftConfig { Name = "夜班", StartTime = new TimeSpan(20, 0, 0), EndTime = new TimeSpan(8, 0, 0) }
-    };
+        var language = LocalizationCatalog.Normalize(languageCode);
+        return new()
+        {
+            new ShiftConfig
+            {
+                Name = LocalizationCatalog.Get("Core", "Shift_DefaultDay", language) ?? "白班",
+                StartTime = new TimeSpan(8, 0, 0),
+                EndTime = new TimeSpan(20, 0, 0)
+            },
+            new ShiftConfig
+            {
+                Name = LocalizationCatalog.Get("Core", "Shift_DefaultNight", language) ?? "夜班",
+                StartTime = new TimeSpan(20, 0, 0),
+                EndTime = new TimeSpan(8, 0, 0)
+            }
+        };
+    }
 }

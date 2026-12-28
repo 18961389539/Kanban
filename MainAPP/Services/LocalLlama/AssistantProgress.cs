@@ -151,9 +151,5 @@ public sealed class AssistantProgressTracker
     }
 
     private static string ToolTitle(string toolName)
-    {
-        var title = AssistantToolCatalog.All.FirstOrDefault(tool =>
-            string.Equals(tool.Name, toolName, StringComparison.OrdinalIgnoreCase))?.Title;
-        return string.IsNullOrWhiteSpace(title) ? toolName : title;
-    }
+        => AssistantToolCatalog.DisplayTitle(toolName);
 }

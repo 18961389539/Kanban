@@ -245,7 +245,7 @@
                     Margin="12,0,0,0" VerticalAlignment="Center"
                     Style="{StaticResource SubtitleText}"
                     FontFamily="Consolas"
-                    Text="{Binding LastUpdateTime, Converter={StaticResource LocFormatConverter}, ConverterParameter=F250}" />
+                    Text="{Binding LastUpdateTime, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Updated}" />
             </StackPanel>
         </DockPanel>
 
@@ -528,7 +528,7 @@
                                     <TextBlock Style="{StaticResource KpiSub}" Text="{Binding TotalOk, StringFormat=OK {0:N0}}" />
                                     <TextBlock Margin="8,0,0,0" Style="{StaticResource KpiSub}" Text="{Binding TotalNg, StringFormat=NG {0:N0}}" />
                                 </StackPanel>
-                                <TextBlock Style="{StaticResource KpiSub}" Text="{Binding OutputAchievementRate, Converter={StaticResource LocFormatConverter}, ConverterParameter=F252}" />
+                                <TextBlock Style="{StaticResource KpiSub}" Text="{Binding OutputAchievementRate, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_TargetMet}" />
                             </StackPanel>
                         </Border>
                         <!-- 报警次数 -->
@@ -545,9 +545,9 @@
                                     <TextBlock Style="{StaticResource KpiSub}" Margin="4,0,0,0" Text="{x:Static resources:Strings.Lbl_Times}" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource KpiSub}" Text="{Binding RecoveredAlarmCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F277}" />
+                                    <TextBlock Style="{StaticResource KpiSub}" Text="{Binding RecoveredAlarmCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Recovered}" />
                                     <!--  待处理 > 0 时才显示，避免 "/ 待处理 0" 噪音  -->
-                                    <TextBlock Margin="4,0,0,0" Text="{Binding PendingAlarmCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F278}">
+                                    <TextBlock Margin="4,0,0,0" Text="{Binding PendingAlarmCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Pending}">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock" BasedOn="{StaticResource KpiSub}">
                                                 <Setter Property="Visibility" Value="Visible" />
@@ -598,7 +598,7 @@
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                                     <TextBlock Style="{StaticResource KpiCellValue}" Text="{Binding PeakHour}" />
-                                    <TextBlock Style="{StaticResource KpiSub}" Margin="6,0,0,0" Text="{Binding PeakHourOk, Converter={StaticResource LocFormatConverter}, ConverterParameter=F245}" />
+                                    <TextBlock Style="{StaticResource KpiSub}" Margin="6,0,0,0" Text="{Binding PeakHourOk, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Pcs7}" />
                                     <TextBlock Style="{StaticResource KpiSub}" Margin="6,0,0,0" Foreground="{StaticResource StatusRunBrush}" Text="{Binding PeakShareText}" />
                                 </StackPanel>
                             </StackPanel>
@@ -623,7 +623,7 @@
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                                     <TextBlock Style="{StaticResource KpiCellValue}" Text="{Binding ValleyHour}" />
-                                    <TextBlock Style="{StaticResource KpiSub}" Margin="6,0,0,0" Text="{Binding ValleyHourOk, Converter={StaticResource LocFormatConverter}, ConverterParameter=F245}" />
+                                    <TextBlock Style="{StaticResource KpiSub}" Margin="6,0,0,0" Text="{Binding ValleyHourOk, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Pcs7}" />
                                     <TextBlock Style="{StaticResource KpiSub}" Margin="6,0,0,0" Foreground="{StaticResource StatusAlarmBrush}" Text="{Binding ValleyShareText}" />
                                 </StackPanel>
                             </StackPanel>
@@ -769,7 +769,7 @@
                                                     <TextBlock
                                                         FontFamily="Consolas" FontSize="{DynamicResource FontSizeKpiLabel}" FontWeight="Bold"
                                                         Foreground="{StaticResource StatusAlarmBrush}"
-                                                        Text="{Binding TriggerCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F291}" />
+                                                        Text="{Binding TriggerCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Times4}" />
                                                     <TextBlock
                                                         FontSize="{DynamicResource FontSizeHint}"
                                                         Foreground="{StaticResource ThirdlyTextBrush}"
@@ -1015,15 +1015,15 @@
                                                 <StackPanel VerticalAlignment="Center">
                                                     <TextBlock Style="{StaticResource DeviceDurationLabel}"
                                                                Foreground="{StaticResource StatusRunBrush}"
-                                                               Text="{Binding RunTimeHours, Converter={StaticResource LocFormatConverter}, ConverterParameter=F254}" />
+                                                               Text="{Binding RunTimeHours, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_RunningH}" />
                                                     <TextBlock Margin="0,2,0,0"
                                                                Style="{StaticResource DeviceDurationLabel}"
                                                                Foreground="{StaticResource StatusPauseBrush}"
-                                                               Text="{Binding PausedTimeHours, Converter={StaticResource LocFormatConverter}, ConverterParameter=F255}" />
+                                                               Text="{Binding PausedTimeHours, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_IdleH}" />
                                                     <TextBlock Margin="0,2,0,0"
                                                                Style="{StaticResource DeviceDurationLabel}"
                                                                Foreground="{StaticResource StatusAlarmBrush}"
-                                                               Text="{Binding AlarmDurationHours, Converter={StaticResource LocFormatConverter}, ConverterParameter=F256}" />
+                                                               Text="{Binding AlarmDurationHours, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_AlarmH}" />
                                                 </StackPanel>
                                             </StackPanel>
                                         </DataTemplate>
@@ -1100,10 +1100,10 @@
                                                     <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
                                                         <TextBlock FontFamily="Consolas" FontSize="{DynamicResource FontSizeMicro}" FontWeight="SemiBold"
                                                                    Foreground="{StaticResource StatusRunBrush}"
-                                                                   Text="{Binding OkCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F257}" />
+                                                                   Text="{Binding OkCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_OK}" />
                                                         <TextBlock Margin="12,0,0,0" FontFamily="Consolas" FontSize="{DynamicResource FontSizeMicro}" FontWeight="SemiBold"
                                                                    Foreground="{StaticResource StatusAlarmBrush}"
-                                                                   Text="{Binding NgCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=F258}" />
+                                                                   Text="{Binding NgCount, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_NG}" />
                                                     </StackPanel>
                                                     <Grid Grid.Row="1" Margin="0,5,0,0" Background="{StaticResource StatusAlarmSoftBrush}">
                                                         <Grid.ColumnDefinitions>

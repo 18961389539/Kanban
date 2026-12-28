@@ -789,9 +789,9 @@ public partial class AssistantViewModel : ObservableObject
         ClearCommand.NotifyCanExecuteChanged();
     }
 
-    /// <summary>工具名转成面板上的简短显示名（取工具目录里的中文主题词，缺失回退原名）。</summary>
+    /// <summary>工具名转成面板上的简短显示名（按界面语言取工具目录标题，缺失回退原名）。</summary>
     private static string ToolTitle(string name)
-        => AssistantToolCatalog.All.FirstOrDefault(tool => tool.Name == name)?.Title ?? name;
+        => AssistantToolCatalog.DisplayTitle(name);
 
     partial void OnHasErrorChanged(bool value)
     {

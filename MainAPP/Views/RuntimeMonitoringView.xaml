@@ -120,7 +120,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <WrapPanel VerticalAlignment="Center">
-                    <TextBlock Margin="0,0,14,0" VerticalAlignment="Center" Foreground="{StaticResource ThirdlyTextBrush}" Text="{Binding LastRefreshTime, Converter={StaticResource LocFormatConverter}, ConverterParameter=F284}" />
+                    <TextBlock Margin="0,0,14,0" VerticalAlignment="Center" Foreground="{StaticResource ThirdlyTextBrush}" Text="{Binding LastRefreshTime, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Refreshed}" />
                     <!-- 真·重连：绑定 ReconnectCommand（后台线程调 IPlcConnectionManager.EnsureConnected）。
                          原实现绑的是 RefreshCommand，点了只刷新显示、不重连，属误导性按钮。
                          Remote 模式下 SignalR 连接归上层 Coordinator 统一重连，本页不越权建链，故隐藏。 -->
@@ -195,12 +195,12 @@
                 <StackPanel>
                     <TextBlock FontSize="{DynamicResource FontSizeBody}" FontWeight="SemiBold" Foreground="{StaticResource StatusAlarmBrush}" Text="{x:Static resources:Strings.Lbl_AcquisitionAbnormal}" />
                     <TextBlock Margin="0,4,0,0" Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding LastFailureMessage}" TextWrapping="Wrap" />
-                    <TextBlock Margin="0,4,0,0" Foreground="{StaticResource SecondaryTextBrush}" Text="{Binding LastFailureAt, Converter={StaticResource LocFormatConverter}, ConverterParameter=F279}" />
+                    <TextBlock Margin="0,4,0,0" Foreground="{StaticResource SecondaryTextBrush}" Text="{Binding LastFailureAt, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_LastOccurred}" />
                     <!-- 刷新本身抛异常（配置校验/设备快照/资源采样）：数据已停止更新，必须显式告知，
                          否则页面看上去"正常但不动"。 -->
                     <TextBlock Margin="0,4,0,0" Foreground="{StaticResource StatusAlarmBrush}" TextWrapping="Wrap">
                         <Run Text="{x:Static resources:Strings.Rtmon_RefreshFailed}" />
-                        <Run Text="：" />
+                        <Run Text="{x:Static resources:Strings.Common_ColonSeparator}" />
                         <Run Text="{Binding RefreshErrorMessage, Mode=OneWay}" />
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
@@ -308,21 +308,21 @@
                 <StackPanel>
                     <TextBlock Style="{StaticResource KpiLabel}" Text="{x:Static resources:Strings.Lbl_SystemHealth}" />
                     <TextBlock Style="{StaticResource HealthKpiValue}" Text="{Binding HealthText}" />
-                    <TextBlock Margin="0,6,0,0" Foreground="{StaticResource ThirdlyTextBrush}" Text="{Binding IsAcquisitionRunning, Converter={StaticResource LocFormatConverter}, ConverterParameter=F280}" />
+                    <TextBlock Margin="0,6,0,0" Foreground="{StaticResource ThirdlyTextBrush}" Text="{Binding IsAcquisitionRunning, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_CollectorRunning}" />
                 </StackPanel>
             </Border>
             <Border Style="{StaticResource KpiCard}" Margin="0,0,8,8">
                 <StackPanel>
                     <TextBlock Style="{StaticResource KpiLabel}" Text="{x:Static resources:Strings.Lbl_RecentAcquisitionCycle}" />
                     <TextBlock Style="{StaticResource KpiValueMd}" Text="{Binding LastCycleMilliseconds, StringFormat={}{0} ms}" />
-                    <TextBlock Margin="0,6,0,0" Foreground="{StaticResource ThirdlyTextBrush}" Text="{Binding AverageCycleMilliseconds, Converter={StaticResource LocFormatConverter}, ConverterParameter=F281}" />
+                    <TextBlock Margin="0,6,0,0" Foreground="{StaticResource ThirdlyTextBrush}" Text="{Binding AverageCycleMilliseconds, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_AvgMs}" />
                 </StackPanel>
             </Border>
             <Border Style="{StaticResource KpiCard}" Margin="0,0,8,8">
                 <StackPanel>
                     <TextBlock Style="{StaticResource KpiLabel}" Text="{x:Static resources:Strings.Lbl_CumulativeDisconnects}" />
                     <TextBlock Style="{StaticResource KpiValueMd}" Text="{Binding TotalDisconnectCount}" />
-                    <TextBlock Margin="0,6,0,0" Foreground="{StaticResource ThirdlyTextBrush}" Text="{Binding FailedCycles, Converter={StaticResource LocFormatConverter}, ConverterParameter=F282}" />
+                    <TextBlock Margin="0,6,0,0" Foreground="{StaticResource ThirdlyTextBrush}" Text="{Binding FailedCycles, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_FailedPolls}" />
                 </StackPanel>
             </Border>
         </UniformGrid>
@@ -359,7 +359,7 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <TextBlock Grid.Row="0" Style="{StaticResource FieldLabel}" Text="{x:Static resources:Strings.Lbl_CompletedPolls}" />
-                        <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding CompletedCycles, Converter={StaticResource LocFormatConverter}, ConverterParameter=F247}" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding CompletedCycles, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Times3}" />
                         <TextBlock Grid.Row="1" Style="{StaticResource FieldLabel}" Text="{x:Static resources:Strings.Lbl_AverageCycle}" />
                         <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding AverageCycleMilliseconds, StringFormat={}{0:F1} ms}" />
                         <TextBlock Grid.Row="2" Style="{StaticResource FieldLabel}" Text="{x:Static resources:Strings.Lbl_MaxCycle}" />
@@ -367,7 +367,7 @@
                         <TextBlock Grid.Row="3" Style="{StaticResource FieldLabel}" Text="{x:Static resources:Strings.Lbl_ConfiguredPollInterval}" />
                         <TextBlock Grid.Row="3" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding PollingIntervalMs, StringFormat={}{0} ms}" />
                         <TextBlock Grid.Row="4" Style="{StaticResource FieldLabel}" Text="{x:Static resources:Strings.Lbl_HistoryWriteFrequency}" />
-                        <TextBlock Grid.Row="4" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding HistoryWriteIntervalScans, Converter={StaticResource LocFormatConverter}, ConverterParameter=F283}" />
+                        <TextBlock Grid.Row="4" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding HistoryWriteIntervalScans, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_EveryPolls}" />
                     </Grid>
                     <Border Style="{StaticResource HintCard}" Margin="0,22,0,0">
                         <TextBlock TextWrapping="Wrap" Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_ActualCycleIncludesPLCReadTime}" />
@@ -425,7 +425,7 @@
                         <TextBlock Grid.Row="1" Style="{StaticResource FieldLabel}" Text="{x:Static resources:Strings.Lbl_DisconnectDuration}" />
                         <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding DisconnectDurationText}" />
                         <TextBlock Grid.Row="2" Style="{StaticResource FieldLabel}" Text="{x:Static resources:Strings.Lbl_ConsecutiveFailureRetries}" />
-                        <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding ConsecutiveFailures, Converter={StaticResource LocFormatConverter}, ConverterParameter=F291}" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding ConsecutiveFailures, Converter={StaticResource LocFormatConverter}, ConverterParameter=Prompt_Times4}" />
                     </Grid>
                 </StackPanel>
             </Border>

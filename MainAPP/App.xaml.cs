@@ -133,13 +133,16 @@ public partial class App : Application
             // 配方校验/下发消息（与配置校验消息同机制）
             Kanban.Collector.Core.Localization.RecipeValidationMessages.ApplyLanguage(
                 appSettings.EffectiveLanguageCode);
+            // 服务端用户可见消息（采集诊断、地址解析校验、配方校验前缀等）
+            Kanban.Collector.Core.Localization.ServerText.ApplyLanguage(
+                appSettings.EffectiveLanguageCode);
             Log($"界面语言已应用：{appSettings.EffectiveLanguageCode}");
 
             if (_singleInstanceError is not null)
             {
                 Log($"无法建立全局单实例互斥体：{_singleInstanceError}");
                 ShowHostDialog(
-                    _singleInstanceError,
+                    string.Format(MainAPP.Resources.Strings.Msg_SingleInstanceMutexFailed, _singleInstanceError),
                     MainAPP.Resources.Strings.Msg_StartupFailed,
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
@@ -607,8 +610,9 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            _singleInstanceError = $"无法建立 MainAPP 全局单实例互斥体：{ex.Message}";
-            Debug.WriteLine($"[App] {_singleInstanceError}");
+            // 此时尚未应用界面语言，只保存原始异常消息，弹框前再按当前语言格式化。
+            _singleInstanceError = ex.Message;
+            Debug.WriteLine($"[App] Failed to create MainAPP single-instance mutex: {_singleInstanceError}");
         }
     }
 

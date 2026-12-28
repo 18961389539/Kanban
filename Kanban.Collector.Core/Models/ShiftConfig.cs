@@ -1,4 +1,5 @@
 using Kanban.ComponentModel;
+using Kanban.Collector.Core.Localization;
 using NodaTime;
 using System.Text.Json.Serialization;
 
@@ -9,7 +10,7 @@ namespace Kanban.Collector.Core.Models;
 /// </summary>
 public partial class ShiftConfig : ObservableObject
 {
-    private string _name = "默认班次";
+    private string _name = ServerText.Get("Shift_DefaultName", "默认班次");
 
     /// <summary>
     /// 班次名称（如 早班 / 中班 / 晚班）

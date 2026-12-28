@@ -52,10 +52,20 @@ public sealed class AssistantWebTools : IAssistantWebTools, IDisposable
         _client.Timeout = RequestTimeout;
         _client.DefaultRequestHeaders.UserAgent.ParseAdd(
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36");
-        _client.DefaultRequestHeaders.AcceptLanguage.ParseAdd("zh-CN,zh;q=0.9,en;q=0.6");
+        _client.DefaultRequestHeaders.AcceptLanguage.ParseAdd(AcceptLanguageHeader());
         _resolve = resolver == null
             ? (host, ct) => Dns.GetHostAddressesAsync(host, ct)
             : (host, _) => Task.FromResult(resolver(host));
+    }
+
+    /// <summary>按当前界面语言构造 Accept-Language，优先返回用户语言并保留英文回退。</summary>
+    private static string AcceptLanguageHeader()
+    {
+        var current = Localization.CurrentLanguageCode;
+        var primary = current.Split('-')[0];
+        return string.Equals(current, "zh-CN", StringComparison.OrdinalIgnoreCase)
+            ? "zh-CN,zh;q=0.9,en;q=0.6"
+            : $"{current},{primary};q=0.9,en;q=0.6";
     }
 
     public async Task<string> SearchAsync(string query, CancellationToken cancellationToken = default)

@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
 
 namespace Kanban.Collector.Core.Services;
@@ -34,7 +35,7 @@ internal sealed class KeyenceAddressCodec : IPlcAddressCodec
     public PlcAddressParseResult Parse(string? address)
     {
         if (string.IsNullOrWhiteSpace(address))
-            return PlcAddressParseResult.Invalid(address ?? string.Empty, "地址不能为空");
+            return PlcAddressParseResult.Invalid(address ?? string.Empty, ServerText.Get("Sv_Addr_Empty", "地址不能为空"));
         return ParseCache.GetOrAdd(address, static raw => ParseCore(raw));
     }
 
@@ -46,14 +47,13 @@ internal sealed class KeyenceAddressCodec : IPlcAddressCodec
         var original = address.Trim().ToUpperInvariant();
         var match = AddressPattern.Match(original);
         if (!match.Success)
-            return PlcAddressParseResult.Invalid(original,
-                $"不是有效的 Keyence MC 地址（如 DM100/MR100/D100/M100）: {address}");
+            return PlcAddressParseResult.Invalid(original, ServerText.Format("Sv_Addr_KeyenceInvalid", "不是有效的 Keyence MC 地址（如 DM100/MR100/D100/M100）: {0}", address));
 
         var area = match.Groups["area"].Value.ToUpperInvariant();
         var numericText = match.Groups["offset"].Value;
         var radix = HexAreas.Contains(area) ? 16 : 10;
         if (!TryParseOffset(numericText, radix, out var offset))
-            return PlcAddressParseResult.Invalid(original, $"Keyence 地址超出有效范围: {address}");
+            return PlcAddressParseResult.Invalid(original, ServerText.Format("Sv_Addr_KeyenceOutOfRange", "Keyence 地址超出有效范围: {0}", address));
 
         var type = WordAreas.Contains(area) ? PlcAddressType.DWord : PlcAddressType.MBit;
         var stride = type == PlcAddressType.DWord ? 2 : 1;

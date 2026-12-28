@@ -6,12 +6,13 @@ using Kanban.Collector.Core.Services;
 namespace MainAPP.Services;
 
 /// <summary>
-/// 定位随界面语言选择的内置使用手册。中文及其他非英文界面用中文手册，英文界面用英文手册。
+/// 定位随界面语言选择的内置使用手册。中文界面用中文手册，其他语言用英文手册
+/// （目前只有中/英两本手册，日文/葡文界面回退英文而不是中文）。
 /// </summary>
 public static class UserManualLocator
 {
     public static string ExpectedFileName(AppSettings appSettings)
-        => IsEnglish(appSettings) ? "MainAPP_User_Manual_EN.md" : "MainAPP用户使用手册.md";
+        => UsesChineseManual(appSettings) ? "MainAPP用户使用手册.md" : "MainAPP_User_Manual_EN.md";
 
     public static string? Resolve(AppSettings appSettings)
     {
@@ -36,7 +37,7 @@ public static class UserManualLocator
         return null;
     }
 
-    private static bool IsEnglish(AppSettings appSettings)
+    private static bool UsesChineseManual(AppSettings appSettings)
         => LocalizationCatalog.Normalize(appSettings.EffectiveLanguageCode)
-            .StartsWith("en", StringComparison.OrdinalIgnoreCase);
+            .StartsWith("zh", StringComparison.OrdinalIgnoreCase);
 }

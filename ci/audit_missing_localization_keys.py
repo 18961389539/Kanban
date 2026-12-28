@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Report Wpf localization keys referenced in code but missing from Localization.csv."""
+"""Audit localization keys referenced in code but missing from Localization.csv.
+
+Covers:
+- Wpf keys referenced via Strings.* / x:Static resources:Strings.* / LocFormatConverter
+  ConverterParameter / navigation catalog / CSV header aliases / LabelKey/ToolTipKey.
+- Core keys referenced via ServerText.Get/Format, CoreText.Get and legacy GetString.
+Exits non-zero when any referenced key is missing, so quality-gates can fail fast.
+"""
 
 from __future__ import annotations
 
@@ -9,97 +16,112 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "MainAPP" / "Resources" / "Localization.csv"
-SCAN_DIRS = (
+WPF_SCAN_DIRS = (
     ROOT / "MainAPP",
     ROOT / "MainAPP.Tests",
     ROOT / "MainAPP.E2E",
     ROOT / "MainAPP.UIAutomation",
 )
+CORE_SCAN_DIRS = (
+    ROOT / "MainAPP",
+    ROOT / "Kanban.Collector",
+    ROOT / "Kanban.Collector.Core",
+    ROOT / "Kanban.Web",
+    ROOT / "Kanban.Client",
+    ROOT / "Kanban.Contracts",
+)
 
-PATTERNS = (
-    re.compile(r"Strings\.([A-Za-z_][A-Za-z0-9_]*)"),
+WPF_PATTERNS = (
+    re.compile(r"(?<![A-Za-z0-9_])Strings\.([A-Za-z_][A-Za-z0-9_]*)"),
     re.compile(r"ConverterParameter=([A-Za-z_][A-Za-z0-9_]*)"),
     re.compile(r'HeaderAliases\("([A-Za-z_][A-Za-z0-9_]*)"'),
     re.compile(r'"([A-Za-z_][A-Za-z0-9_]*)"\s*:\s*"Csv_'),
     re.compile(r'LabelKey\s*=\s*"([A-Za-z_][A-Za-z0-9_]*)"'),
     re.compile(r'ToolTipKey\s*=\s*"([A-Za-z_][A-Za-z0-9_]*)"'),
+    re.compile(r'AccessibleNameKey\s*=\s*"([A-Za-z_][A-Za-z0-9_]*)"'),
     re.compile(r'x:Static resources:Strings\.([A-Za-z_][A-Za-z0-9_]*)'),
 )
 
-BOGUS = {
-    "S", "cs", "en", "ja", "pt", "resx", "F20x", "Status_", "CaptureCulture",
-    "GetEmbeddedValue", "IsKnownKey", "Invert",
-}
-PREFIXES = (
-    "Nav_", "Dsm_", "Validator_", "Csv_", "Ux_", "Settings_", "Rtmon_", "Alarm_",
-    "F", "K", "M", "Web_", "Common_", "Level_", "Severity_", "Defect_",
-    "Badge_", "Card_", "Conn_", "Fresh_", "Lbl_", "Meta_", "Msg_", "Status_", "Val_",
-    "Wo_", "Language_",
+CORE_PATTERNS = (
+    re.compile(r'ServerText\.(?:Get|Format)\(\s*"([A-Za-z_][A-Za-z0-9_]*)"'),
+    re.compile(r'CoreText\.Get\(\s*"([A-Za-z_][A-Za-z0-9_]*)"'),
+    re.compile(r'(?<![A-Za-z0-9_])GetString\("([^"]+)"'),
 )
 
+# Identifiers that appear after "Strings." or in ConverterParameter but are not resource keys.
+NON_KEY_IDENTIFIERS = {
+    "S", "IsKnownKey", "GetEmbeddedValue", "TryGetOverride", "CaptureCulture",
+    "cs", "en", "ja", "pt", "resx", "F20x", "Status_",
+    "Invert", "Text",
+}
 
-def load_known_keys() -> set[str]:
+KEY_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+
+def load_keys(resource: str) -> set[str]:
     with CSV_PATH.open(encoding="utf-8-sig", newline="") as handle:
-        return {row["Key"] for row in csv.DictReader(handle) if row.get("Resource") == "Wpf"}
+        return {row["Key"] for row in csv.DictReader(handle) if row.get("Resource") == resource}
 
 
-def likely_key(key: str) -> bool:
-    if key in BOGUS:
-        return False
-    if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", key):
-        return False
-    return any(key.startswith(prefix) for prefix in PREFIXES)
-
-
-def collect_references() -> set[str]:
-    refs: set[str] = set()
-    for folder in SCAN_DIRS:
+def iter_source_files(folders: tuple[Path, ...], suffixes: set[str]):
+    for folder in folders:
         if not folder.exists():
             continue
-        for path in folder.rglob("*"):
-            if path.suffix not in {".cs", ".xaml"}:
+        for path in sorted(folder.rglob("*")):
+            if not path.is_file() or path.suffix not in suffixes:
                 continue
-            text = path.read_text(encoding="utf-8", errors="ignore")
-            for pattern in PATTERNS:
-                refs.update(pattern.findall(text))
+            rel = path.relative_to(ROOT)
+            if any(part in {"bin", "obj", "node_modules", ".git"} for part in rel.parts):
+                continue
+            yield path
+
+
+def collect_wpf_references() -> set[str]:
+    refs: set[str] = set()
+    for path in iter_source_files(WPF_SCAN_DIRS, {".cs", ".xaml"}):
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for pattern in WPF_PATTERNS:
+            refs.update(pattern.findall(text))
 
     nav_path = ROOT / "MainAPP" / "Models" / "NavigationPageCatalog.cs"
-    nav_text = nav_path.read_text(encoding="utf-8")
-    refs.update(re.findall(r'Page\("[^"]+",\s*\d+,\s*"([A-Za-z_][A-Za-z0-9_]*)"', nav_text))
-    refs.update(re.findall(r'MaterialIconKind\.[^,]+,\s*"([A-Za-z_][A-Za-z0-9_]*)"', nav_text))
+    if nav_path.exists():
+        nav_text = nav_path.read_text(encoding="utf-8")
+        refs.update(re.findall(r'Page\("[^"]+",\s*\d+,\s*"([A-Za-z_][A-Za-z0-9_]*)"', nav_text))
+        refs.update(re.findall(r'MaterialIconKind\.[^,]+,\s*"([A-Za-z_][A-Za-z0-9_]*)"', nav_text))
     return refs
 
 
-def audit_core_getstring() -> list[str]:
-    core_known = load_core_keys()
-    keys: set[str] = set()
-    for path in (ROOT / "Kanban.Collector.Core" / "Localization").glob("*.cs"):
-        keys.update(re.findall(r'GetString\("([^"]+)"', path.read_text(encoding="utf-8")))
-    return sorted(key for key in keys if key not in core_known)
+def is_candidate_key(key: str) -> bool:
+    return key not in NON_KEY_IDENTIFIERS and bool(KEY_PATTERN.fullmatch(key))
 
 
-def load_core_keys() -> set[str]:
-    with CSV_PATH.open(encoding="utf-8-sig", newline="") as handle:
-        return {row["Key"] for row in csv.DictReader(handle) if row.get("Resource") == "Core"}
+def collect_core_references() -> set[str]:
+    refs: set[str] = set()
+    for path in iter_source_files(CORE_SCAN_DIRS, {".cs"}):
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for pattern in CORE_PATTERNS:
+            refs.update(pattern.findall(text))
+    return {key for key in refs if KEY_PATTERN.fullmatch(key)}
 
 
 def main() -> int:
-    known = load_known_keys()
-    refs = collect_references()
-    referenced = sorted(key for key in refs if likely_key(key))
-    missing = [key for key in referenced if key not in known]
+    wpf_known = load_keys("Wpf")
+    wpf_referenced = sorted(key for key in collect_wpf_references() if is_candidate_key(key))
+    wpf_missing = [key for key in wpf_referenced if key not in wpf_known]
 
-    print(f"Known Wpf keys: {len(known)}")
-    print(f"Referenced likely keys: {len(referenced)}")
-    print(f"Missing Wpf: {len(missing)}")
-    for key in missing:
+    core_known = load_keys("Core")
+    core_referenced = sorted(collect_core_references())
+    core_missing = [key for key in core_referenced if key not in core_known]
+
+    print(f"Known keys: Wpf={len(wpf_known)} Core={len(core_known)}")
+    print(f"Referenced keys: Wpf={len(wpf_referenced)} Core={len(core_referenced)}")
+    print(f"Missing Wpf: {len(wpf_missing)}")
+    for key in wpf_missing:
         print(f"  Wpf missing: {key}")
-
-    core_missing = audit_core_getstring()
-    print(f"Missing Core GetString: {len(core_missing)}")
+    print(f"Missing Core: {len(core_missing)}")
     for key in core_missing:
         print(f"  Core missing: {key}")
-    return 0
+    return 1 if (wpf_missing or core_missing) else 0
 
 
 if __name__ == "__main__":

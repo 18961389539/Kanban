@@ -69,7 +69,7 @@ public static class DeviceConfigValidator
                 {
                     Device = device,
                     TargetTabIndex = 0,
-                    Message = string.Format(Strings.Prompt_DeviceConfigured, device.Name, string.Join("、", missing)),
+                    Message = string.Format(Strings.Prompt_DeviceConfigured, device.Name, string.Join(Strings.Common_ListSeparator, missing)),
                 });
 
             AddAddressTypeErrors(errors, device, addressCodec);
@@ -278,7 +278,7 @@ public static class DeviceConfigValidator
                 }
 
                 // 纯子字段重复 → 列出各占用者名称（用户数据本身不翻译）
-                var names = string.Join("、", members.Select(DescribeMember));
+                var names = string.Join(Strings.Common_ListSeparator, members.Select(DescribeMember));
                 errors.Add(new DeviceConfigError
                 {
                     Device = device,
@@ -464,7 +464,7 @@ public static class DeviceConfigValidator
             Device = conflict.Devices[1],
             TargetTabIndex = conflict.GetTargetTabIndex(conflict.Devices[1]),
             Message = string.Format(Strings.Prompt_AddressConflictSharedDevices, conflict.Address, conflict.Devices.Count) +
-                      string.Join("、", conflict.Devices.Select(x => x.Name)),
+                      string.Join(Strings.Common_ListSeparator, conflict.Devices.Select(x => x.Name)),
         };
 
     /// <summary>按地址类别收集单台设备的全部非空 PLC 地址及对应 Tab 索引（0=设备参数,1=报警,2=缺陷,3=计数报警）。</summary>
@@ -604,10 +604,12 @@ public static class DeviceConfigValidator
         {
             var parsed = codec.Parse(address);
             if (parsed is not { IsValid: true, Type: PlcAddressType.DWord }) continue;
-            // DWord 占 2 个地址单位；AddressStride 为品牌相关步长（默认 1 字/单位）。
-            var stride = parsed.AddressStride > 0 ? parsed.AddressStride : 1;
+            // DWord 占用区间：[offset, offset + stride - 1]。
+            // 各品牌解析结果的 AddressStride 已是单个 DWord 的宽度（台系/汇川/Modbus 2 字、Siemens 4 字节），
+            // 不能再乘 2，否则相邻对齐地址（如 D1000 与 D1002）会被误判重叠。
+            var stride = parsed.AddressStride > 0 ? parsed.AddressStride : 2;
             spans.Add((parsed.AddressGroup, parsed.AddressOffset,
-                parsed.AddressOffset + 2 * stride - 1, address, label));
+                parsed.AddressOffset + stride - 1, address, label));
         }
 
         for (var i = 0; i < spans.Count; i++)

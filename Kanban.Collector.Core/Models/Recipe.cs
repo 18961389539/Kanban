@@ -1,4 +1,5 @@
 using Kanban.ComponentModel;
+using Kanban.Collector.Core.Localization;
 using Kanban.Contracts.Enums;
 using System.Collections.ObjectModel;
 using System.Text.Json.Serialization;
@@ -73,7 +74,7 @@ public partial class Recipe : ObservableObject
 
     /// <summary>加载校验错误摘要（卡片展示；空 = 可下发）。</summary>
     [JsonIgnore]
-    public string LoadErrorSummary => LoadErrors.Count == 0 ? "" : string.Join("；", LoadErrors);
+    public string LoadErrorSummary => LoadErrors.Count == 0 ? "" : string.Join(ServerText.Get("Common_ClauseSeparator", "；"), LoadErrors);
 
     /// <summary>配方参数项（private set 防止外部替换集合导致事件订阅丢失）。</summary>
     [JsonInclude]

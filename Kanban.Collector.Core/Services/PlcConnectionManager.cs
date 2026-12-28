@@ -35,20 +35,13 @@ public interface IPlcConnectionManager : INotifyPropertyChanged
     event EventHandler<ConnectionStateChangedEventArgs>? ConnectionStateChanged;
     void EnsureConnected();
     void MarkDisconnected(DisconnectionReason reason = DisconnectionReason.ReadFailure);
-    void SyncRemoteConnected(string statusText = "Collector 已连接");
+    void SyncRemoteConnected(string? statusText = null);
     void SyncRemoteReconnecting(int attempt);
     void Disconnect();
 }
 
 public partial class PlcConnectionManager : ObservableObject, IPlcConnectionManager
 {
-    /// <summary>
-    /// 连接中状态文案前缀（本地"正在连接... (第N次)" / Remote"正在连接采集服务 (第N次)"共用）。
-    /// MainWindowViewModel.IsPlcConnecting 用此常量判断（StartsWith），改文案只需改这里，
-    /// 避免跨层魔法字符串协议（原实现直接硬编码"正在连接"字符串比较）。
-    /// </summary>
-    public const string ConnectingStatusPrefix = "正在连接"; // deprecated alias — use ConnectionStatusMessages.ConnectingPrefix
-
     private readonly IPlcDriver _driver;
     private readonly AppSettings _appSettings;
     private readonly IPlcRuntimeProfileProvider? _profileProvider;
@@ -126,14 +119,15 @@ public partial class PlcConnectionManager : ObservableObject, IPlcConnectionMana
     set => SetProperty(ref _isConnected, value);
     }
 
-    private string _connectionStatus = "未连接";
+    private string _connectionStatus = string.Empty;
 
     /// <summary>
-    /// 连接状态文本（可绑定到 UI）
+    /// 连接状态文本（可绑定到 UI）。未写入前按当前界面语言返回“未连接”，
+    /// 避免在 ApplyLanguage 之前构造实例时把中文默认值固化到字段。
     /// </summary>
     public string ConnectionStatus
     {
-        get => _connectionStatus;
+        get => string.IsNullOrEmpty(_connectionStatus) ? ConnectionStatusMessages.Disconnected : _connectionStatus;
     set => SetProperty(ref _connectionStatus, value);
     }
 
@@ -284,15 +278,19 @@ public partial class PlcConnectionManager : ObservableObject, IPlcConnectionMana
     /// <summary>
     /// Remote 模式桥接：由 KanbanDataClient 连接状态驱动（不执行真实 PLC IO）。
     /// 供 Collector 采集服务进程连接成功后调用，让 MainWindowViewModel 的全局连接状态横幅复用同一状态机。
+    /// statusText 为空时按当前界面语言回退为“已连接”。
     /// </summary>
-    public void SyncRemoteConnected(string statusText = "Collector 已连接")
+    public void SyncRemoteConnected(string? statusText = null)
     {
+        var resolvedStatus = string.IsNullOrWhiteSpace(statusText)
+            ? ConnectionStatusMessages.Connected
+            : statusText;
         ConnectionStateChangedEventArgs? pendingEvent = null;
         lock (_stateLock)
         {
-            if (IsConnected && ConnectionStatus == statusText) return;
+            if (IsConnected && ConnectionStatus == resolvedStatus) return;
             IsConnected = true;
-            ConnectionStatus = statusText;
+            ConnectionStatus = resolvedStatus;
             _consecutiveFailures = 0;
             _disconnectedAt = null;
             pendingEvent = new ConnectionStateChangedEventArgs
@@ -308,7 +306,7 @@ public partial class PlcConnectionManager : ObservableObject, IPlcConnectionMana
 
     /// <summary>
     /// Remote 模式重连中桥接：与本地采集的"正在连接..."状态对齐，
-    /// 使 MainWindowViewModel.IsPlcConnecting（ConnectionStatus.StartsWith("正在连接")）命中黄色横幅分支。
+    /// 使用与 MainWindowViewModel.IsPlcConnecting 相同的本地化前缀（ConnectionStatusMessages.ConnectingPrefix）。
     /// </summary>
     public void SyncRemoteReconnecting(int attempt)
     {

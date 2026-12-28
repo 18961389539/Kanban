@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
 
 namespace Kanban.Collector.Core.Services;
@@ -26,7 +27,7 @@ internal sealed class OmronAddressCodec : IPlcAddressCodec
     public PlcAddressParseResult Parse(string? address)
     {
         if (string.IsNullOrWhiteSpace(address))
-            return PlcAddressParseResult.Invalid(address ?? string.Empty, "地址不能为空");
+            return PlcAddressParseResult.Invalid(address ?? string.Empty, ServerText.Get("Sv_Addr_Empty", "地址不能为空"));
         return ParseCache.GetOrAdd(address, static raw => ParseCore(raw));
     }
 
@@ -41,7 +42,7 @@ internal sealed class OmronAddressCodec : IPlcAddressCodec
         {
             var area = NormalizeArea(bit.Groups["area"].Value);
             if (!IsBitArea(area))
-                return PlcAddressParseResult.Invalid(original, $"欧姆龙地址区域 {area} 不支持位读取");
+                return PlcAddressParseResult.Invalid(original, ServerText.Format("Sv_Addr_OmronBitUnsupported", "欧姆龙地址区域 {0} 不支持位读取", area));
             var word = int.Parse(bit.Groups["word"].Value);
             var bitIndex = int.Parse(bit.Groups["bit"].Value);
             return PlcAddressParseResult.Valid(original, PlcAddressType.MBit,
@@ -57,7 +58,7 @@ internal sealed class OmronAddressCodec : IPlcAddressCodec
                 offset, 2, area);
         }
 
-        return PlcAddressParseResult.Invalid(original, $"不是有效的欧姆龙 FINS 地址: {address}");
+        return PlcAddressParseResult.Invalid(original, ServerText.Format("Sv_Addr_OmronInvalid", "不是有效的欧姆龙 FINS 地址: {0}", address));
     }
 
     public string Normalize(string? address)

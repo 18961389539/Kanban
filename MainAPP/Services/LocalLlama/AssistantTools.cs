@@ -514,6 +514,14 @@ public static class AssistantToolCatalog
 
     public static IReadOnlyList<AssistantToolSpec> ForRole(UserRole role)
         => All.Where(tool => IsAllowed(tool.Name, role) && AssistantActionPolicy.IsToolAvailable(tool.Name)).ToList();
+
+    /// <summary>界面显示用的本地化工具标题；缺失翻译时回退工具目录里的中文主题词。</summary>
+    public static string DisplayTitle(string? toolName)
+    {
+        var name = toolName ?? "";
+        var spec = All.FirstOrDefault(tool => string.Equals(tool.Name, name, StringComparison.OrdinalIgnoreCase));
+        return spec is null ? name : Strings.S("AssistantToolTitle_" + spec.Name, spec.Title);
+    }
 }
 
 public static class AssistantToolQuestions
