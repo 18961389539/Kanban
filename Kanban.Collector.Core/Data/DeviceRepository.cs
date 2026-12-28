@@ -100,6 +100,12 @@ public class DeviceRepository : IDeviceRepository
     /// </summary>
     public string? LoadErrorMessage { get; private set; }
 
+    /// <summary>
+    /// 是否已成功从 devices.json 完成加载（或已被显式整体替换）。
+    /// 启动在 LoadAll 之前失败时该值为 false，退出保存必须跳过，避免用空集合覆盖原配置。
+    /// </summary>
+    public bool IsLoaded { get; private set; }
+
     public DeviceRepository(
         AppSettings appSettings,
         IRemoteDeviceConfigurationStore? remoteStore = null)
@@ -143,6 +149,7 @@ public class DeviceRepository : IDeviceRepository
             {
                 ReplaceStateLocked([]);
                 LoadErrorMessage = null;
+                IsLoaded = true;
             }
             return;
         }
@@ -157,6 +164,7 @@ public class DeviceRepository : IDeviceRepository
             {
                 ReplaceStateLocked(devices);
                 LoadErrorMessage = null;
+                IsLoaded = true;
             }
         }
         catch (JsonException ex)
@@ -279,6 +287,7 @@ public class DeviceRepository : IDeviceRepository
             var json = JsonSerializer.Serialize(deviceList, JsonOptions);
             Services.AtomicFileWriter.Write(FilePath, json);
             ReplaceStateLocked(deviceList);
+            IsLoaded = true;
         }
     }
 

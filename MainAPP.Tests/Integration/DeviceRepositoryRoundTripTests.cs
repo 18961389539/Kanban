@@ -34,6 +34,17 @@ public class DeviceRepositoryRoundTripTests : IDisposable
     }
 
     [Fact]
+    public void IsLoaded_IsFalseBeforeLoadAll_AndTrueAfter()
+    {
+        var repo = new DeviceRepository(_appSettings);
+        Assert.False(repo.IsLoaded);
+
+        repo.LoadAll();
+
+        Assert.True(repo.IsLoaded);
+    }
+
+    [Fact]
     public void SaveAll_LoadAll_RoundTrip_PreservesDeviceConfig()
     {
         var repo = new DeviceRepository(_appSettings);

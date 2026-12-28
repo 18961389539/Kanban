@@ -471,9 +471,13 @@ public partial class App : Application
             // Remote 模式必须在 Host 释放 SignalR 之前把设备配置推送到 Collector，
             // 但仅允许保存已经从 Collector 成功加载的权威配置。
             // 加载失败时内存集合可能是空集合，退出保存会把服务端配置整体覆盖为空。
+            // Local 模式同理：启动在 DeviceRepository.LoadAll 之前失败时内存集合为空，
+            // 退出保存会把 devices.json 整体覆盖为 []（2026-12-28 启动失败事故）。
             var remoteConfigurationLoaded = !isRemote ||
                 _host.Services.GetRequiredService<RemoteDataLinkBootstrapper>().IsDeviceConfigurationLoaded;
-            if (ShouldSaveDeviceConfiguration(isRemote, remoteConfigurationLoaded))
+            var localConfigurationLoaded = isRemote ||
+                _host.Services.GetRequiredService<DeviceRepository>().IsLoaded;
+            if (ShouldSaveDeviceConfiguration(isRemote, remoteConfigurationLoaded, localConfigurationLoaded))
             {
                 await RunStep(errors, "保存设备配置", budget, StepConfigSaveTimeout,
                     _ => _host.Services.GetRequiredService<DeviceRepository>().SaveAllAsync(),
@@ -481,7 +485,7 @@ public partial class App : Application
             }
             else
             {
-                const string message = "跳过保存设备配置：远程设备配置未成功从 Collector 加载，避免以空配置覆盖服务端";
+                const string message = "跳过保存设备配置：设备配置未成功加载，避免以空配置覆盖 devices.json / 服务端";
                 Serilog.Log.Warning(message);
                 errors.Add(message);
             }
@@ -534,8 +538,8 @@ public partial class App : Application
     /// <summary>
     /// Remote 模式只有在权威设备配置成功加载后才允许自动保存；Local 模式始终允许保存。
     /// </summary>
-    internal static bool ShouldSaveDeviceConfiguration(bool isRemote, bool remoteConfigurationLoaded)
-        => !isRemote || remoteConfigurationLoaded;
+    internal static bool ShouldSaveDeviceConfiguration(bool isRemote, bool remoteConfigurationLoaded, bool localConfigurationLoaded = true)
+        => isRemote ? remoteConfigurationLoaded : localConfigurationLoaded;
 
     /// <summary>
     /// 按剩余预算执行单个关窗步骤：超时即放弃本步并记入错误列表，绝不让单步拖垮整个关窗预算。

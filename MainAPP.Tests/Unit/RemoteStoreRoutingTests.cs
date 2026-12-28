@@ -50,6 +50,21 @@ public sealed class RemoteStoreRoutingTests
     }
 
     [Fact]
+    public void App_SkipsLocalDeviceSaveWhenConfigurationWasNeverLoaded()
+    {
+        // 启动在 DeviceRepository.LoadAll 之前失败时，内存设备集合为空；
+        // 退出保存必须跳过，避免用 [] 覆盖 devices.json。
+        Assert.False(App.ShouldSaveDeviceConfiguration(
+            isRemote: false,
+            remoteConfigurationLoaded: true,
+            localConfigurationLoaded: false));
+        Assert.True(App.ShouldSaveDeviceConfiguration(
+            isRemote: false,
+            remoteConfigurationLoaded: false,
+            localConfigurationLoaded: true));
+    }
+
+    [Fact]
     public async Task RecipeStore_RemoteSave_UsesExplicitStore()
     {
         IReadOnlyList<Recipe>? received = null;
