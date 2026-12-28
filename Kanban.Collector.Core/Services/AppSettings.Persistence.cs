@@ -81,7 +81,9 @@ public partial class AppSettings
                 PlcBatchReadMaxLength = settings.PlcBatchReadMaxLength;
                 PlcBatchReadMaxGapSlots = settings.PlcBatchReadMaxGapSlots;
                 DashboardRefreshIntervalMs = settings.DashboardRefreshIntervalMs;
-                AppTitle = string.IsNullOrWhiteSpace(settings.AppTitle) ? "生产看板" : settings.AppTitle;
+                AppTitle = string.IsNullOrWhiteSpace(settings.AppTitle)
+                    ? ServerText.Get("Sv_DefaultAppTitle", "生产看板")
+                    : settings.AppTitle;
                 var legacyLanguage = Enum.IsDefined(settings.Language) ? settings.Language : AppLanguage.Zh;
                 var loadedLanguageCode = LocalizationCatalog.IsSupported(settings.LanguageCode)
                     ? LocalizationCatalog.Normalize(settings.LanguageCode)
@@ -113,8 +115,9 @@ public partial class AppSettings
         catch (UnsupportedSettingsVersionException ex)
         {
             Log.Error(ex, "settings.json 版本过高，保留原文件并停止加载");
-            LoadErrorMessage = $"settings.json 版本 {ex.Version} 高于当前程序支持的版本 {ex.CurrentVersion}，" +
-                               "请升级程序后再使用此配置文件。原文件已保留。";
+            LoadErrorMessage = ServerText.Format("Sv_AppVersionTooHigh",
+                "settings.json 版本 {0} 高于当前程序支持的版本 {1}，请升级程序后再使用此配置文件。原文件已保留。",
+                ex.Version, ex.CurrentVersion);
         }
         catch (Exception ex)
         {
@@ -132,8 +135,9 @@ public partial class AppSettings
                 Log.Warning(backupEx, "settings.json 备份为 .corrupt 失败，原文件保留原位");
             }
 
-            LoadErrorMessage = $"配置文件 settings.json 损坏（{ex.Message}），已备份为 settings.json.corrupt。" +
-                               "已恢复为默认设置，请重新保存配置。";
+            LoadErrorMessage = ServerText.Format("Sv_AppConfigCorrupt",
+                "配置文件 settings.json 损坏（{0}），已备份为 settings.json.corrupt。已恢复为默认设置，请重新保存配置。",
+                ex.Message);
             // 使用默认值继续运行，不崩溃
             Shifts = GetDefaultShifts();
         }

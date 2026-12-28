@@ -51,7 +51,7 @@ Wpf,Assistant_QuickAsks,快捷提问,Quick asks,クイック質問,Perguntas rá
 Wpf,Assistant_GoToSettings,去设置,Open settings,設定を開く,Abrir configurações
 Wpf,Assistant_Retry,重试,Retry,再試行,Tentar novamente
 Wpf,Settings_AiAssistant,AI 助手,AI Assistant,AIアシスタント,Assistente de IA
-Wpf,Settings_AiModelDesc,问答使用远程 OpenAI 兼容模型服务；未启用或未填写时问答不可用。,"Q&A uses a remote OpenAI-compatible model service; it is unavailable unless enabled and filled in.",質問はリモートの OpenAI 互換モデルサービスを使用します。有効化と入力が完了しない限り利用できません。,"As perguntas usam um serviço de modelo remoto compatível com OpenAI; ficam indisponíveis se não ativado ou preenchido."
+Wpf,Settings_AiModelDesc,问答使用远程 OpenAI 兼容模型服务；未启用或未填写时问答不可用。,Q&A uses a remote OpenAI-compatible model service; it is unavailable unless enabled and filled in.,質問はリモートの OpenAI 互換モデルサービスを使用します。有効化と入力が完了しない限り利用できません。,As perguntas usam um serviço de modelo remoto compatível com OpenAI; ficam indisponíveis se não ativado ou preenchido.
 Wpf,Settings_AiUseRemote,启用远程模型服务,Enable the remote model service,リモートモデルサービスを有効化,Ativar o serviço de modelo remoto
 Wpf,Settings_AiEndpointUrl,服务地址,Service URL,サービスアドレス,URL do serviço
 Wpf,Settings_AiEndpointUrlHint,OpenAI 兼容接口基地址，例如 https://example.com/v1,"OpenAI-compatible base URL, e.g. https://example.com/v1",OpenAI 互換のベース URL（例：https://example.com/v1）,"URL base compatível com OpenAI, ex.: https://example.com/v1"
@@ -82,11 +82,11 @@ Wpf,Nav_UserManager,用户管理,User Management,ユーザー管理,Gerenciament
 Wpf,Nav_RuntimeMonitoring,运行监控,Runtime Monitor,稼働監視,Monitor de execução
 Wpf,Nav_DeviceDetail,设备详情,Device Detail,設備詳細,Detalhes do dispositivo
 Wpf,Nav_Overview_Tip,最近24小时生产复盘,Production review (last 24h),直近24時間の生産レビュー,Revisão da produção (últimas 24 h)
-Wpf,Status_Offline,离线,Offline,オフライン,Offline
-Wpf,Status_Offline_PlcReported,离线（PLC）,Offline (PLC),オフライン（PLC）,Offline (PLC)
-Wpf,Status_Offline_CommsLost,离线（通讯中断）,Offline (comms lost),オフライン（通信切断）,Offline (comunicação)
-Wpf,Status_Offline_AcquisitionStopped,离线（采集停止）,Offline (acquisition stopped),オフライン（収集停止）,Offline (coleta parada)
-Wpf,Status_Offline_GapFilled,离线（采集空窗）,Offline (acquisition gap),オフライン（収集欠落）,Offline (lacuna de coleta)
+Wpf,Status_Offline,离线,Offline,オフライン,Fora de linha
+Wpf,Status_Offline_PlcReported,离线（PLC）,Offline (PLC),オフライン（PLC）,Fora de linha (PLC)
+Wpf,Status_Offline_CommsLost,离线（通讯中断）,Offline (comms lost),オフライン（通信切断）,Fora de linha (comunicação)
+Wpf,Status_Offline_AcquisitionStopped,离线（采集停止）,Offline (acquisition stopped),オフライン（収集停止）,Fora de linha (coleta parada)
+Wpf,Status_Offline_GapFilled,离线（采集空窗）,Offline (acquisition gap),オフライン（収集欠落）,Fora de linha (lacuna de coleta)
 Wpf,Status_Running,运行,Running,稼働中,Em execução
 Wpf,Status_Alarm,报警,Alarm,アラーム,Alarme
 Wpf,Status_Paused,待机,Standby,待機,Em espera
@@ -176,7 +176,7 @@ Wpf,Severity_Major,一般,Major,一般,Maior
 Wpf,Severity_Minor,轻微,Minor,軽微,Leve
 Wpf,Lbl_QualityRate,良品率,Quality Rate,良品率,Taxa de qualidade
 Wpf,Lbl_Device,设备,Device,設備,Dispositivo
-Wpf,Lbl_Status,状态,Status,状態,Status
+Wpf,Lbl_Status,状态,Status,状態,Estado
 Wpf,Lbl_All,全部,All,すべて,Todos
 Wpf,Lbl_Running,运行,Running,稼働中,Em execução
 Wpf,Lbl_Standby,待机,Standby,待機,Em espera
@@ -766,14 +766,15 @@ Wpf,Msg_Pending,待开始,Pending,未開始,Pendente
 Wpf,Msg_Progress,进行中,In Progress,進行中,Em andamento
 Wpf,Msg_Completed,已完成,Completed,完了,Concluída
 Wpf,Msg_AllDevices,全部设备,All Devices,全設備,Todos os dispositivos
-Wpf,Msg_Status,状态,Status,状態,Status
+Wpf,Msg_Status,状态,Status,状態,Estado
 Wpf,Msg_CQualityRate,C良品率,C: Quality Rate,C:良品率,C: Taxa de qualidade
 Wpf,Msg_BPerformanceRate,B性能达标率,B: Performance Rate,B:性能達成率,B: Taxa de desempenho
 Wpf,Msg_TimeAvailability,A时间稼动率,A: Time Availability,A:時間稼働率,A: Disponibilidade de tempo
 Wpf,Prompt_CSVHasRowsTotalRowsFailed,"CSV 共 {0} 行，{1} 行校验失败将跳过。
 ","CSV has {0} rows in total; {1} rows failed validation and will be skipped.
 ","CSV 合計 {0} 行、{1} 行が検証に失敗しスキップされます。
-",O CSV tem {0} linhas no total; {1} linhas falharam na validação e serão ignoradas.\n
+","O CSV tem {0} linhas no total; {1} linhas falharam na validação e serão ignoradas.
+"
 Wpf,Prompt_DWordMsMBitMsDefect,DWord {0} ms · M位 {1} ms · 缺陷 {2} ms · 计数器报警 {3} ms · 历史 {4} ms,DWord {0} ms · M-bit {1} ms · Defect {2} ms · Count alarm {3} ms · History {4} ms,DWord {0} ms · Mビット {1} ms · 不良 {2} ms · カカカウンタアラーム {3} ms · 履歴 {4} ms,DWord {0} ms · Bit M {1} ms · Defeito {2} ms · Alarme de contador {3} ms · Histórico {4} ms
 Wpf,Prompt_ModbusUnitIdMustBetween1247,Modbus UnitId 必须在 1-247 之间，当前值: {0},"Modbus UnitId must be between 1-247, current: {0}",Modbus UnitId は 1〜247 の範囲である必要があります。現在値: {0},O UnitId do Modbus deve estar entre 1-247; atual: {0}
 Wpf,Prompt_ModbusBitFunctionCodeMust1,Modbus 位功能码必须为 1 或 2，当前值: {0},"Modbus bit function code must be 1 or 2, current: {0}",Modbus ビット機能コードは 1 または 2 である必要があります。現在値: {0},O código de função de bit do Modbus deve ser 1 ou 2; atual: {0}
@@ -795,7 +796,8 @@ Wpf,Prompt_SiemensBatchInt32LimitMustBetween,Siemens 批量 Int32 上限必须�
 Wpf,Prompt_Total,"
   ...（共 {0} 条）","
   ... ({0} in total)","
-  ...（計 {0} 件）",\n  ... ({0} no total)
+  ...（計 {0} 件）","
+  ... ({0} no total)"
 Wpf,Prompt_OutputPcsQualityRateOEE,{0}：产量 {1} 件 · 良品率 {2} · OEE {3},{0}: Output {1} pcs · Quality rate {2} · OEE {3},{0}: 生産数 {1} 個 · 良品率 {2} · OEE {3},{0}: produção {1} pçs · taxa de qualidade {2} · OEE {3}
 Wpf,Prompt_Addresses,{0} 个地址,{0} addresses,{0} 個のアドレス,{0} endereços
 Wpf,Prompt_UnitsRunningAlarmPausedOffline,{0} 台 · 运行 {1} · 报警 {2} · 待机 {3} · 离线 {4},{0} units · Running {1} · Alarm {2} · Paused {3} · Offline {4},{0} 台 · 稼働 {1} · アラーム {2} · 待機 {3} · オフライン {4},{0} dispositivos · Em execução {1} · Alarme {2} · Em espera {3} · Offline {4}
@@ -816,7 +818,10 @@ Triggered: {3:yyyy-MM-dd HH:mm:ss}
 Duration: {4}","{0} · {1}
 レベル: {2}
 発生時刻: {3:yyyy-MM-dd HH:mm:ss}
-継続時間: {4}",{0} · {1}\nNível: {2}\nDisparado: {3:yyyy-MM-dd HH:mm:ss}\nDuração: {4}
+継続時間: {4}","{0} · {1}
+Nível: {2}
+Disparado: {3:yyyy-MM-dd HH:mm:ss}
+Duração: {4}"
 Wpf,Prompt_Times,{0}（{1}次）,{0} ({1} times),{0}（{1} 回）,{0} ({1} vezes)
 Wpf,Prompt_Since,{0}（{1}，自 {2:MM-dd HH:mm}）,"{0} ({1}, since {2:MM-dd HH:mm})",{0}（{1}、{2:MM-dd HH:mm} から）,"{0} ({1}, desde {2:MM-dd HH:mm})"
 Wpf,Prompt_Min,{0} {1:F0} 分钟（{2:HH:mm}–{3:HH:mm}）,{0} {1:F0} min ({2:HH:mm}–{3:HH:mm}),{0} {1:F0} 分（{2:HH:mm}–{3:HH:mm}）,{0} {1:F0} min ({2:HH:mm}–{3:HH:mm})
@@ -872,7 +877,8 @@ Wpf,Prompt_FailedLoadReviewData,复盘数据加载失败: {0},Failed to load rev
 Wpf,Prompt_FailedDetails,"失败明细：
   · {0}","Failed details:
   · {0}","失敗の詳細:
-  · {0}",Detalhes da falha:\n  · {0}
+  · {0}","Detalhes da falha:
+  · {0}"
 Wpf,Prompt_Failed,失败：{0},Failed: {0},失敗: {0},Falha: {0}
 Wpf,Prompt_Present,存在 · {0},Present · {0},あり · {0},Presente · {0}
 Wpf,Prompt_ImportReplaceCurrentDevicesDevicesFile,导入将用文件中的 {0} 台设备替换当前 {1} 台设备配置，且不会自动保存到磁盘。是否继续？,Import will replace the current {1} devices with {0} devices from the file; changes are not saved to disk automatically. Continue?,インポートでファイルの {0} 台のデバイスで現在の {1} 台の設定を置き換えます。ディスクには自動保存されません。続行しますか？,A importação substituirá os {1} dispositivos atuais por {0} dispositivos do arquivo; as alterações não são salvas em disco automaticamente. Continuar?
@@ -880,11 +886,13 @@ Wpf,Prompt_ExportFailed,导出失败: {0},Export failed: {0},エクスポート�
 Wpf,Prompt_AlarmsImportedCurrentDeviceExisting,"将导入 {0} 条报警到当前设备（现有 {1} 条）。
 ","{0} alarms will be imported to the current device ({1} existing).
 ","{0} 件のアラームを現在のデバイスにインポートします（既存 {1} 件）。
-",{0} alarmes serão importados para o dispositivo atual ({1} existentes).\n
+","{0} alarmes serão importados para o dispositivo atual ({1} existentes).
+"
 Wpf,Prompt_ReplaceCurrentDeviceConfigs20Virtual,"将用 20 台虚拟设备替换当前 {0} 台设备配置，当前未保存的改动会丢失。是否继续？
 （替换后请点击保存以持久化）","Replace the current {0} device configs with 20 virtual devices; unsaved changes will be lost. Continue?
 (Save after replacement to persist)","20 台の仮想デバイスで現在の {0} 台の設定を置き換えます。未保存の変更は失われます。続行しますか？
-（置き換え後に保存してください）",Substituirá as {0} configurações de dispositivo atuais por 20 dispositivos virtuais; alterações não salvas serão perdidas. Continuar?\n(Salve após a substituição para persistir)
+（置き換え後に保存してください）","Substituirá as {0} configurações de dispositivo atuais por 20 dispositivos virtuais; alterações não salvas serão perdidas. Continuar?
+(Salve após a substituição para persistir)"
 Wpf,Prompt_WorkOrderReachedTargetPcs,工单 {0} 产量已达标（{1:N0} / {2:N0} 件）,Work order {0} reached the target ({1:N0} / {2:N0} pcs),工単 {0} が目標に達しました（{1:N0} / {2:N0} 個）,A ordem de produção {0} atingiu a meta ({1:N0} / {2:N0} pçs)
 Wpf,Prompt_WorkOrderAborted,工单 {0} 已中止,Work order {0} aborted,工単 {0} を中止しました,A ordem de produção {0} foi abortada
 Wpf,Prompt_WorkOrderCompleted,工单 {0} 已完成,Work order {0} completed,工単 {0} を完了しました,A ordem de produção {0} foi concluída
@@ -897,7 +905,8 @@ Wpf,Prompt_DevicesImportedClickSavePersist,已导入 {0} 台设备，请点击�
 Wpf,Prompt_AlarmsImportedRowsSkipped,"已导入 {0} 条报警（{1} 行跳过）。
 ","{0} alarms imported ({1} rows skipped).
 ","{0} 件のアラームをインポートしました（{1} 行スキップ）。
-",{0} alarmes importados ({1} linhas ignoradas).\n
+","{0} alarmes importados ({1} linhas ignoradas).
+"
 Wpf,Prompt_AlarmsImportedClickSavePersist,已导入 {0} 条报警，请点击保存以持久化,{0} alarms imported; click Save to persist,{0} 件のアラームをインポートしました。保存して永続化してください,{0} alarmes importados; clique em Salvar para persistir
 Wpf,Prompt_ExportedDevices,已导出 {0} 台设备到 {1},Exported {0} devices to {1},{0} 台のデバイスを {1} にエクスポートしました,{0} dispositivos exportados para {1}
 Wpf,Prompt_ExportedWorkOrders,已导出 {0} 条工单 → {1},Exported {0} work orders → {1},{0} 件の工単をエクスポートしました → {1},{0} ordens de produção exportadas → {1}
@@ -933,7 +942,9 @@ Wpf,Prompt_DatabaseAcquisitionInitializationFailedSomeFeatu,"数据库/采集初
 
 {0}","データベース/収集の初期化に失敗しました。一部機能が利用できない可能性があります:
 
-{0}",Falha na inicialização do banco/coleta; alguns recursos podem estar indisponíveis:\n\n{0}
+{0}","Falha na inicialização do banco/coleta; alguns recursos podem estar indisponíveis:
+
+{0}"
 Wpf,Prompt_FileReadParseFailed,文件读取或解析失败: {0},File read or parse failed: {0},ファイルの読み取りまたは解析に失敗しました: {0},Falha ao ler ou analisar o arquivo: {0}
 Wpf,Prompt_NewDevice,新设备{0},New device {0},新規デバイス {0},Novo dispositivo {0}
 Wpf,Prompt_InvalidIPAddress,无效的 IP 地址: {0},Invalid IP address: {0},無効な IP アドレス: {0},Endereço IP inválido: {0}
@@ -944,45 +955,55 @@ Wpf,Prompt_LongestRunMin,最长运行 {0:F0} 分钟（{1:HH:mm}–{2:HH:mm}）,L
 Wpf,Prompt_AlarmsImportedCurrentDeviceExisting2,"有效 {0} 条报警将导入到当前设备（现有 {1} 条）。
 ","{0} alarms will be imported to the current device ({1} existing).
 ","{0} 件のアラームを現在のデバイスにインポートします（既存 {1} 件）。
-",{0} alarmes válidos serão importados para o dispositivo atual ({1} existentes).\n
+","{0} alarmes válidos serão importados para o dispositivo atual ({1} existentes).
+"
 Wpf,Prompt_ExpectedTypeAddressCurrent,期望 {0} 类型地址，当前为 {1},"Expected {0} type address, current is {1}",{0} タイプのアドレスが必要です。現在は {1},Esperava endereço do tipo {0}; atual é {1}
 Wpf,Prompt_NoAlarmsImported,"未导入任何报警：
   · {0}","No alarms imported:
   · {0}","アラームはインポートされませんでした:
-  · {0}",Nenhum alarme importado:\n  · {0}
+  · {0}","Nenhum alarme importado:
+  · {0}"
 Wpf,Prompt_UnknownQueryTab,未知查询 Tab：{0},Unknown query tab: {0},不明なクエリタブ: {0},Aba de consulta desconhecida: {0}
 Wpf,Prompt_MachineCode,机器码：{0},Machine code: {0},マシンコード: {0},Código da máquina: {0}
 Wpf,Prompt_MachineCodeLicenseDoesMatchMachine,"机器码：{0}
 授权与当前机器不匹配","Machine code: {0}
 License does not match this machine","マシンコード: {0}
-このマシンとライセンスが一致しません",Código da máquina: {0}\nA licença não corresponde a esta máquina
+このマシンとライセンスが一致しません","Código da máquina: {0}
+A licença não corresponde a esta máquina"
 Wpf,Prompt_MachineCodeLicenseExpiredPleaseActivate,"机器码：{0}
 授权已过期，请重新激活","Machine code: {0}
 License expired; please activate again","マシンコード: {0}
-ライセンスの有効期限が切れています。再アクティベーションしてください",Código da máquina: {0}\nLicença expirada; ative novamente
+ライセンスの有効期限が切れています。再アクティベーションしてください","Código da máquina: {0}
+Licença expirada; ative novamente"
 Wpf,Prompt_MachineCodeSystemTimeAnomalyDetected,"机器码：{0}
 检测到系统时间异常","Machine code: {0}
 System time anomaly detected","マシンコード: {0}
-システム時刻の異常を検出しました",Código da máquina: {0}\nAnomalia no horário do sistema detectada
+システム時刻の異常を検出しました","Código da máquina: {0}
+Anomalia no horário do sistema detectada"
 Wpf,Prompt_MachineCodePermanentLicense,"机器码：{0}
 永久授权","Machine code: {0}
 Permanent license","マシンコード: {0}
-永久ライセンス",Código da máquina: {0}\nLicença permanente
+永久ライセンス","Código da máquina: {0}
+Licença permanente"
 Wpf,Prompt_MachineCodeProductKeyExpires,"机器码：{0}
 激活码：{1}
 到期：{2:yyyy-MM-dd}","Machine code: {0}
 Product key: {1}
 Expires: {2:yyyy-MM-dd}","マシンコード: {0}
 プロダクトキー: {1}
-有効期限: {2:yyyy-MM-dd}",Código da máquina: {0}\nChave do produto: {1}\nExpira em: {2:yyyy-MM-dd}
+有効期限: {2:yyyy-MM-dd}","Código da máquina: {0}
+Chave do produto: {1}
+Expira em: {2:yyyy-MM-dd}"
 Wpf,Prompt_MachineCodeTrialDaysRemaining,"机器码：{0}
 试用期剩余 {1} 天","Machine code: {0}
 {1} trial days remaining","マシンコード: {0}
-試用残り {1} 日",Código da máquina: {0}\nRestam {1} dias de avaliação
+試用残り {1} 日","Código da máquina: {0}
+Restam {1} dias de avaliação"
 Wpf,Prompt_MachineCodeTrialExpiredPleaseActivate,"机器码：{0}
 试用期已过期，请激活","Machine code: {0}
 Trial expired; please activate","マシンコード: {0}
-試用期間が終了しました。アクティベーションしてください",Código da máquina: {0}\nAvaliação expirada; ative o produto
+試用期間が終了しました。アクティベーションしてください","Código da máquina: {0}
+Avaliação expirada; ative o produto"
 Wpf,Prompt_FailedQueryOutputData,查询产量数据失败: {0},Failed to query output data: {0},生産データの取得に失敗しました: {0},Falha ao consultar dados de produção: {0}
 Wpf,Prompt_QueryFailed,查询失败: {0},Query failed: {0},クエリに失敗しました: {0},Falha na consulta: {0}
 Wpf,Prompt_FailedQueryAlarmEvents,查询报警事件失败: {0},Failed to query alarm events: {0},アラームイベントの取得に失敗しました: {0},Falha ao consultar eventos de alarme: {0}
@@ -994,7 +1015,7 @@ Wpf,Prompt_ClearFailed,清空失败: {0},Clear failed: {0},クリアに失敗し
 Wpf,Prompt_ClearError,清空异常: {0},Clear error: {0},クリアエラー: {0},Erro de limpeza: {0}
 Wpf,Prompt_ResetError,清零异常: {0},Reset error: {0},リセットエラー: {0},Erro de zeramento: {0}
 Wpf,Prompt_ActivatedSuccessfully,激活成功{0}。,Activated successfully{0}.,アクティベーション成功{0}。,Ativação bem-sucedida{0}.
-Wpf,Prompt_Status,状态 {0},Status {0},状態 {0},Status {0}
+Wpf,Prompt_Status,状态 {0},Status {0},状態 {0},Estado {0}
 Wpf,Prompt_FailedQueryStatusHistory,状态历史查询失败：{0},Failed to query status history: {0},状態履歴の取得に失敗しました: {0},Falha ao consultar histórico de estados: {0}
 Wpf,Prompt_Shift,班次{0},Shift {0},班 {0},Turno {0}
 Wpf,Prompt_ReviewPDFExported,生产复盘 PDF 已导出：{0},Review PDF exported: {0},レビュー PDF をエクスポートしました: {0},PDF da revisão exportado: {0}
@@ -1008,11 +1029,13 @@ Wpf,Prompt_DeleteDeviceAlarmsDefectsCounterAlarms,确定删除设备「{0}」吗
 Wpf,Prompt_ManuallyResetOEEOKNGOutput,"确定手动清零「{0}」的 OEE 吗？
 将清零该设备的 OK/NG 产量、运行/报警/待机累计时间及报警状态，且无法撤销。","Manually reset OEE for ""{0}""?
 OK/NG output, accumulated run/alarm/pause time and alarm status will be cleared; this cannot be undone.","「{0}」の OEE を手動リセットしますか？
-OK/NG 生産数、稼働/アラーム/待機の累計時間、アラーム状態がクリアされます。元に戻せません。","Zerar manualmente o OEE de ""{0}""?\nA produção OK/NG, o tempo acumulado de execução/alarme/espera e o status de alarmes serão limpos; não é possível desfazer."
+OK/NG 生産数、稼働/アラーム/待機の累計時間、アラーム状態がクリアされます。元に戻せません。","Zerar manualmente o OEE de ""{0}""?
+A produção OK/NG, o tempo acumulado de execução/alarme/espera e o status de alarmes serão limpos; não é possível desfazer."
 Wpf,Prompt_ClearCurrentValueCounterAlarmReset,"确定清空计数器报警「{0}」的当前值吗？
 将向 PLC 写入复位指令并清零软件侧当前值，操作不可撤销。","Clear the current value of counter alarm ""{0}""?
 A reset command will be written to the PLC and the software-side value cleared; this cannot be undone.","カカカウンタアラーム「{0}」の現在値をクリアしますか？
-PLC にリセット指令を書き込み、ソフトウェア側の現在値をクリアします。元に戻せません。","Limpar o valor atual do alarme de contador ""{0}""?\nUm comando de reset será gravado no PLC e o valor do software limpo; não é possível desfazer."
+PLC にリセット指令を書き込み、ソフトウェア側の現在値をクリアします。元に戻せません。","Limpar o valor atual do alarme de contador ""{0}""?
+Um comando de reset será gravado no PLC e o valor do software limpo; não é possível desfazer."
 Wpf,Prompt_DeleteAlarmActionCannotUndone,确定删除报警「{0}」吗？此操作不可撤销。,"Delete alarm ""{0}""? This action cannot be undone.",アラーム「{0}」を削除しますか？この操作は元に戻せません。,"Excluir o alarme ""{0}""? Esta ação não pode ser desfeita."
 Wpf,Prompt_DeleteDefectActionCannotUndone,确定删除缺陷「{0}」吗？此操作不可撤销。,"Delete defect ""{0}""? This action cannot be undone.",不良項目「{0}」を削除しますか？この操作は元に戻せません。,"Excluir o defeito ""{0}""? Esta ação não pode ser desfeita."
 Wpf,Prompt_DeleteCounterAlarmActionCannotUndone,确定删除计数器报警「{0}」吗？此操作不可撤销。,"Delete counter alarm ""{0}""? This action cannot be undone.",カウンタアラーム「{0}」を削除しますか？この操作は元に戻せません。,"Excluir o alarme de contador ""{0}""? Esta ação não pode ser desfeita."
@@ -1023,7 +1046,9 @@ Wpf,Prompt_StartupFailedAppExit,"程序启动失败，即将退出：
 
 {0}","起動に失敗しました。アプリを終了します:
 
-{0}",Falha na inicialização; o aplicativo será encerrado:\n\n{0}
+{0}","Falha na inicialização; o aplicativo será encerrado:
+
+{0}"
 Wpf,Prompt_PortMustBetween165535Current,端口号必须在 1-65535 之间，当前: {0},"Port must be between 1-65535, current: {0}",ポート番号は 1〜65535 の範囲である必要があります。現在: {0},A porta deve estar entre 1-65535; atual: {0}
 Wpf,Prompt_PortMustBetween165535Current2,端口号必须在 1-65535 之间，当前值: {0},"Port must be between 1-65535, current: {0}",ポート番号は 1〜65535 の範囲である必要があります。現在値: {0},A porta deve estar entre 1-65535; atual: {0}
 Wpf,Prompt_RowPLCAddressShouldMBit,第 {0} 行：PLC 地址 '{1}' 应为 M 位类型，当前为 {2},"Row {0}: PLC address '{1}' should be M-bit type, current is {2}",{0} 行目: PLC アドレス '{1}' は M ビットタイプである必要があります。現在は {2},Linha {0}: o endereço PLC '{1}' deve ser do tipo bit M; atual é {2}
@@ -1031,7 +1056,7 @@ Wpf,Prompt_RowPLCAddressInvalid,第 {0} 行：PLC 地址 '{1}' 无效 - {2},Row 
 Wpf,Prompt_RowPLCAddressEmpty,第 {0} 行：PLC 地址为空,Row {0}: PLC address is empty,{0} 行目: PLC アドレスが空です,Linha {0}: endereço PLC vazio
 Wpf,Prompt_RowAlarmNameEmpty,第 {0} 行：报警名称为空,Row {0}: alarm name is empty,{0} 行目: アラーム名が空です,Linha {0}: nome do alarme vazio
 Wpf,Prompt_RowAlarmLevelInvalidExpectLow,第 {0} 行：报警级别 '{1}' 无效（应为 Low/Medium/High）,Row {0}: alarm level '{1}' invalid (expect Low/Medium/High),{0} 行目: アラームレベル '{1}' が無効です（Low/Medium/High が必要）,Linha {0}: nível de alarme '{1}' inválido (esperado Low/Medium/High)
-Wpf,Prompt_ThreadsHandles,线程 {0} · 句柄 {1:N0},Threads {0} · Handles {1:N0},スレッド {0} · ハンドル {1:N0},Threads {0} · Handles {1:N0}
+Wpf,Prompt_ThreadsHandles,线程 {0} · 句柄 {1:N0},Threads {0} · Handles {1:N0},スレッド {0} · ハンドル {1:N0},Threads {0} · Identificadores {1:N0}
 Wpf,Prompt_Range,统计范围：{0:yyyy-MM-dd HH:mm:ss} ~ {1:yyyy-MM-dd HH:mm:ss},Range: {0:yyyy-MM-dd HH:mm:ss} ~ {1:yyyy-MM-dd HH:mm:ss},範囲: {0:yyyy-MM-dd HH:mm:ss} ~ {1:yyyy-MM-dd HH:mm:ss},Período: {0:yyyy-MM-dd HH:mm:ss} ~ {1:yyyy-MM-dd HH:mm:ss}
 Wpf,Prompt_Defect,缺陷{0},Defect {0},不良 {0},Defeito {0}
 Wpf,Prompt_DefectAddress,缺陷「{0}」地址,"Defect ""{0}"" address",不良「{0}」アドレス,"Endereço do defeito ""{0}"""
@@ -1081,7 +1106,10 @@ Wpf,Prompt_ChooseImportModeYesReplaceClear,"选择导入方式：
   · Cancel = Abort import","インポート方法を選択:
   · はい = 置き換え（既存をクリアしてインポート）
   · いいえ = 追加（既存を保持、同一アドレスは上書き）
-  · キャンセル = インポート中止","Escolha o modo de importação:\n  · Sim = Substituir (limpa o existente e importa)\n  · Não = Anexar (mantém o existente, sobrescreve o mesmo endereço)\n  · Cancelar = abortar a importação"
+  · キャンセル = インポート中止","Escolha o modo de importação:
+  · Sim = Substituir (limpa o existente e importa)
+  · Não = Anexar (mantém o existente, sobrescreve o mesmo endereço)
+  · Cancelar = abortar a importação"
 Wpf,Prompt_RecipeValueOutReasonableRange0,配方值 {0} 超出合理范围（0-999999）,Recipe value {0} out of reasonable range (0-999999),レシピ値 {0} が妥当な範囲外です（0〜999999）,Valor da receita {0} fora da faixa razoável (0-999999)
 Wpf,Prompt_InvalidRecipeAddressFormat,配方地址格式无效: {0},Invalid recipe address format: {0},レシピアドレスの形式が無効です: {0},Formato de endereço de receita inválido: {0}
 Wpf,Prompt_CollectionServiceParameterSyncFailedSaved,采集服务参数同步失败（本地已保存）：{0},Collection service parameter sync failed (saved locally): {0},収集サービスのパラメータ同期に失敗しました（ローカルに保存済み）: {0},Falha na sincronização de parâmetros do serviço de coleta (salvo localmente): {0}
@@ -1107,7 +1135,7 @@ Wpf,Prompt_LiveRefresh,实时刷新 {0:HH:mm:ss},Live refresh {0:HH:mm:ss},リ�
 Wpf,Prompt_Updated,更新于 {0:HH:mm:ss},Updated {0:HH:mm:ss},更新 {0:HH:mm:ss},Atualizado às {0:HH:mm:ss}
 Wpf,Prompt_Achievement,达成率 {0:P0},Achievement {0:P0},達成率 {0:P0},Realização {0:P0}
 Wpf,Prompt_TargetMet,目标达成 {0:P1},Target met {0:P1},目標達成 {0:P1},Meta atingida {0:P1}
-Wpf,Prompt_Status2,状态: {0},Status: {0},状態: {0},Status: {0}
+Wpf,Prompt_Status2,状态: {0},Status: {0},状態: {0},Estado: {0}
 Wpf,Prompt_RunningH,运行 {0:F1}h,Running {0:F1}h,稼働 {0:F1}時間,Em execução {0:F1}h
 Wpf,Prompt_IdleH,待机 {0:F1}h,Idle {0:F1}h,待機 {0:F1}時間,Em espera {0:F1}h
 Wpf,Prompt_AlarmH,报警 {0:F1}h,Alarm {0:F1}h,警報 {0:F1}時間,Alarmes {0:F1}h
@@ -1140,19 +1168,23 @@ Wpf,Prompt_ExportedDefects,已导出 {0} 条缺陷 → {1},Exported {0} defects 
 Wpf,Prompt_DefectsImportedCurrentDeviceExisting,"将导入 {0} 条缺陷到当前设备（现有 {1} 条）。
 ","{0} defects will be imported to the current device ({1} existing).
 ","{0} 件の欠陥を現在のデバイスにインポートします（既存 {1} 件）。
-",{0} defeitos serão importados para o dispositivo atual ({1} existentes).\n
+","{0} defeitos serão importados para o dispositivo atual ({1} existentes).
+"
 Wpf,Prompt_ValidDefectsImportedCurrentDeviceExisting,"有效 {0} 条缺陷将导入到当前设备（现有 {1} 条）。
 ","{0} valid defects will be imported to the current device ({1} existing).
 ","有効な {0} 件の欠陥を現在のデバイスにインポートします（既存 {1} 件）。
-",{0} defeitos válidos serão importados para o dispositivo atual ({1} existentes).\n
+","{0} defeitos válidos serão importados para o dispositivo atual ({1} existentes).
+"
 Wpf,Prompt_NoDefectsImported,"未导入任何缺陷：
   · {0}","No defects imported:
   · {0}","欠陥はインポートされませんでした：
-  · {0}",Nenhum defeito importado:\n  · {0}
+  · {0}","Nenhum defeito importado:
+  · {0}"
 Wpf,Prompt_ImportedDefectsRowsSkipped,"已导入 {0} 条缺陷（{1} 行跳过）。
 ","Imported {0} defects ({1} rows skipped).
 ","{0} 件の欠陥をインポート（{1} 行スキップ）。
-",{0} defeitos importados ({1} linhas ignoradas).\n
+","{0} defeitos importados ({1} linhas ignoradas).
+"
 Wpf,Prompt_ImportedDefectsClickSavePersist,已导入 {0} 条缺陷，请点击保存以持久化,"Imported {0} defects, click Save to persist",{0} 件の欠陥をインポートしました。保存をクリックして永続化してください,{0} defeitos importados; clique em Salvar para persistir
 Wpf,Prompt_RowDefectNameEmpty,第 {0} 行：缺陷名称为空,Row {0}: defect name is empty,行 {0}：欠陥名が空です,Linha {0}: nome do defeito vazio
 Wpf,Prompt_RowDefectSeverityInvalidExpectedMinor,第 {0} 行：缺陷严重等级 '{1}' 无效（应为 Minor/Major/Critical）,Row {0}: defect severity '{1}' is invalid (expected Minor/Major/Critical),行 {0}：欠陥深刻度 '{1}' が無効です（Minor/Major/Critical のいずれか）,Linha {0}: severidade do defeito '{1}' inválida (esperado Minor/Major/Critical)
@@ -1163,19 +1195,23 @@ Wpf,Prompt_ExportedCounterAlarms,已导出 {0} 条计数器报警 → {1},Export
 Wpf,Prompt_CounterAlarmsImportedCurrentDeviceExisting,"将导入 {0} 条计数器报警到当前设备（现有 {1} 条）。
 ","{0} counter alarms will be imported to the current device ({1} existing).
 ","{0} 件のカカカウンタアラームを現在のデバイスにインポートします（既存 {1} 件）。
-",{0} alarmes de contador serão importados para o dispositivo atual ({1} existentes).\n
+","{0} alarmes de contador serão importados para o dispositivo atual ({1} existentes).
+"
 Wpf,Prompt_ValidCounterAlarmsImportedCurrentDevice,"有效 {0} 条计数器报警将导入到当前设备（现有 {1} 条）。
 ","{0} valid counter alarms will be imported to the current device ({1} existing).
 ","有効な {0} 件のカカカウンタアラームを現在のデバイスにインポートします（既存 {1} 件）。
-",{0} alarmes de contador válidos serão importados para o dispositivo atual ({1} existentes).\n
+","{0} alarmes de contador válidos serão importados para o dispositivo atual ({1} existentes).
+"
 Wpf,Prompt_NoCounterAlarmsImported,"未导入任何计数器报警：
   · {0}","No counter alarms imported:
   · {0}","カカカウンタアラームはインポートされませんでした：
-  · {0}",Nenhum alarme de contador importado:\n  · {0}
+  · {0}","Nenhum alarme de contador importado:
+  · {0}"
 Wpf,Prompt_ImportedCounterAlarmsRowsSkipped,"已导入 {0} 条计数器报警（{1} 行跳过）。
 ","Imported {0} counter alarms ({1} rows skipped).
 ","{0} 件のカカカウンタアラームをインポート（{1} 行スキップ）。
-",{0} alarmes de contador importados ({1} linhas ignoradas).\n
+","{0} alarmes de contador importados ({1} linhas ignoradas).
+"
 Wpf,Prompt_ImportedCounterAlarmsClickSavePersist,已导入 {0} 条计数器报警，请点击保存以持久化,"Imported {0} counter alarms, click Save to persist",{0} 件のカカカウンタアラームをインポートしました。保存をクリックして永続化してください,{0} alarmes de contador importados; clique em Salvar para persistir
 Wpf,Prompt_RowCounterAlarmNameEmpty,第 {0} 行：计数器报警名称为空,Row {0}: counter alarm name is empty,行 {0}：カカカウンタアラーム名が空です,Linha {0}: nome do alarme de contador vazio
 Wpf,Prompt_RowEnabledInvalidExpectedTrueFalse,第 {0} 行：启用状态 '{1}' 无效（应为 True/False）,Row {0}: enabled '{1}' is invalid (expected True/False),行 {0}：有効状態 '{1}' が無効です（True/False のいずれか）,Linha {0}: estado de habilitação '{1}' inválido (esperado True/False)
@@ -1300,7 +1336,11 @@ Wpf,Msg_GenerateDemoDevices,生成虚拟设备,Generate Demo Devices,仮想設�
 Wpf,Msg_ExecutingPLCOperation,正在执行 PLC 操作...,Executing PLC operation...,PLC操作を実行中...,Confirmar zeramento do OEE
 Wpf,Msg_ConfirmOEEReset,确认 OEE 清零,Confirm OEE Reset,OEE クリア確認,Cancelado
 Wpf,Msg_Cancelled,已取消,Cancelled,キャンセル済み,Confirmar zeramento do OEE
-Wpf,Msg_UnsavedChangesExistExitAnyway,设备配置有未保存的修改，确定退出吗？\n未保存的修改将在退出后丢失。,Unsaved changes exist. Exit anyway?,未保存の変更があります。終了しますか？\n未保存の変更は失われます。,Há alterações não salvas na configuração. Sair mesmo assim?\nAlterações não salvas serão perdidas ao sair.
+Wpf,Msg_UnsavedChangesExistExitAnyway,"设备配置有未保存的修改，确定退出吗？
+未保存的修改将在退出后丢失。","Unsaved changes exist. Exit anyway?
+Unsaved changes will be lost after exiting.","未保存の変更があります。終了しますか？
+未保存の変更は失われます。","Há alterações não salvas na configuração. Sair mesmo assim?
+Alterações não salvas serão perdidas ao sair."
 Wpf,Msg_UnsavedChanges2,未保存的修改,Unsaved Changes,未保存の変更,Alterações não salvas
 Wpf,Msg_ConfirmClearCounterAlarm,确认清空计数器报警,Confirm Clear Counter Alarm,カウント警報クリア確認,Confirmar limpeza do alarme de contador
 Wpf,Msg_NoInsights,无洞察,No Insights,洞察なし,Sem insights
@@ -1626,11 +1666,19 @@ Continue saving?","シフト設定が変更されました。
 
 シフト切替のタイミングでの変更を推奨します。
 
-保存を続行しますか？","A configuração de turnos foi modificada.\n\nA nova configuração vale imediatamente. Se um turno estiver em andamento,\npode haver erro na detecção de troca de turno e zeramento dos dados acumulados.\n\nRecomenda-se modificar no momento da troca de turno.\n\nContinuar salvando?"
+保存を続行しますか？","A configuração de turnos foi modificada.
+
+A nova configuração vale imediatamente. Se um turno estiver em andamento,
+pode haver erro na detecção de troca de turno e zeramento dos dados acumulados.
+
+Recomenda-se modificar no momento da troca de turno.
+
+Continuar salvando?"
 Wpf,M_UnsavedChangesLeave,"设备配置有未保存的修改，确定离开设备管理页吗？
 修改会保留在当前会话中，返回设备管理页后仍可继续保存。","There are unsaved device configuration changes. Leave the device manager?
 Changes are kept in the current session and can still be saved after returning.","保存されていない設備構成の変更があります。設備管理ページを離れますか？
-変更は現在のセッションに保持され、戻った後も保存できます。",Há alterações não salvas na configuração do dispositivo. Sair da gestão de dispositivos?\nAs alterações ficam na sessão atual e ainda podem ser salvas após voltar.
+変更は現在のセッションに保持され、戻った後も保存できます。","Há alterações não salvas na configuração do dispositivo. Sair da gestão de dispositivos?
+As alterações ficam na sessão atual e ainda podem ser salvas após voltar."
 Wpf,M_NoSelfDelete,不能删除自己的账号,You cannot delete your own account,自分のアカウントは削除できません,Não é possível excluir sua própria conta
 Wpf,M_NoDeviceSelected,未选择设备,No device selected,デバイスが選択されていません,Nenhum dispositivo selecionado
 Wpf,M_EarlierShift,更早上一班次,Earlier shift,前のシフトへ,Turno anterior mais cedo
@@ -1948,7 +1996,7 @@ Wpf,Web_Wo_DoneOk,完成 OK,Done OK,完了 OK,OK concluído
 Wpf,Web_Wo_DoneNg,完成 NG,Done NG,完了 NG,NG concluído
 Wpf,Web_Wo_PlanStart,计划开始,Planned Start,計画開始,Início planejado
 Wpf,Web_Wo_PlanEnd,计划结束,Planned End,計画終了,Fim planejado
-Wpf,Web_Wo_Status,状态,Status,状態,Status
+Wpf,Web_Wo_Status,状态,Status,状態,Estado
 Wpf,Web_Rc_Title,配方管理（只读）,Recipes (Read-only),レシピ管理（読み取り専用）,Receitas (somente leitura)
 Wpf,Web_Rc_None,暂无配方,No recipes,レシピなし,Sem receitas
 Wpf,Web_St_Title,采集设置（只读）,Settings (Read-only),収集設定（読み取り専用）,Configurações de coleta (somente leitura)
@@ -1961,7 +2009,7 @@ Wpf,Web_St_Plc,PLC 连接,PLC Connection,PLC 接続,Conexão PLC
 Wpf,Web_St_PlcBrand,PLC 品牌,PLC Brand,PLC ブランド,Marca do PLC
 Wpf,Web_St_PlcIp,IP 地址,IP Address,IP アドレス,Endereço IP
 Wpf,Web_St_PlcPort,端口,Port,ポート,Porta
-Wpf,Web_St_PlcTimeout,超时,Timeout,タイムアウト,Timeout
+Wpf,Web_St_PlcTimeout,超时,Timeout,タイムアウト,Tempo limite
 Wpf,Web_St_SiemensModel,机型,Model,機種,Modelo
 Wpf,Web_St_DataFormat,数据格式,Data Format,データ形式,Formato de dados
 Wpf,Web_St_AddrZero,地址从 0 开始,Zero-based Addr,0 起点アドレス,Endereço a partir de 0
@@ -2066,11 +2114,11 @@ Wpf,Web_LastShiftLine,{0}：OK {1}（{2}）· NG {3}（{4}）,{0}: OK {1} ({2}) 
 Wpf,Web_ConnLost,连接中断，正在重连…,"Connection lost, reconnecting…",接続が切れました。再接続中…,"Conexão perdida, reconectando…"
 Wpf,Web_ConnStale,数据停滞 {0}s，采集服务可能卡死,Data stalled for {0}s; the collection service may be stuck,データが {0}s 停滞しています。収集サービスが停止している可能性があります,Dados parados há {0}s; o serviço de coleta pode estar travado
 Wpf,Web_RecipeInfo,配方 {0}：{1},Recipe {0}: {1},レシピ {0}：{1},Receita {0}: {1}
-Core,PlcIpEmpty,PLC IP 地址为空,PLC IP address is empty,PLC IP アドレスが空です,PLC IP address is empty
-Core,PlcIpInvalid,PLC IP 地址 '{0}' 不是合法的 IPv4 地址,PLC IP address '{0}' is not a valid IPv4 address,PLC IP アドレス '{0}' は有効な IPv4 アドレスではありません,PLC IP address '{0}' is not a valid IPv4 address
-Core,PlcPortOutOfRange,PLC 端口 {0} 不在合法范围 (1-65535),PLC port {0} is out of range (1-65535),PLC ポート {0} が範囲外です (1-65535),PLC port {0} is out of range (1-65535)
-Core,PlcBrandInvalid,PLC 品牌无效：{0},Invalid PLC brand: {0},無効な PLC ブランド: {0},Invalid PLC brand: {0}
-Core,PlcTimeoutOutOfRange,PLC 连接超时 {0}ms 不在合法范围 (100-60000),PLC connection timeout {0}ms is out of range (100-60000),PLC 接続タイムアウト {0}ms が範囲外です (100-60000),PLC connection timeout {0}ms is out of range (100-60000)
+Core,PlcIpEmpty,PLC IP 地址为空,PLC IP address is empty,PLC IP アドレスが空です,Endereço IP do PLC está vazio
+Core,PlcIpInvalid,PLC IP 地址 '{0}' 不是合法的 IPv4 地址,PLC IP address '{0}' is not a valid IPv4 address,PLC IP アドレス '{0}' は有効な IPv4 アドレスではありません,Endereço IP do PLC '{0}' não é um endereço IPv4 válido
+Core,PlcPortOutOfRange,PLC 端口 {0} 不在合法范围 (1-65535),PLC port {0} is out of range (1-65535),PLC ポート {0} が範囲外です (1-65535),Porta do PLC {0} fora da faixa (1-65535)
+Core,PlcBrandInvalid,PLC 品牌无效：{0},Invalid PLC brand: {0},無効な PLC ブランド: {0},Marca de PLC inválida: {0}
+Core,PlcTimeoutOutOfRange,PLC 连接超时 {0}ms 不在合法范围 (100-60000),PLC connection timeout {0}ms is out of range (100-60000),PLC 接続タイムアウト {0}ms が範囲外です (100-60000),Tempo limite de conexão do PLC {0}ms fora da faixa (100-60000)
 Core,ConnectionProfileEmpty,第 {0} 个连接档案为空,Connection profile #{0} is empty,接続プロファイル #{0} が空です,Perfil de conexão #{0} está vazio
 Core,ConnectionProfileIdEmpty,第 {0} 个连接档案 Id 不能为空,Connection profile #{0} Id cannot be empty,接続プロファイル #{0} の Id を入力してください,O Id do perfil de conexão #{0} não pode estar vazio
 Core,ConnectionProfileIdDuplicate,连接档案 Id 重复：{0},Duplicate connection profile Id: {0},接続プロファイル Id が重複しています: {0},Id de perfil de conexão duplicado: {0}
@@ -2082,78 +2130,78 @@ Core,DeviceConnectionProfileMissing,设备 {0} 引用了不存在的连接档案
 Core,ConnectionProfileAdapterAmbiguous,连接档案 {0} 的协议 {1} 与品牌 {2} 注册了多个适配器：{3},Connection profile {0} has multiple adapters registered for protocol {1} and brand {2}: {3},接続プロファイル {0} のプロトコル {1} とブランド {2} に複数のアダプターが登録されています: {3},O perfil de conexão {0} tem vários adaptadores registrados para o protocolo {1} e a marca {2}: {3}
 Core,ConnectionProfileAdapterNotFound,连接档案 {0} 未找到协议 {1} / 品牌 {2} 的适配器。,"No adapter found for connection profile {0}, protocol {1}, brand {2}.",接続プロファイル {0} にプロトコル {1} / ブランド {2} のアダプターが見つかりません。,"Nenhum adaptador encontrado para o perfil de conexão {0}, protocolo {1}, marca {2}."
 Core,DataSourceProtocolKeyEmpty,协议键不能为空。,Protocol key cannot be empty.,プロトコルキーを入力してください。,A chave de protocolo não pode estar vazia.
-Core,ModbusUnitIdOutOfRange,Modbus UnitId {0} 不在合法范围 (1-247),Modbus UnitId {0} is out of range (1-247),Modbus UnitId {0} が範囲外です (1-247),Modbus UnitId {0} is out of range (1-247)
-Core,ModbusRegisterFunctionInvalid,Modbus 寄存器功能码 {0} 无效，应为 3 或 4,"Modbus register function code {0} is invalid, expected 3 or 4",Modbus レジスタ機能コード {0} が無効です、3 または 4 を指定してください,"Modbus register function code {0} is invalid, expected 3 or 4"
-Core,ModbusBitFunctionInvalid,Modbus 位功能码 {0} 无效，应为 1 或 2,"Modbus bit function code {0} is invalid, expected 1 or 2",Modbus ビット機能コード {0} が無効です、1 または 2 を指定してください,"Modbus bit function code {0} is invalid, expected 1 or 2"
-Core,ModbusDataFormatInvalid,Modbus 数据格式无效：{0},Invalid Modbus data format: {0},無効な Modbus データ形式: {0},Invalid Modbus data format: {0}
-Core,SiemensDataFormatInvalid,Siemens 数据格式无效：{0},Invalid Siemens data format: {0},無効な Siemens データ形式: {0},Invalid Siemens data format: {0}
-Core,SiemensModelUnsupported,Siemens 型号不受支持：{0},Unsupported Siemens model: {0},サポートされていない Siemens モデル: {0},Unsupported Siemens model: {0}
-Core,SiemensRackOutOfRange,Siemens Rack {0} 不在合法范围 (0-7),Siemens Rack {0} is out of range (0-7),Siemens Rack {0} が範囲外です (0-7),Siemens Rack {0} is out of range (0-7)
-Core,SiemensSlotOutOfRange,Siemens Slot {0} 不在合法范围 (0-31),Siemens Slot {0} is out of range (0-31),Siemens Slot {0} が範囲外です (0-31),Siemens Slot {0} is out of range (0-31)
-Core,SiemensBatchInt32LimitOutOfRange,Siemens 批量 Int32 上限 {0} 不在合法范围 (1-55),Siemens batch Int32 limit {0} is out of range (1-55),Siemens バッチ Int32 上限 {0} が範囲外です (1-55),Siemens batch Int32 limit {0} is out of range (1-55)
-Core,ModbusBatchInt32LimitOutOfRange,Modbus 批量 Int32 上限 {0} 不在合法范围 (1-2000),Modbus batch Int32 limit {0} is out of range (1-2000),Modbus バッチ Int32 上限 {0} が範囲外です (1-2000),Modbus batch Int32 limit {0} is out of range (1-2000)
-Core,PollingIntervalInvalid,PLC 数据采集轮询间隔 {0}ms 无效，必须在 10-60000ms 之间,PLC polling interval {0}ms is invalid; must be between 10-60000ms,PLC データ収集ポーリング間隔 {0}ms が無効です。10〜60000ms の範囲である必要があります,PLC polling interval {0}ms is invalid; must be between 10-60000ms
-Core,HistoryWriteIntervalInvalid,历史数据写入间隔 {0} 次无效，必须在 1-3600 次之间,History write interval {0} scans is invalid; must be between 1-3600,履歴データ書き込み間隔 {0} 回が無効です。1〜3600 回の範囲である必要があります,History write interval {0} scans is invalid; must be between 1-3600
-Core,DashboardRefreshIntervalInvalid,主页仪表板刷新间隔 {0}ms 无效，必须 ≥ 1ms,"Dashboard refresh interval {0}ms is invalid, must be ≥ 1ms",ダッシュボード更新間隔 {0}ms が無効です、≥ 1ms が必要です,"Dashboard refresh interval {0}ms is invalid, must be ≥ 1ms"
-Core,NoShiftsConfigured,未配置任何班次,No shifts configured,シフトが設定されていません,No shifts configured
-Core,ShiftNameEmpty,第 {0} 个班次名称为空,Shift #{0} name is empty,シフト #{0} の名称が空です,Shift #{0} name is empty
-Core,ShiftStartEndEqual,班次 '{0}' 起止时间相同（{1}）,Shift '{0}' has identical start and end time ({1}),シフト '{0}' の開始・終了時刻が同じです（{1}）,Shift '{0}' has identical start and end time ({1})
-Core,Conn_Connected,已连接,Connected,接続済,Connected
-Core,Conn_Disconnected,未连接,Disconnected,未接続,Disconnected
-Core,Conn_ConnectionLost,连接断开,Connection Lost,接続切断,Connection Lost
-Core,Conn_DisconnectedWithRetry,未连接 (重试间隔{0:F0}s),Disconnected (retry in {0:F0}s),未接続 (再試行間隔{0:F0}s),Disconnected (retry in {0:F0}s)
-Core,Conn_ConnectingPrefix,正在连接,Connecting,接続中,Connecting
-Core,Conn_ConnectingSuffix,... (第{0}次),... (attempt #{0}),... (試行 #{0}),... (attempt #{0})
-Core,Conn_RemoteConnecting,采集服务 (第{0}次),Collector (attempt #{0}),収集サービス (試行 #{0}),Collector (attempt #{0})
-Core,PlcBatchReadMaxLengthInvalid,PLC 批量读取长度上限 {0} 无效，必须在 1-1024 之间,PLC batch read length limit {0} is invalid; must be between 1-1024,PLC一括読取長の上限 {0} が無効です。1〜1024 の範囲である必要があります,PLC batch read length limit {0} is invalid; must be between 1-1024
-Core,PlcBatchReadMaxGapSlotsInvalid,PLC 批量读取空洞上限 {0} 无效，必须在 0-256 之间,PLC batch read gap limit {0} is invalid; must be between 0-256,PLC一括読取のギャップ上限 {0} が無効です。0〜256 の範囲である必要があります,PLC batch read gap limit {0} is invalid; must be between 0-256
-Core,RecipeNull,配方不能为空,Recipe cannot be empty,レシピを空にすることはできません,Recipe cannot be empty
-Core,RecipeNameEmpty,配方名称不能为空,Recipe name cannot be empty,レシピ名を入力してください,Recipe name cannot be empty
-Core,RecipeItemsEmpty,配方至少需要一项参数,Recipe requires at least one parameter,レシピには少なくとも1つのパラメータが必要です,Recipe requires at least one parameter
-Core,RecipeParamNameEmpty,参数名称不能为空,Parameter name cannot be empty,パラメータ名を入力してください,Parameter name cannot be empty
-Core,RecipeAddressEmpty,地址不能为空,Address cannot be empty,アドレスを入力してください,Address cannot be empty
-Core,RecipeAddressDuplicate,地址 {0} 与配方内其他参数重复,Address {0} duplicates another parameter in the recipe,アドレス {0} はレシピ内の他のパラメータと重複しています,Address {0} duplicates another parameter in the recipe
-Core,RecipeAddressUnresolvable,地址 {0} 无法解析,Address {0} cannot be parsed,アドレス {0} を解析できません,Address {0} cannot be parsed
-Core,RecipeAddressTypeMismatch,地址类型不匹配：{0} 需要 {1} 区域,Address type mismatch: {0} requires {1} area,アドレスタイプが一致しません：{0} には {1} エリアが必要です,Address type mismatch: {0} requires {1} area
-Core,RecipeValueInvalid,"值 ""{0}"" 不是有效的 {1}","Value ""{0}"" is not a valid {1}","値 ""{0}"" は有効な {1} ではありません","Value ""{0}"" is not a valid {1}"
-Core,RecipeBelowMin,值 {0} 低于下限 {1},Value {0} is below minimum {1},値 {0} は下限 {1} を下回っています,Value {0} is below minimum {1}
-Core,RecipeAboveMax,值 {0} 高于上限 {1},Value {0} is above maximum {1},値 {0} は上限 {1} を超えています,Value {0} is above maximum {1}
-Core,RecipeTypeInt32,32 位整数,32-bit integer,32ビット整数,32-bit integer
-Core,RecipeTypeFloat,32 位浮点,32-bit float,32ビット浮動小数点,32-bit float
+Core,ModbusUnitIdOutOfRange,Modbus UnitId {0} 不在合法范围 (1-247),Modbus UnitId {0} is out of range (1-247),Modbus UnitId {0} が範囲外です (1-247),UnitId Modbus {0} fora da faixa (1-247)
+Core,ModbusRegisterFunctionInvalid,Modbus 寄存器功能码 {0} 无效，应为 3 或 4,"Modbus register function code {0} is invalid, expected 3 or 4",Modbus レジスタ機能コード {0} が無効です、3 または 4 を指定してください,Código de função de registro Modbus {0} inválido; esperado 3 ou 4
+Core,ModbusBitFunctionInvalid,Modbus 位功能码 {0} 无效，应为 1 或 2,"Modbus bit function code {0} is invalid, expected 1 or 2",Modbus ビット機能コード {0} が無効です、1 または 2 を指定してください,Código de função de bit Modbus {0} inválido; esperado 1 ou 2
+Core,ModbusDataFormatInvalid,Modbus 数据格式无效：{0},Invalid Modbus data format: {0},無効な Modbus データ形式: {0},Formato de dados Modbus inválido: {0}
+Core,SiemensDataFormatInvalid,Siemens 数据格式无效：{0},Invalid Siemens data format: {0},無効な Siemens データ形式: {0},Formato de dados Siemens inválido: {0}
+Core,SiemensModelUnsupported,Siemens 型号不受支持：{0},Unsupported Siemens model: {0},サポートされていない Siemens モデル: {0},Modelo Siemens sem suporte: {0}
+Core,SiemensRackOutOfRange,Siemens Rack {0} 不在合法范围 (0-7),Siemens Rack {0} is out of range (0-7),Siemens Rack {0} が範囲外です (0-7),Rack Siemens {0} fora da faixa (0-7)
+Core,SiemensSlotOutOfRange,Siemens Slot {0} 不在合法范围 (0-31),Siemens Slot {0} is out of range (0-31),Siemens Slot {0} が範囲外です (0-31),Slot Siemens {0} fora da faixa (0-31)
+Core,SiemensBatchInt32LimitOutOfRange,Siemens 批量 Int32 上限 {0} 不在合法范围 (1-55),Siemens batch Int32 limit {0} is out of range (1-55),Siemens バッチ Int32 上限 {0} が範囲外です (1-55),Limite de lote Int32 Siemens {0} fora da faixa (1-55)
+Core,ModbusBatchInt32LimitOutOfRange,Modbus 批量 Int32 上限 {0} 不在合法范围 (1-2000),Modbus batch Int32 limit {0} is out of range (1-2000),Modbus バッチ Int32 上限 {0} が範囲外です (1-2000),Limite de lote Int32 Modbus {0} fora da faixa (1-2000)
+Core,PollingIntervalInvalid,PLC 数据采集轮询间隔 {0}ms 无效，必须在 10-60000ms 之间,PLC polling interval {0}ms is invalid; must be between 10-60000ms,PLC データ収集ポーリング間隔 {0}ms が無効です。10〜60000ms の範囲である必要があります,Intervalo de leitura do PLC {0}ms inválido; deve estar entre 10-60000ms
+Core,HistoryWriteIntervalInvalid,历史数据写入间隔 {0} 次无效，必须在 1-3600 次之间,History write interval {0} scans is invalid; must be between 1-3600,履歴データ書き込み間隔 {0} 回が無効です。1〜3600 回の範囲である必要があります,Intervalo de gravação do histórico {0} varreduras inválido; deve estar entre 1-3600
+Core,DashboardRefreshIntervalInvalid,主页仪表板刷新间隔 {0}ms 无效，必须 ≥ 1ms,"Dashboard refresh interval {0}ms is invalid, must be ≥ 1ms",ダッシュボード更新間隔 {0}ms が無効です、≥ 1ms が必要です,Intervalo de atualização do painel {0}ms inválido; deve ser ≥ 1ms
+Core,NoShiftsConfigured,未配置任何班次,No shifts configured,シフトが設定されていません,Nenhum turno configurado
+Core,ShiftNameEmpty,第 {0} 个班次名称为空,Shift #{0} name is empty,シフト #{0} の名称が空です,Nome do turno #{0} está vazio
+Core,ShiftStartEndEqual,班次 '{0}' 起止时间相同（{1}）,Shift '{0}' has identical start and end time ({1}),シフト '{0}' の開始・終了時刻が同じです（{1}）,O turno '{0}' tem o mesmo horário de início e fim ({1})
+Core,Conn_Connected,已连接,Connected,接続済,Conectado
+Core,Conn_Disconnected,未连接,Disconnected,未接続,Desconectado
+Core,Conn_ConnectionLost,连接断开,Connection Lost,接続切断,Conexão perdida
+Core,Conn_DisconnectedWithRetry,未连接 (重试间隔{0:F0}s),Disconnected (retry in {0:F0}s),未接続 (再試行間隔{0:F0}s),Desconectado (nova tentativa em {0:F0}s)
+Core,Conn_ConnectingPrefix,正在连接,Connecting,接続中,Conectando
+Core,Conn_ConnectingSuffix,... (第{0}次),... (attempt #{0}),... (試行 #{0}),... (tentativa #{0})
+Core,Conn_RemoteConnecting,采集服务 (第{0}次),Collector (attempt #{0}),収集サービス (試行 #{0}),Coletor (tentativa #{0})
+Core,PlcBatchReadMaxLengthInvalid,PLC 批量读取长度上限 {0} 无效，必须在 1-1024 之间,PLC batch read length limit {0} is invalid; must be between 1-1024,PLC一括読取長の上限 {0} が無効です。1〜1024 の範囲である必要があります,Limite de comprimento de leitura em lote do PLC {0} inválido; deve estar entre 1-1024
+Core,PlcBatchReadMaxGapSlotsInvalid,PLC 批量读取空洞上限 {0} 无效，必须在 0-256 之间,PLC batch read gap limit {0} is invalid; must be between 0-256,PLC一括読取のギャップ上限 {0} が無効です。0〜256 の範囲である必要があります,Limite de intervalo da leitura em lote do PLC {0} inválido; deve estar entre 0-256
+Core,RecipeNull,配方不能为空,Recipe cannot be empty,レシピを空にすることはできません,Receita não pode estar vazia
+Core,RecipeNameEmpty,配方名称不能为空,Recipe name cannot be empty,レシピ名を入力してください,Nome da receita não pode estar vazio
+Core,RecipeItemsEmpty,配方至少需要一项参数,Recipe requires at least one parameter,レシピには少なくとも1つのパラメータが必要です,A receita requer pelo menos um parâmetro
+Core,RecipeParamNameEmpty,参数名称不能为空,Parameter name cannot be empty,パラメータ名を入力してください,Nome do parâmetro não pode estar vazio
+Core,RecipeAddressEmpty,地址不能为空,Address cannot be empty,アドレスを入力してください,Endereço não pode estar vazio
+Core,RecipeAddressDuplicate,地址 {0} 与配方内其他参数重复,Address {0} duplicates another parameter in the recipe,アドレス {0} はレシピ内の他のパラメータと重複しています,Endereço {0} duplica outro parâmetro da receita
+Core,RecipeAddressUnresolvable,地址 {0} 无法解析,Address {0} cannot be parsed,アドレス {0} を解析できません,Não foi possível analisar o endereço {0}
+Core,RecipeAddressTypeMismatch,地址类型不匹配：{0} 需要 {1} 区域,Address type mismatch: {0} requires {1} area,アドレスタイプが一致しません：{0} には {1} エリアが必要です,Tipo de endereço incompatível: {0} requer área {1}
+Core,RecipeValueInvalid,"值 ""{0}"" 不是有效的 {1}","Value ""{0}"" is not a valid {1}","値 ""{0}"" は有効な {1} ではありません","Valor ""{0}"" não é um {1} válido"
+Core,RecipeBelowMin,值 {0} 低于下限 {1},Value {0} is below minimum {1},値 {0} は下限 {1} を下回っています,Valor {0} está abaixo do mínimo {1}
+Core,RecipeAboveMax,值 {0} 高于上限 {1},Value {0} is above maximum {1},値 {0} は上限 {1} を超えています,Valor {0} está acima do máximo {1}
+Core,RecipeTypeInt32,32 位整数,32-bit integer,32ビット整数,inteiro de 32 bits
+Core,RecipeTypeFloat,32 位浮点,32-bit float,32ビット浮動小数点,ponto flutuante de 32 bits
 Core,RecipeTypeBool,位(0/1),bit (0/1),ビット(0/1),bit (0/1)
-Core,RecipeTypeString,字符串,string,文字列,string
-Core,RecipeTypeUInt16,16 位整数,16-bit unsigned integer,16ビット整数,16-bit unsigned integer
-Core,RecipeDeviceOrRecipeEmpty,设备或配方为空,Device or recipe is empty,設備またはレシピが空です,Device or recipe is empty
-Core,RecipePlcNotConnected,PLC 未连接，无法下发配方,"PLC is not connected, cannot apply recipe",PLC 未接続のため、レシピを適用できません,"PLC is not connected, cannot apply recipe"
-Core,RecipeReadBackupFailed,读取地址 {0} 备份当前值失败,Failed to read address {0} for backup,アドレス {0} の現在値バックアップ読み取りに失敗しました,Failed to read address {0} for backup
-Core,RecipeBackupAbort,下发前备份失败，已中止,"Backup failed before applying, aborted",適用前のバックアップに失敗したため、中止しました,"Backup failed before applying, aborted"
-Core,RecipeValueParseFailed,"值 ""{0}"" 无法解析","Value ""{0}"" cannot be parsed","値 ""{0}"" を解析できません","Value ""{0}"" cannot be parsed"
-Core,RecipeValueParseAbort,参数 {0} 值解析失败，已中止,"Value of parameter {0} cannot be parsed, aborted",パラメータ {0} の値解析に失敗したため、中止しました,"Value of parameter {0} cannot be parsed, aborted"
-Core,RecipeWriteFailed,写入失败：{0},Write failed: {0},書き込み失敗：{0},Write failed: {0}
-Core,RecipeWriteRollback,参数 {0} 写入失败，已回滚,"Parameter {0} write failed, rolled back",パラメータ {0} の書き込みに失敗し、ロールバックしました,"Parameter {0} write failed, rolled back"
-Core,RecipeReadBackFailed,读回校验失败,Read-back verification failed,読み戻し検証に失敗しました,Read-back verification failed
-Core,RecipeReadBackRollback,参数 {0} 读回失败，已回滚,"Parameter {0} read-back failed, rolled back",パラメータ {0} の読み戻しに失敗し、ロールバックしました,"Parameter {0} read-back failed, rolled back"
-Core,RecipeReadBackMismatch,读回校验不一致（期望 {0}，读到 {1}）,"Read-back mismatch (expected {0}, read {1})",読み戻し検証が一致しません（期待値 {0}、読取値 {1}）,"Read-back mismatch (expected {0}, read {1})"
-Core,RecipeMismatchRollback,参数 {0} 校验不一致，已回滚,"Parameter {0} verification mismatch, rolled back",パラメータ {0} の検証が一致せず、ロールバックしました,"Parameter {0} verification mismatch, rolled back"
-Core,RecipeApplySuccess,配方下发成功,Recipe applied successfully,レシピの適用に成功しました,Recipe applied successfully
-Core,RecipeApplyException,下发异常：{0},Apply exception: {0},適用例外：{0},Apply exception: {0}
-Core,RecipeUnsupportedType,不支持的数据类型 {0},Unsupported data type {0},サポートされていないデータ型 {0},Unsupported data type {0}
-Core,RecipeWriteVerified,写入并校验通过,Written and verified,書き込み・検証済み,Written and verified
-Core,RecipeAddressReadonly,地址 {0} 所属区域只读，不支持写入,"Address {0} area is read-only, write not supported",アドレス {0} のエリアは読み取り専用のため、書き込みはできません,"Address {0} area is read-only, write not supported"
-Core,RecipeNameDuplicate,"配方名 ""{0}"" 在当前机型下已存在","Recipe name ""{0}"" already exists for this machine type","レシピ名 ""{0}"" はこの機種で既に存在します","Recipe name ""{0}"" already exists for this machine type"
-Core,RecipeMinMaxInverted,下限 {0} 大于上限 {1},Min value {0} is greater than max value {1},下限 {0} が上限 {1} を超えています,Min value {0} is greater than max value {1}
-Core,RecipeStringTooLong,字符串值超过最大长度 {0} 字符,String value exceeds the max length of {0} characters,文字列の値が最大長 {0} 文字を超えています,String value exceeds the max length of {0} characters
-Core,RecipeDeviceNotFound,设备不存在：{0},Device not found: {0},設備が見つかりません：{0},Device not found: {0}
-Core,RecipeNotFound,配方不存在：{0},Recipe not found: {0},レシピが見つかりません：{0},Recipe not found: {0}
-Core,RecipeApplyCancelled,下发已取消，已回滚,"Apply cancelled, rolled back",適用をキャンセルし、ロールバックしました,"Apply cancelled, rolled back"
-Core,RecipeWriteInProgress,参数 {0} 写入中…,Writing parameter {0}…,パラメータ {0} を書き込み中…,Writing parameter {0}…
+Core,RecipeTypeString,字符串,string,文字列,texto
+Core,RecipeTypeUInt16,16 位整数,16-bit unsigned integer,16ビット整数,inteiro sem sinal de 16 bits
+Core,RecipeDeviceOrRecipeEmpty,设备或配方为空,Device or recipe is empty,設備またはレシピが空です,Dispositivo ou receita está vazio
+Core,RecipePlcNotConnected,PLC 未连接，无法下发配方,"PLC is not connected, cannot apply recipe",PLC 未接続のため、レシピを適用できません,PLC não está conectado; não é possível aplicar a receita
+Core,RecipeReadBackupFailed,读取地址 {0} 备份当前值失败,Failed to read address {0} for backup,アドレス {0} の現在値バックアップ読み取りに失敗しました,Falha ao ler o endereço {0} para backup
+Core,RecipeBackupAbort,下发前备份失败，已中止,"Backup failed before applying, aborted",適用前のバックアップに失敗したため、中止しました,Backup falhou antes da aplicação; operação abortada
+Core,RecipeValueParseFailed,"值 ""{0}"" 无法解析","Value ""{0}"" cannot be parsed","値 ""{0}"" を解析できません","Não foi possível analisar o valor ""{0}"""
+Core,RecipeValueParseAbort,参数 {0} 值解析失败，已中止,"Value of parameter {0} cannot be parsed, aborted",パラメータ {0} の値解析に失敗したため、中止しました,Não foi possível analisar o valor do parâmetro {0}; operação abortada
+Core,RecipeWriteFailed,写入失败：{0},Write failed: {0},書き込み失敗：{0},Falha na gravação: {0}
+Core,RecipeWriteRollback,参数 {0} 写入失败，已回滚,"Parameter {0} write failed, rolled back",パラメータ {0} の書き込みに失敗し、ロールバックしました,Falha ao gravar o parâmetro {0}; alterações revertidas
+Core,RecipeReadBackFailed,读回校验失败,Read-back verification failed,読み戻し検証に失敗しました,Falha na verificação de leitura de retorno
+Core,RecipeReadBackRollback,参数 {0} 读回失败，已回滚,"Parameter {0} read-back failed, rolled back",パラメータ {0} の読み戻しに失敗し、ロールバックしました,Leitura de retorno do parâmetro {0} falhou; alterações revertidas
+Core,RecipeReadBackMismatch,读回校验不一致（期望 {0}，读到 {1}）,"Read-back mismatch (expected {0}, read {1})",読み戻し検証が一致しません（期待値 {0}、読取値 {1}）,"Divergência na leitura de retorno (esperado {0}, lido {1})"
+Core,RecipeMismatchRollback,参数 {0} 校验不一致，已回滚,"Parameter {0} verification mismatch, rolled back",パラメータ {0} の検証が一致せず、ロールバックしました,Verificação do parâmetro {0} divergente; alterações revertidas
+Core,RecipeApplySuccess,配方下发成功,Recipe applied successfully,レシピの適用に成功しました,Receita aplicada com sucesso
+Core,RecipeApplyException,下发异常：{0},Apply exception: {0},適用例外：{0},Exceção ao aplicar: {0}
+Core,RecipeUnsupportedType,不支持的数据类型 {0},Unsupported data type {0},サポートされていないデータ型 {0},Tipo de dados sem suporte {0}
+Core,RecipeWriteVerified,写入并校验通过,Written and verified,書き込み・検証済み,Gravado e verificado
+Core,RecipeAddressReadonly,地址 {0} 所属区域只读，不支持写入,"Address {0} area is read-only, write not supported",アドレス {0} のエリアは読み取り専用のため、書き込みはできません,A área do endereço {0} é somente leitura; gravação não suportada
+Core,RecipeNameDuplicate,"配方名 ""{0}"" 在当前机型下已存在","Recipe name ""{0}"" already exists for this machine type","レシピ名 ""{0}"" はこの機種で既に存在します","O nome de receita ""{0}"" já existe para este tipo de máquina"
+Core,RecipeMinMaxInverted,下限 {0} 大于上限 {1},Min value {0} is greater than max value {1},下限 {0} が上限 {1} を超えています,O valor mínimo {0} é maior que o valor máximo {1}
+Core,RecipeStringTooLong,字符串值超过最大长度 {0} 字符,String value exceeds the max length of {0} characters,文字列の値が最大長 {0} 文字を超えています,O valor de texto excede o comprimento máximo de {0} caracteres
+Core,RecipeDeviceNotFound,设备不存在：{0},Device not found: {0},設備が見つかりません：{0},Dispositivo não encontrado: {0}
+Core,RecipeNotFound,配方不存在：{0},Recipe not found: {0},レシピが見つかりません：{0},Receita não encontrada: {0}
+Core,RecipeApplyCancelled,下发已取消，已回滚,"Apply cancelled, rolled back",適用をキャンセルし、ロールバックしました,Aplicação cancelada; alterações revertidas
+Core,RecipeWriteInProgress,参数 {0} 写入中…,Writing parameter {0}…,パラメータ {0} を書き込み中…,Gravando parâmetro {0}…
 Core,RecipeStringNotRolledBack,字符串参数未自动回滚（避免截断值覆盖真实数据），请人工核对,String parameter was not rolled back automatically (to avoid truncated values overwriting real data); please verify manually,文字列パラメータは自動ロールバックされませんでした（切り詰め値が実データを上書きするのを避けるため）。手動で確認してください,Parâmetro de string não foi revertido automaticamente (para evitar que valores truncados sobrescrevam dados reais); verifique manualmente
 Core,RecipeRollbackIncomplete,回滚不完整（{0}），请人工确认 PLC 当前值,Rollback incomplete ({0}); verify the current PLC values manually,ロールバックが不完全です（{0}）。PLC の現在値を手動で確認してください,Rollback incompleto ({0}); verifique os valores atuais do PLC manualmente
-Core,RecipeRollbackItemFailed,回滚失败：{0},Rollback failed: {0},ロールバック失敗：{0},Rollback failed: {0}
-Core,RecipeRollbackRestored,已恢复写入前的值,Restored the value from before the write,書き込み前の値に戻しました,Restored the value from before the write
-Core,RecipeDeviceRunning,设备正在运行，禁止下发配方,Device is running; recipe apply is blocked,設備が稼働中のため、レシピを適用できません,Device is running; recipe apply is blocked
-Core,RecipeApplyBusy,该设备正在下发配方，请等待当前下发完成,A recipe apply is already running on this device; wait for it to finish,この設備ではレシピ適用が進行中です。完了までお待ちください,A recipe apply is already running on this device; wait for it to finish
-Core,RecipeLoadInvalid,配方未通过校验，禁止下发：{0},Recipe failed validation and cannot be applied: {0},レシピが検証を通過していないため、適用できません：{0},Recipe failed validation and cannot be applied: {0}
+Core,RecipeRollbackItemFailed,回滚失败：{0},Rollback failed: {0},ロールバック失敗：{0},Falha ao reverter: {0}
+Core,RecipeRollbackRestored,已恢复写入前的值,Restored the value from before the write,書き込み前の値に戻しました,Valor anterior à gravação restaurado
+Core,RecipeDeviceRunning,设备正在运行，禁止下发配方,Device is running; recipe apply is blocked,設備が稼働中のため、レシピを適用できません,Dispositivo em execução; aplicação da receita bloqueada
+Core,RecipeApplyBusy,该设备正在下发配方，请等待当前下发完成,A recipe apply is already running on this device; wait for it to finish,この設備ではレシピ適用が進行中です。完了までお待ちください,Já há uma aplicação de receita em andamento neste dispositivo; aguarde a conclusão
+Core,RecipeLoadInvalid,配方未通过校验，禁止下发：{0},Recipe failed validation and cannot be applied: {0},レシピが検証を通過していないため、適用できません：{0},A receita falhou na validação e não pode ser aplicada: {0}
 Wpf,Language_Portuguese,葡萄牙语,Portuguese,ポルトガル語,Português
 Wpf,Alarm_LocalizedNames,多语言名称,Localized names,多言語名称,Nomes localizados
 Wpf,Alarm_NameEn,名称(EN),Name (EN),名前(EN),Nome (EN)
@@ -2227,7 +2275,7 @@ Wpf,Dsm_AlarmValues,报警,Alarm,アラーム,Alarme
 Wpf,Dsm_AllDevices,全部设备,All devices,すべての設備,Todos os dispositivos
 Wpf,Dsm_AllStates,全部状态,All states,すべての状態,Todos os estados
 Wpf,Dsm_BackToLiveCard,返回实时卡片,Back to live cards,ライブカードに戻る,Voltar aos cartoes ao vivo
-Wpf,Dsm_Bool,布尔,Bool,ブール,Bool
+Wpf,Dsm_Bool,布尔,Bool,ブール,Booleano
 Wpf,Dsm_BoolFalse,否,False,いいえ,Falso
 Wpf,Dsm_BoolTrue,是,True,はい,Verdadeiro
 Wpf,Dsm_ClearFilters,清除筛选,Clear filters,フィルター解除,Limpar filtros
@@ -2283,8 +2331,8 @@ Wpf,Dsm_SourceFormat,{0},{0},{0},{0}
 Wpf,Dsm_SourceSectionTitle,数据源列表,Data sources,データソース一覧,Fontes de dados
 Wpf,Dsm_Stale,过期,Stale,古い,Desatualizado
 Wpf,Dsm_StateFilter,状态筛选,State filter,状態フィルター,Filtro de estado
-Wpf,Dsm_Status,状态,Status,状態,Status
-Wpf,Dsm_String,字符串,String,文字列,String
+Wpf,Dsm_Status,状态,Status,状態,Estado
+Wpf,Dsm_String,字符串,String,文字列,Texto
 Wpf,Dsm_Subtitle,实时查看各设备数据源采样值、状态与趋势,"Live view of sampled values, status, and trends",各設備のデータソースサンプル値・状態・トレンドをリアルタイム表示,"Visualize valores amostrados, status e tendencias em tempo real"
 Wpf,Dsm_TableView,表格,Table,テーブル,Tabela
 Wpf,Dsm_TimedSuffix,（定时采集）, (Periodic),（定期収集）, (Periodico)
@@ -2534,8 +2582,8 @@ Wpf,Validator_RoleDefect,缺陷「{0}」,"Defect ""{0}""",欠陥「{0}」,"Defei
 Wpf,Validator_RoleCounterAlarm,计数报警「{0}」,"Counter alarm ""{0}""",カウンタアラーム「{0}」,"Alarme de contagem ""{0}"""
 Wpf,Validator_RoleSourceTrigger,数据源「{0}」触发,"Data source ""{0}"" trigger",データソース「{0}」トリガー,"Gatilho da fonte ""{0}"""
 Wpf,Validator_RoleSourceValue,数据源值「{0}」,"Data source value ""{0}""",データソース値「{0}」,"Valor da fonte ""{0}"""
-Wpf,Validator_PrimaryStatus,状态,Status,状態,Status
-Wpf,Validator_PrimaryReset,复位,Reset,リセット,Reset
+Wpf,Validator_PrimaryStatus,状态,Status,状態,Estado
+Wpf,Validator_PrimaryReset,复位,Reset,リセット,Redefinir
 Wpf,Validator_PrimaryRecipe,配方,Recipe,レシピ,Receita
 Wpf,Lbl_ResetAll,全部清零,Reset All,一括クリア,Zerar tudo
 Wpf,Lbl_ResetOEEAllDevices,全部设备 OEE 清零,Reset OEE for All Devices,全デバイスの OEE クリア,Zerar OEE de todos os dispositivos
@@ -2870,9 +2918,9 @@ Wpf,Qm_BatchSn,批次 / SN,Batch / SN,ロット / SN,Lote / SN
 Wpf,Qm_Inspector,检验员,Inspector,検査員,Inspetor
 Wpf,Qm_SampleSize,样本,Sample,サンプル,Amostra
 Wpf,Qm_Result,判定,Result,判定,Resultado
-Wpf,Qm_Status,状态,Status,状態,Status
+Wpf,Qm_Status,状态,Status,状態,Estado
 Wpf,Qm_DetailTitle,检验单明细,Inspection Detail,検査票の明細,Detalhe da inspeção
-Wpf,Qm_ItemName,检验项,Item,検査項目,Item
+Wpf,Qm_ItemName,检验项,Item,検査項目,Item de inspeção
 Wpf,Qm_Unit,单位,Unit,単位,Unidade
 Wpf,Qm_Nominal,名义值,Nominal,公称値,Nominal
 Wpf,Qm_LowerLimit,下限,Lower Limit,下限,Limite inferior
@@ -2895,7 +2943,7 @@ Wpf,Qm_AllDevices,全部设备,All devices,すべての設備,Todos os equipamen
 Wpf,Qm_SelectHint,点击行查看明细,Click a row to view details,行をクリックして詳細を表示,Clique em uma linha para ver detalhes
 Wpf,Qm_Type_IQC,来料检验,Incoming (IQC),受入検査（IQC）,Recebimento (IQC)
 Wpf,Qm_Type_IPQC,过程检验,In-process (IPQC),工程内検査（IPQC）,Em processo (IPQC)
-Wpf,Qm_Type_FQC,成品检验,Final (FQC),完成品検査（FQC）,Final (FQC)
+Wpf,Qm_Type_FQC,成品检验,Final (FQC),完成品検査（FQC）,Inspeção final (FQC)
 Wpf,Qm_Type_OQC,出货检验,Outgoing (OQC),出荷検査（OQC）,Expedição (OQC)
 Wpf,Qm_Type_FirstArticle,首件检验,First Article,初品検査,Primeira peça
 Wpf,Qm_Status_Open,检验中,Open,検査中,Em aberto
@@ -2952,7 +3000,7 @@ Wpf,Qm_InspectionNoOptional,留空自动生成,Leave blank to auto-generate,空�
 Wpf,Qm_LowerShort,下限,LSL,下限,LIE
 Wpf,Qm_UpperShort,上限,USL,上限,LSE
 Wpf,Qm_LiveSimulation,持续仿真,Live Simulation,ライブシミュレーション,Simulação contínua
-Wpf,Msg_GenerateSampleQualityData,生成近 30 天仿真质量数据（检验单与不良处置单，含历史时间戳）？,"Generate ~30 days of simulated quality data (inspections and NCRs with historical timestamps)?",過去30日分のシミュレーション品質データ（検査票・不適合処置票、履歴タイムスタンプ付き）を生成しますか？,"Gerar dados de qualidade simulados dos últimos ~30 dias (inspeções e NCRs com timestamps históricos)?"
+Wpf,Msg_GenerateSampleQualityData,生成近 30 天仿真质量数据（检验单与不良处置单，含历史时间戳）？,Generate ~30 days of simulated quality data (inspections and NCRs with historical timestamps)?,過去30日分のシミュレーション品質データ（検査票・不適合処置票、履歴タイムスタンプ付き）を生成しますか？,Gerar dados de qualidade simulados dos últimos ~30 dias (inspeções e NCRs com timestamps históricos)?
 Wpf,Prompt_SampleQualityDataGenerated,已生成仿真质量数据：检验单 {0} 条、处置单 {1} 条,Simulated quality data generated: {0} inspections and {1} NCRs,シミュレーション品質データを生成しました：検査票 {0} 件、処置票 {1} 件,Dados simulados gerados: {0} inspeções e {1} NCRs
 Wpf,Qm_VoidInspection,作废检验单,Void Inspection,検査票を無効化,Anular inspeção
 Wpf,Qm_ConfirmVoidInspection,确认作废检验单 {0}？作废后保留记录但不再计入统计，且不可再编辑。,Void inspection {0}? The record is kept but excluded from statistics and can no longer be edited.,検査票 {0} を無効にしますか？記録は保持されますが統計から除外され、編集できなくなります。,"Anular a inspeção {0}? O registro é mantido, mas excluído das estatísticas e não pode mais ser editado."
@@ -3052,3 +3100,342 @@ Wpf,Qm_ValidationSampleSizeExceedsLot,样本量不能大于批量,Sample size ca
 Wpf,Qm_CreatedAt,创建时间,Created At,作成日時,Criado em
 Wpf,Qm_ClosedAt,关闭时间,Closed At,クローズ日時,Fechado em
 Wpf,Qm_CreatedBy,创建人,Created By,作成者,Criado por
+Wpf,AssistantUi_TabChat,智能问答,AI Q&A,AI 質問応答,Perguntas e respostas de IA
+Wpf,AssistantUi_TabDiscovery,主动发现,Proactive insights,アクティブ検出,Detecção proativa
+Wpf,AssistantUi_TabDiagnosis,故障诊断,Fault diagnosis,故障診断,Diagnóstico de falhas
+Wpf,AssistantUi_TabReports,分析报告,Analysis reports,分析レポート,Relatórios de análise
+Wpf,AssistantUi_TabKnowledge,设备知识库,Equipment knowledge base,設備ナレッジベース,Base de conhecimento de equipamentos
+Wpf,AssistantUi_PageTitle,AI 助手,AI Assistant,AI アシスタント,Assistente de IA
+Wpf,AssistantUi_ActionViewRawData,查看原始数据,View raw data,生データを表示,Ver dados brutos
+Wpf,AssistantUi_ActionViewTrendChart,查看趋势图,View trend chart,トレンドグラフを表示,Ver gráfico de tendência
+Wpf,AssistantUi_ActionOpenAlarmCenter,跳转报警页面,Go to alarms,アラーム画面へ移動,Ir para alarmes
+Wpf,AssistantUi_ActionOpenDeviceDetail,跳转设备详情,Go to device detail,設備詳細へ移動,Ir para detalhes do dispositivo
+Wpf,AssistantUi_ActionComparePreviousShift,对比上一班次,Compare with previous shift,前回シフトと比較,Comparar com turno anterior
+Wpf,AssistantUi_ActionExportReport,导出分析报告,Export analysis report,分析レポートをエクスポート,Exportar relatório de análise
+Wpf,AssistantUi_ActionCreateFollowUpTask,创建跟踪任务,Create follow-up task,フォローアップタスクを作成,Criar tarefa de acompanhamento
+Wpf,AssistantUi_ActionMarkCorrect,标记分析正确,Mark analysis correct,分析を正しいとマーク,Marcar análise como correta
+Wpf,AssistantUi_ActionMarkWrong,标记分析错误,Mark analysis incorrect,分析を誤りとマーク,Marcar análise como incorreta
+Wpf,AssistantUi_DetailClose,关闭,Close,閉じる,Fechar
+Wpf,AssistantUi_RawDataTitle,查看原始数据,View raw data,生データを表示,Ver dados brutos
+Wpf,AssistantUi_RawDataEmpty,本次回答没有可展示的原始查询记录。,No raw query records to display for this answer.,この回答には表示可能な生のクエリ記録がありません。,Não há registros de consulta bruta para exibir nesta resposta.
+Wpf,AssistantUi_TrendChartTitle,趋势图,Trend chart,トレンドグラフ,Gráfico de tendência
+Wpf,AssistantUi_TrendChartShown,已生成趋势图。,Trend chart generated.,トレンドグラフを生成しました。,Gráfico de tendência gerado.
+Wpf,AssistantUi_TrendChartEmpty,当前回答没有可用于绘制趋势图的数据。,No data available in this answer to plot a trend chart.,この回答にはトレンドグラフ用のデータがありません。,Não há dados nesta resposta para gerar um gráfico de tendência.
+Wpf,AssistantUi_ComparePreviousShiftQuestion,请对比上一班次和当前班次的产量、合格率和报警时长。,"Compare output, yield rate and alarm duration between the previous and current shifts.",前回シフトと現在シフトの生産量、良品率、アラーム継続時間を比較してください。,"Compare a produção, a taxa de aprovação e a duração dos alarmes entre o turno anterior e o atual."
+Wpf,AssistantUi_OpenAlarmCenterDone,已跳转到报警页面。,Navigated to the alarm page.,アラーム画面へ移動しました。,Navegado para a página de alarmes.
+Wpf,AssistantUi_OpenDeviceDetailDone,已跳转到设备详情。,Navigated to the device detail page.,設備詳細へ移動しました。,Navegado para os detalhes do dispositivo.
+Wpf,AssistantUi_ExportAnalysisTitle,AI 分析报告,AI Analysis Report,AI 分析レポート,Relatório de análise de IA
+Wpf,AssistantUi_ExportSucceeded,已导出分析报告：{0},Analysis report exported: {0},分析レポートをエクスポートしました：{0},Relatório de análise exportado: {0}
+Wpf,AssistantUi_ExportFailed,导出分析报告失败：{0},Failed to export analysis report: {0},分析レポートのエクスポートに失敗しました：{0},Falha ao exportar relatório de análise: {0}
+Wpf,AssistantUi_MarkedCorrect,已标记为分析正确。,Marked as correct analysis.,分析が正しいとマークしました。,Marcado como análise correta.
+Wpf,AssistantUi_MarkedWrong,已标记为分析错误。,Marked as incorrect analysis.,分析が誤りとマークしました。,Marcado como análise incorreta.
+Wpf,AssistantUi_MarkedCorrectShort,已标记正确,Marked correct,正解をマーク済み,Marcado como correto
+Wpf,AssistantUi_MarkedWrongShort,已标记错误,Marked incorrect,誤りをマーク済み,Marcado como incorreto
+Wpf,AssistantUi_TrackingTaskTitle,跟踪：{0},Follow-up: {0},フォローアップ：{0},Acompanhamento: {0}
+Wpf,AssistantUi_TrackingTaskCreated,已创建跟踪任务：{0},Follow-up task created: {0},フォローアップタスクを作成しました：{0},Tarefa de acompanhamento criada: {0}
+Wpf,AssistantUi_TrackingTaskUnavailable,当前环境没有配置跟踪任务服务。,Follow-up task service is not configured in this environment.,この環境ではフォローアップタスクサービスが設定されていません。,O serviço de tarefas de acompanhamento não está configurado neste ambiente.
+Wpf,AssistantUi_TrackingTaskFailed,创建跟踪任务失败：{0},Failed to create follow-up task: {0},フォローアップタスクの作成に失敗しました：{0},Falha ao criar tarefa de acompanhamento: {0}
+Wpf,AssistantUi_ProgressReadDevice,已读取设备运行状态,Read equipment status,設備の稼働状態を読み取りました,Status do equipamento lido
+Wpf,AssistantUi_ProgressQueryProduction,已查询生产数据,Queried production data,生産データを照会しました,Dados de produção consultados
+Wpf,AssistantUi_ProgressQueryAlarms,已查询报警记录,Queried alarm records,アラーム記録を照会しました,Registros de alarmes consultados
+Wpf,AssistantUi_ProgressDowntime,已完成停机时间计算,Calculated downtime,停止時間の計算が完了しました,Tempo de parada calculado
+Wpf,AssistantUi_ProgressQuality,已查询质量数据,Queried quality data,品質データを照会しました,Dados de qualidade consultados
+Wpf,AssistantUi_ProgressOrders,已查询工单进度,Queried work order progress,作業指示の進捗を照会しました,Progresso das ordens de produção consultado
+Wpf,AssistantUi_ProgressKnowledge,已检索设备知识库,Searched equipment knowledge base,設備ナレッジベースを検索しました,Base de conhecimento pesquisada
+Wpf,AssistantUi_ProgressWeb,已联网检索,Searched the web,Web を検索しました,Pesquisa na Web concluída
+Wpf,AssistantUi_ProgressSql,已查询数据库,Queried the database,データベースを照会しました,Banco de dados consultado
+Wpf,AssistantUi_ProgressChart,已生成趋势图,Generated trend chart,トレンドグラフを生成しました,Gráfico de tendência gerado
+Wpf,AssistantUi_ProgressMemory,已读取历史记忆,Loaded conversation memory,過去の記憶を読み込みました,Memória histórica carregada
+Wpf,AssistantUi_ProgressDiagnosis,已完成根因分析,Completed root cause analysis,根本原因分析が完了しました,Análise de causa raiz concluída
+Wpf,AssistantUi_ProgressExecutedFormat,已执行查询：{0},Executed query: {0},クエリを実行しました：{0},Consulta executada: {0}
+Wpf,AssistantUi_GeneratingAnswer,正在生成回答,Generating answer,回答を生成中,Gerando resposta
+Wpf,AssistantUi_GeneratedAnswer,已生成回答,Answer generated,回答を生成しました,Resposta gerada
+Wpf,AssistantUi_GeneratingReport,正在生成分析报告,Generating analysis report,分析レポートを生成中,Gerando relatório de análise
+Wpf,AssistantUi_GeneratedReport,已生成分析报告,Analysis report generated,分析レポートを生成しました,Relatório de análise gerado
+Wpf,AssistantUi_ProgressTitle,分析执行过程,Analysis steps,分析実行過程,Etapas da análise
+Wpf,AssistantUi_RawHeaderFormat,查询时间：{0:yyyy-MM-dd HH:mm:ss},Query time: {0:yyyy-MM-dd HH:mm:ss},照会時刻：{0:yyyy-MM-dd HH:mm:ss},Hora da consulta: {0:yyyy-MM-dd HH:mm:ss}
+Wpf,AssistantUi_RawToolLineFormat,[{0}] {1}（{2}）,[{0}] {1} ({2}),[{0}] {1}（{2}）,[{0}] {1} ({2})
+Wpf,AssistantUi_RawArgsLineFormat,参数：{0},Arguments: {0},パラメータ：{0},Parâmetros: {0}
+Wpf,AssistantUi_RawResultLineFormat,结果：{0},Result: {0},結果：{0},Resultado: {0}
+Wpf,AssistantUi_RawStatusOk,成功,Success,成功,Sucesso
+Wpf,AssistantUi_RawStatusEmpty,没有查到,No results,該当なし,Sem resultados
+Wpf,AssistantUi_RawStatusFailed,失败,Failed,失敗,Falhou
+Wpf,AssistantUi_RawStatusDenied,无权限,Denied,権限なし,Sem permissão
+Wpf,AssistantUi_RawStatusLimit,已达上限,Limit reached,上限に達しました,Limite atingido
+Wpf,AssistantUi_RawStatusTimeout,超时,Timeout,タイムアウト,Tempo limite
+Wpf,AssistantUi_RawStatusDuplicate,重复调用,Duplicate call,重複呼び出し,Chamada duplicada
+Wpf,AssistantUi_RawStatusOther,已执行,Executed,実行済み,Executado
+Wpf,AssistantUi_DiscoveryTitle,主动发现,Proactive insights,アクティブ検出,Detecção proativa
+Wpf,AssistantUi_DiscoveryHint,后台自动检测异常与改善机会，展开卡片查看分析证据和处理状态。,Background detection of anomalies and improvement opportunities. Expand a card to view evidence and status.,バックグラウンドで異常と改善機会を自動検出します。カードを展開して根拠と処理状況を確認してください。,Detecção automática de anomalias e oportunidades de melhoria. Expanda um cartão para ver evidências e situação.
+Wpf,AssistantUi_DiscoveryRefresh,刷新,Refresh,更新,Atualizar
+Wpf,AssistantUi_DiscoveryEmpty,当前没有发现异常或改善机会。,No anomalies or improvement opportunities detected.,異常や改善機会は検出されていません。,Nenhuma anomalia ou oportunidade de melhoria detectada.
+Wpf,AssistantUi_DiscoveryDisabled,主动监测未启用，可在系统设置中开启。,Proactive monitoring is disabled. Enable it in system settings.,アクティブ監視は無効です。システム設定で有効にできます。,A monitoração proativa está desativada. Ative-a nas configurações do sistema.
+Wpf,AssistantUi_DiscoverySummaryFormat,共 {0} 项，其中高 {1} 项、中 {2} 项、低 {3} 项、建议 {4} 项,"Total {0}: {1} high, {2} medium, {3} low, {4} suggestions",合計 {0} 件（高 {1}・中 {2}・低 {3}・提案 {4}）,"Total de {0}: {1} altas, {2} médias, {3} baixas, {4} sugestões"
+Wpf,AssistantUi_DiscoveryLastUpdatedFormat,最近刷新：{0:HH:mm:ss},Last refreshed: {0:HH:mm:ss},最終更新：{0:HH:mm:ss},Última atualização: {0:HH:mm:ss}
+Wpf,AssistantUi_SeverityHigh,高,High,高,Alta
+Wpf,AssistantUi_SeverityMedium,中,Medium,中,Média
+Wpf,AssistantUi_SeverityLow,低,Low,低,Baixa
+Wpf,AssistantUi_SeveritySuggestion,建议,Suggestion,提案,Sugestão
+Wpf,AssistantUi_DiscoveryStatusPending,待处理,Pending,未処理,Pendente
+Wpf,AssistantUi_DiscoveryStatusAnalyzed,已分析,Analyzed,分析済み,Analisado
+Wpf,AssistantUi_DiscoveryStatusIgnored,已忽略,Ignored,無視済み,Ignorado
+Wpf,AssistantUi_DiscoveryStatusTracked,跟踪中,Tracking,追跡中,Em acompanhamento
+Wpf,AssistantUi_DiscoveryLabelDevice,设备,Equipment,設備,Equipamento
+Wpf,AssistantUi_DiscoveryLabelDuration,持续时间,Duration,継続時間,Duração
+Wpf,AssistantUi_DiscoveryLabelStatus,处理状态,Status,処理状況,Situação
+Wpf,AssistantUi_DiscoveryLabelEvidence,分析证据,Analysis evidence,分析根拠,Evidências da análise
+Wpf,AssistantUi_DiscoveryExpand,展开证据,Show evidence,根拠を展開,Mostrar evidências
+Wpf,AssistantUi_DiscoveryCollapse,收起证据,Hide evidence,根拠を閉じる,Ocultar evidências
+Wpf,AssistantUi_DiscoveryAnalyze,分析原因,Analyze cause,原因を分析,Analisar causa
+Wpf,AssistantUi_DiscoveryIgnore,暂时忽略,Ignore for now,一時的に無視,Ignorar por enquanto
+Wpf,AssistantUi_DiscoveryDurationEmpty,—,—,—,—
+Wpf,AssistantUi_DiscoveryDurationMinutes,{0} 分钟,{0} min,{0} 分,{0} minutos
+Wpf,AssistantUi_DiscoveryMetricFormat,{0}：{1}{2},{0}: {1}{2},{0}：{1}{2},{0}: {1}{2}
+Wpf,AssistantUi_DiscoveryMetricBaselineFormat,{0}：{1}{2}（基线 {3}{4}）,{0}: {1}{2} (baseline {3}{4}),{0}：{1}{2}（基準 {3}{4}）,{0}: {1}{2} (linha de base {3}{4})
+Wpf,AssistantUi_DiscoverySuggestionTitle,存在产能改善机会,Productivity improvement opportunity,生産性改善の機会があります,Oportunidade de melhoria de produtividade
+Wpf,AssistantUi_DiscoverySuggestionSummary,当前 OEE {0:0.0}%，待机占比 {1:0.0}%，建议排查待机与微停机损失。,"Current OEE {0:0.0}%, idle share {1:0.0}%. Check idle and micro-stoppage losses.",現在の OEE {0:0.0}%、待機割合 {1:0.0}%。待機と微停止の損失を確認してください。,"OEE atual {0:0.0}%, parcela ociosa {1:0.0}%. Verifique perdas por espera e microparadas."
+Wpf,AssistantUi_DiscoverySuggestionAction,请分析{0}的产能改善机会，并给出可执行的改善建议。,Analyze productivity improvement opportunities for {0} and provide actionable recommendations.,{0} の生産性改善機会を分析し、実行可能な改善提案を提示してください。,Analise oportunidades de melhoria de produtividade para {0} e forneça recomendações práticas.
+Wpf,AssistantUi_DiscoveryAnalyzeQuestion,请分析{0}出现「{1}」的原因，并给出排查建议。,Analyze why '{1}' occurred on {0} and suggest checks.,{0} で「{1}」が発生した原因を分析し、調査手順を提案してください。,Analise por que '{1}' ocorreu em {0} e sugira verificações.
+Wpf,AssistantUi_DiscoveryActionDone,已转入智能问答分析。,Switched to AI Q&A for analysis.,AI 質問応答での分析に切り替えました。,Encaminhado para análise no assistente de IA.
+Wpf,AssistantUi_DiagnosisTitle,故障诊断,Fault diagnosis,故障診断,Diagnóstico de falhas
+Wpf,AssistantUi_DiagnosisHint,把连续报警归组为事件，识别首发报警，结合历史共现、条件概率、相似序列与维修反馈给出带证据的根因分析。,"Groups consecutive alarms into events, identifies the first-out alarm, and combines historical co-occurrence, conditional probability, similar sequences and maintenance feedback into evidence-based root cause analysis.",連続アラームをイベントにまとめ、最初のアラームを特定し、過去の同時発生・条件付き確率・類似シーケンス・保守フィードバックを組み合わせて根拠付きの根本原因分析を行います。,"Agrupa alarmes consecutivos em eventos, identifica o alarme inicial e combina coocorrência histórica, probabilidade condicional, sequências semelhantes e retorno da manutenção em análise de causa raiz com evidências."
+Wpf,AssistantUi_DiagnosisDeviceLabel,设备,Equipment,設備,Equipamento
+Wpf,AssistantUi_DiagnosisPeriodLabel,时间范围,Time range,期間,Período
+Wpf,AssistantUi_DiagnosisRun,开始诊断,Start diagnosis,診断を開始,Iniciar diagnóstico
+Wpf,AssistantUi_DiagnosisEmpty,选择设备和时间范围后开始诊断，查看报警时间轴与根因分析。,Select equipment and a time range to start diagnosis and view the alarm timeline and root cause analysis.,設備と期間を選択して診断を開始し、アラームタイムラインと根本原因分析を確認してください。,Selecione o equipamento e o período para iniciar o diagnóstico e ver a linha do tempo de alarmes e a análise de causa raiz.
+Wpf,AssistantUi_DiagnosisLoading,正在分析报警事件…,Analyzing alarm events…,アラームイベントを分析中…,Analisando eventos de alarme…
+Wpf,AssistantUi_DiagnosisAllDevices,全部设备,All equipment,全設備,Todos os equipamentos
+Wpf,AssistantUi_DiagnosisPeriodToday,今天,Today,今日,Hoje
+Wpf,AssistantUi_DiagnosisPeriodYesterday,昨天,Yesterday,昨日,Ontem
+Wpf,AssistantUi_DiagnosisPeriodCurrentShift,当前班次,Current shift,現在シフト,Turno atual
+Wpf,AssistantUi_DiagnosisPeriodLast24,最近 24 小时,Last 24 hours,直近 24 時間,Últimas 24 horas
+Wpf,AssistantUi_DiagnosisPeriodTodayQuery,今天,Today,今日,Hoje
+Wpf,AssistantUi_DiagnosisPeriodYesterdayQuery,昨天,Yesterday,昨日,Ontem
+Wpf,AssistantUi_DiagnosisPeriodCurrentShiftQuery,当前班次,Current shift,現在シフト,Turno atual
+Wpf,AssistantUi_DiagnosisTimelineTitle,报警时间轴,Alarm timeline,アラームタイムライン,Linha do tempo de alarmes
+Wpf,AssistantUi_DiagnosisCausesTitle,根因分析,Root cause analysis,根本原因分析,Análise de causa raiz
+Wpf,AssistantUi_DiagnosisNoTimeline,没有报警时间轴记录。,No alarm timeline records.,アラームタイムラインの記録がありません。,Não há registros na linha do tempo de alarmes.
+Wpf,AssistantUi_DiagnosisFirstOut,首发报警,First-out alarm,最初のアラーム,Alarme inicial
+Wpf,AssistantUi_DiagnosisAlarmCountFormat,共 {0} 条报警,{0} alarms in total,アラーム合計 {0} 件,{0} alarmes no total
+Wpf,AssistantUi_DiagnosisConfidenceFormat,置信度 {0:0}%,Confidence {0:0}%,信頼度 {0:0}%,Confiança {0:0}%
+Wpf,AssistantUi_DiagnosisEvidenceTitle,证据,Evidence,根拠,Evidências
+Wpf,AssistantUi_DiagnosisChecksTitle,建议排查,Recommended checks,推奨調査項目,Verificações recomendadas
+Wpf,AssistantUi_DiagnosisSourceLabel,来源,Source,出典,Fonte
+Wpf,AssistantUi_DiagnosisSourceFeedback,维修反馈,Maintenance feedback,保守フィードバック,Retorno da manutenção
+Wpf,AssistantUi_DiagnosisSourceStatistics,历史统计,Historical statistics,過去の統計,Estatísticas históricas
+Wpf,AssistantUi_DiagnosisGeneratedAtFormat,分析时间：{0:yyyy-MM-dd HH:mm:ss},Analyzed at: {0:yyyy-MM-dd HH:mm:ss},分析時刻：{0:yyyy-MM-dd HH:mm:ss},Analisado em: {0:yyyy-MM-dd HH:mm:ss}
+Wpf,AssistantUi_DiagnosisNoAlarmText,所选范围没有报警,No alarms in the selected range,選択範囲にアラームはありません,Nenhum alarme no período selecionado
+Wpf,AssistantUi_DiagnosisExportTitle,导出诊断报告,Export diagnosis report,診断レポートをエクスポート,Exportar relatório de diagnóstico
+Wpf,AssistantUi_DiagnosisExportSucceeded,已导出诊断报告：{0},Diagnosis report exported: {0},診断レポートをエクスポートしました：{0},Relatório de diagnóstico exportado: {0}
+Wpf,AssistantUi_DiagnosisExportFailed,导出诊断报告失败：{0},Failed to export diagnosis report: {0},診断レポートのエクスポートに失敗しました：{0},Falha ao exportar relatório de diagnóstico: {0}
+Wpf,AssistantUi_DiagnosisUnavailable,当前环境没有配置根因分析服务。,Root cause analysis service is not configured in this environment.,この環境では根本原因分析サービスが設定されていません。,O serviço de análise de causa raiz não está configurado neste ambiente.
+Wpf,AssistantUi_DiagnosisFailed,诊断失败：{0},Diagnosis failed: {0},診断に失敗しました：{0},Falha no diagnóstico: {0}
+Wpf,AssistantUi_DiagnosisTimeLineFormat,时间：{0},Time: {0},時刻：{0},Hora: {0}
+Wpf,AssistantUi_ReportsTitle,分析报告,Analysis reports,分析レポート,Relatórios de análise
+Wpf,AssistantUi_ReportsHint,按设备生成日报、周报与交接班报告，可导出为 Markdown 文件并保留历史记录。,"Generate daily, weekly and shift handover reports per equipment, export as Markdown and keep history.",設備ごとに日報・週報・引き継ぎ報告を生成し、Markdown でエクスポートして履歴を保存できます。,"Gere relatórios diários, semanais e de passagem de turno por equipamento, exporte em Markdown e mantenha o histórico."
+Wpf,AssistantUi_ReportKindLabel,报告类型,Report type,レポート種別,Tipo de relatório
+Wpf,AssistantUi_ReportDeviceLabel,设备,Equipment,設備,Equipamento
+Wpf,AssistantUi_ReportDaily,日报,Daily report,日報,Relatório diário
+Wpf,AssistantUi_ReportWeekly,周报,Weekly report,週報,Relatório semanal
+Wpf,AssistantUi_ReportHandover,交接班报告,Shift handover report,引き継ぎ報告,Relatório de passagem de turno
+Wpf,AssistantUi_ReportGenerate,生成报告,Generate report,レポートを生成,Gerar relatório
+Wpf,AssistantUi_ReportExport,导出报告,Export report,レポートをエクスポート,Exportar relatório
+Wpf,AssistantUi_ReportEmpty,选择报告类型后生成日报、周报或交接班报告。,"Select a report type to generate a daily, weekly or shift handover report.",レポート種別を選択して日報・週報・引き継ぎ報告を生成してください。,"Selecione o tipo de relatório para gerar um relatório diário, semanal ou de passagem de turno."
+Wpf,AssistantUi_ReportGenerating,正在生成报告…,Generating report…,レポートを生成中…,Gerando relatório…
+Wpf,AssistantUi_ReportUnavailable,当前环境没有配置报告生成服务。,Report generation service is not configured in this environment.,この環境ではレポート生成サービスが設定されていません。,O serviço de geração de relatórios não está configurado neste ambiente.
+Wpf,AssistantUi_ReportFailed,生成报告失败：{0},Failed to generate report: {0},レポートの生成に失敗しました：{0},Falha ao gerar relatório: {0}
+Wpf,AssistantUi_ReportExportSucceeded,已导出报告：{0},Report exported: {0},レポートをエクスポートしました：{0},Relatório exportado: {0}
+Wpf,AssistantUi_ReportExportFailed,导出报告失败：{0},Failed to export report: {0},レポートのエクスポートに失敗しました：{0},Falha ao exportar relatório: {0}
+Wpf,AssistantUi_ReportSavedTitle,历史报告,Saved reports,保存済みレポート,Relatórios salvos
+Wpf,AssistantUi_ReportSavedEmpty,还没有生成或导出的报告记录。,No generated or exported report records yet.,生成またはエクスポートされたレポートはまだありません。,Ainda não há registros de relatórios gerados ou exportados.
+Wpf,AssistantUi_ReportSavedCountFormat,共 {0} 份,{0} reports in total,合計 {0} 件,{0} relatórios no total
+Wpf,AssistantUi_ReportSavedItemFormat,{0} · {1},{0} · {1},{0} · {1},{0} · {1}
+Wpf,AssistantUi_ReportSavedAtFormat,生成于 {0:yyyy-MM-dd HH:mm},Generated at {0:yyyy-MM-dd HH:mm},生成時刻：{0:yyyy-MM-dd HH:mm},Gerado em {0:yyyy-MM-dd HH:mm}
+Wpf,AssistantUi_ReportAllDevices,全部设备,All equipment,全設備,Todos os equipamentos
+Wpf,AssistantUi_ReportPeriodDaily,昨天,Yesterday,昨日,Ontem
+Wpf,AssistantUi_ReportPeriodWeekly,本周,This week,今週,Esta semana
+Wpf,AssistantUi_ReportPeriodHandover,当前班次,Current shift,現在シフト,Turno atual
+Wpf,AssistantUi_ReportTitleDaily,生产日报（{0:yyyy-MM-dd}）,Production daily report ({0:yyyy-MM-dd}),生産日報（{0:yyyy-MM-dd}）,Relatório diário de produção ({0:yyyy-MM-dd})
+Wpf,AssistantUi_ReportTitleWeekly,生产周报（{0:MM-dd} 至 {1:MM-dd}）,Production weekly report ({0:MM-dd} to {1:MM-dd}),生産週報（{0:MM-dd}～{1:MM-dd}）,Relatório semanal de produção ({0:MM-dd} a {1:MM-dd})
+Wpf,AssistantUi_ReportTitleHandover,交接班报告（{0:yyyy-MM-dd HH:mm}）,Shift handover report ({0:yyyy-MM-dd HH:mm}),引き継ぎ報告（{0:yyyy-MM-dd HH:mm}）,Relatório de passagem de turno ({0:yyyy-MM-dd HH:mm})
+Wpf,AssistantUi_ReportHeaderGeneratedAt,生成时间：{0:yyyy-MM-dd HH:mm:ss},Generated at: {0:yyyy-MM-dd HH:mm:ss},生成時刻：{0:yyyy-MM-dd HH:mm:ss},Gerado em: {0:yyyy-MM-dd HH:mm:ss}
+Wpf,AssistantUi_ReportHeaderDevice,设备范围：{0},Equipment scope: {0},設備範囲：{0},Escopo de equipamentos: {0}
+Wpf,AssistantUi_ReportHeaderPeriod,统计口径：{0},Statistics basis: {0},集計基準：{0},Base estatística: {0}
+Wpf,AssistantUi_ReportSectionOutput,一、产量与质量,1. Output and quality,1. 生産量と品質,1. Produção e qualidade
+Wpf,AssistantUi_ReportSectionOee,二、OEE 与停机,2. OEE and downtime,2. OEE と停止時間,2. OEE e tempo de parada
+Wpf,AssistantUi_ReportSectionAlarms,三、报警记录,3. Alarm records,3. アラーム記録,3. Registros de alarmes
+Wpf,AssistantUi_ReportSectionOrders,四、工单进度,4. Work order progress,4. 作業指示の進捗,4. Progresso das ordens de produção
+Wpf,AssistantUi_ReportSectionAnomalies,五、主动发现异常,5. Proactive anomalies,5. アクティブ検出された異常,5. Anomalias detectadas proativamente
+Wpf,AssistantUi_ReportSectionOutputQuestion,{0}的产量,output of {0},{0} の生産量,produção de {0}
+Wpf,AssistantUi_ReportSectionUnavailable,本节数据暂不可用。,Data for this section is currently unavailable.,このセクションのデータは現在利用できません。,Os dados desta seção não estão disponíveis no momento.
+Wpf,AssistantUi_ReportAnomaliesEmpty,本时段没有主动发现异常记录。,No proactive anomaly records in this period.,この期間にアクティブ検出された異常はありません。,Nenhum registro de anomalia proativa neste período.
+Wpf,AssistantUi_ReportAnomalyLineFormat,- {0}｜{1}｜{2},- {0} | {1} | {2},- {0}｜{1}｜{2},- {0} | {1} | {2}
+Wpf,AssistantUi_ReportFooter,本报告由系统按查询时间自动生成；历史数据有统计口径，实时状态请以页面最新数据为准。,This report is generated automatically at query time. Historical data follows statistical definitions; refer to the dashboard for real-time status.,本レポートは照会時点で自動生成されます。過去データは集計基準に基づきます。リアルタイム状態は画面の最新データをご確認ください。,"Este relatório é gerado automaticamente no momento da consulta. Dados históricos seguem critérios estatísticos; para status em tempo real, consulte os dados mais recentes da tela."
+Wpf,AssistantUi_ReportContentUnavailable,报告生成服务未返回内容。,The report generation service returned no content.,レポート生成サービスから内容が返されませんでした。,O serviço de geração de relatórios não retornou conteúdo.
+Wpf,AssistantUi_KnowledgeTitle,设备知识库,Equipment knowledge base,設備ナレッジベース,Base de conhecimento de equipamentos
+Wpf,AssistantUi_KnowledgeHint,集中管理技术资料与维修经验，支持关键词检索并标注文件名称、页码或章节出处。,"Centralized technical documents and maintenance experience with keyword search and file, page or section references.",技術資料と保守経験を一元管理し、キーワード検索とファイル名・ページ・章の出典表示に対応します。,"Documentos técnicos e experiências de manutenção centralizados, com pesquisa por palavra-chave e referência de arquivo, página ou seção."
+Wpf,AssistantUi_KnowledgeSearch,检索,Search,検索,Pesquisar
+Wpf,AssistantUi_KnowledgeRefresh,刷新,Refresh,更新,Atualizar
+Wpf,AssistantUi_KnowledgeSearchPlaceholder,输入关键词检索技术资料、报警代码、维修经验…,"Enter keywords to search documents, alarm codes, maintenance notes…",キーワードを入力して技術資料・アラームコード・保守経験を検索…,"Digite palavras-chave para pesquisar documentos, códigos de alarme e notas de manutenção…"
+Wpf,AssistantUi_KnowledgeDocsTitle,技术资料与维修经验,Technical documents and maintenance experience,技術資料と保守経験,Documentos técnicos e experiências de manutenção
+Wpf,AssistantUi_KnowledgeHitsTitle,检索结果,Search results,検索結果,Resultados da pesquisa
+Wpf,AssistantUi_KnowledgeEmpty,知识库还没有导入资料。可在智能问答中要求导入 PDF、DOCX、XLSX、TXT、MD 文件。,"No documents imported yet. Ask the AI assistant to import PDF, DOCX, XLSX, TXT or MD files.",資料はまだインポートされていません。AI 質問応答で PDF・DOCX・XLSX・TXT・MD ファイルの取り込みを依頼できます。,"Nenhum documento importado ainda. Peça ao assistente de IA para importar arquivos PDF, DOCX, XLSX, TXT ou MD."
+Wpf,AssistantUi_KnowledgeHitsEmpty,没有检索到匹配内容。,No matching content found.,一致する内容が見つかりませんでした。,Nenhum conteúdo correspondente encontrado.
+Wpf,AssistantUi_KnowledgeSearchPrompt,输入关键词开始检索，结果会标注文件与页码/章节。,Enter keywords to search; results show the file and page or section.,キーワードを入力して検索してください。結果にはファイル名とページ／章が表示されます。,Digite palavras-chave para pesquisar; os resultados indicam o arquivo e a página ou seção.
+Wpf,AssistantUi_KnowledgeDocCountFormat,共 {0} 份资料,{0} documents in total,資料合計 {0} 件,{0} documentos no total
+Wpf,AssistantUi_KnowledgeDocMetaFormat,{0} · {1} 页 · {2} 个片段 · 导入于 {3:yyyy-MM-dd},{0} · {1} pages · {2} chunks · imported {3:yyyy-MM-dd},{0} · {1} ページ · {2} チャンク · 取込 {3:yyyy-MM-dd},{0} · {1} páginas · {2} trechos · importado em {3:yyyy-MM-dd}
+Wpf,AssistantUi_KnowledgeDocMetaNoPagesFormat,{0} · {1} 个片段 · 导入于 {2:yyyy-MM-dd},{0} · {1} chunks · imported {2:yyyy-MM-dd},{0} · {1} チャンク · 取込 {2:yyyy-MM-dd},{0} · {1} trechos · importado em {2:yyyy-MM-dd}
+Wpf,AssistantUi_KnowledgeHitPageFormat,第 {0} 页,Page {0},{0} ページ,Página {0}
+Wpf,AssistantUi_KnowledgeHitSectionFormat,章节：{0},Section: {0},章：{0},Seção: {0}
+Wpf,AssistantUi_KnowledgeHitMetaFormat,{0} · {1},{0} · {1},{0} · {1},{0} · {1}
+Wpf,AssistantUi_KnowledgeLoadFailed,读取知识库失败：{0},Failed to load knowledge base: {0},ナレッジベースの読み込みに失敗しました：{0},Falha ao carregar base de conhecimento: {0}
+Wpf,AssistantUi_KnowledgeSearchFailed,检索知识库失败：{0},Knowledge base search failed: {0},ナレッジベースの検索に失敗しました：{0},Falha na pesquisa da base de conhecimento: {0}
+Wpf,AssistantUi_KnowledgeUnavailable,当前环境没有配置设备知识库服务。,Equipment knowledge base service is not configured in this environment.,この環境では設備ナレッジベースサービスが設定されていません。,O serviço de base de conhecimento de equipamentos não está configurado neste ambiente.
+Wpf,AssistantUi_KnowledgeQueryTooLong,检索关键词不能超过 {0} 个字符。,Search keywords cannot exceed {0} characters.,検索キーワードは {0} 文字以内にしてください。,As palavras-chave de pesquisa não podem exceder {0} caracteres.
+Wpf,AssistantUi_ActionFeedbackClose,关闭提示,Dismiss,ヒントを閉じる,Fechar aviso
+Wpf,AssistantUi_DetailPanelTitle,详情,Details,詳細,Detalhes
+Wpf,AssistantMon_ViewAction,查看异常,View anomaly,異常を表示,Ver anomalia
+Wpf,AssistantMon_AnalyzeAction,分析原因,Analyze cause,原因を分析,Analisar causa
+Wpf,AssistantMon_IgnoreAction,暂时忽略,Ignore for now,一時的に無視,Ignorar por enquanto
+Wpf,AssistantMon_EnableLabel,启用 AI 主动异常监测,Enable AI proactive anomaly monitoring,AI アクティブ異常監視を有効にする,Ativar monitoração proativa de anomalias por IA
+Wpf,AssistantMon_EnableTooltip,后台检测产量、节拍、OEE、报警、停机、良率等异常并主动提醒，无需打开 AI 对话窗口。,"Detects anomalies in output, cycle time, OEE, alarms, downtime and yield in the background and alerts you without opening the AI chat.",バックグラウンドで生産量・タクトタイム・OEE・アラーム・停止時間・良品率などの異常を検出し、AI チャットを開かずに通知します。,"Detecta anomalias de produção, tempo de ciclo, OEE, alarmes, paradas e taxa de aprovação em segundo plano e alerta sem abrir o chat de IA."
+Wpf,AssistantSr_EnableLabel,自动生成交接班报告,Auto-generate shift handover reports,引き継ぎ報告を自動生成,Gerar relatórios de passagem de turno automaticamente
+Wpf,AssistantSr_EnableTooltip,班次结束后自动生成交接班报告；重启后自动补生成遗漏报告，下一班可直接查看。,Automatically generates a handover report after each shift and backfills missing reports after restart.,シフト終了後に引き継ぎ報告を自動生成し、再起動後には未生成分を自動補完します。,Gera automaticamente o relatório ao fim do turno e recupera relatórios pendentes após reinício.
+Wpf,AssistantSr_UiTypeShift,班次报告,Shift report,シフト報告,Relatório de turno
+Wpf,AssistantSr_UiTypeDaily,日报,Daily report,日報,Relatório diário
+Wpf,AssistantSr_UiTypeWeekly,周报,Weekly report,週報,Relatório semanal
+Core,Sv_Audit_SaveDevices,保存 {0} 台设备配置,Saved {0} device configurations,設備設定 {0} 件を保存,{0} configurações de dispositivo salvas
+Core,Sv_Audit_NoDeviceBackup,没有可用设备备份,No device backup available,利用可能な設備バックアップがありません,Nenhum backup de dispositivo disponível
+Core,Sv_Audit_RestoreDevices,恢复 {0} 台设备配置,Restored {0} device configurations,設備設定 {0} 件を復元,{0} configurações de dispositivo restauradas
+Core,Sv_Audit_UpdateWorkOrder,更新工单,Updated work order,作業指示を更新,Ordem de produção atualizada
+Core,Sv_Audit_AddWorkOrder,新增工单,Added work order,作業指示を追加,Ordem de produção adicionada
+Core,Sv_Audit_DeleteWorkOrder,删除工单,Deleted work order,作業指示を削除,Ordem de produção excluída
+Core,Sv_Audit_SaveAcqSettings,远程保存采集设置,Saved acquisition settings remotely,収集設定をリモート保存,Configurações de aquisição salvas remotamente
+Core,Sv_Audit_SaveRecipes,保存 {0} 条配方,Saved {0} recipes,レシピ {0} 件を保存,{0} receitas salvas
+Core,Sv_Audit_ApplyRecipe,下发配方到设备 {0},Applied recipe to device {0},設備 {0} にレシピを配信,Receita aplicada ao dispositivo {0}
+Core,Sv_Audit_PlcUnavailable,PLC 采集服务不可用，无法执行全部设备 OEE 清零,PLC acquisition service is unavailable; cannot reset OEE for all devices,PLC 収集サービスが利用できないため、全設備の OEE をゼロにできません,Serviço de aquisição PLC indisponível; não é possível zerar o OEE de todos os dispositivos
+Core,Sv_Audit_ResetAllOee,远程一键清零全部设备 OEE（{0}/{1} 台 PLC 触发成功）,Remote reset of OEE for all devices ({0}/{1} PLC triggers succeeded),全設備 OEE の一括リモートゼロクリア（PLC トリガ成功 {0}/{1} 台）,Zeramento remoto de OEE de todos os dispositivos ({0}/{1} gatilhos PLC bem-sucedidos)
+Core,Sv_Audit_UpdateInspection,更新质量检验单,Updated quality inspection,品質検査票を更新,Inspeção de qualidade atualizada
+Core,Sv_Audit_AddInspection,新增质量检验单,Added quality inspection,品質検査票を追加,Inspeção de qualidade adicionada
+Core,Sv_Audit_CloseInspection,关闭质量检验单,Closed quality inspection,品質検査票を完了,Inspeção de qualidade encerrada
+Core,Sv_Audit_CloseInspectionMissing,关闭质量检验单（不存在）,Closed quality inspection (not found),品質検査票を完了（存在しない）,Inspeção de qualidade encerrada (não encontrada)
+Core,Sv_Audit_VoidInspection,作废质量检验单,Voided quality inspection,品質検査票を無効化,Inspeção de qualidade anulada
+Core,Sv_Audit_VoidInspectionMissing,作废质量检验单（不存在）,Voided quality inspection (not found),品質検査票を無効化（存在しない）,Inspeção de qualidade anulada (não encontrada)
+Core,Sv_Audit_DeleteInspection,删除质量检验单,Deleted quality inspection,品質検査票を削除,Inspeção de qualidade excluída
+Core,Sv_Audit_UpdateNonconformance,更新不良处置单,Updated nonconformance record,不適合処理票を更新,Registro de não conformidade atualizado
+Core,Sv_Audit_AddNonconformance,新增不良处置单,Added nonconformance record,不適合処理票を追加,Registro de não conformidade adicionado
+Core,Sv_Audit_UpdateNonconformanceStatus,更新不良处置单状态为 {0},Updated nonconformance status to {0},不適合処理票の状態を {0} に更新,Situação do registro de não conformidade atualizada para {0}
+Core,Sv_Audit_QualityStoreUnavailable,质量体系仓储不可用，无法执行质量写操作,Quality repository is unavailable; cannot perform quality write operations,品質リポジトリが利用できないため、品質データの書き込みができません,Repositório de qualidade indisponível; não é possível gravar dados de qualidade
+Core,Sv_Rc_InitFailed,采集初始化失败：{0},Acquisition initialization failed: {0},収集の初期化に失敗しました：{0},Falha na inicialização da aquisição: {0}
+Core,Sv_Rc_InitPending,采集初始化尚未完成,Acquisition initialization is not complete,収集の初期化が完了していません,Inicialização da aquisição ainda não concluída
+Core,Sv_Rc_LoopStopped,采集循环已停止（进程存活但采集未运行）,Acquisition loop has stopped (process alive but not acquiring),収集ループが停止しました（プロセスは生存中だが収集未実行）,"Loop de aquisição parado (processo ativo, mas sem coleta)"
+Core,Sv_Rc_StaleAcquisition,最近成功采集时间超过 {0:0} 分钟（LastSuccessfulAt={1:o}）,Last successful acquisition was more than {0:0} minutes ago (LastSuccessfulAt={1:o}),直近の成功収集から {0:0} 分以上経過（LastSuccessfulAt={1:o}）,Última aquisição bem-sucedida há mais de {0:0} minutos (LastSuccessfulAt={1:o})
+Core,Sv_Rc_NeverSucceeded,采集从未成功（已配置设备但无成功采集记录）,Acquisition has never succeeded (devices configured but no successful acquisition),収集が一度も成功していません（設備設定済みだが成功記録なし）,"A aquisição nunca teve sucesso (dispositivos configurados, sem registros de coleta)"
+Core,Sv_Rc_ConsecutiveFailures,连续 {0} 轮采集失败（PLC 断线或全部设备读取失败）,{0} consecutive acquisition cycles failed (PLC disconnected or all device reads failed),{0} 回連続で収集が失敗しました（PLC 断線または全設備の読取失敗）,{0} ciclos consecutivos de aquisição falharam (PLC desconectado ou falha em todas as leituras)
+Core,Sv_Rc_HistoryNotWritable,历史库不可写：{0},History database is not writable: {0},履歴 DB に書き込めません：{0},Banco de histórico não gravável: {0}
+Core,Sv_Rc_RecoveryBacklog,恢复文件 {0} 超过回放上限，历史数据积压中,Recovery files {0} exceed the replay limit; historical data is backing up,復旧ファイル {0} が再生上限を超え、履歴データが蓄積中です,Arquivos de recuperação {0} excedem o limite de reprodução; histórico acumulado
+Core,Sv_Rc_AuditDropped,审计已丢弃 {0} 条记录（队列满或落库失败，审计链完整性受损）,Audit dropped {0} records (queue full or persistence failed; audit chain integrity affected),監査で {0} 件が破棄されました（キュー満杯または保存失敗、監査チェーンの完全性に影響）,Auditoria descartou {0} registros (fila cheia ou falha de gravação; integridade da cadeia de auditoria afetada)
+Core,Sv_Rc_ProbeException,readiness 探针异常：{0},Readiness probe error: {0},readiness プローブ例外：{0},Erro na sonda de prontidão: {0}
+Core,Sv_Rc_ProfileStatusUnreadable,无法读取 PLC profile 运行状态,Cannot read PLC profile runtime status,PLC profile の稼働状態を読み取れません,Não foi possível ler o status de execução do perfil PLC
+Core,Sv_Rc_ProfileNotRegistered,{0}: 未注册,{0}: not registered,{0}: 未登録,{0}: não registrado
+Core,Sv_Rc_ProfileNoSuccess,{0}: 尚无成功采集,{0}: no successful acquisition yet,{0}: 成功収集なし,{0}: nenhuma aquisição bem-sucedida
+Core,Sv_Rc_ProfileStale,{0}: 成功采集已过期,{0}: last successful acquisition is stale,{0}: 成功収集が期限切れ,{0}: última aquisição bem-sucedida expirada
+Core,Sv_Rc_ProfileConsecutiveFailures,{0}: 连续 {1} 轮失败,{0}: {1} consecutive failures,{0}: {1} 回連続失敗,{0}: {1} falhas consecutivas
+Core,Sv_Rc_AllProfilesUnhealthy,所有 {0} 个 PLC profile 均不健康：{1},All {0} PLC profiles are unhealthy: {1},全 {0} 件の PLC profile が異常：{1},Todos os {0} perfis PLC estão não saudáveis: {1}
+Core,Sv_Rc_SomeProfilesUnhealthy,部分 PLC profile 不健康（{0}/{1}）：{2},Some PLC profiles are unhealthy ({0}/{1}): {2},一部の PLC profile が異常（{0}/{1}）：{2},Alguns perfis PLC estão não saudáveis ({0}/{1}): {2}
+Core,Sv_Hq_ProductionAnalysisFailed,产量窗口分析失败: {0},Production window analysis failed: {0},生産ウィンドウ分析に失敗しました: {0},Falha na análise da janela de produção: {0}
+Core,Sv_Hq_AlarmStatsFailed,报警窗口统计失败: {0},Alarm window statistics failed: {0},アラームウィンドウ集計に失敗しました: {0},Falha nas estatísticas da janela de alarmes: {0}
+Core,Sv_Hq_StatusAnalysisFailed,状态窗口分析失败: {0},Status window analysis failed: {0},状態ウィンドウ分析に失敗しました: {0},Falha na análise da janela de status: {0}
+Core,Sv_Hq_ReviewAnalysisFailed,复盘窗口分析失败: {0},Review window analysis failed: {0},レビューウィンドウ分析に失敗しました: {0},Falha na análise da janela de revisão: {0}
+Core,Sv_Hq_QueryFailed,历史查询失败: {0},History query failed: {0},履歴照会に失敗しました: {0},Falha na consulta do histórico: {0}
+Core,Sv_Sp_NoShift,非班次时段,Outside shift,シフト外時間帯,Fora do turno
+Core,Sv_ShiftsNull,班次配置为空,Shift configuration is empty,シフト設定が空です,Configuração de turnos vazia
+Core,Sv_NoShifts,至少配置一个班次,Configure at least one shift,シフトを 1 件以上設定してください,Configure pelo menos um turno
+Core,Sv_ShiftNameEmpty,第 {0} 个班次名称不能为空,Shift #{0} name cannot be empty,シフト {0} 件目の名称を入力してください,O nome do turno #{0} não pode estar vazio
+Core,Sv_ShiftStartEndEqual,班次「{0}」开始时间和结束时间不能相同,Shift '{0}' cannot have identical start and end times,シフト「{0}」の開始時刻と終了時刻は同じにできません,O turno '{0}' não pode ter o mesmo horário de início e fim
+Core,Sv_ShiftNameDuplicate,存在重名班次：「{0}」,Duplicate shift name: '{0}',重複するシフト名があります：「{0}」,Nome de turno duplicado: '{0}'
+Core,Sv_ShiftOverlap,班次「{0}」与其他班次在 {1} 重叠,Shift '{0}' overlaps another shift at {1},シフト「{0}」が他のシフトと {1} で重複しています,O turno '{0}' sobrepõe outro turno às {1}
+Core,Sv_ShiftGap,班次配置存在时间空隙：{0} 不属于任何班次,Shift configuration has a gap: {0} is not covered by any shift,シフト設定に時間の隙間があります：{0} はどのシフトにも属しません,A configuração de turnos tem uma lacuna: {0} não pertence a nenhum turno
+Core,Sv_DefaultAppTitle,生产看板,Production Dashboard,生産ダッシュボード,Painel de Produção
+Core,Sv_AppVersionTooHigh,settings.json 版本 {0} 高于当前程序支持的版本 {1}，请升级程序后再使用此配置文件。原文件已保留。,settings.json version {0} is newer than the supported version {1}. Upgrade the application before using this file. The original file has been kept.,settings.json のバージョン {0} はサポート上限 {1} を超えています。プログラムをアップグレードしてから使用してください。元ファイルは保持されました。,A versão {0} de settings.json é superior à versão suportada {1}. Atualize o aplicativo antes de usar este arquivo. O arquivo original foi mantido.
+Core,Sv_AppConfigCorrupt,配置文件 settings.json 损坏（{0}），已备份为 settings.json.corrupt。已恢复为默认设置，请重新保存配置。,Configuration file settings.json is corrupt ({0}) and was backed up as settings.json.corrupt. Default settings were restored; please save your configuration again.,設定ファイル settings.json が破損しています（{0}）。settings.json.corrupt にバックアップし、既定設定に戻しました。再度保存してください。,O arquivo settings.json está corrompido ({0}) e foi copiado para settings.json.corrupt. As configurações padrão foram restauradas; salve a configuração novamente.
+Core,Sv_Dev_ConfigEmpty,设备配置为空或格式无效,Device configuration is empty or invalid,設備設定が空または形式が無効です,Configuração de dispositivos vazia ou inválida
+Core,Sv_Dev_LoadFailed,设备配置文件读取失败：{0}。原文件已保留。,Failed to read the device configuration file: {0}. The original file has been kept.,設備設定ファイルの読み取りに失敗しました：{0}。元ファイルは保持されました。,Falha ao ler o arquivo de configuração de dispositivos: {0}. O arquivo original foi mantido.
+Core,Sv_Dev_NoAccess,设备配置文件无权访问：{0}。原文件已保留。,No permission to access the device configuration file: {0}. The original file has been kept.,設備設定ファイルへのアクセス権がありません：{0}。元ファイルは保持されました。,Sem permissão para acessar o arquivo de configuração de dispositivos: {0}. O arquivo original foi mantido.
+Core,Sv_Dev_RemoteSaveUnsupported,Remote 模式不支持同步保存设备配置，请使用 SaveAllAsync。,Remote mode does not support synchronous saving of device configuration; use SaveAllAsync.,Remote モードでは設備設定の同期保存はサポートされません。SaveAllAsync を使用してください。,O modo Remote não oferece suporte à gravação síncrona da configuração de dispositivos; use SaveAllAsync.
+Core,Sv_Dev_IdDuplicate,设备 Id 重复：{0},Duplicate device Id: {0},設備 Id が重複しています：{0},Id de dispositivo duplicado: {0}
+Core,Sv_Dev_ConfigInvalid,设备配置文件 devices.json 无效（{0}），已备份为 devices.json.corrupt。当前内存配置未改变。,Device configuration file devices.json is invalid ({0}) and was backed up as devices.json.corrupt. In-memory configuration is unchanged.,設備設定ファイル devices.json が無効です（{0}）。devices.json.corrupt にバックアップしました。メモリ上の設定は変更されていません。,O arquivo devices.json é inválido ({0}) e foi copiado para devices.json.corrupt. A configuração em memória não foi alterada.
+Core,Sv_Dev_ConfigInvalidBackupFailed,设备配置文件 devices.json 无效（{0}），备份失败，原文件已保留。当前内存配置未改变。,Device configuration file devices.json is invalid ({0}); backup failed and the original file was kept. In-memory configuration is unchanged.,設備設定ファイル devices.json が無効です（{0}）。バックアップに失敗し元ファイルを保持しました。メモリ上の設定は変更されていません。,O arquivo devices.json é inválido ({0}); a cópia de segurança falhou e o arquivo original foi mantido. A configuração em memória não foi alterada.
+Core,Sv_Addr_Empty,地址不能为空,Address cannot be empty,アドレスを入力してください,O endereço não pode estar vazio
+Core,Sv_Addr_MitsubishiInvalid,不是有效的三菱 D/M 地址: {0},Not a valid Mitsubishi D/M address: {0},有効な三菱 D/M アドレスではありません: {0},Endereço D/M Mitsubishi inválido: {0}
+Core,Sv_Addr_SiemensUnsupported,不支持的 Siemens 地址: {0},Unsupported Siemens address: {0},サポートされていない Siemens アドレス: {0},Endereço Siemens sem suporte: {0}
+Core,Sv_Addr_SiemensDbInvalid,不是有效的 Siemens DB 地址: {0},Not a valid Siemens DB address: {0},有効な Siemens DB アドレスではありません: {0},Endereço DB Siemens inválido: {0}
+Core,Sv_Addr_ModbusInvalid,不是有效的 Modbus 地址（HR/IR/C/DI）: {0},Not a valid Modbus address (HR/IR/C/DI): {0},有効な Modbus アドレス（HR/IR/C/DI）ではありません: {0},Endereço Modbus inválido (HR/IR/C/DI): {0}
+Core,Sv_Addr_InovanceInvalid,不是有效的汇川 {0} 地址: {1},Not a valid Inovance {0} address: {1},有効な汇川 {0} アドレスではありません: {1},Endereço Inovance {0} inválido: {1}
+Core,Sv_Addr_InovanceBitOffset,汇川位地址 {0} 不能按偏移推进,Inovance bit address {0} cannot be advanced by an offset,汇川ビットアドレス {0} はオフセットで進められません,O endereço de bit Inovance {0} não pode ser avançado por deslocamento
+Core,Sv_Cs_DeviceListNull,设备列表包含 null 元素,Device list contains a null element,設備リストに null 要素が含まれています,A lista de dispositivos contém um elemento nulo
+Core,Sv_Cs_DeviceIdNameEmpty,设备 Id/Name 不能为空（Id='{0}' Name='{1}'）,Device Id/Name cannot be empty (Id='{0}' Name='{1}'),設備の Id/Name を入力してください（Id='{0}' Name='{1}'）,Id/Nome do dispositivo não pode estar vazio (Id='{0}' Name='{1}')
+Core,Sv_Cs_DeviceIdDuplicate,设备 Id 重复：{0},Duplicate device Id: {0},設備 Id が重複しています：{0},Id de dispositivo duplicado: {0}
+Core,Sv_Cs_DeviceNameDuplicate,设备名称重复：{0},Duplicate device name: {0},設備名が重複しています：{0},Nome de dispositivo duplicado: {0}
+Core,Sv_Cs_DeviceTargetCycleInvalid,设备「{0}」目标周期必须大于 0,Device '{0}' target cycle must be greater than 0,設備「{0}」の目標サイクルは 0 より大きくしてください,O ciclo alvo do dispositivo '{0}' deve ser maior que 0
+Core,Sv_Cs_DeviceBackupEmpty,设备备份为空或格式无效,Device backup is empty or invalid,設備バックアップが空または形式が無効です,Backup de dispositivos vazio ou inválido
+Core,Sv_Cs_WorkOrderIdNegative,工单 Id 不能为负,Work order Id cannot be negative,作業指示 Id に負の値は指定できません,O Id da ordem de produção não pode ser negativo
+Core,Sv_Cs_WorkOrderFieldsEmpty,工单 OrderNo/DeviceId 不能为空（OrderNo='{0}' DeviceId='{1}'）,Work order OrderNo/DeviceId cannot be empty (OrderNo='{0}' DeviceId='{1}'),作業指示の OrderNo/DeviceId を入力してください（OrderNo='{0}' DeviceId='{1}'）,OrderNo/DeviceId da ordem não pode estar vazio (OrderNo='{0}' DeviceId='{1}')
+Core,Sv_Cs_WorkOrderIdMustPositive,工单 Id 必须为正数,Work order Id must be positive,作業指示 Id は正の数である必要があります,O Id da ordem de produção deve ser positivo
+Core,Sv_Cs_ShiftValidationFailed,班次配置校验失败：{0},Shift configuration validation failed: {0},シフト設定の検証に失敗しました：{0},Falha na validação da configuração de turnos: {0}
+Core,Sv_Cs_AcqSettingsValidationFailed,采集设置校验失败：{0},Acquisition settings validation failed: {0},収集設定の検証に失敗しました：{0},Falha na validação das configurações de aquisição: {0}
+Core,Sv_Cs_RecipeValidationFailed,配方校验失败：{0},Recipe validation failed: {0},レシピの検証に失敗しました：{0},Falha na validação da receita: {0}
+Core,Sv_Cs_RecipeListNull,配方列表包含 null 元素,Recipe list contains a null element,レシピリストに null 要素が含まれています,A lista de receitas contém um elemento nulo
+Core,Sv_Cs_ChildNull,设备「{0}」{1}列表包含 null 元素,Device '{0}' {1} list contains a null element,設備「{0}」の{1}リストに null 要素が含まれています,A lista de {1} do dispositivo '{0}' contém um elemento nulo
+Core,Sv_Cs_ChildIdNameEmpty,设备「{0}」{1} Id/Name 不能为空,Device '{0}' {1} Id/Name cannot be empty,設備「{0}」の{1}の Id/Name を入力してください,Id/Nome de {1} do dispositivo '{0}' não pode estar vazio
+Core,Sv_Cs_ChildDeviceIdMismatch,设备「{0}」{1}「{2}」DeviceId 不匹配,Device '{0}' {1} '{2}' has a mismatched DeviceId,設備「{0}」の{1}「{2}」の DeviceId が一致しません,O DeviceId de {1} '{2}' do dispositivo '{0}' não corresponde
+Core,Sv_Cs_ChildIdDuplicate,设备「{0}」{1} Id 重复：{2},Device '{0}' {1} Id duplicate: {2},設備「{0}」の{1} Id が重複しています：{2},Id de {1} duplicado no dispositivo '{0}': {2}
+Core,Sv_Cs_ChildNameDuplicate,设备「{0}」{1} 名称重复：{2},Device '{0}' {1} name duplicate: {2},設備「{0}」の{1}名が重複しています：{2},Nome de {1} duplicado no dispositivo '{0}': {2}
+Core,Sv_Cs_AddressConflict,设备「{0}」地址「{1}」与设备 Id「{2}」冲突,Device '{0}' address '{1}' conflicts with device Id '{2}',設備「{0}」のアドレス「{1}」が設備 Id「{2}」と競合しています,O endereço '{1}' do dispositivo '{0}' conflita com o Id '{2}'
+Core,Sv_Cs_MainAddressDuplicate,设备「{0}」主地址重复：{1},Device '{0}' has duplicate main address: {1},設備「{0}」の主アドレスが重複しています：{1},Endereço principal duplicado no dispositivo '{0}': {1}
+Core,Sv_Cs_DataSourceNull,设备「{0}」数据源列表包含 null 元素,Device '{0}' data source list contains a null element,設備「{0}」のデータソースリストに null 要素が含まれています,A lista de fontes de dados do dispositivo '{0}' contém um elemento nulo
+Core,Sv_Cs_DataSourceIdNameEmpty,设备「{0}」数据源 Id/Name 不能为空,Device '{0}' data source Id/Name cannot be empty,設備「{0}」のデータソース Id/Name を入力してください,Id/Nome da fonte de dados do dispositivo '{0}' não pode estar vazio
+Core,Sv_Cs_DataSourceDeviceIdMismatch,设备「{0}」数据源「{1}」DeviceId 不匹配,Device '{0}' data source '{1}' has a mismatched DeviceId,設備「{0}」のデータソース「{1}」の DeviceId が一致しません,O DeviceId da fonte de dados '{1}' do dispositivo '{0}' não corresponde
+Core,Sv_Cs_DataSourceIdDuplicate,设备「{0}」数据源 Id 重复：{1},Device '{0}' data source Id duplicate: {1},設備「{0}」のデータソース Id が重複しています：{1},Id de fonte de dados duplicado no dispositivo '{0}': {1}
+Core,Sv_Cs_DataSourceNameDuplicate,设备「{0}」数据源名称重复：{1},Device '{0}' data source name duplicate: {1},設備「{0}」のデータソース名が重複しています：{1},Nome de fonte de dados duplicado no dispositivo '{0}': {1}
+Core,Sv_Cs_DataSourceNoValues,设备「{0}」数据源「{1}」至少需要一个值项,Device '{0}' data source '{1}' requires at least one value item,設備「{0}」のデータソース「{1}」には値項目が 1 つ以上必要です,A fonte de dados '{1}' do dispositivo '{0}' requer pelo menos um item de valor
+Core,Sv_Cs_DataSourceSnTriggerRequired,设备「{0}」数据源「{1}」为 SN 类型，必须配置触发地址（TriggerAddress）才能采集序列号事件,Device '{0}' data source '{1}' is of SN type and requires a TriggerAddress to collect serial number events,設備「{0}」のデータソース「{1}」は SN 型のため、シリアル番号イベント収集には TriggerAddress が必要です,A fonte de dados '{1}' do dispositivo '{0}' é do tipo SN e requer TriggerAddress para coletar eventos de número de série
+Core,Sv_Cs_DataSourceTriggerSameAsAck,设备「{0}」数据源「{1}」触发值与回执值不能相同,Device '{0}' data source '{1}' trigger value and acknowledgment value cannot be identical,設備「{0}」のデータソース「{1}」のトリガ値と応答値は同じにできません,O valor de gatilho e o valor de confirmação da fonte '{1}' do dispositivo '{0}' não podem ser iguais
+Core,Sv_Cs_DataSourceValueNull,数据源「{0}」值项列表包含 null 元素,Data source '{0}' value item list contains a null element,データソース「{0}」の値項目リストに null 要素が含まれています,A lista de itens de valor da fonte '{0}' contém um elemento nulo
+Core,Sv_Cs_DataSourceValueIdNameEmpty,数据源「{0}」值项 Id/Name 不能为空,Data source '{0}' value item Id/Name cannot be empty,データソース「{0}」の値項目 Id/Name を入力してください,Id/Nome do item de valor da fonte '{0}' não pode estar vazio
+Core,Sv_Cs_DataSourceValueIdDuplicate,数据源「{0}」值项 Id 重复：{1},Data source '{0}' value item Id duplicate: {1},データソース「{0}」の値項目 Id が重複しています：{1},Id de item de valor duplicado na fonte '{0}': {1}
+Core,Sv_Cs_DataSourceValueNameDuplicate,数据源「{0}」值项名称重复：{1},Data source '{0}' value item name duplicate: {1},データソース「{0}」の値項目名が重複しています：{1},Nome de item de valor duplicado na fonte '{0}': {1}
+Core,Sv_Cs_DataSourceValueDataTypeInvalid,数据源「{0}」值项「{1}」DataType 非法,Data source '{0}' value item '{1}' has an invalid DataType,データソース「{0}」の値項目「{1}」の DataType が無効です,DataType inválido no item de valor '{1}' da fonte '{0}'
+Core,Sv_Cs_DataSourceValueNoAddress,数据源「{0}」值项「{1}」未配置采集地址,Data source '{0}' value item '{1}' has no acquisition address configured,データソース「{0}」の値項目「{1}」に収集アドレスが設定されていません,O item de valor '{1}' da fonte '{0}' não tem endereço de aquisição configurado
+Core,Sv_Cs_DataSourceValueAddressDuplicate,数据源「{0}」值项「{1}」采集地址重复：{2},Data source '{0}' value item '{1}' acquisition address duplicate: {2},データソース「{0}」の値項目「{1}」の収集アドレスが重複しています：{2},Endereço de aquisição duplicado no item '{1}' da fonte '{0}': {2}
+Core,Sv_Cs_DataSourceValueAddressSameAsTrigger,数据源「{0}」值项「{1}」采集地址不能与触发地址相同,Data source '{0}' value item '{1}' acquisition address cannot equal the trigger address,データソース「{0}」の値項目「{1}」の収集アドレスはトリガアドレスと同じにできません,O endereço de aquisição do item '{1}' da fonte '{0}' não pode ser igual ao endereço de gatilho
+Core,Sv_Cs_DataSourceValueStringLengthNonPositive,数据源「{0}」值项「{1}」字符串长度必须大于 0,Data source '{0}' value item '{1}' string length must be greater than 0,データソース「{0}」の値項目「{1}」の文字列長は 0 より大きくしてください,O comprimento da string do item '{1}' da fonte '{0}' deve ser maior que 0
+Core,Sv_Cs_DataSourceValueStringLengthTooLong,数据源「{0}」值项「{1}」字符串长度不能超过 1024,Data source '{0}' value item '{1}' string length cannot exceed 1024,データソース「{0}」の値項目「{1}」の文字列長は 1024 以下にしてください,O comprimento da string do item '{1}' da fonte '{0}' não pode exceder 1024
+Core,Sv_Cs_DataSourceValueHysteresisNegative,数据源「{0}」值项「{1}」确认时间和滞回不能为负,Data source '{0}' value item '{1}' confirmation time and hysteresis cannot be negative,データソース「{0}」の値項目「{1}」の確認時間とヒステリシスに負の値は指定できません,O tempo de confirmação e a histerese do item '{1}' da fonte '{0}' não podem ser negativos
+Core,Sv_Cs_DataSourceValueFloatLimitsInvalid,数据源「{0}」值项「{1}」浮点限值无效,Data source '{0}' value item '{1}' has invalid floating-point limits,データソース「{0}」の値項目「{1}」の浮動小数点上限・下限が無効です,Limites de ponto flutuante inválidos no item '{1}' da fonte '{0}'
+Core,Sv_Cs_DataSourceValueMaxNotGreaterMin,数据源「{0}」值项「{1}」上限必须大于下限,Data source '{0}' value item '{1}' maximum must be greater than minimum,データソース「{0}」の値項目「{1}」の上限は下限より大きくしてください,O máximo do item '{1}' da fonte '{0}' deve ser maior que o mínimo
+Core,Sv_Cs_DataSourceValueBothLimitsAndExpected,数据源「{0}」值项「{1}」不能同时配置上下限和预期值,Data source '{0}' value item '{1}' cannot configure both limits and an expected value,データソース「{0}」の値項目「{1}」に上限・下限と期待値を同時に設定できません,O item '{1}' da fonte '{0}' não pode ter limites e valor esperado configurados ao mesmo tempo
+Core,Sv_Cs_DataSourceValueEnumNameEmpty,数据源「{0}」值项「{1}」枚举映射显示名不能为空,Data source '{0}' value item '{1}' enum mapping display name cannot be empty,データソース「{0}」の値項目「{1}」の列挙マップ表示名を入力してください,O nome de exibição do mapeamento de enum do item '{1}' da fonte '{0}' não pode estar vazio
+Core,Sv_Cs_DataSourceValueEnumValueDuplicate,数据源「{0}」值项「{1}」枚举映射值重复,Data source '{0}' value item '{1}' has duplicate enum mapping values,データソース「{0}」の値項目「{1}」の列挙マップ値が重複しています,Valores de mapeamento de enum duplicados no item '{1}' da fonte '{0}'
+Core,Sv_Cs_ValidateAddressRequired,{0}不能为空,{0} cannot be empty,{0} を入力してください,{0} não pode estar vazio
+Core,Sv_Cs_ValidateAddressInvalid,{0}格式无效（需要{1}）：{2},{0} has an invalid format (expected {1}): {2},{0} の形式が無効です（{1} が必要）：{2},{0} tem formato inválido (esperado {1}): {2}
+Core,Sv_Cs_InvalidEnumValue,非法的枚举值 {0}（{1}）,Invalid enum value {0} ({1}),無効な列挙値 {0}（{1}）,Valor de enum inválido {0} ({1})
+Core,Sv_Rc_RecoveryHistory,生产历史 {0}MB,Production history {0}MB,生産履歴 {0}MB,Histórico de produção {0}MB
+Core,Sv_Rc_RecoveryDataSource,数据源快照 {0}MB,Data source snapshot {0}MB,データソーススナップショット {0}MB,Snapshot de fonte de dados {0}MB
+Core,Sv_Cs_AddrDesc,设备「{0}」{1},Device '{0}' {1},設備「{0}」の{1},{1} do dispositivo '{0}'
+Core,Sv_Cs_AddrLabel_OkCount,OK 计数地址,OK count address,OK カウントアドレス,endereço de contagem OK
+Core,Sv_Cs_AddrLabel_NgCount,NG 计数地址,NG count address,NG カウントアドレス,endereço de contagem NG
+Core,Sv_Cs_AddrLabel_Status,状态地址,status address,状態アドレス,endereço de status
+Core,Sv_Cs_AddrLabel_Reset,产量复位地址,production reset address,生産リセットアドレス,endereço de reset de produção
+Core,Sv_Cs_AddrLabel_Recipe,配方地址,recipe address,レシピアドレス,endereço de receita
+Core,Sv_Cs_AddrLabel_Alarm,报警「{0}」地址,alarm '{0}' address,アラーム「{0}」アドレス,endereço do alarme '{0}'
+Core,Sv_Cs_AddrLabel_Defect,缺陷「{0}」地址,defect '{0}' address,不良「{0}」アドレス,endereço do defeito '{0}'
+Core,Sv_Cs_AddrLabel_CounterAlarm,计数报警「{0}」地址,counter alarm '{0}' address,カウントアラーム「{0}」アドレス,endereço do alarme de contagem '{0}'
+Core,Sv_Cs_AddrLabel_Trigger,数据源「{0}」触发地址,data source '{0}' trigger address,データソース「{0}」トリガアドレス,endereço de gatilho da fonte '{0}'
+Core,Sv_Cs_AddrLabel_Value,数据源「{0}」值项「{1}」采集地址,data source '{0}' value item '{1}' acquisition address,データソース「{0}」の値項目「{1}」収集アドレス,endereço de aquisição do item '{1}' da fonte '{0}'
+Core,Sv_Cs_Label_Defect,缺陷,Defect,不良,Defeito
+Core,Sv_Cs_Label_CounterAlarm,计数报警,Counter alarm,カウントアラーム,Alarme de contagem
+Core,Sv_Cs_Label_Alarm,报警,Alarm,アラーム,Alarme
+Core,Sv_Cs_UnsupportedLanguage,不支持的界面语言,Unsupported UI language,サポートされていない表示言語,Idioma de interface sem suporte
+Wpf,Settings_AiContextTokensPlaceholder,0 = 自动推断,0 = auto,0 = 自動推定,0 = automático
+Wpf,Web_QueryConnUnavailable,查询连接暂不可用（上次连接失败），请稍后重试,Query connection is temporarily unavailable (last connection failed); please try again later,照会接続を一時的に利用できません（前回の接続に失敗）。後でもう一度お試しください,A conexão de consulta está temporariamente indisponível (última conexão falhou); tente novamente mais tarde

@@ -1,5 +1,6 @@
 using Kanban.Collector.Core.Models;
 using Kanban.Collector.Core.Data;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Services;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Logging;
@@ -62,13 +63,13 @@ public sealed class CollectorReadinessCheck : IHealthCheck
         {
             // 1. 初始化状态
             if (_healthState.State == CollectorHealthState.InitState.Failed)
-                return Task.FromResult(HealthCheckResult.Unhealthy($"采集初始化失败：{_healthState.InitErrorMessage}"));
+                return Task.FromResult(HealthCheckResult.Unhealthy(ServerText.Format("Sv_Rc_InitFailed", "采集初始化失败：{0}", _healthState.InitErrorMessage)));
             if (_healthState.State == CollectorHealthState.InitState.Pending)
-                return Task.FromResult(HealthCheckResult.Unhealthy("采集初始化尚未完成"));
+                return Task.FromResult(HealthCheckResult.Unhealthy(ServerText.Get("Sv_Rc_InitPending", "采集初始化尚未完成")));
 
             // 2. 采集循环是否在跑（Worker 循环内部每轮更新诊断；StopAsync 后 IsRunning=false）
             if (!_acquisition.IsRunning)
-                return Task.FromResult(HealthCheckResult.Unhealthy("采集循环已停止（进程存活但采集未运行）"));
+                return Task.FromResult(HealthCheckResult.Unhealthy(ServerText.Get("Sv_Rc_LoopStopped", "采集循环已停止（进程存活但采集未运行）")));
 
             // 3. 采集活性：有已配置设备时，最近成功采集不能超过窗口；连续失败过多也判不健康
             var configured = _configuredDeviceCount();
@@ -78,9 +79,9 @@ public sealed class CollectorReadinessCheck : IHealthCheck
             {
                 if (diag.LastSuccessfulAt.HasValue && DateTime.Now - diag.LastSuccessfulAt.Value > StaleAcquisitionWindow)
                     return Task.FromResult(HealthCheckResult.Unhealthy(
-                        $"最近成功采集时间超过 {StaleAcquisitionWindow.TotalMinutes:0} 分钟（LastSuccessfulAt={diag.LastSuccessfulAt:o}）"));
+                        ServerText.Format("Sv_Rc_StaleAcquisition", "最近成功采集时间超过 {0:0} 分钟（LastSuccessfulAt={1:o}）", StaleAcquisitionWindow.TotalMinutes, diag.LastSuccessfulAt)));
                 if (!diag.LastSuccessfulAt.HasValue && diag.CompletedCycles > 0)
-                    return Task.FromResult(HealthCheckResult.Unhealthy("采集从未成功（已配置设备但无成功采集记录）"));
+                    return Task.FromResult(HealthCheckResult.Unhealthy(ServerText.Get("Sv_Rc_NeverSucceeded", "采集从未成功（已配置设备但无成功采集记录）")));
 
                 var profileResult = CheckProfileReadiness(diag);
                 if (profileResult is { } profileHealth)
@@ -88,13 +89,13 @@ public sealed class CollectorReadinessCheck : IHealthCheck
 
                 if (diag.ConsecutiveFailureCycles >= 10)
                     return Task.FromResult(HealthCheckResult.Degraded(
-                        $"连续 {diag.ConsecutiveFailureCycles} 轮采集失败（PLC 断线或全部设备读取失败）"));
+                        ServerText.Format("Sv_Rc_ConsecutiveFailures", "连续 {0} 轮采集失败（PLC 断线或全部设备读取失败）", diag.ConsecutiveFailureCycles)));
             }
 
             // 4. 历史库可写性（生产库 quick_check + BEGIN IMMEDIATE 写锁探测）
             var writeProbe = _db.ProbeWriteAccess();
             if (writeProbe is not null)
-                return Task.FromResult(HealthCheckResult.Unhealthy($"历史库不可写：{writeProbe}"));
+                return Task.FromResult(HealthCheckResult.Unhealthy(ServerText.Format("Sv_Rc_HistoryNotWritable", "历史库不可写：{0}", writeProbe)));
 
             // 5. 恢复文件积压（超过上限 → 回放挂起，历史写入可能继续转存积压）
             try
@@ -105,11 +106,11 @@ public sealed class CollectorReadinessCheck : IHealthCheck
                 {
                     var details = new List<string>();
                     if (hist.RecoveryFileBytes > MaxRecoveryFileBytes)
-                        details.Add($"生产历史 {hist.RecoveryFileBytes / (1024 * 1024)}MB");
+                        details.Add(ServerText.Format("Sv_Rc_RecoveryHistory", "生产历史 {0}MB", hist.RecoveryFileBytes / (1024 * 1024)));
                     if (hist.DataSourceRecoveryFileBytes > MaxRecoveryFileBytes)
-                        details.Add($"数据源快照 {hist.DataSourceRecoveryFileBytes / (1024 * 1024)}MB");
+                        details.Add(ServerText.Format("Sv_Rc_RecoveryDataSource", "数据源快照 {0}MB", hist.DataSourceRecoveryFileBytes / (1024 * 1024)));
                     return Task.FromResult(HealthCheckResult.Degraded(
-                        $"恢复文件 {string.Join("、", details)} 超过回放上限，历史数据积压中"));
+                        ServerText.Format("Sv_Rc_RecoveryBacklog", "恢复文件 {0} 超过回放上限，历史数据积压中", string.Join("、", details))));
                 }
             }
             catch (Exception ex)
@@ -121,14 +122,14 @@ public sealed class CollectorReadinessCheck : IHealthCheck
             var auditDropped = _auditService?.DroppedCount ?? 0;
             if (auditDropped > 0)
                 return Task.FromResult(HealthCheckResult.Degraded(
-                    $"审计已丢弃 {auditDropped} 条记录（队列满或落库失败，审计链完整性受损）"));
+                    ServerText.Format("Sv_Rc_AuditDropped", "审计已丢弃 {0} 条记录（队列满或落库失败，审计链完整性受损）", auditDropped)));
 
             return Task.FromResult(HealthCheckResult.Healthy());
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "readiness 探针执行异常");
-            return Task.FromResult(HealthCheckResult.Unhealthy($"readiness 探针异常：{ex.Message}"));
+            return Task.FromResult(HealthCheckResult.Unhealthy(ServerText.Format("Sv_Rc_ProbeException", "readiness 探针异常：{0}", ex.Message)));
         }
     }
 
@@ -163,7 +164,7 @@ public sealed class CollectorReadinessCheck : IHealthCheck
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "读取 PLC profile 运行状态失败");
-            return HealthCheckResult.Unhealthy("无法读取 PLC profile 运行状态");
+            return HealthCheckResult.Unhealthy(ServerText.Get("Sv_Rc_ProfileStatusUnreadable", "无法读取 PLC profile 运行状态"));
         }
 
         var byProfile = snapshots.ToDictionary(snapshot => snapshot.ProfileId, StringComparer.OrdinalIgnoreCase);
@@ -172,24 +173,24 @@ public sealed class CollectorReadinessCheck : IHealthCheck
         {
             if (!byProfile.TryGetValue(profileId, out var snapshot))
             {
-                unhealthy.Add($"{profileId}: 未注册");
+                unhealthy.Add(ServerText.Format("Sv_Rc_ProfileNotRegistered", "{0}: 未注册", profileId));
                 continue;
             }
 
             if (!snapshot.LastSuccessfulAcquisitionAt.HasValue)
             {
-                unhealthy.Add($"{profileId}: 尚无成功采集");
+                unhealthy.Add(ServerText.Format("Sv_Rc_ProfileNoSuccess", "{0}: 尚无成功采集", profileId));
                 continue;
             }
 
             if (DateTime.Now - snapshot.LastSuccessfulAcquisitionAt.Value > StaleAcquisitionWindow)
             {
-                unhealthy.Add($"{profileId}: 成功采集已过期");
+                unhealthy.Add(ServerText.Format("Sv_Rc_ProfileStale", "{0}: 成功采集已过期", profileId));
                 continue;
             }
 
             if (snapshot.ConsecutiveAcquisitionFailures >= 10)
-                unhealthy.Add($"{profileId}: 连续 {snapshot.ConsecutiveAcquisitionFailures} 轮失败");
+                unhealthy.Add(ServerText.Format("Sv_Rc_ProfileConsecutiveFailures", "{0}: 连续 {1} 轮失败", profileId, snapshot.ConsecutiveAcquisitionFailures));
         }
 
         if (unhealthy.Count == 0)
@@ -197,8 +198,8 @@ public sealed class CollectorReadinessCheck : IHealthCheck
 
         var description = string.Join("；", unhealthy);
         return unhealthy.Count == configuredProfiles.Count
-            ? HealthCheckResult.Unhealthy($"所有 {configuredProfiles.Count} 个 PLC profile 均不健康：{description}")
-            : HealthCheckResult.Degraded($"部分 PLC profile 不健康（{unhealthy.Count}/{configuredProfiles.Count}）：{description}");
+            ? HealthCheckResult.Unhealthy(ServerText.Format("Sv_Rc_AllProfilesUnhealthy", "所有 {0} 个 PLC profile 均不健康：{1}", configuredProfiles.Count, description))
+            : HealthCheckResult.Degraded(ServerText.Format("Sv_Rc_SomeProfilesUnhealthy", "部分 PLC profile 不健康（{0}/{1}）：{2}", unhealthy.Count, configuredProfiles.Count, description));
     }
 }
 

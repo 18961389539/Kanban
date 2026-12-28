@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
 
 namespace Kanban.Collector.Core.Services;
@@ -46,7 +47,7 @@ public sealed class MitsubishiAddressCodec : IPlcAddressCodec
         var parsed = PlcAddressParser.Parse(address);
         return parsed.IsValid && (parsed.AddressGroup is "D" or "M")
             ? parsed
-            : PlcAddressParseResult.Invalid(address ?? string.Empty, $"不是有效的三菱 D/M 地址: {address}");
+            : PlcAddressParseResult.Invalid(address ?? string.Empty, ServerText.Format("Sv_Addr_MitsubishiInvalid", "不是有效的三菱 D/M 地址: {0}", address));
     }
     public string Normalize(string? address)
     {
@@ -82,7 +83,7 @@ internal sealed class SiemensAddressCodec : IPlcAddressCodec
     public PlcAddressParseResult Parse(string? address)
     {
         if (string.IsNullOrWhiteSpace(address))
-            return PlcAddressParseResult.Invalid(address ?? string.Empty, "地址不能为空");
+            return PlcAddressParseResult.Invalid(address ?? string.Empty, ServerText.Get("Sv_Addr_Empty", "地址不能为空"));
         return ParseCache.GetOrAdd(address, static raw => ParseCore(raw));
     }
 
@@ -146,7 +147,7 @@ internal sealed class SiemensAddressCodec : IPlcAddressCodec
             var bit = parsed.AddressOffset + logicalOffset;
             return $"{match.Groups["area"].Value.ToUpperInvariant()}{bit / 8}.{bit % 8}";
         }
-        throw new FormatException($"不支持的 Siemens 地址: {address}");
+        throw new FormatException(ServerText.Format("Sv_Addr_SiemensUnsupported", "不支持的 Siemens 地址: {0}", address));
     }
 
     private static PlcAddressParseResult ParseCore(string address)
@@ -155,7 +156,7 @@ internal sealed class SiemensAddressCodec : IPlcAddressCodec
         if (!DWordPattern.IsMatch(original) && !BitPattern.IsMatch(original)
             && !NativeDWordPattern.IsMatch(original) && !NativeBitPattern.IsMatch(original)
             && !AreaDWordPattern.IsMatch(original) && !AreaBitPattern.IsMatch(original))
-            return PlcAddressParseResult.Invalid(address ?? string.Empty, $"不是有效的 Siemens DB 地址: {address}");
+            return PlcAddressParseResult.Invalid(address ?? string.Empty, ServerText.Format("Sv_Addr_SiemensDbInvalid", "不是有效的 Siemens DB 地址: {0}", address));
         var match = DWordPattern.Match(original);
         if (match.Success)
             return PlcAddressParseResult.Valid(original, PlcAddressType.DWord,
@@ -195,7 +196,7 @@ internal sealed class SiemensAddressCodec : IPlcAddressCodec
             return PlcAddressParseResult.Valid(original, PlcAddressType.MBit, offset, 1,
                 areaBitMatch.Groups["area"].Value.ToUpperInvariant());
         }
-        return PlcAddressParseResult.Invalid(original, $"不是有效的 Siemens DB 地址: {address}");
+        return PlcAddressParseResult.Invalid(original, ServerText.Format("Sv_Addr_SiemensDbInvalid", "不是有效的 Siemens DB 地址: {0}", address));
     }
 }
 
@@ -222,7 +223,7 @@ internal sealed class ModbusTcpAddressCodec : IPlcAddressCodec
     public PlcAddressParseResult Parse(string? address)
     {
         if (string.IsNullOrWhiteSpace(address))
-            return PlcAddressParseResult.Invalid(address ?? string.Empty, "地址不能为空");
+            return PlcAddressParseResult.Invalid(address ?? string.Empty, ServerText.Get("Sv_Addr_Empty", "地址不能为空"));
         return ParseCache.GetOrAdd(address, static raw => ParseCore(raw));
     }
 
@@ -252,7 +253,7 @@ internal sealed class ModbusTcpAddressCodec : IPlcAddressCodec
             return PlcAddressParseResult.Valid(original, PlcAddressType.MBit,
                 int.Parse(match.Groups["offset"].Value), 1, "DI");
 
-        return PlcAddressParseResult.Invalid(original, $"不是有效的 Modbus 地址（HR/IR/C/DI）: {address}");
+        return PlcAddressParseResult.Invalid(original, ServerText.Format("Sv_Addr_ModbusInvalid", "不是有效的 Modbus 地址（HR/IR/C/DI）: {0}", address));
     }
 
     public string Normalize(string? address) => Parse(address).Original ?? string.Empty;

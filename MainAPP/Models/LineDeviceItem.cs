@@ -130,7 +130,7 @@ public partial class LineDeviceItem : ObservableObject, IDisposable
             var expected = ShiftExpectedQuantity;
             var ok = $"{Runtime.TotalOkProduction:N0}";
             if (expected <= 0) return $"{ok} / —";
-            return $"{ok} / {expected:N0} 件 · {ShiftProgressRatio:P1}";
+            return $"{ok} / {expected:N0} {Strings.Lbl_Pcs} · {ShiftProgressRatio:P1}";
         }
     }
 

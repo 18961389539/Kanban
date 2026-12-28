@@ -10,14 +10,14 @@ namespace MainAPP.Resources;
 public static class AssistantShiftReportVocabulary
 {
     // ── 设置开关 ──
-    public const string EnableLabel = "自动生成交接班报告";
-    public const string EnableTooltip = "班次结束后自动生成交接班报告；重启后自动补生成遗漏报告，下一班可直接查看。";
+    public static string EnableLabel => Strings.AssistantSr_EnableLabel;
+    public static string EnableTooltip => Strings.AssistantSr_EnableTooltip;
 
     // ── 页面文案 ──
     public const string UiSubtitle = "班次结束后自动生成；下一班登录即可查看指标、问题与重点关注。";
-    public const string UiTypeShift = "班次报告";
-    public const string UiTypeDaily = "日报";
-    public const string UiTypeWeekly = "周报";
+    public static string UiTypeShift => Strings.AssistantSr_UiTypeShift;
+    public static string UiTypeDaily => Strings.AssistantSr_UiTypeDaily;
+    public static string UiTypeWeekly => Strings.AssistantSr_UiTypeWeekly;
     public const string UiHistory = "历史报告";
     public const string UiRefresh = "刷新";
     public const string UiExportMd = "导出 Markdown";

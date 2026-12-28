@@ -133,6 +133,7 @@ public sealed class CollectorWorker : BackgroundService
         Kanban.Collector.Core.Localization.ConnectionStatusMessages.ApplyLanguage(langCode);
         Kanban.Collector.Core.Localization.ValidationMessages.ApplyLanguage(langCode);
         Kanban.Collector.Core.Localization.RecipeValidationMessages.ApplyLanguage(langCode);
+        Kanban.Collector.Core.Localization.ServerText.ApplyLanguage(langCode);
         _logger.LogInformation("界面语言已应用：{Lang}", langCode);
 
         // 1.2 审计门面接通：Remote 管理写接口（设备/设置/工单）经 Hub 用 AuditLog 记录，

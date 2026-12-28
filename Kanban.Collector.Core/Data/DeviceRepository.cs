@@ -3,6 +3,7 @@ using System.IO;
 using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.Text.Json;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
 using Kanban.Collector.Core.Services;
 using Serilog;
@@ -150,7 +151,7 @@ public class DeviceRepository : IDeviceRepository
         {
             var json = File.ReadAllText(FilePath);
             var devices = JsonSerializer.Deserialize<List<Device>>(json, JsonOptions)
-                          ?? throw new InvalidDataException("设备配置为空或格式无效");
+                          ?? throw new InvalidDataException(ServerText.Get("Sv_Dev_ConfigEmpty", "设备配置为空或格式无效"));
             NormalizeAndValidate(devices, migrateLegacy: true);
             lock (_collectionLock)
             {
@@ -168,12 +169,12 @@ public class DeviceRepository : IDeviceRepository
         }
         catch (IOException ex)
         {
-            LoadErrorMessage = $"设备配置文件读取失败：{ex.Message}。原文件已保留。";
+            LoadErrorMessage = ServerText.Format("Sv_Dev_LoadFailed", "设备配置文件读取失败：{0}。原文件已保留。", ex.Message);
             Log.Warning(ex, "读取 devices.json 失败，保留当前内存配置");
         }
         catch (UnauthorizedAccessException ex)
         {
-            LoadErrorMessage = $"设备配置文件无权访问：{ex.Message}。原文件已保留。";
+            LoadErrorMessage = ServerText.Format("Sv_Dev_NoAccess", "设备配置文件无权访问：{0}。原文件已保留。", ex.Message);
             Log.Warning(ex, "访问 devices.json 权限不足，保留当前内存配置");
         }
     }
@@ -190,7 +191,7 @@ public class DeviceRepository : IDeviceRepository
         // 同步版本仅用于退出/迁移等同步上下文：阻塞等待推送完成，避免 fire-and-forget 丢数据。
         // 常规保存请使用 SaveAllAsync。
         if (_remoteStore?.IsEnabled == true)
-            throw new InvalidOperationException("Remote 模式不支持同步保存设备配置，请使用 SaveAllAsync。");
+            throw new InvalidOperationException(ServerText.Get("Sv_Dev_RemoteSaveUnsupported", "Remote 模式不支持同步保存设备配置，请使用 SaveAllAsync。"));
 
         _appSettings.EnsureDirectory();
 
@@ -373,7 +374,7 @@ public class DeviceRepository : IDeviceRepository
             if (string.IsNullOrWhiteSpace(device.Id))
                 device.Id = Guid.NewGuid().ToString("N");
             if (!ids.Add(device.Id))
-                throw new InvalidDataException($"设备 Id 重复：{device.Id}");
+                throw new InvalidDataException(ServerText.Format("Sv_Dev_IdDuplicate", "设备 Id 重复：{0}", device.Id));
 
             if (string.IsNullOrWhiteSpace(device.ConnectionProfileId))
                 device.ConnectionProfileId = ConnectionProfile.DefaultId;
@@ -525,7 +526,7 @@ public class DeviceRepository : IDeviceRepository
         }
 
         LoadErrorMessage = backedUp
-            ? $"设备配置文件 devices.json 无效（{ex.Message}），已备份为 devices.json.corrupt。当前内存配置未改变。"
-            : $"设备配置文件 devices.json 无效（{ex.Message}），备份失败，原文件已保留。当前内存配置未改变。";
+            ? ServerText.Format("Sv_Dev_ConfigInvalid", "设备配置文件 devices.json 无效（{0}），已备份为 devices.json.corrupt。当前内存配置未改变。", ex.Message)
+            : ServerText.Format("Sv_Dev_ConfigInvalidBackupFailed", "设备配置文件 devices.json 无效（{0}），备份失败，原文件已保留。当前内存配置未改变。", ex.Message);
     }
 }

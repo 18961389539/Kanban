@@ -64,16 +64,16 @@ public sealed class ConfigSyncHandler
         var deviceNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var d in devices)
         {
-            if (d is null) throw new ArgumentException("设备列表包含 null 元素", nameof(devices));
+            if (d is null) throw new ArgumentException(ServerText.Get("Sv_Cs_DeviceListNull", "设备列表包含 null 元素"), nameof(devices));
             if (string.IsNullOrWhiteSpace(d.Id) || string.IsNullOrWhiteSpace(d.Name))
-                throw new ArgumentException($"设备 Id/Name 不能为空（Id='{d.Id}' Name='{d.Name}'）", nameof(devices));
+                throw new ArgumentException(ServerText.Format("Sv_Cs_DeviceIdNameEmpty", "设备 Id/Name 不能为空（Id='{0}' Name='{1}'）", d.Id, d.Name), nameof(devices));
             if (!deviceIds.Add(d.Id))
-                throw new ArgumentException($"设备 Id 重复：{d.Id}", nameof(devices));
+                throw new ArgumentException(ServerText.Format("Sv_Cs_DeviceIdDuplicate", "设备 Id 重复：{0}", d.Id), nameof(devices));
             if (!deviceNames.Add(d.Name.Trim()))
-                throw new ArgumentException($"设备名称重复：{d.Name}", nameof(devices));
+                throw new ArgumentException(ServerText.Format("Sv_Cs_DeviceNameDuplicate", "设备名称重复：{0}", d.Name), nameof(devices));
             if (d.TargetCycle <= 0)
                 throw new ArgumentOutOfRangeException(nameof(d.TargetCycle), d.TargetCycle,
-                    $"设备「{d.Name}」目标周期必须大于 0");
+                    ServerText.Format("Sv_Cs_DeviceTargetCycleInvalid", "设备「{0}」目标周期必须大于 0", d.Name));
             foreach (var a in d.Alarms ?? [])
                 if (a is not null) EnsureEnumDefined(a.Level, nameof(a.Level));
             foreach (var x in d.Defects ?? [])
@@ -128,7 +128,7 @@ public sealed class ConfigSyncHandler
             {
                 var json = File.ReadAllText(backupPath);
                 var restored = _deviceRepository.ImportFromJson(json)
-                    ?? throw new InvalidDataException("设备备份为空或格式无效");
+                    ?? throw new InvalidDataException(ServerText.Get("Sv_Cs_DeviceBackupEmpty", "设备备份为空或格式无效"));
                 var oldIds = _deviceRepository.GetDevicesSnapshot().Select(d => d.Id).ToHashSet();
                 _deviceRepository.ReplaceAllAndSave(restored);
 
@@ -177,9 +177,9 @@ public sealed class ConfigSyncHandler
     {
         // 入参校验（审查修复 2026-08-13）：非法 Status 强转落库、负 Id 走漂移分支、空 OrderNo/DeviceId 落库后 UI NRE。
         ArgumentNullException.ThrowIfNull(dto);
-        if (dto.Id < 0) throw new ArgumentOutOfRangeException(nameof(dto), dto.Id, "工单 Id 不能为负");
+        if (dto.Id < 0) throw new ArgumentOutOfRangeException(nameof(dto), dto.Id, ServerText.Get("Sv_Cs_WorkOrderIdNegative", "工单 Id 不能为负"));
         if (string.IsNullOrWhiteSpace(dto.OrderNo) || string.IsNullOrWhiteSpace(dto.DeviceId))
-            throw new ArgumentException($"工单 OrderNo/DeviceId 不能为空（OrderNo='{dto.OrderNo}' DeviceId='{dto.DeviceId}'）", nameof(dto));
+            throw new ArgumentException(ServerText.Format("Sv_Cs_WorkOrderFieldsEmpty", "工单 OrderNo/DeviceId 不能为空（OrderNo='{0}' DeviceId='{1}'）", dto.OrderNo, dto.DeviceId), nameof(dto));
         EnsureEnumDefined(dto.Status, nameof(dto.Status));
         try
         {
@@ -200,7 +200,7 @@ public sealed class ConfigSyncHandler
     public Task DeleteWorkOrderAsync(int workOrderId)
     {
         if (workOrderId <= 0)
-            throw new ArgumentOutOfRangeException(nameof(workOrderId), workOrderId, "工单 Id 必须为正数");
+            throw new ArgumentOutOfRangeException(nameof(workOrderId), workOrderId, ServerText.Get("Sv_Cs_WorkOrderIdMustPositive", "工单 Id 必须为正数"));
         try
         {
             _workOrderRepository.Delete(workOrderId);
@@ -316,13 +316,13 @@ public sealed class ConfigSyncHandler
                 // 导致 ShiftContext.DetectChange 首个匹配命中、产量归属错乱。
                 var shiftError = ShiftValidator.Validate(draft.Shifts);
                 if (shiftError != null)
-                    throw new InvalidOperationException("班次配置校验失败：" + shiftError);
+                    throw new InvalidOperationException(ServerText.Format("Sv_Cs_ShiftValidationFailed", "班次配置校验失败：{0}", shiftError));
             }
 
             // ② 完整校验：与启动期一致的口径（轮询间隔/班次/PLC 参数/批量读取上下限）
             var errors = draft.Validate();
             if (errors.Count > 0)
-                throw new InvalidOperationException("采集设置校验失败：" + string.Join("；", errors));
+                throw new InvalidOperationException(ServerText.Format("Sv_Cs_AcqSettingsValidationFailed", "采集设置校验失败：{0}", string.Join("；", errors)));
 
             // ③ 先落盘（草稿全量序列化；失败则运行实例保持原状）
             AppSettings.WriteSettingsFile(draft);
@@ -401,6 +401,7 @@ public sealed class ConfigSyncHandler
             ConnectionStatusMessages.ApplyLanguage(languageCode);
             ValidationMessages.ApplyLanguage(languageCode);
             RecipeValidationMessages.ApplyLanguage(languageCode);
+            ServerText.ApplyLanguage(languageCode);
             await BroadcastLocalizationChangedAsync(languageCode);
 
             _logger.LogInformation("采集设置已从 Remote 端同步：Polling={Poll}ms Shifts={ShiftCount} Plc={Brand}/{Ip}:{Port}",
@@ -452,7 +453,7 @@ public sealed class ConfigSyncHandler
             ?? "unknown";
 
     /// <summary>看板标题（Collector 侧 settings.json 的 AppTitle；屏端经 Hub 拉取，零配置）。</summary>
-    public string GetTitle() => string.IsNullOrWhiteSpace(_appSettings.AppTitle) ? "生产看板" : _appSettings.AppTitle;
+    public string GetTitle() => string.IsNullOrWhiteSpace(_appSettings.AppTitle) ? ServerText.Get("Sv_DefaultAppTitle", "生产看板") : _appSettings.AppTitle;
 
     /// <summary>过道电视轮播：展示模式始终开，完整模式看 DisplayCarouselEnabled。</summary>
     public bool GetDisplayCarouselEnabled() => _appSettings.IsDisplayCarouselActive;
@@ -469,7 +470,7 @@ public sealed class ConfigSyncHandler
         // 入参校验（审查修复 2026-08-13）：此前走 ReplaceAll 零校验，非法配方（空名/地址不可解析/同机型重名）
         // 可绕过 RecipeStore.LoadAll 的校验直接落库——补上 LoadAll 同口径的 RecipeValidator 校验。
         ArgumentNullException.ThrowIfNull(recipes);
-        if (recipes.Any(r => r is null)) throw new ArgumentException("配方列表包含 null 元素", nameof(recipes));
+        if (recipes.Any(r => r is null)) throw new ArgumentException(ServerText.Get("Sv_Cs_RecipeListNull", "配方列表包含 null 元素"), nameof(recipes));
         var entities = recipes.Select(RecipeMapper.ToEntity).ToList();
         var accumulated = _recipeStore.Recipes.ToList();
         var errors = new List<string>();
@@ -479,7 +480,7 @@ public sealed class ConfigSyncHandler
             accumulated.Add(entity);
         }
         if (errors.Count > 0)
-            throw new InvalidOperationException("配方校验失败：" + string.Join("；", errors));
+            throw new InvalidOperationException(ServerText.Format("Sv_Cs_RecipeValidationFailed", "配方校验失败：{0}", string.Join("；", errors)));
         try
         {
             _recipeStore.CommitReplaceAll(entities);
@@ -544,44 +545,44 @@ public sealed class ConfigSyncHandler
     private void ValidateDeviceAddresses(DeviceConfigDto device)
     {
         EnsureAddressType(device.OkCountAddress, PlcAddressType.DWord,
-            $"设备「{device.Name}」OK 计数地址", required: true);
+            ServerText.Format("Sv_Cs_AddrDesc", "设备「{0}」{1}", device.Name, ServerText.Get("Sv_Cs_AddrLabel_OkCount", "OK 计数地址")), required: true);
         EnsureAddressType(device.NgCountAddress, PlcAddressType.DWord,
-            $"设备「{device.Name}」NG 计数地址", required: true);
+            ServerText.Format("Sv_Cs_AddrDesc", "设备「{0}」{1}", device.Name, ServerText.Get("Sv_Cs_AddrLabel_NgCount", "NG 计数地址")), required: true);
         EnsureAddressType(device.StatusCountAddress, PlcAddressType.DWord,
-            $"设备「{device.Name}」状态地址", required: true);
+            ServerText.Format("Sv_Cs_AddrDesc", "设备「{0}」{1}", device.Name, ServerText.Get("Sv_Cs_AddrLabel_Status", "状态地址")), required: true);
         EnsureAddressType(device.ProductionResetAddress, PlcAddressType.DWord,
-            $"设备「{device.Name}」产量复位地址", required: true);
+            ServerText.Format("Sv_Cs_AddrDesc", "设备「{0}」{1}", device.Name, ServerText.Get("Sv_Cs_AddrLabel_Reset", "产量复位地址")), required: true);
         EnsureAddressType(device.RecipeAddress, PlcAddressType.DWord,
-            $"设备「{device.Name}」配方地址");
+            ServerText.Format("Sv_Cs_AddrDesc", "设备「{0}」{1}", device.Name, ServerText.Get("Sv_Cs_AddrLabel_Recipe", "配方地址")));
 
         var alarmNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var alarmIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var alarm in device.Alarms ?? [])
         {
-            if (alarm is null) throw new ArgumentException($"设备「{device.Name}」报警列表包含 null 元素");
-            ValidateChildIdentity(device, alarm.Id, alarm.DeviceId, alarm.Name, "报警", alarmIds, alarmNames);
+            if (alarm is null) throw new ArgumentException(ServerText.Format("Sv_Cs_ChildNull", "设备「{0}」{1}列表包含 null 元素", device.Name, ServerText.Get("Sv_Cs_Label_Alarm", "报警")));
+            ValidateChildIdentity(device, alarm.Id, alarm.DeviceId, alarm.Name, ServerText.Get("Sv_Cs_Label_Alarm", "报警"), alarmIds, alarmNames);
             EnsureAddressType(alarm.PlcAddress, PlcAddressType.MBit,
-                $"设备「{device.Name}」报警「{alarm.Name}」地址");
+                ServerText.Format("Sv_Cs_AddrDesc", "设备「{0}」{1}", device.Name, ServerText.Format("Sv_Cs_AddrLabel_Alarm", "报警「{0}」地址", alarm.Name)));
         }
 
         var defectNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var defectIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var defect in device.Defects ?? [])
         {
-            if (defect is null) throw new ArgumentException($"设备「{device.Name}」缺陷列表包含 null 元素");
-            ValidateChildIdentity(device, defect.Id, defect.DeviceId, defect.Name, "缺陷", defectIds, defectNames);
+            if (defect is null) throw new ArgumentException(ServerText.Format("Sv_Cs_ChildNull", "设备「{0}」{1}列表包含 null 元素", device.Name, ServerText.Get("Sv_Cs_Label_Defect", "缺陷")));
+            ValidateChildIdentity(device, defect.Id, defect.DeviceId, defect.Name, ServerText.Get("Sv_Cs_Label_Defect", "缺陷"), defectIds, defectNames);
             EnsureAddressType(defect.PlcAddress, PlcAddressType.DWord,
-                $"设备「{device.Name}」缺陷「{defect.Name}」地址");
+                ServerText.Format("Sv_Cs_AddrDesc", "设备「{0}」{1}", device.Name, ServerText.Format("Sv_Cs_AddrLabel_Defect", "缺陷「{0}」地址", defect.Name)));
         }
 
         var counterAlarmNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var counterAlarmIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var counterAlarm in device.CounterAlarms ?? [])
         {
-            if (counterAlarm is null) throw new ArgumentException($"设备「{device.Name}」计数报警列表包含 null 元素");
-            ValidateChildIdentity(device, counterAlarm.Id, counterAlarm.DeviceId, counterAlarm.Name, "计数报警", counterAlarmIds, counterAlarmNames);
+            if (counterAlarm is null) throw new ArgumentException(ServerText.Format("Sv_Cs_ChildNull", "设备「{0}」{1}列表包含 null 元素", device.Name, ServerText.Get("Sv_Cs_Label_CounterAlarm", "计数报警")));
+            ValidateChildIdentity(device, counterAlarm.Id, counterAlarm.DeviceId, counterAlarm.Name, ServerText.Get("Sv_Cs_Label_CounterAlarm", "计数报警"), counterAlarmIds, counterAlarmNames);
             EnsureAddressType(counterAlarm.PlcAddress, PlcAddressType.DWord,
-                $"设备「{device.Name}」计数报警「{counterAlarm.Name}」地址");
+                ServerText.Format("Sv_Cs_AddrDesc", "设备「{0}」{1}", device.Name, ServerText.Format("Sv_Cs_AddrLabel_CounterAlarm", "计数报警「{0}」地址", counterAlarm.Name)));
         }
     }
 
@@ -595,14 +596,14 @@ public sealed class ConfigSyncHandler
         HashSet<string> names)
     {
         if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException($"设备「{device.Name}」{kind} Id/Name 不能为空");
+            throw new ArgumentException(ServerText.Format("Sv_Cs_ChildIdNameEmpty", "设备「{0}」{1} Id/Name 不能为空", device.Name, kind));
         if (!string.IsNullOrWhiteSpace(deviceId)
             && !string.Equals(deviceId, device.Id, StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException($"设备「{device.Name}」{kind}「{name}」DeviceId 不匹配");
+            throw new ArgumentException(ServerText.Format("Sv_Cs_ChildDeviceIdMismatch", "设备「{0}」{1}「{2}」DeviceId 不匹配", device.Name, kind, name));
         if (!ids.Add(id))
-            throw new ArgumentException($"设备「{device.Name}」{kind} Id 重复：{id}");
+            throw new ArgumentException(ServerText.Format("Sv_Cs_ChildIdDuplicate", "设备「{0}」{1} Id 重复：{2}", device.Name, kind, id));
         if (!names.Add(name.Trim()))
-            throw new ArgumentException($"设备「{device.Name}」{kind} 名称重复：{name}");
+            throw new ArgumentException(ServerText.Format("Sv_Cs_ChildNameDuplicate", "设备「{0}」{1} 名称重复：{2}", device.Name, kind, name));
     }
 
     private void ValidateCrossDeviceAddresses(IReadOnlyList<DeviceConfigDto> devices)
@@ -617,7 +618,7 @@ public sealed class ConfigSyncHandler
             if (string.IsNullOrWhiteSpace(key)) continue;
             if (owners.TryGetValue(key, out var owner)
                 && !string.Equals(owner, device.Id, StringComparison.OrdinalIgnoreCase))
-                throw new ArgumentException($"设备「{device.Name}」地址「{key}」与设备 Id「{owner}」冲突");
+                throw new ArgumentException(ServerText.Format("Sv_Cs_AddressConflict", "设备「{0}」地址「{1}」与设备 Id「{2}」冲突", device.Name, key, owner));
             owners[key] = device.Id;
         }
     }
@@ -640,7 +641,7 @@ public sealed class ConfigSyncHandler
                 .GroupBy(address => codec.CanonicalKey(address!), StringComparer.OrdinalIgnoreCase)
                 .FirstOrDefault(group => !string.IsNullOrWhiteSpace(group.Key) && group.Count() > 1);
             if (duplicate != null)
-                throw new ArgumentException($"设备「{device.Name}」主地址重复：{duplicate.Key}");
+                throw new ArgumentException(ServerText.Format("Sv_Cs_MainAddressDuplicate", "设备「{0}」主地址重复：{1}", device.Name, duplicate.Key));
         }
     }
 
@@ -670,30 +671,30 @@ public sealed class ConfigSyncHandler
         foreach (var source in device.Sources ?? [])
         {
             if (source is null)
-                throw new ArgumentException($"设备「{device.Name}」数据源列表包含 null 元素");
+                throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceNull", "设备「{0}」数据源列表包含 null 元素", device.Name));
             if (string.IsNullOrWhiteSpace(source.Id) || string.IsNullOrWhiteSpace(source.Name))
-                throw new ArgumentException($"设备「{device.Name}」数据源 Id/Name 不能为空");
+                throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceIdNameEmpty", "设备「{0}」数据源 Id/Name 不能为空", device.Name));
             if (!string.IsNullOrWhiteSpace(source.DeviceId)
                 && !string.Equals(source.DeviceId, device.Id, StringComparison.OrdinalIgnoreCase))
-                throw new ArgumentException($"设备「{device.Name}」数据源「{source.Name}」DeviceId 不匹配");
+                throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceDeviceIdMismatch", "设备「{0}」数据源「{1}」DeviceId 不匹配", device.Name, source.Name));
             if (!sourceIds.Add(source.Id))
-                throw new ArgumentException($"设备「{device.Name}」数据源 Id 重复：{source.Id}");
+                throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceIdDuplicate", "设备「{0}」数据源 Id 重复：{1}", device.Name, source.Id));
             if (!sourceNames.Add(source.Name.Trim()))
-                throw new ArgumentException($"设备「{device.Name}」数据源名称重复：{source.Name}");
+                throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceNameDuplicate", "设备「{0}」数据源名称重复：{1}", device.Name, source.Name));
             if (source.Values is null || source.Values.Count == 0)
-                throw new ArgumentException($"设备「{device.Name}」数据源「{source.Name}」至少需要一个值项");
+                throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceNoValues", "设备「{0}」数据源「{1}」至少需要一个值项", device.Name, source.Name));
             // SN 类型源必须配置触发地址：SN 事件按「触发命中 → 读 SN → 写回执」采集，
             // 无触发地址的源每轮无条件读值（数据监控可见）但不会产生追溯事件，静默失效。
             // 与 PlcScanPipeline.ScanSources 的 source.HasTrigger 约束保持一致（审查修复 2026-08-30）。
             if (string.Equals(source.Type, SnEventConventions.SourceType, StringComparison.OrdinalIgnoreCase)
                 && string.IsNullOrWhiteSpace(source.TriggerAddress))
-                throw new ArgumentException($"设备「{device.Name}」数据源「{source.Name}」为 SN 类型，必须配置触发地址（TriggerAddress）才能采集序列号事件");
+                throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceSnTriggerRequired", "设备「{0}」数据源「{1}」为 SN 类型，必须配置触发地址（TriggerAddress）才能采集序列号事件", device.Name, source.Name));
             if (!string.IsNullOrWhiteSpace(source.TriggerAddress))
             {
                 EnsureAddressType(source.TriggerAddress, PlcAddressType.DWord,
-                    $"设备「{device.Name}」数据源「{source.Name}」触发地址");
+                    ServerText.Format("Sv_Cs_AddrDesc", "设备「{0}」{1}", device.Name, ServerText.Format("Sv_Cs_AddrLabel_Trigger", "数据源「{0}」触发地址", source.Name)));
                 if (source.TriggerValue == source.AckValue)
-                    throw new ArgumentException($"设备「{device.Name}」数据源「{source.Name}」触发值与回执值不能相同");
+                    throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceTriggerSameAsAck", "设备「{0}」数据源「{1}」触发值与回执值不能相同", device.Name, source.Name));
             }
 
             var valueIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -702,55 +703,55 @@ public sealed class ConfigSyncHandler
             foreach (var value in source.Values)
             {
                 if (value is null)
-                    throw new ArgumentException($"数据源「{source.Name}」值项列表包含 null 元素");
+                    throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceValueNull", "数据源「{0}」值项列表包含 null 元素", source.Name));
                 if (string.IsNullOrWhiteSpace(value.Id) || string.IsNullOrWhiteSpace(value.Name))
-                    throw new ArgumentException($"数据源「{source.Name}」值项 Id/Name 不能为空");
+                    throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceValueIdNameEmpty", "数据源「{0}」值项 Id/Name 不能为空", source.Name));
                 if (!valueIds.Add(value.Id))
-                    throw new ArgumentException($"数据源「{source.Name}」值项 Id 重复：{value.Id}");
+                    throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceValueIdDuplicate", "数据源「{0}」值项 Id 重复：{1}", source.Name, value.Id));
                 if (!valueNames.Add(value.Name.Trim()))
-                    throw new ArgumentException($"数据源「{source.Name}」值项名称重复：{value.Name}");
+                    throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceValueNameDuplicate", "数据源「{0}」值项名称重复：{1}", source.Name, value.Name));
                 if (!Enum.IsDefined(typeof(ContractDataSourceValueType), value.DataType))
                     throw new ArgumentOutOfRangeException(nameof(value.DataType), value.DataType,
-                        $"数据源「{source.Name}」值项「{value.Name}」DataType 非法");
+                        ServerText.Format("Sv_Cs_DataSourceValueDataTypeInvalid", "数据源「{0}」值项「{1}」DataType 非法", source.Name, value.Name));
                 if (string.IsNullOrWhiteSpace(value.PlcAddress))
-                    throw new ArgumentException($"数据源「{source.Name}」值项「{value.Name}」未配置采集地址");
+                    throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceValueNoAddress", "数据源「{0}」值项「{1}」未配置采集地址", source.Name, value.Name));
                 var expectedType = value.DataType == ContractDataSourceValueType.Bool
                     ? PlcAddressType.MBit
                     : PlcAddressType.DWord;
                 EnsureAddressType(value.PlcAddress, expectedType,
-                    $"数据源「{source.Name}」值项「{value.Name}」采集地址");
+                    ServerText.Format("Sv_Cs_AddrLabel_Value", "数据源「{0}」值项「{1}」采集地址", source.Name, value.Name));
                 var valueAddressKey = codec.CanonicalKey(value.PlcAddress);
                 if (!valueAddresses.Add(valueAddressKey))
-                    throw new ArgumentException($"数据源「{source.Name}」值项「{value.Name}」采集地址重复：{valueAddressKey}");
+                    throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceValueAddressDuplicate", "数据源「{0}」值项「{1}」采集地址重复：{2}", source.Name, value.Name, valueAddressKey));
                 if (!string.IsNullOrWhiteSpace(source.TriggerAddress)
                     && string.Equals(codec.CanonicalKey(source.TriggerAddress), valueAddressKey, StringComparison.OrdinalIgnoreCase))
-                    throw new ArgumentException($"数据源「{source.Name}」值项「{value.Name}」采集地址不能与触发地址相同");
+                    throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceValueAddressSameAsTrigger", "数据源「{0}」值项「{1}」采集地址不能与触发地址相同", source.Name, value.Name));
                 if (value.StringLength <= 0)
                     throw new ArgumentOutOfRangeException(nameof(value.StringLength), value.StringLength,
-                        $"数据源「{source.Name}」值项「{value.Name}」字符串长度必须大于 0");
+                        ServerText.Format("Sv_Cs_DataSourceValueStringLengthNonPositive", "数据源「{0}」值项「{1}」字符串长度必须大于 0", source.Name, value.Name));
                 if (value.StringLength > 1024)
                     throw new ArgumentOutOfRangeException(nameof(value.StringLength), value.StringLength,
-                        $"数据源「{source.Name}」值项「{value.Name}」字符串长度不能超过 1024");
+                        ServerText.Format("Sv_Cs_DataSourceValueStringLengthTooLong", "数据源「{0}」值项「{1}」字符串长度不能超过 1024", source.Name, value.Name));
                 if (value.ConfirmSeconds < 0 || value.Hysteresis < 0)
                     throw new ArgumentOutOfRangeException(nameof(value.ConfirmSeconds),
-                        $"数据源「{source.Name}」值项「{value.Name}」确认时间和滞回不能为负");
+                        ServerText.Format("Sv_Cs_DataSourceValueHysteresisNegative", "数据源「{0}」值项「{1}」确认时间和滞回不能为负", source.Name, value.Name));
                 if (value.DataType == ContractDataSourceValueType.Float32
                     && (float.IsNaN(value.FloatLimitMin) || float.IsNaN(value.FloatLimitMax)
                         || float.IsInfinity(value.FloatLimitMin) || float.IsInfinity(value.FloatLimitMax)))
-                    throw new ArgumentException($"数据源「{source.Name}」值项「{value.Name}」浮点限值无效");
+                    throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceValueFloatLimitsInvalid", "数据源「{0}」值项「{1}」浮点限值无效", source.Name, value.Name));
                 var hasLimits = HasConfiguredLimits(value);
                 var limitsOrdered = value.DataType == ContractDataSourceValueType.Float32
                     ? value.FloatLimitMax > value.FloatLimitMin
                     : value.LimitMax > value.LimitMin;
                 if (hasLimits && !limitsOrdered)
-                    throw new ArgumentException($"数据源「{source.Name}」值项「{value.Name}」上限必须大于下限");
+                    throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceValueMaxNotGreaterMin", "数据源「{0}」值项「{1}」上限必须大于下限", source.Name, value.Name));
                 if (HasConfiguredLimits(value) && HasConfiguredExpectedValue(value))
-                    throw new ArgumentException($"数据源「{source.Name}」值项「{value.Name}」不能同时配置上下限和预期值");
+                    throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceValueBothLimitsAndExpected", "数据源「{0}」值项「{1}」不能同时配置上下限和预期值", source.Name, value.Name));
                 var enumValues = value.EnumValues ?? [];
                 if (enumValues.Any(e => e is null || string.IsNullOrWhiteSpace(e.DisplayName)))
-                    throw new ArgumentException($"数据源「{source.Name}」值项「{value.Name}」枚举映射显示名不能为空");
+                    throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceValueEnumNameEmpty", "数据源「{0}」值项「{1}」枚举映射显示名不能为空", source.Name, value.Name));
                 if (enumValues.GroupBy(e => e.Value).Any(g => g.Count() > 1))
-                    throw new ArgumentException($"数据源「{source.Name}」值项「{value.Name}」枚举映射值重复");
+                    throw new ArgumentException(ServerText.Format("Sv_Cs_DataSourceValueEnumValueDuplicate", "数据源「{0}」值项「{1}」枚举映射值重复", source.Name, value.Name));
             }
         }
     }
@@ -772,7 +773,7 @@ public sealed class ConfigSyncHandler
     {
         if (string.IsNullOrWhiteSpace(address))
         {
-            if (required) throw new ArgumentException($"{description}不能为空");
+            if (required) throw new ArgumentException(ServerText.Format("Sv_Cs_ValidateAddressRequired", "{0}不能为空", description));
             return;
         }
 
@@ -784,16 +785,16 @@ public sealed class ConfigSyncHandler
         }
         catch (Exception ex) when (ex is FormatException or OverflowException or ArgumentException)
         {
-            throw new ArgumentException($"{description}格式无效（需要{expectedType}）：{address}", ex);
+            throw new ArgumentException(ServerText.Format("Sv_Cs_ValidateAddressInvalid", "{0}格式无效（需要{1}）：{2}", description, expectedType, address), ex);
         }
         if (!parsed.IsValid || parsed.Type != expectedType)
-            throw new ArgumentException($"{description}格式无效（需要{expectedType}）：{address}");
+            throw new ArgumentException(ServerText.Format("Sv_Cs_ValidateAddressInvalid", "{0}格式无效（需要{1}）：{2}", description, expectedType, address));
     }
 
     private static void EnsureEnumDefined<TEnum>(TEnum value, string paramName) where TEnum : struct, Enum
     {
         if (!Enum.IsDefined(value))
-            throw new ArgumentOutOfRangeException(paramName, value, $"非法的枚举值 {value}（{typeof(TEnum).Name}）");
+            throw new ArgumentOutOfRangeException(paramName, value, ServerText.Format("Sv_Cs_InvalidEnumValue", "非法的枚举值 {0}（{1}）", value, typeof(TEnum).Name));
     }
 }
 

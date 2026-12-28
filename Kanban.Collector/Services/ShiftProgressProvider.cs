@@ -1,5 +1,6 @@
 using Kanban.Collector.Core.Models;
 using Kanban.Contracts.Dtos;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Services;
 
 namespace Kanban.Collector.Services;
@@ -26,7 +27,7 @@ public sealed class ShiftProgressProvider
         List<Kanban.Collector.Core.Models.ShiftConfig> shifts;
         lock (_appSettings.ShiftsLock) shifts = _appSettings.Shifts.ToList();
         if (shifts.Count == 0)
-            return new ShiftProgressDto { Name = "非班次时段" };
+            return new ShiftProgressDto { Name = ServerText.Get("Sv_Sp_NoShift", "非班次时段") };
 
         foreach (var sc in shifts)
         {
@@ -50,7 +51,7 @@ public sealed class ShiftProgressProvider
                 };
             }
         }
-        return new ShiftProgressDto { Name = "非班次时段" };
+        return new ShiftProgressDto { Name = ServerText.Get("Sv_Sp_NoShift", "非班次时段") };
     }
 
     private static string FormatShiftTime(double secs)

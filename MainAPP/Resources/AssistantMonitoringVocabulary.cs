@@ -10,13 +10,13 @@ namespace MainAPP.Resources;
 public static class AssistantMonitoringVocabulary
 {
     // ── 操作按钮 ──
-    public const string ViewAction = "查看异常";
-    public const string AnalyzeAction = "分析原因";
-    public const string IgnoreAction = "暂时忽略";
+    public static string ViewAction => Strings.AssistantMon_ViewAction;
+    public static string AnalyzeAction => Strings.AssistantMon_AnalyzeAction;
+    public static string IgnoreAction => Strings.AssistantMon_IgnoreAction;
 
     // ── 设置项 ──
-    public const string EnableLabel = "启用 AI 主动异常监测";
-    public const string EnableTooltip = "后台检测产量、节拍、OEE、报警、停机、良率等异常并主动提醒，无需打开 AI 对话窗口。";
+    public static string EnableLabel => Strings.AssistantMon_EnableLabel;
+    public static string EnableTooltip => Strings.AssistantMon_EnableTooltip;
 
     // ── 严重度 ──
     public const string SeverityLow = "低";

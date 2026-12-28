@@ -123,7 +123,7 @@ public sealed class DashboardState : IAsyncDisposable
     public string? ServerVersion { get; private set; }
 
     /// <summary>看板标题（Collector settings.json 的 AppTitle；拉取失败时保持默认"生产看板"）。</summary>
-    public string Title { get; private set; } = "生产看板";
+    public string Title { get; private set; } = L.T("App_Title");
 
     /// <summary>过道电视轮播（展示模式或显示设置勾选；旧 Collector 无此接口时保持关闭）。</summary>
     public bool DisplayCarouselEnabled { get; private set; }
@@ -385,7 +385,7 @@ public sealed class DashboardState : IAsyncDisposable
     public async Task<HistoryQueryResponse> QueryHistoryAsync(HistoryQueryRequest request, CancellationToken ct = default)
     {
         if (DateTime.Now < _invokeFailedUntil)
-            throw new InvalidOperationException("查询连接暂不可用（上次连接失败），请稍后重试");
+            throw new InvalidOperationException(L.T("QueryConnUnavailable"));
         var client = GetInvokeClient();
         try
         {
@@ -407,7 +407,7 @@ public sealed class DashboardState : IAsyncDisposable
         if (_productionWindowAnalysisUnsupported)
             throw new NotSupportedException(nameof(QueryProductionWindowAnalysisAsync));
         if (DateTime.Now < _invokeFailedUntil)
-            throw new InvalidOperationException("查询连接暂不可用（上次连接失败），请稍后重试");
+            throw new InvalidOperationException(L.T("QueryConnUnavailable"));
         var client = GetInvokeClient();
         try
         {
@@ -434,7 +434,7 @@ public sealed class DashboardState : IAsyncDisposable
         if (_alarmWindowStatsUnsupported)
             throw new NotSupportedException(nameof(QueryAlarmWindowStatsAsync));
         if (DateTime.Now < _invokeFailedUntil)
-            throw new InvalidOperationException("查询连接暂不可用（上次连接失败），请稍后重试");
+            throw new InvalidOperationException(L.T("QueryConnUnavailable"));
         var client = GetInvokeClient();
         try
         {
@@ -461,7 +461,7 @@ public sealed class DashboardState : IAsyncDisposable
         if (_statusWindowAnalysisUnsupported)
             throw new NotSupportedException(nameof(QueryStatusWindowAnalysisAsync));
         if (DateTime.Now < _invokeFailedUntil)
-            throw new InvalidOperationException("查询连接暂不可用（上次连接失败），请稍后重试");
+            throw new InvalidOperationException(L.T("QueryConnUnavailable"));
         var client = GetInvokeClient();
         try
         {
@@ -488,7 +488,7 @@ public sealed class DashboardState : IAsyncDisposable
         if (_reviewAnalysisUnsupported)
             throw new NotSupportedException(nameof(QueryReviewAnalysisAsync));
         if (DateTime.Now < _invokeFailedUntil)
-            throw new InvalidOperationException("查询连接暂不可用（上次连接失败），请稍后重试");
+            throw new InvalidOperationException(L.T("QueryConnUnavailable"));
         var client = GetInvokeClient();
         try
         {
@@ -515,7 +515,7 @@ public sealed class DashboardState : IAsyncDisposable
         if (_historyBatchUnsupported)
             throw new NotSupportedException(nameof(QueryHistoryBatchAsync));
         if (DateTime.Now < _invokeFailedUntil)
-            throw new InvalidOperationException("查询连接暂不可用（上次连接失败），请稍后重试");
+            throw new InvalidOperationException(L.T("QueryConnUnavailable"));
         var client = GetInvokeClient();
         try
         {
@@ -539,7 +539,7 @@ public sealed class DashboardState : IAsyncDisposable
     public async Task<IReadOnlyList<DeviceConfigDto>> QueryDevicesAsync(CancellationToken ct = default)
     {
         if (DateTime.Now < _invokeFailedUntil)
-            throw new InvalidOperationException("查询连接暂不可用（上次连接失败），请稍后重试");
+            throw new InvalidOperationException(L.T("QueryConnUnavailable"));
         var client = GetInvokeClient();
         try
         {
@@ -558,7 +558,7 @@ public sealed class DashboardState : IAsyncDisposable
     public async Task<CollectorDiagnosticsDto> GetDiagnosticsAsync(CancellationToken ct = default)
     {
         if (DateTime.Now < _invokeFailedUntil)
-            throw new InvalidOperationException("查询连接暂不可用（上次连接失败），请稍后重试");
+            throw new InvalidOperationException(L.T("QueryConnUnavailable"));
         var client = GetInvokeClient();
         try
         {
@@ -625,7 +625,7 @@ public sealed class DashboardState : IAsyncDisposable
         Func<KanbanDataClient, CancellationToken, Task<T>> invoke, CancellationToken ct)
     {
         if (DateTime.Now < _invokeFailedUntil)
-            throw new InvalidOperationException("查询连接暂不可用（上次连接失败），请稍后重试");
+            throw new InvalidOperationException(L.T("QueryConnUnavailable"));
         var client = GetInvokeClient();
         try
         {

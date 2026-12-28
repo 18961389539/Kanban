@@ -1,3 +1,4 @@
+﻿using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
 
 namespace Kanban.Collector.Core.Services;
@@ -19,25 +20,25 @@ public static class ShiftValidator
     public static string? Validate(IEnumerable<ShiftConfig> shifts)
     {
         if (shifts == null)
-            return "班次配置为空";
+            return ServerText.Get("Sv_ShiftsNull", "班次配置为空");
 
         var list = shifts.ToList();
         if (list.Count == 0)
-            return "至少配置一个班次";
+            return ServerText.Get("Sv_NoShifts", "至少配置一个班次");
 
         for (int i = 0; i < list.Count; i++)
         {
             var s = list[i];
             if (string.IsNullOrWhiteSpace(s.Name))
-                return $"第 {i + 1} 个班次名称不能为空";
+                return ServerText.Format("Sv_ShiftNameEmpty", "第 {0} 个班次名称不能为空", i + 1);
             if (s.StartTime == s.EndTime)
-                return $"班次「{s.Name}」开始时间和结束时间不能相同";
+                return ServerText.Format("Sv_ShiftStartEndEqual", "班次「{0}」开始时间和结束时间不能相同", s.Name);
         }
 
         var dupName = list.GroupBy(s => s.Name!.Trim(), StringComparer.OrdinalIgnoreCase)
             .Where(g => g.Count() > 1).FirstOrDefault();
         if (dupName != null)
-            return $"存在重名班次：「{dupName.Key}」";
+            return ServerText.Format("Sv_ShiftNameDuplicate", "存在重名班次：「{0}」", dupName.Key);
 
         // 用 bool[1440] 检查每分钟恰好被一个班次覆盖
         var covered = new bool[1440];
@@ -51,13 +52,13 @@ public static class ShiftValidator
                 for (int m = start; m < 1440; m++)
                 {
                     if (covered[m])
-                        return $"班次「{s.Name}」与其他班次在 {m / 60:D2}:{m % 60:D2} 重叠";
+                        return ServerText.Format("Sv_ShiftOverlap", "班次「{0}」与其他班次在 {1} 重叠", s.Name, $"{m / 60:D2}:{m % 60:D2}");
                     covered[m] = true;
                 }
                 for (int m = 0; m < end; m++)
                 {
                     if (covered[m])
-                        return $"班次「{s.Name}」与其他班次在 {m / 60:D2}:{m % 60:D2} 重叠";
+                        return ServerText.Format("Sv_ShiftOverlap", "班次「{0}」与其他班次在 {1} 重叠", s.Name, $"{m / 60:D2}:{m % 60:D2}");
                     covered[m] = true;
                 }
             }
@@ -66,7 +67,7 @@ public static class ShiftValidator
                 for (int m = start; m < end; m++)
                 {
                     if (covered[m])
-                        return $"班次「{s.Name}」与其他班次在 {m / 60:D2}:{m % 60:D2} 重叠";
+                        return ServerText.Format("Sv_ShiftOverlap", "班次「{0}」与其他班次在 {1} 重叠", s.Name, $"{m / 60:D2}:{m % 60:D2}");
                     covered[m] = true;
                 }
             }
@@ -75,7 +76,7 @@ public static class ShiftValidator
         for (int m = 0; m < 1440; m++)
         {
             if (!covered[m])
-                return $"班次配置存在时间空隙：{m / 60:D2}:{m % 60:D2} 不属于任何班次";
+                return ServerText.Format("Sv_ShiftGap", "班次配置存在时间空隙：{0} 不属于任何班次", $"{m / 60:D2}:{m % 60:D2}");
         }
 
         return null;

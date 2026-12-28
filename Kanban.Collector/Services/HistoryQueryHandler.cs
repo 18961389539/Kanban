@@ -3,6 +3,7 @@ using Kanban.Analysis;
 using Kanban.Contracts;
 using Kanban.Contracts.Dtos;
 using Kanban.Collector.Core.Entities;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Services;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
@@ -79,7 +80,7 @@ public sealed class HistoryQueryHandler
             return new ProductionWindowAnalysisDto
             {
                 ErrorCode = HistoryErrorCode.QueryFailed,
-                Error = $"产量窗口分析失败: {ex.Message}",
+                Error = ServerText.Format("Sv_Hq_ProductionAnalysisFailed", "产量窗口分析失败: {0}", ex.Message),
             };
         }
     }
@@ -176,7 +177,7 @@ public sealed class HistoryQueryHandler
             return new AlarmWindowStatsDto
             {
                 ErrorCode = HistoryErrorCode.QueryFailed,
-                Error = $"报警窗口统计失败: {ex.Message}",
+                Error = ServerText.Format("Sv_Hq_AlarmStatsFailed", "报警窗口统计失败: {0}", ex.Message),
             };
         }
     }
@@ -226,7 +227,7 @@ public sealed class HistoryQueryHandler
             return new StatusWindowAnalysisDto
             {
                 ErrorCode = HistoryErrorCode.QueryFailed,
-                Error = $"状态窗口分析失败: {ex.Message}",
+                Error = ServerText.Format("Sv_Hq_StatusAnalysisFailed", "状态窗口分析失败: {0}", ex.Message),
             };
         }
     }
@@ -336,7 +337,7 @@ public sealed class HistoryQueryHandler
             return new ReviewWindowAnalysisDto
             {
                 ErrorCode = HistoryErrorCode.QueryFailed,
-                Error = $"复盘窗口分析失败: {ex.Message}",
+                Error = ServerText.Format("Sv_Hq_ReviewAnalysisFailed", "复盘窗口分析失败: {0}", ex.Message),
             };
         }
     }
@@ -635,7 +636,7 @@ public sealed class HistoryQueryHandler
             ErrorCode = HistoryErrorCode.QueryFailed,
             Page = page,
             PageSize = pageSize,
-            Error = $"历史查询失败: {ex.Message}",
+            Error = ServerText.Format("Sv_Hq_QueryFailed", "历史查询失败: {0}", ex.Message),
         };
     }
 

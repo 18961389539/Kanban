@@ -3,6 +3,7 @@ using Kanban.Collector.Core.Mapping;
 using Kanban.Contracts.Abstractions;
 using Kanban.Contracts.Dtos;
 using Kanban.Contracts.Enums;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Services;
 using Kanban.Collector.Services;
 using Microsoft.AspNetCore.SignalR;
@@ -57,7 +58,7 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
         {
             await _configSyncHandler.SaveDevicesAsync(devices);
             AuditLog.Record("Device.SaveBatch", "Device", null,
-                detail: $"保存 {devices.Count} 台设备配置", @operator: ResolveOperator());
+                detail: ServerText.Format("Sv_Audit_SaveDevices", "保存 {0} 台设备配置", devices.Count), @operator: ResolveOperator());
         }
         catch (Exception ex)
         {
@@ -76,7 +77,7 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
         {
             var restored = await _configSyncHandler.RollbackDevicesAsync();
             AuditLog.Record("Device.Rollback", "Device", null,
-                detail: restored is null ? "没有可用设备备份" : $"恢复 {restored.Count} 台设备配置",
+                detail: restored is null ? ServerText.Get("Sv_Audit_NoDeviceBackup", "没有可用设备备份") : ServerText.Format("Sv_Audit_RestoreDevices", "恢复 {0} 台设备配置", restored.Count),
                 @operator: ResolveOperator());
             return restored;
         }
@@ -95,7 +96,7 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
             var saved = await _configSyncHandler.UpsertWorkOrderAsync(workOrder);
             AuditLog.Record("WorkOrder.Upsert", "WorkOrder", saved.Id > 0 ? saved.Id.ToString() : null,
                 after: new { saved.OrderNo, saved.DeviceId, saved.TargetQuantity, saved.Status },
-                detail: workOrder.Id > 0 ? "更新工单" : "新增工单", @operator: ResolveOperator());
+                detail: workOrder.Id > 0 ? ServerText.Get("Sv_Audit_UpdateWorkOrder", "更新工单") : ServerText.Get("Sv_Audit_AddWorkOrder", "新增工单"), @operator: ResolveOperator());
             return saved;
         }
         catch (Exception ex)
@@ -113,7 +114,7 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
         {
             await _configSyncHandler.DeleteWorkOrderAsync(workOrderId);
             AuditLog.Record("WorkOrder.Delete", "WorkOrder", workOrderId.ToString(),
-                detail: "删除工单", @operator: ResolveOperator());
+                detail: ServerText.Get("Sv_Audit_DeleteWorkOrder", "删除工单"), @operator: ResolveOperator());
         }
         catch (Exception ex)
         {
@@ -130,7 +131,7 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
             await _configSyncHandler.SaveCollectorSettingsAsync(settings);
             AuditLog.Record("CollectorSettings.Update", "Settings", null,
                 after: new { settings.PollingIntervalMs, settings.HistoryWriteIntervalScans, settings.PlcBrand },
-                detail: "远程保存采集设置", @operator: ResolveOperator());
+                detail: ServerText.Get("Sv_Audit_SaveAcqSettings", "远程保存采集设置"), @operator: ResolveOperator());
         }
         catch (Exception ex)
         {
@@ -146,7 +147,7 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
         {
             await _configSyncHandler.SaveRecipesAsync(recipes);
             AuditLog.Record("Recipe.SaveBatch", "Recipe", null,
-                detail: $"保存 {recipes.Count} 条配方", @operator: ResolveOperator());
+                detail: ServerText.Format("Sv_Audit_SaveRecipes", "保存 {0} 条配方", recipes.Count), @operator: ResolveOperator());
         }
         catch (Exception ex)
         {
@@ -171,7 +172,7 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
             };
             var result = await _configSyncHandler.ApplyRecipeAsync(deviceId, recipeId, progress);
             AuditLog.Record("Recipe.Apply", "Recipe", recipeId,
-                detail: $"下发配方到设备 {deviceId}",
+                detail: ServerText.Format("Sv_Audit_ApplyRecipe", "下发配方到设备 {0}", deviceId),
                 after: new { result.Success, result.Message },
                 @operator: ResolveOperator());
             return result;
@@ -192,13 +193,13 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
     public Task<OeeResetAllResultDto> ResetAllOeeAsync()
     {
         var service = _dataAcquisitionService
-            ?? throw new InvalidOperationException("PLC 采集服务不可用，无法执行全部设备 OEE 清零");
+            ?? throw new InvalidOperationException(ServerText.Get("Sv_Audit_PlcUnavailable", "PLC 采集服务不可用，无法执行全部设备 OEE 清零"));
 
         try
         {
             var (triggered, total) = service.ResetAllDevicesProduction();
             AuditLog.Record("Device.ResetAllOee", "Device", null,
-                detail: $"远程一键清零全部设备 OEE（{triggered}/{total} 台 PLC 触发成功）",
+                detail: ServerText.Format("Sv_Audit_ResetAllOee", "远程一键清零全部设备 OEE（{0}/{1} 台 PLC 触发成功）", triggered, total),
                 after: new { triggered, total },
                 @operator: ResolveOperator());
             return Task.FromResult(new OeeResetAllResultDto(triggered, total));
@@ -218,7 +219,7 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
         {
             var saved = repository.UpsertInspection(inspection);
             AuditLog.Record("Quality.Inspection.Upsert", "QualityInspection", saved.Id.ToString(),
-                detail: inspection.Id > 0 ? "更新质量检验单" : "新增质量检验单",
+                detail: inspection.Id > 0 ? ServerText.Get("Sv_Audit_UpdateInspection", "更新质量检验单") : ServerText.Get("Sv_Audit_AddInspection", "新增质量检验单"),
                 after: new { saved.InspectionNo, saved.Result, saved.DeviceId, ItemCount = saved.Items.Count },
                 @operator: ResolveOperator());
             return await Task.FromResult(saved);
@@ -239,7 +240,7 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
         {
             var closed = repository.CloseInspection(id);
             AuditLog.Record("Quality.Inspection.Close", "QualityInspection", id.ToString(),
-                detail: closed is null ? "关闭质量检验单（不存在）" : "关闭质量检验单",
+                detail: closed is null ? ServerText.Get("Sv_Audit_CloseInspectionMissing", "关闭质量检验单（不存在）") : ServerText.Get("Sv_Audit_CloseInspection", "关闭质量检验单"),
                 after: closed is null ? null : new { closed.Status, closed.Result },
                 @operator: ResolveOperator());
             return await Task.FromResult(closed);
@@ -259,7 +260,7 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
         {
             var voided = repository.VoidInspection(id);
             AuditLog.Record("Quality.Inspection.Void", "QualityInspection", id.ToString(),
-                detail: voided is null ? "作废质量检验单（不存在）" : "作废质量检验单",
+                detail: voided is null ? ServerText.Get("Sv_Audit_VoidInspectionMissing", "作废质量检验单（不存在）") : ServerText.Get("Sv_Audit_VoidInspection", "作废质量检验单"),
                 after: voided is null ? null : new { voided.Status, voided.Result },
                 @operator: ResolveOperator());
             return await Task.FromResult(voided);
@@ -279,7 +280,7 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
         {
             repository.DeleteInspection(id);
             AuditLog.Record("Quality.Inspection.Delete", "QualityInspection", id.ToString(),
-                detail: "删除质量检验单", @operator: ResolveOperator());
+                detail: ServerText.Get("Sv_Audit_DeleteInspection", "删除质量检验单"), @operator: ResolveOperator());
             await Task.CompletedTask;
         }
         catch (Exception ex)
@@ -297,7 +298,7 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
         {
             var saved = repository.UpsertNonconformance(nonconformance);
             AuditLog.Record("Quality.Ncr.Upsert", "Nonconformance", saved.Id.ToString(),
-                detail: nonconformance.Id > 0 ? "更新不良处置单" : "新增不良处置单",
+                detail: nonconformance.Id > 0 ? ServerText.Get("Sv_Audit_UpdateNonconformance", "更新不良处置单") : ServerText.Get("Sv_Audit_AddNonconformance", "新增不良处置单"),
                 after: new { saved.NcrNo, saved.DefectName, saved.Severity, saved.Disposition, saved.Status },
                 @operator: ResolveOperator());
             return await Task.FromResult(saved);
@@ -324,7 +325,7 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
         {
             var updated = repository.UpdateNonconformanceStatus(id, status, disposition, rootCause, action, owner);
             AuditLog.Record("Quality.Ncr.UpdateStatus", "Nonconformance", id.ToString(),
-                detail: $"更新不良处置单状态为 {status}",
+                detail: ServerText.Format("Sv_Audit_UpdateNonconformanceStatus", "更新不良处置单状态为 {0}", status),
                 after: updated is null ? null : new { updated.Status, updated.Disposition },
                 @operator: ResolveOperator());
             return await Task.FromResult(updated);
@@ -339,7 +340,7 @@ public sealed class KanbanAdminHub : Hub<IKanbanHubClient>, IKanbanAdminServer
 
     private IQualityRepository RequireQualityRepository()
         => _qualityRepository
-           ?? throw new InvalidOperationException("质量体系仓储不可用，无法执行质量写操作");
+           ?? throw new InvalidOperationException(ServerText.Get("Sv_Audit_QualityStoreUnavailable", "质量体系仓储不可用，无法执行质量写操作"));
 
     private string ResolveOperator()
     {

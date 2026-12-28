@@ -347,23 +347,23 @@ public static class LocalizationCatalog
         },
         ["Wpf|Status_Offline"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "离线", ["en-US"] = "Offline", ["ja-JP"] = "オフライン", ["pt-BR"] = "Offline"
+            ["zh-CN"] = "离线", ["en-US"] = "Offline", ["ja-JP"] = "オフライン", ["pt-BR"] = "Fora de linha"
         },
         ["Wpf|Status_Offline_PlcReported"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "离线（PLC）", ["en-US"] = "Offline (PLC)", ["ja-JP"] = "オフライン（PLC）", ["pt-BR"] = "Offline (PLC)"
+            ["zh-CN"] = "离线（PLC）", ["en-US"] = "Offline (PLC)", ["ja-JP"] = "オフライン（PLC）", ["pt-BR"] = "Fora de linha (PLC)"
         },
         ["Wpf|Status_Offline_CommsLost"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "离线（通讯中断）", ["en-US"] = "Offline (comms lost)", ["ja-JP"] = "オフライン（通信切断）", ["pt-BR"] = "Offline (comunicação)"
+            ["zh-CN"] = "离线（通讯中断）", ["en-US"] = "Offline (comms lost)", ["ja-JP"] = "オフライン（通信切断）", ["pt-BR"] = "Fora de linha (comunicação)"
         },
         ["Wpf|Status_Offline_AcquisitionStopped"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "离线（采集停止）", ["en-US"] = "Offline (acquisition stopped)", ["ja-JP"] = "オフライン（収集停止）", ["pt-BR"] = "Offline (coleta parada)"
+            ["zh-CN"] = "离线（采集停止）", ["en-US"] = "Offline (acquisition stopped)", ["ja-JP"] = "オフライン（収集停止）", ["pt-BR"] = "Fora de linha (coleta parada)"
         },
         ["Wpf|Status_Offline_GapFilled"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "离线（采集空窗）", ["en-US"] = "Offline (acquisition gap)", ["ja-JP"] = "オフライン（収集欠落）", ["pt-BR"] = "Offline (lacuna de coleta)"
+            ["zh-CN"] = "离线（采集空窗）", ["en-US"] = "Offline (acquisition gap)", ["ja-JP"] = "オフライン（収集欠落）", ["pt-BR"] = "Fora de linha (lacuna de coleta)"
         },
         ["Wpf|Status_Running"] = new Dictionary<string, string>
         {
@@ -723,7 +723,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Lbl_Status"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "状态", ["en-US"] = "Status", ["ja-JP"] = "状態", ["pt-BR"] = "Status"
+            ["zh-CN"] = "状态", ["en-US"] = "Status", ["ja-JP"] = "状態", ["pt-BR"] = "Estado"
         },
         ["Wpf|Lbl_All"] = new Dictionary<string, string>
         {
@@ -3083,7 +3083,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Msg_Status"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "状态", ["en-US"] = "Status", ["ja-JP"] = "状態", ["pt-BR"] = "Status"
+            ["zh-CN"] = "状态", ["en-US"] = "Status", ["ja-JP"] = "状態", ["pt-BR"] = "Estado"
         },
         ["Wpf|Msg_CQualityRate"] = new Dictionary<string, string>
         {
@@ -3099,7 +3099,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_CSVHasRowsTotalRowsFailed"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "CSV 共 {0} 行，{1} 行校验失败将跳过。\n", ["en-US"] = "CSV has {0} rows in total; {1} rows failed validation and will be skipped.\n", ["ja-JP"] = "CSV 合計 {0} 行、{1} 行が検証に失敗しスキップされます。\n", ["pt-BR"] = "O CSV tem {0} linhas no total; {1} linhas falharam na validação e serão ignoradas.\\n"
+            ["zh-CN"] = "CSV 共 {0} 行，{1} 行校验失败将跳过。\n", ["en-US"] = "CSV has {0} rows in total; {1} rows failed validation and will be skipped.\n", ["ja-JP"] = "CSV 合計 {0} 行、{1} 行が検証に失敗しスキップされます。\n", ["pt-BR"] = "O CSV tem {0} linhas no total; {1} linhas falharam na validação e serão ignoradas.\n"
         },
         ["Wpf|Prompt_DWordMsMBitMsDefect"] = new Dictionary<string, string>
         {
@@ -3175,7 +3175,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_Total"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "\n  ...（共 {0} 条）", ["en-US"] = "\n  ... ({0} in total)", ["ja-JP"] = "\n  ...（計 {0} 件）", ["pt-BR"] = "\\n  ... ({0} no total)"
+            ["zh-CN"] = "\n  ...（共 {0} 条）", ["en-US"] = "\n  ... ({0} in total)", ["ja-JP"] = "\n  ...（計 {0} 件）", ["pt-BR"] = "\n  ... ({0} no total)"
         },
         ["Wpf|Prompt_OutputPcsQualityRateOEE"] = new Dictionary<string, string>
         {
@@ -3223,7 +3223,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_LevelTriggeredDuration"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "{0} · {1}\n级别：{2}\n触发时间：{3:yyyy-MM-dd HH:mm:ss}\n持续时间：{4}", ["en-US"] = "{0} · {1}\nLevel: {2}\nTriggered: {3:yyyy-MM-dd HH:mm:ss}\nDuration: {4}", ["ja-JP"] = "{0} · {1}\nレベル: {2}\n発生時刻: {3:yyyy-MM-dd HH:mm:ss}\n継続時間: {4}", ["pt-BR"] = "{0} · {1}\\nNível: {2}\\nDisparado: {3:yyyy-MM-dd HH:mm:ss}\\nDuração: {4}"
+            ["zh-CN"] = "{0} · {1}\n级别：{2}\n触发时间：{3:yyyy-MM-dd HH:mm:ss}\n持续时间：{4}", ["en-US"] = "{0} · {1}\nLevel: {2}\nTriggered: {3:yyyy-MM-dd HH:mm:ss}\nDuration: {4}", ["ja-JP"] = "{0} · {1}\nレベル: {2}\n発生時刻: {3:yyyy-MM-dd HH:mm:ss}\n継続時間: {4}", ["pt-BR"] = "{0} · {1}\nNível: {2}\nDisparado: {3:yyyy-MM-dd HH:mm:ss}\nDuração: {4}"
         },
         ["Wpf|Prompt_Times"] = new Dictionary<string, string>
         {
@@ -3435,7 +3435,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_FailedDetails"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "失败明细：\n  · {0}", ["en-US"] = "Failed details:\n  · {0}", ["ja-JP"] = "失敗の詳細:\n  · {0}", ["pt-BR"] = "Detalhes da falha:\\n  · {0}"
+            ["zh-CN"] = "失败明细：\n  · {0}", ["en-US"] = "Failed details:\n  · {0}", ["ja-JP"] = "失敗の詳細:\n  · {0}", ["pt-BR"] = "Detalhes da falha:\n  · {0}"
         },
         ["Wpf|Prompt_Failed"] = new Dictionary<string, string>
         {
@@ -3455,11 +3455,11 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_AlarmsImportedCurrentDeviceExisting"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "将导入 {0} 条报警到当前设备（现有 {1} 条）。\n", ["en-US"] = "{0} alarms will be imported to the current device ({1} existing).\n", ["ja-JP"] = "{0} 件のアラームを現在のデバイスにインポートします（既存 {1} 件）。\n", ["pt-BR"] = "{0} alarmes serão importados para o dispositivo atual ({1} existentes).\\n"
+            ["zh-CN"] = "将导入 {0} 条报警到当前设备（现有 {1} 条）。\n", ["en-US"] = "{0} alarms will be imported to the current device ({1} existing).\n", ["ja-JP"] = "{0} 件のアラームを現在のデバイスにインポートします（既存 {1} 件）。\n", ["pt-BR"] = "{0} alarmes serão importados para o dispositivo atual ({1} existentes).\n"
         },
         ["Wpf|Prompt_ReplaceCurrentDeviceConfigs20Virtual"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "将用 20 台虚拟设备替换当前 {0} 台设备配置，当前未保存的改动会丢失。是否继续？\n（替换后请点击保存以持久化）", ["en-US"] = "Replace the current {0} device configs with 20 virtual devices; unsaved changes will be lost. Continue?\n(Save after replacement to persist)", ["ja-JP"] = "20 台の仮想デバイスで現在の {0} 台の設定を置き換えます。未保存の変更は失われます。続行しますか？\n（置き換え後に保存してください）", ["pt-BR"] = "Substituirá as {0} configurações de dispositivo atuais por 20 dispositivos virtuais; alterações não salvas serão perdidas. Continuar?\\n(Salve após a substituição para persistir)"
+            ["zh-CN"] = "将用 20 台虚拟设备替换当前 {0} 台设备配置，当前未保存的改动会丢失。是否继续？\n（替换后请点击保存以持久化）", ["en-US"] = "Replace the current {0} device configs with 20 virtual devices; unsaved changes will be lost. Continue?\n(Save after replacement to persist)", ["ja-JP"] = "20 台の仮想デバイスで現在の {0} 台の設定を置き換えます。未保存の変更は失われます。続行しますか？\n（置き換え後に保存してください）", ["pt-BR"] = "Substituirá as {0} configurações de dispositivo atuais por 20 dispositivos virtuais; alterações não salvas serão perdidas. Continuar?\n(Salve após a substituição para persistir)"
         },
         ["Wpf|Prompt_WorkOrderReachedTargetPcs"] = new Dictionary<string, string>
         {
@@ -3499,7 +3499,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_AlarmsImportedRowsSkipped"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "已导入 {0} 条报警（{1} 行跳过）。\n", ["en-US"] = "{0} alarms imported ({1} rows skipped).\n", ["ja-JP"] = "{0} 件のアラームをインポートしました（{1} 行スキップ）。\n", ["pt-BR"] = "{0} alarmes importados ({1} linhas ignoradas).\\n"
+            ["zh-CN"] = "已导入 {0} 条报警（{1} 行跳过）。\n", ["en-US"] = "{0} alarms imported ({1} rows skipped).\n", ["ja-JP"] = "{0} 件のアラームをインポートしました（{1} 行スキップ）。\n", ["pt-BR"] = "{0} alarmes importados ({1} linhas ignoradas).\n"
         },
         ["Wpf|Prompt_AlarmsImportedClickSavePersist"] = new Dictionary<string, string>
         {
@@ -3619,7 +3619,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_DatabaseAcquisitionInitializationFailedSomeFeatu"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "数据库/采集初始化失败，部分功能可能不可用：\n\n{0}", ["en-US"] = "Database/acquisition initialization failed; some features may be unavailable:\n\n{0}", ["ja-JP"] = "データベース/収集の初期化に失敗しました。一部機能が利用できない可能性があります:\n\n{0}", ["pt-BR"] = "Falha na inicialização do banco/coleta; alguns recursos podem estar indisponíveis:\\n\\n{0}"
+            ["zh-CN"] = "数据库/采集初始化失败，部分功能可能不可用：\n\n{0}", ["en-US"] = "Database/acquisition initialization failed; some features may be unavailable:\n\n{0}", ["ja-JP"] = "データベース/収集の初期化に失敗しました。一部機能が利用できない可能性があります:\n\n{0}", ["pt-BR"] = "Falha na inicialização do banco/coleta; alguns recursos podem estar indisponíveis:\n\n{0}"
         },
         ["Wpf|Prompt_FileReadParseFailed"] = new Dictionary<string, string>
         {
@@ -3651,7 +3651,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_AlarmsImportedCurrentDeviceExisting2"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "有效 {0} 条报警将导入到当前设备（现有 {1} 条）。\n", ["en-US"] = "{0} alarms will be imported to the current device ({1} existing).\n", ["ja-JP"] = "{0} 件のアラームを現在のデバイスにインポートします（既存 {1} 件）。\n", ["pt-BR"] = "{0} alarmes válidos serão importados para o dispositivo atual ({1} existentes).\\n"
+            ["zh-CN"] = "有效 {0} 条报警将导入到当前设备（现有 {1} 条）。\n", ["en-US"] = "{0} alarms will be imported to the current device ({1} existing).\n", ["ja-JP"] = "{0} 件のアラームを現在のデバイスにインポートします（既存 {1} 件）。\n", ["pt-BR"] = "{0} alarmes válidos serão importados para o dispositivo atual ({1} existentes).\n"
         },
         ["Wpf|Prompt_ExpectedTypeAddressCurrent"] = new Dictionary<string, string>
         {
@@ -3659,7 +3659,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_NoAlarmsImported"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "未导入任何报警：\n  · {0}", ["en-US"] = "No alarms imported:\n  · {0}", ["ja-JP"] = "アラームはインポートされませんでした:\n  · {0}", ["pt-BR"] = "Nenhum alarme importado:\\n  · {0}"
+            ["zh-CN"] = "未导入任何报警：\n  · {0}", ["en-US"] = "No alarms imported:\n  · {0}", ["ja-JP"] = "アラームはインポートされませんでした:\n  · {0}", ["pt-BR"] = "Nenhum alarme importado:\n  · {0}"
         },
         ["Wpf|Prompt_UnknownQueryTab"] = new Dictionary<string, string>
         {
@@ -3671,31 +3671,31 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_MachineCodeLicenseDoesMatchMachine"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "机器码：{0}\n授权与当前机器不匹配", ["en-US"] = "Machine code: {0}\nLicense does not match this machine", ["ja-JP"] = "マシンコード: {0}\nこのマシンとライセンスが一致しません", ["pt-BR"] = "Código da máquina: {0}\\nA licença não corresponde a esta máquina"
+            ["zh-CN"] = "机器码：{0}\n授权与当前机器不匹配", ["en-US"] = "Machine code: {0}\nLicense does not match this machine", ["ja-JP"] = "マシンコード: {0}\nこのマシンとライセンスが一致しません", ["pt-BR"] = "Código da máquina: {0}\nA licença não corresponde a esta máquina"
         },
         ["Wpf|Prompt_MachineCodeLicenseExpiredPleaseActivate"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "机器码：{0}\n授权已过期，请重新激活", ["en-US"] = "Machine code: {0}\nLicense expired; please activate again", ["ja-JP"] = "マシンコード: {0}\nライセンスの有効期限が切れています。再アクティベーションしてください", ["pt-BR"] = "Código da máquina: {0}\\nLicença expirada; ative novamente"
+            ["zh-CN"] = "机器码：{0}\n授权已过期，请重新激活", ["en-US"] = "Machine code: {0}\nLicense expired; please activate again", ["ja-JP"] = "マシンコード: {0}\nライセンスの有効期限が切れています。再アクティベーションしてください", ["pt-BR"] = "Código da máquina: {0}\nLicença expirada; ative novamente"
         },
         ["Wpf|Prompt_MachineCodeSystemTimeAnomalyDetected"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "机器码：{0}\n检测到系统时间异常", ["en-US"] = "Machine code: {0}\nSystem time anomaly detected", ["ja-JP"] = "マシンコード: {0}\nシステム時刻の異常を検出しました", ["pt-BR"] = "Código da máquina: {0}\\nAnomalia no horário do sistema detectada"
+            ["zh-CN"] = "机器码：{0}\n检测到系统时间异常", ["en-US"] = "Machine code: {0}\nSystem time anomaly detected", ["ja-JP"] = "マシンコード: {0}\nシステム時刻の異常を検出しました", ["pt-BR"] = "Código da máquina: {0}\nAnomalia no horário do sistema detectada"
         },
         ["Wpf|Prompt_MachineCodePermanentLicense"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "机器码：{0}\n永久授权", ["en-US"] = "Machine code: {0}\nPermanent license", ["ja-JP"] = "マシンコード: {0}\n永久ライセンス", ["pt-BR"] = "Código da máquina: {0}\\nLicença permanente"
+            ["zh-CN"] = "机器码：{0}\n永久授权", ["en-US"] = "Machine code: {0}\nPermanent license", ["ja-JP"] = "マシンコード: {0}\n永久ライセンス", ["pt-BR"] = "Código da máquina: {0}\nLicença permanente"
         },
         ["Wpf|Prompt_MachineCodeProductKeyExpires"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "机器码：{0}\n激活码：{1}\n到期：{2:yyyy-MM-dd}", ["en-US"] = "Machine code: {0}\nProduct key: {1}\nExpires: {2:yyyy-MM-dd}", ["ja-JP"] = "マシンコード: {0}\nプロダクトキー: {1}\n有効期限: {2:yyyy-MM-dd}", ["pt-BR"] = "Código da máquina: {0}\\nChave do produto: {1}\\nExpira em: {2:yyyy-MM-dd}"
+            ["zh-CN"] = "机器码：{0}\n激活码：{1}\n到期：{2:yyyy-MM-dd}", ["en-US"] = "Machine code: {0}\nProduct key: {1}\nExpires: {2:yyyy-MM-dd}", ["ja-JP"] = "マシンコード: {0}\nプロダクトキー: {1}\n有効期限: {2:yyyy-MM-dd}", ["pt-BR"] = "Código da máquina: {0}\nChave do produto: {1}\nExpira em: {2:yyyy-MM-dd}"
         },
         ["Wpf|Prompt_MachineCodeTrialDaysRemaining"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "机器码：{0}\n试用期剩余 {1} 天", ["en-US"] = "Machine code: {0}\n{1} trial days remaining", ["ja-JP"] = "マシンコード: {0}\n試用残り {1} 日", ["pt-BR"] = "Código da máquina: {0}\\nRestam {1} dias de avaliação"
+            ["zh-CN"] = "机器码：{0}\n试用期剩余 {1} 天", ["en-US"] = "Machine code: {0}\n{1} trial days remaining", ["ja-JP"] = "マシンコード: {0}\n試用残り {1} 日", ["pt-BR"] = "Código da máquina: {0}\nRestam {1} dias de avaliação"
         },
         ["Wpf|Prompt_MachineCodeTrialExpiredPleaseActivate"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "机器码：{0}\n试用期已过期，请激活", ["en-US"] = "Machine code: {0}\nTrial expired; please activate", ["ja-JP"] = "マシンコード: {0}\n試用期間が終了しました。アクティベーションしてください", ["pt-BR"] = "Código da máquina: {0}\\nAvaliação expirada; ative o produto"
+            ["zh-CN"] = "机器码：{0}\n试用期已过期，请激活", ["en-US"] = "Machine code: {0}\nTrial expired; please activate", ["ja-JP"] = "マシンコード: {0}\n試用期間が終了しました。アクティベーションしてください", ["pt-BR"] = "Código da máquina: {0}\nAvaliação expirada; ative o produto"
         },
         ["Wpf|Prompt_FailedQueryOutputData"] = new Dictionary<string, string>
         {
@@ -3743,7 +3743,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_Status"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "状态 {0}", ["en-US"] = "Status {0}", ["ja-JP"] = "状態 {0}", ["pt-BR"] = "Status {0}"
+            ["zh-CN"] = "状态 {0}", ["en-US"] = "Status {0}", ["ja-JP"] = "状態 {0}", ["pt-BR"] = "Estado {0}"
         },
         ["Wpf|Prompt_FailedQueryStatusHistory"] = new Dictionary<string, string>
         {
@@ -3787,11 +3787,11 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_ManuallyResetOEEOKNGOutput"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "确定手动清零「{0}」的 OEE 吗？\n将清零该设备的 OK/NG 产量、运行/报警/待机累计时间及报警状态，且无法撤销。", ["en-US"] = "Manually reset OEE for \"{0}\"?\nOK/NG output, accumulated run/alarm/pause time and alarm status will be cleared; this cannot be undone.", ["ja-JP"] = "「{0}」の OEE を手動リセットしますか？\nOK/NG 生産数、稼働/アラーム/待機の累計時間、アラーム状態がクリアされます。元に戻せません。", ["pt-BR"] = "Zerar manualmente o OEE de \"{0}\"?\\nA produção OK/NG, o tempo acumulado de execução/alarme/espera e o status de alarmes serão limpos; não é possível desfazer."
+            ["zh-CN"] = "确定手动清零「{0}」的 OEE 吗？\n将清零该设备的 OK/NG 产量、运行/报警/待机累计时间及报警状态，且无法撤销。", ["en-US"] = "Manually reset OEE for \"{0}\"?\nOK/NG output, accumulated run/alarm/pause time and alarm status will be cleared; this cannot be undone.", ["ja-JP"] = "「{0}」の OEE を手動リセットしますか？\nOK/NG 生産数、稼働/アラーム/待機の累計時間、アラーム状態がクリアされます。元に戻せません。", ["pt-BR"] = "Zerar manualmente o OEE de \"{0}\"?\nA produção OK/NG, o tempo acumulado de execução/alarme/espera e o status de alarmes serão limpos; não é possível desfazer."
         },
         ["Wpf|Prompt_ClearCurrentValueCounterAlarmReset"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "确定清空计数器报警「{0}」的当前值吗？\n将向 PLC 写入复位指令并清零软件侧当前值，操作不可撤销。", ["en-US"] = "Clear the current value of counter alarm \"{0}\"?\nA reset command will be written to the PLC and the software-side value cleared; this cannot be undone.", ["ja-JP"] = "カカカウンタアラーム「{0}」の現在値をクリアしますか？\nPLC にリセット指令を書き込み、ソフトウェア側の現在値をクリアします。元に戻せません。", ["pt-BR"] = "Limpar o valor atual do alarme de contador \"{0}\"?\\nUm comando de reset será gravado no PLC e o valor do software limpo; não é possível desfazer."
+            ["zh-CN"] = "确定清空计数器报警「{0}」的当前值吗？\n将向 PLC 写入复位指令并清零软件侧当前值，操作不可撤销。", ["en-US"] = "Clear the current value of counter alarm \"{0}\"?\nA reset command will be written to the PLC and the software-side value cleared; this cannot be undone.", ["ja-JP"] = "カカカウンタアラーム「{0}」の現在値をクリアしますか？\nPLC にリセット指令を書き込み、ソフトウェア側の現在値をクリアします。元に戻せません。", ["pt-BR"] = "Limpar o valor atual do alarme de contador \"{0}\"?\nUm comando de reset será gravado no PLC e o valor do software limpo; não é possível desfazer."
         },
         ["Wpf|Prompt_DeleteAlarmActionCannotUndone"] = new Dictionary<string, string>
         {
@@ -3811,7 +3811,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_StartupFailedAppExit"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "程序启动失败，即将退出：\n\n{0}", ["en-US"] = "Startup failed; the app will exit:\n\n{0}", ["ja-JP"] = "起動に失敗しました。アプリを終了します:\n\n{0}", ["pt-BR"] = "Falha na inicialização; o aplicativo será encerrado:\\n\\n{0}"
+            ["zh-CN"] = "程序启动失败，即将退出：\n\n{0}", ["en-US"] = "Startup failed; the app will exit:\n\n{0}", ["ja-JP"] = "起動に失敗しました。アプリを終了します:\n\n{0}", ["pt-BR"] = "Falha na inicialização; o aplicativo será encerrado:\n\n{0}"
         },
         ["Wpf|Prompt_PortMustBetween165535Current"] = new Dictionary<string, string>
         {
@@ -3843,7 +3843,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_ThreadsHandles"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "线程 {0} · 句柄 {1:N0}", ["en-US"] = "Threads {0} · Handles {1:N0}", ["ja-JP"] = "スレッド {0} · ハンドル {1:N0}", ["pt-BR"] = "Threads {0} · Handles {1:N0}"
+            ["zh-CN"] = "线程 {0} · 句柄 {1:N0}", ["en-US"] = "Threads {0} · Handles {1:N0}", ["ja-JP"] = "スレッド {0} · ハンドル {1:N0}", ["pt-BR"] = "Threads {0} · Identificadores {1:N0}"
         },
         ["Wpf|Prompt_Range"] = new Dictionary<string, string>
         {
@@ -4007,7 +4007,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_ChooseImportModeYesReplaceClear"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "选择导入方式：\n  · 是 = 替换（清空现有后导入）\n  · 否 = 追加（保留现有，同地址覆盖）\n  · 取消 = 放弃导入", ["en-US"] = "Choose import mode:\n  · Yes = Replace (clear existing then import)\n  · No = Append (keep existing, overwrite same address)\n  · Cancel = Abort import", ["ja-JP"] = "インポート方法を選択:\n  · はい = 置き換え（既存をクリアしてインポート）\n  · いいえ = 追加（既存を保持、同一アドレスは上書き）\n  · キャンセル = インポート中止", ["pt-BR"] = "Escolha o modo de importação:\\n  · Sim = Substituir (limpa o existente e importa)\\n  · Não = Anexar (mantém o existente, sobrescreve o mesmo endereço)\\n  · Cancelar = abortar a importação"
+            ["zh-CN"] = "选择导入方式：\n  · 是 = 替换（清空现有后导入）\n  · 否 = 追加（保留现有，同地址覆盖）\n  · 取消 = 放弃导入", ["en-US"] = "Choose import mode:\n  · Yes = Replace (clear existing then import)\n  · No = Append (keep existing, overwrite same address)\n  · Cancel = Abort import", ["ja-JP"] = "インポート方法を選択:\n  · はい = 置き換え（既存をクリアしてインポート）\n  · いいえ = 追加（既存を保持、同一アドレスは上書き）\n  · キャンセル = インポート中止", ["pt-BR"] = "Escolha o modo de importação:\n  · Sim = Substituir (limpa o existente e importa)\n  · Não = Anexar (mantém o existente, sobrescreve o mesmo endereço)\n  · Cancelar = abortar a importação"
         },
         ["Wpf|Prompt_RecipeValueOutReasonableRange0"] = new Dictionary<string, string>
         {
@@ -4111,7 +4111,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_Status2"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "状态: {0}", ["en-US"] = "Status: {0}", ["ja-JP"] = "状態: {0}", ["pt-BR"] = "Status: {0}"
+            ["zh-CN"] = "状态: {0}", ["en-US"] = "Status: {0}", ["ja-JP"] = "状態: {0}", ["pt-BR"] = "Estado: {0}"
         },
         ["Wpf|Prompt_RunningH"] = new Dictionary<string, string>
         {
@@ -4231,19 +4231,19 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_DefectsImportedCurrentDeviceExisting"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "将导入 {0} 条缺陷到当前设备（现有 {1} 条）。\n", ["en-US"] = "{0} defects will be imported to the current device ({1} existing).\n", ["ja-JP"] = "{0} 件の欠陥を現在のデバイスにインポートします（既存 {1} 件）。\n", ["pt-BR"] = "{0} defeitos serão importados para o dispositivo atual ({1} existentes).\\n"
+            ["zh-CN"] = "将导入 {0} 条缺陷到当前设备（现有 {1} 条）。\n", ["en-US"] = "{0} defects will be imported to the current device ({1} existing).\n", ["ja-JP"] = "{0} 件の欠陥を現在のデバイスにインポートします（既存 {1} 件）。\n", ["pt-BR"] = "{0} defeitos serão importados para o dispositivo atual ({1} existentes).\n"
         },
         ["Wpf|Prompt_ValidDefectsImportedCurrentDeviceExisting"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "有效 {0} 条缺陷将导入到当前设备（现有 {1} 条）。\n", ["en-US"] = "{0} valid defects will be imported to the current device ({1} existing).\n", ["ja-JP"] = "有効な {0} 件の欠陥を現在のデバイスにインポートします（既存 {1} 件）。\n", ["pt-BR"] = "{0} defeitos válidos serão importados para o dispositivo atual ({1} existentes).\\n"
+            ["zh-CN"] = "有效 {0} 条缺陷将导入到当前设备（现有 {1} 条）。\n", ["en-US"] = "{0} valid defects will be imported to the current device ({1} existing).\n", ["ja-JP"] = "有効な {0} 件の欠陥を現在のデバイスにインポートします（既存 {1} 件）。\n", ["pt-BR"] = "{0} defeitos válidos serão importados para o dispositivo atual ({1} existentes).\n"
         },
         ["Wpf|Prompt_NoDefectsImported"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "未导入任何缺陷：\n  · {0}", ["en-US"] = "No defects imported:\n  · {0}", ["ja-JP"] = "欠陥はインポートされませんでした：\n  · {0}", ["pt-BR"] = "Nenhum defeito importado:\\n  · {0}"
+            ["zh-CN"] = "未导入任何缺陷：\n  · {0}", ["en-US"] = "No defects imported:\n  · {0}", ["ja-JP"] = "欠陥はインポートされませんでした：\n  · {0}", ["pt-BR"] = "Nenhum defeito importado:\n  · {0}"
         },
         ["Wpf|Prompt_ImportedDefectsRowsSkipped"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "已导入 {0} 条缺陷（{1} 行跳过）。\n", ["en-US"] = "Imported {0} defects ({1} rows skipped).\n", ["ja-JP"] = "{0} 件の欠陥をインポート（{1} 行スキップ）。\n", ["pt-BR"] = "{0} defeitos importados ({1} linhas ignoradas).\\n"
+            ["zh-CN"] = "已导入 {0} 条缺陷（{1} 行跳过）。\n", ["en-US"] = "Imported {0} defects ({1} rows skipped).\n", ["ja-JP"] = "{0} 件の欠陥をインポート（{1} 行スキップ）。\n", ["pt-BR"] = "{0} defeitos importados ({1} linhas ignoradas).\n"
         },
         ["Wpf|Prompt_ImportedDefectsClickSavePersist"] = new Dictionary<string, string>
         {
@@ -4275,19 +4275,19 @@ public static class LocalizationCatalog
         },
         ["Wpf|Prompt_CounterAlarmsImportedCurrentDeviceExisting"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "将导入 {0} 条计数器报警到当前设备（现有 {1} 条）。\n", ["en-US"] = "{0} counter alarms will be imported to the current device ({1} existing).\n", ["ja-JP"] = "{0} 件のカカカウンタアラームを現在のデバイスにインポートします（既存 {1} 件）。\n", ["pt-BR"] = "{0} alarmes de contador serão importados para o dispositivo atual ({1} existentes).\\n"
+            ["zh-CN"] = "将导入 {0} 条计数器报警到当前设备（现有 {1} 条）。\n", ["en-US"] = "{0} counter alarms will be imported to the current device ({1} existing).\n", ["ja-JP"] = "{0} 件のカカカウンタアラームを現在のデバイスにインポートします（既存 {1} 件）。\n", ["pt-BR"] = "{0} alarmes de contador serão importados para o dispositivo atual ({1} existentes).\n"
         },
         ["Wpf|Prompt_ValidCounterAlarmsImportedCurrentDevice"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "有效 {0} 条计数器报警将导入到当前设备（现有 {1} 条）。\n", ["en-US"] = "{0} valid counter alarms will be imported to the current device ({1} existing).\n", ["ja-JP"] = "有効な {0} 件のカカカウンタアラームを現在のデバイスにインポートします（既存 {1} 件）。\n", ["pt-BR"] = "{0} alarmes de contador válidos serão importados para o dispositivo atual ({1} existentes).\\n"
+            ["zh-CN"] = "有效 {0} 条计数器报警将导入到当前设备（现有 {1} 条）。\n", ["en-US"] = "{0} valid counter alarms will be imported to the current device ({1} existing).\n", ["ja-JP"] = "有効な {0} 件のカカカウンタアラームを現在のデバイスにインポートします（既存 {1} 件）。\n", ["pt-BR"] = "{0} alarmes de contador válidos serão importados para o dispositivo atual ({1} existentes).\n"
         },
         ["Wpf|Prompt_NoCounterAlarmsImported"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "未导入任何计数器报警：\n  · {0}", ["en-US"] = "No counter alarms imported:\n  · {0}", ["ja-JP"] = "カカカウンタアラームはインポートされませんでした：\n  · {0}", ["pt-BR"] = "Nenhum alarme de contador importado:\\n  · {0}"
+            ["zh-CN"] = "未导入任何计数器报警：\n  · {0}", ["en-US"] = "No counter alarms imported:\n  · {0}", ["ja-JP"] = "カカカウンタアラームはインポートされませんでした：\n  · {0}", ["pt-BR"] = "Nenhum alarme de contador importado:\n  · {0}"
         },
         ["Wpf|Prompt_ImportedCounterAlarmsRowsSkipped"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "已导入 {0} 条计数器报警（{1} 行跳过）。\n", ["en-US"] = "Imported {0} counter alarms ({1} rows skipped).\n", ["ja-JP"] = "{0} 件のカカカウンタアラームをインポート（{1} 行スキップ）。\n", ["pt-BR"] = "{0} alarmes de contador importados ({1} linhas ignoradas).\\n"
+            ["zh-CN"] = "已导入 {0} 条计数器报警（{1} 行跳过）。\n", ["en-US"] = "Imported {0} counter alarms ({1} rows skipped).\n", ["ja-JP"] = "{0} 件のカカカウンタアラームをインポート（{1} 行スキップ）。\n", ["pt-BR"] = "{0} alarmes de contador importados ({1} linhas ignoradas).\n"
         },
         ["Wpf|Prompt_ImportedCounterAlarmsClickSavePersist"] = new Dictionary<string, string>
         {
@@ -4787,7 +4787,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Msg_UnsavedChangesExistExitAnyway"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "设备配置有未保存的修改，确定退出吗？\\n未保存的修改将在退出后丢失。", ["en-US"] = "Unsaved changes exist. Exit anyway?", ["ja-JP"] = "未保存の変更があります。終了しますか？\\n未保存の変更は失われます。", ["pt-BR"] = "Há alterações não salvas na configuração. Sair mesmo assim?\\nAlterações não salvas serão perdidas ao sair."
+            ["zh-CN"] = "设备配置有未保存的修改，确定退出吗？\n未保存的修改将在退出后丢失。", ["en-US"] = "Unsaved changes exist. Exit anyway?\nUnsaved changes will be lost after exiting.", ["ja-JP"] = "未保存の変更があります。終了しますか？\n未保存の変更は失われます。", ["pt-BR"] = "Há alterações não salvas na configuração. Sair mesmo assim?\nAlterações não salvas serão perdidas ao sair."
         },
         ["Wpf|Msg_UnsavedChanges2"] = new Dictionary<string, string>
         {
@@ -6007,11 +6007,11 @@ public static class LocalizationCatalog
         },
         ["Wpf|F_ShiftConfigChanged"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "班次配置已修改。\n\n新配置将立即生效，若当前正处于班次进行中，\n可能导致班次切换检测误判并清零当前累计数据。\n\n建议在班次切换时刻再修改。\n\n是否继续保存？", ["en-US"] = "Shift configuration has been modified.\n\nThe new configuration takes effect immediately. If a shift is in progress,\nit may cause shift-switch detection errors and reset current accumulated data.\n\nIt is recommended to modify at a shift switch.\n\nContinue saving?", ["ja-JP"] = "シフト設定が変更されました。\n\n新しい設定はすぐに有効になります。シフト進行中の場合、\nシフト切替の誤判定や現在の累積データのクリアが発生する可能性があります。\n\nシフト切替のタイミングでの変更を推奨します。\n\n保存を続行しますか？", ["pt-BR"] = "A configuração de turnos foi modificada.\\n\\nA nova configuração vale imediatamente. Se um turno estiver em andamento,\\npode haver erro na detecção de troca de turno e zeramento dos dados acumulados.\\n\\nRecomenda-se modificar no momento da troca de turno.\\n\\nContinuar salvando?"
+            ["zh-CN"] = "班次配置已修改。\n\n新配置将立即生效，若当前正处于班次进行中，\n可能导致班次切换检测误判并清零当前累计数据。\n\n建议在班次切换时刻再修改。\n\n是否继续保存？", ["en-US"] = "Shift configuration has been modified.\n\nThe new configuration takes effect immediately. If a shift is in progress,\nit may cause shift-switch detection errors and reset current accumulated data.\n\nIt is recommended to modify at a shift switch.\n\nContinue saving?", ["ja-JP"] = "シフト設定が変更されました。\n\n新しい設定はすぐに有効になります。シフト進行中の場合、\nシフト切替の誤判定や現在の累積データのクリアが発生する可能性があります。\n\nシフト切替のタイミングでの変更を推奨します。\n\n保存を続行しますか？", ["pt-BR"] = "A configuração de turnos foi modificada.\n\nA nova configuração vale imediatamente. Se um turno estiver em andamento,\npode haver erro na detecção de troca de turno e zeramento dos dados acumulados.\n\nRecomenda-se modificar no momento da troca de turno.\n\nContinuar salvando?"
         },
         ["Wpf|M_UnsavedChangesLeave"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "设备配置有未保存的修改，确定离开设备管理页吗？\n修改会保留在当前会话中，返回设备管理页后仍可继续保存。", ["en-US"] = "There are unsaved device configuration changes. Leave the device manager?\nChanges are kept in the current session and can still be saved after returning.", ["ja-JP"] = "保存されていない設備構成の変更があります。設備管理ページを離れますか？\n変更は現在のセッションに保持され、戻った後も保存できます。", ["pt-BR"] = "Há alterações não salvas na configuração do dispositivo. Sair da gestão de dispositivos?\\nAs alterações ficam na sessão atual e ainda podem ser salvas após voltar."
+            ["zh-CN"] = "设备配置有未保存的修改，确定离开设备管理页吗？\n修改会保留在当前会话中，返回设备管理页后仍可继续保存。", ["en-US"] = "There are unsaved device configuration changes. Leave the device manager?\nChanges are kept in the current session and can still be saved after returning.", ["ja-JP"] = "保存されていない設備構成の変更があります。設備管理ページを離れますか？\n変更は現在のセッションに保持され、戻った後も保存できます。", ["pt-BR"] = "Há alterações não salvas na configuração do dispositivo. Sair da gestão de dispositivos?\nAs alterações ficam na sessão atual e ainda podem ser salvas após voltar."
         },
         ["Wpf|M_NoSelfDelete"] = new Dictionary<string, string>
         {
@@ -7283,7 +7283,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Web_Wo_Status"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "状态", ["en-US"] = "Status", ["ja-JP"] = "状態", ["pt-BR"] = "Status"
+            ["zh-CN"] = "状态", ["en-US"] = "Status", ["ja-JP"] = "状態", ["pt-BR"] = "Estado"
         },
         ["Wpf|Web_Rc_Title"] = new Dictionary<string, string>
         {
@@ -7335,7 +7335,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Web_St_PlcTimeout"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "超时", ["en-US"] = "Timeout", ["ja-JP"] = "タイムアウト", ["pt-BR"] = "Timeout"
+            ["zh-CN"] = "超时", ["en-US"] = "Timeout", ["ja-JP"] = "タイムアウト", ["pt-BR"] = "Tempo limite"
         },
         ["Wpf|Web_St_SiemensModel"] = new Dictionary<string, string>
         {
@@ -7755,23 +7755,23 @@ public static class LocalizationCatalog
         },
         ["Core|PlcIpEmpty"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "PLC IP 地址为空", ["en-US"] = "PLC IP address is empty", ["ja-JP"] = "PLC IP アドレスが空です", ["pt-BR"] = "PLC IP address is empty"
+            ["zh-CN"] = "PLC IP 地址为空", ["en-US"] = "PLC IP address is empty", ["ja-JP"] = "PLC IP アドレスが空です", ["pt-BR"] = "Endereço IP do PLC está vazio"
         },
         ["Core|PlcIpInvalid"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "PLC IP 地址 '{0}' 不是合法的 IPv4 地址", ["en-US"] = "PLC IP address '{0}' is not a valid IPv4 address", ["ja-JP"] = "PLC IP アドレス '{0}' は有効な IPv4 アドレスではありません", ["pt-BR"] = "PLC IP address '{0}' is not a valid IPv4 address"
+            ["zh-CN"] = "PLC IP 地址 '{0}' 不是合法的 IPv4 地址", ["en-US"] = "PLC IP address '{0}' is not a valid IPv4 address", ["ja-JP"] = "PLC IP アドレス '{0}' は有効な IPv4 アドレスではありません", ["pt-BR"] = "Endereço IP do PLC '{0}' não é um endereço IPv4 válido"
         },
         ["Core|PlcPortOutOfRange"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "PLC 端口 {0} 不在合法范围 (1-65535)", ["en-US"] = "PLC port {0} is out of range (1-65535)", ["ja-JP"] = "PLC ポート {0} が範囲外です (1-65535)", ["pt-BR"] = "PLC port {0} is out of range (1-65535)"
+            ["zh-CN"] = "PLC 端口 {0} 不在合法范围 (1-65535)", ["en-US"] = "PLC port {0} is out of range (1-65535)", ["ja-JP"] = "PLC ポート {0} が範囲外です (1-65535)", ["pt-BR"] = "Porta do PLC {0} fora da faixa (1-65535)"
         },
         ["Core|PlcBrandInvalid"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "PLC 品牌无效：{0}", ["en-US"] = "Invalid PLC brand: {0}", ["ja-JP"] = "無効な PLC ブランド: {0}", ["pt-BR"] = "Invalid PLC brand: {0}"
+            ["zh-CN"] = "PLC 品牌无效：{0}", ["en-US"] = "Invalid PLC brand: {0}", ["ja-JP"] = "無効な PLC ブランド: {0}", ["pt-BR"] = "Marca de PLC inválida: {0}"
         },
         ["Core|PlcTimeoutOutOfRange"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "PLC 连接超时 {0}ms 不在合法范围 (100-60000)", ["en-US"] = "PLC connection timeout {0}ms is out of range (100-60000)", ["ja-JP"] = "PLC 接続タイムアウト {0}ms が範囲外です (100-60000)", ["pt-BR"] = "PLC connection timeout {0}ms is out of range (100-60000)"
+            ["zh-CN"] = "PLC 连接超时 {0}ms 不在合法范围 (100-60000)", ["en-US"] = "PLC connection timeout {0}ms is out of range (100-60000)", ["ja-JP"] = "PLC 接続タイムアウト {0}ms が範囲外です (100-60000)", ["pt-BR"] = "Tempo limite de conexão do PLC {0}ms fora da faixa (100-60000)"
         },
         ["Core|ConnectionProfileEmpty"] = new Dictionary<string, string>
         {
@@ -7819,155 +7819,155 @@ public static class LocalizationCatalog
         },
         ["Core|ModbusUnitIdOutOfRange"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "Modbus UnitId {0} 不在合法范围 (1-247)", ["en-US"] = "Modbus UnitId {0} is out of range (1-247)", ["ja-JP"] = "Modbus UnitId {0} が範囲外です (1-247)", ["pt-BR"] = "Modbus UnitId {0} is out of range (1-247)"
+            ["zh-CN"] = "Modbus UnitId {0} 不在合法范围 (1-247)", ["en-US"] = "Modbus UnitId {0} is out of range (1-247)", ["ja-JP"] = "Modbus UnitId {0} が範囲外です (1-247)", ["pt-BR"] = "UnitId Modbus {0} fora da faixa (1-247)"
         },
         ["Core|ModbusRegisterFunctionInvalid"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "Modbus 寄存器功能码 {0} 无效，应为 3 或 4", ["en-US"] = "Modbus register function code {0} is invalid, expected 3 or 4", ["ja-JP"] = "Modbus レジスタ機能コード {0} が無効です、3 または 4 を指定してください", ["pt-BR"] = "Modbus register function code {0} is invalid, expected 3 or 4"
+            ["zh-CN"] = "Modbus 寄存器功能码 {0} 无效，应为 3 或 4", ["en-US"] = "Modbus register function code {0} is invalid, expected 3 or 4", ["ja-JP"] = "Modbus レジスタ機能コード {0} が無効です、3 または 4 を指定してください", ["pt-BR"] = "Código de função de registro Modbus {0} inválido; esperado 3 ou 4"
         },
         ["Core|ModbusBitFunctionInvalid"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "Modbus 位功能码 {0} 无效，应为 1 或 2", ["en-US"] = "Modbus bit function code {0} is invalid, expected 1 or 2", ["ja-JP"] = "Modbus ビット機能コード {0} が無効です、1 または 2 を指定してください", ["pt-BR"] = "Modbus bit function code {0} is invalid, expected 1 or 2"
+            ["zh-CN"] = "Modbus 位功能码 {0} 无效，应为 1 或 2", ["en-US"] = "Modbus bit function code {0} is invalid, expected 1 or 2", ["ja-JP"] = "Modbus ビット機能コード {0} が無効です、1 または 2 を指定してください", ["pt-BR"] = "Código de função de bit Modbus {0} inválido; esperado 1 ou 2"
         },
         ["Core|ModbusDataFormatInvalid"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "Modbus 数据格式无效：{0}", ["en-US"] = "Invalid Modbus data format: {0}", ["ja-JP"] = "無効な Modbus データ形式: {0}", ["pt-BR"] = "Invalid Modbus data format: {0}"
+            ["zh-CN"] = "Modbus 数据格式无效：{0}", ["en-US"] = "Invalid Modbus data format: {0}", ["ja-JP"] = "無効な Modbus データ形式: {0}", ["pt-BR"] = "Formato de dados Modbus inválido: {0}"
         },
         ["Core|SiemensDataFormatInvalid"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "Siemens 数据格式无效：{0}", ["en-US"] = "Invalid Siemens data format: {0}", ["ja-JP"] = "無効な Siemens データ形式: {0}", ["pt-BR"] = "Invalid Siemens data format: {0}"
+            ["zh-CN"] = "Siemens 数据格式无效：{0}", ["en-US"] = "Invalid Siemens data format: {0}", ["ja-JP"] = "無効な Siemens データ形式: {0}", ["pt-BR"] = "Formato de dados Siemens inválido: {0}"
         },
         ["Core|SiemensModelUnsupported"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "Siemens 型号不受支持：{0}", ["en-US"] = "Unsupported Siemens model: {0}", ["ja-JP"] = "サポートされていない Siemens モデル: {0}", ["pt-BR"] = "Unsupported Siemens model: {0}"
+            ["zh-CN"] = "Siemens 型号不受支持：{0}", ["en-US"] = "Unsupported Siemens model: {0}", ["ja-JP"] = "サポートされていない Siemens モデル: {0}", ["pt-BR"] = "Modelo Siemens sem suporte: {0}"
         },
         ["Core|SiemensRackOutOfRange"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "Siemens Rack {0} 不在合法范围 (0-7)", ["en-US"] = "Siemens Rack {0} is out of range (0-7)", ["ja-JP"] = "Siemens Rack {0} が範囲外です (0-7)", ["pt-BR"] = "Siemens Rack {0} is out of range (0-7)"
+            ["zh-CN"] = "Siemens Rack {0} 不在合法范围 (0-7)", ["en-US"] = "Siemens Rack {0} is out of range (0-7)", ["ja-JP"] = "Siemens Rack {0} が範囲外です (0-7)", ["pt-BR"] = "Rack Siemens {0} fora da faixa (0-7)"
         },
         ["Core|SiemensSlotOutOfRange"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "Siemens Slot {0} 不在合法范围 (0-31)", ["en-US"] = "Siemens Slot {0} is out of range (0-31)", ["ja-JP"] = "Siemens Slot {0} が範囲外です (0-31)", ["pt-BR"] = "Siemens Slot {0} is out of range (0-31)"
+            ["zh-CN"] = "Siemens Slot {0} 不在合法范围 (0-31)", ["en-US"] = "Siemens Slot {0} is out of range (0-31)", ["ja-JP"] = "Siemens Slot {0} が範囲外です (0-31)", ["pt-BR"] = "Slot Siemens {0} fora da faixa (0-31)"
         },
         ["Core|SiemensBatchInt32LimitOutOfRange"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "Siemens 批量 Int32 上限 {0} 不在合法范围 (1-55)", ["en-US"] = "Siemens batch Int32 limit {0} is out of range (1-55)", ["ja-JP"] = "Siemens バッチ Int32 上限 {0} が範囲外です (1-55)", ["pt-BR"] = "Siemens batch Int32 limit {0} is out of range (1-55)"
+            ["zh-CN"] = "Siemens 批量 Int32 上限 {0} 不在合法范围 (1-55)", ["en-US"] = "Siemens batch Int32 limit {0} is out of range (1-55)", ["ja-JP"] = "Siemens バッチ Int32 上限 {0} が範囲外です (1-55)", ["pt-BR"] = "Limite de lote Int32 Siemens {0} fora da faixa (1-55)"
         },
         ["Core|ModbusBatchInt32LimitOutOfRange"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "Modbus 批量 Int32 上限 {0} 不在合法范围 (1-2000)", ["en-US"] = "Modbus batch Int32 limit {0} is out of range (1-2000)", ["ja-JP"] = "Modbus バッチ Int32 上限 {0} が範囲外です (1-2000)", ["pt-BR"] = "Modbus batch Int32 limit {0} is out of range (1-2000)"
+            ["zh-CN"] = "Modbus 批量 Int32 上限 {0} 不在合法范围 (1-2000)", ["en-US"] = "Modbus batch Int32 limit {0} is out of range (1-2000)", ["ja-JP"] = "Modbus バッチ Int32 上限 {0} が範囲外です (1-2000)", ["pt-BR"] = "Limite de lote Int32 Modbus {0} fora da faixa (1-2000)"
         },
         ["Core|PollingIntervalInvalid"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "PLC 数据采集轮询间隔 {0}ms 无效，必须在 10-60000ms 之间", ["en-US"] = "PLC polling interval {0}ms is invalid; must be between 10-60000ms", ["ja-JP"] = "PLC データ収集ポーリング間隔 {0}ms が無効です。10〜60000ms の範囲である必要があります", ["pt-BR"] = "PLC polling interval {0}ms is invalid; must be between 10-60000ms"
+            ["zh-CN"] = "PLC 数据采集轮询间隔 {0}ms 无效，必须在 10-60000ms 之间", ["en-US"] = "PLC polling interval {0}ms is invalid; must be between 10-60000ms", ["ja-JP"] = "PLC データ収集ポーリング間隔 {0}ms が無効です。10〜60000ms の範囲である必要があります", ["pt-BR"] = "Intervalo de leitura do PLC {0}ms inválido; deve estar entre 10-60000ms"
         },
         ["Core|HistoryWriteIntervalInvalid"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "历史数据写入间隔 {0} 次无效，必须在 1-3600 次之间", ["en-US"] = "History write interval {0} scans is invalid; must be between 1-3600", ["ja-JP"] = "履歴データ書き込み間隔 {0} 回が無効です。1〜3600 回の範囲である必要があります", ["pt-BR"] = "History write interval {0} scans is invalid; must be between 1-3600"
+            ["zh-CN"] = "历史数据写入间隔 {0} 次无效，必须在 1-3600 次之间", ["en-US"] = "History write interval {0} scans is invalid; must be between 1-3600", ["ja-JP"] = "履歴データ書き込み間隔 {0} 回が無効です。1〜3600 回の範囲である必要があります", ["pt-BR"] = "Intervalo de gravação do histórico {0} varreduras inválido; deve estar entre 1-3600"
         },
         ["Core|DashboardRefreshIntervalInvalid"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "主页仪表板刷新间隔 {0}ms 无效，必须 ≥ 1ms", ["en-US"] = "Dashboard refresh interval {0}ms is invalid, must be ≥ 1ms", ["ja-JP"] = "ダッシュボード更新間隔 {0}ms が無効です、≥ 1ms が必要です", ["pt-BR"] = "Dashboard refresh interval {0}ms is invalid, must be ≥ 1ms"
+            ["zh-CN"] = "主页仪表板刷新间隔 {0}ms 无效，必须 ≥ 1ms", ["en-US"] = "Dashboard refresh interval {0}ms is invalid, must be ≥ 1ms", ["ja-JP"] = "ダッシュボード更新間隔 {0}ms が無効です、≥ 1ms が必要です", ["pt-BR"] = "Intervalo de atualização do painel {0}ms inválido; deve ser ≥ 1ms"
         },
         ["Core|NoShiftsConfigured"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "未配置任何班次", ["en-US"] = "No shifts configured", ["ja-JP"] = "シフトが設定されていません", ["pt-BR"] = "No shifts configured"
+            ["zh-CN"] = "未配置任何班次", ["en-US"] = "No shifts configured", ["ja-JP"] = "シフトが設定されていません", ["pt-BR"] = "Nenhum turno configurado"
         },
         ["Core|ShiftNameEmpty"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "第 {0} 个班次名称为空", ["en-US"] = "Shift #{0} name is empty", ["ja-JP"] = "シフト #{0} の名称が空です", ["pt-BR"] = "Shift #{0} name is empty"
+            ["zh-CN"] = "第 {0} 个班次名称为空", ["en-US"] = "Shift #{0} name is empty", ["ja-JP"] = "シフト #{0} の名称が空です", ["pt-BR"] = "Nome do turno #{0} está vazio"
         },
         ["Core|ShiftStartEndEqual"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "班次 '{0}' 起止时间相同（{1}）", ["en-US"] = "Shift '{0}' has identical start and end time ({1})", ["ja-JP"] = "シフト '{0}' の開始・終了時刻が同じです（{1}）", ["pt-BR"] = "Shift '{0}' has identical start and end time ({1})"
+            ["zh-CN"] = "班次 '{0}' 起止时间相同（{1}）", ["en-US"] = "Shift '{0}' has identical start and end time ({1})", ["ja-JP"] = "シフト '{0}' の開始・終了時刻が同じです（{1}）", ["pt-BR"] = "O turno '{0}' tem o mesmo horário de início e fim ({1})"
         },
         ["Core|Conn_Connected"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "已连接", ["en-US"] = "Connected", ["ja-JP"] = "接続済", ["pt-BR"] = "Connected"
+            ["zh-CN"] = "已连接", ["en-US"] = "Connected", ["ja-JP"] = "接続済", ["pt-BR"] = "Conectado"
         },
         ["Core|Conn_Disconnected"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "未连接", ["en-US"] = "Disconnected", ["ja-JP"] = "未接続", ["pt-BR"] = "Disconnected"
+            ["zh-CN"] = "未连接", ["en-US"] = "Disconnected", ["ja-JP"] = "未接続", ["pt-BR"] = "Desconectado"
         },
         ["Core|Conn_ConnectionLost"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "连接断开", ["en-US"] = "Connection Lost", ["ja-JP"] = "接続切断", ["pt-BR"] = "Connection Lost"
+            ["zh-CN"] = "连接断开", ["en-US"] = "Connection Lost", ["ja-JP"] = "接続切断", ["pt-BR"] = "Conexão perdida"
         },
         ["Core|Conn_DisconnectedWithRetry"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "未连接 (重试间隔{0:F0}s)", ["en-US"] = "Disconnected (retry in {0:F0}s)", ["ja-JP"] = "未接続 (再試行間隔{0:F0}s)", ["pt-BR"] = "Disconnected (retry in {0:F0}s)"
+            ["zh-CN"] = "未连接 (重试间隔{0:F0}s)", ["en-US"] = "Disconnected (retry in {0:F0}s)", ["ja-JP"] = "未接続 (再試行間隔{0:F0}s)", ["pt-BR"] = "Desconectado (nova tentativa em {0:F0}s)"
         },
         ["Core|Conn_ConnectingPrefix"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "正在连接", ["en-US"] = "Connecting", ["ja-JP"] = "接続中", ["pt-BR"] = "Connecting"
+            ["zh-CN"] = "正在连接", ["en-US"] = "Connecting", ["ja-JP"] = "接続中", ["pt-BR"] = "Conectando"
         },
         ["Core|Conn_ConnectingSuffix"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "... (第{0}次)", ["en-US"] = "... (attempt #{0})", ["ja-JP"] = "... (試行 #{0})", ["pt-BR"] = "... (attempt #{0})"
+            ["zh-CN"] = "... (第{0}次)", ["en-US"] = "... (attempt #{0})", ["ja-JP"] = "... (試行 #{0})", ["pt-BR"] = "... (tentativa #{0})"
         },
         ["Core|Conn_RemoteConnecting"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "采集服务 (第{0}次)", ["en-US"] = "Collector (attempt #{0})", ["ja-JP"] = "収集サービス (試行 #{0})", ["pt-BR"] = "Collector (attempt #{0})"
+            ["zh-CN"] = "采集服务 (第{0}次)", ["en-US"] = "Collector (attempt #{0})", ["ja-JP"] = "収集サービス (試行 #{0})", ["pt-BR"] = "Coletor (tentativa #{0})"
         },
         ["Core|PlcBatchReadMaxLengthInvalid"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "PLC 批量读取长度上限 {0} 无效，必须在 1-1024 之间", ["en-US"] = "PLC batch read length limit {0} is invalid; must be between 1-1024", ["ja-JP"] = "PLC一括読取長の上限 {0} が無効です。1〜1024 の範囲である必要があります", ["pt-BR"] = "PLC batch read length limit {0} is invalid; must be between 1-1024"
+            ["zh-CN"] = "PLC 批量读取长度上限 {0} 无效，必须在 1-1024 之间", ["en-US"] = "PLC batch read length limit {0} is invalid; must be between 1-1024", ["ja-JP"] = "PLC一括読取長の上限 {0} が無効です。1〜1024 の範囲である必要があります", ["pt-BR"] = "Limite de comprimento de leitura em lote do PLC {0} inválido; deve estar entre 1-1024"
         },
         ["Core|PlcBatchReadMaxGapSlotsInvalid"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "PLC 批量读取空洞上限 {0} 无效，必须在 0-256 之间", ["en-US"] = "PLC batch read gap limit {0} is invalid; must be between 0-256", ["ja-JP"] = "PLC一括読取のギャップ上限 {0} が無効です。0〜256 の範囲である必要があります", ["pt-BR"] = "PLC batch read gap limit {0} is invalid; must be between 0-256"
+            ["zh-CN"] = "PLC 批量读取空洞上限 {0} 无效，必须在 0-256 之间", ["en-US"] = "PLC batch read gap limit {0} is invalid; must be between 0-256", ["ja-JP"] = "PLC一括読取のギャップ上限 {0} が無効です。0〜256 の範囲である必要があります", ["pt-BR"] = "Limite de intervalo da leitura em lote do PLC {0} inválido; deve estar entre 0-256"
         },
         ["Core|RecipeNull"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "配方不能为空", ["en-US"] = "Recipe cannot be empty", ["ja-JP"] = "レシピを空にすることはできません", ["pt-BR"] = "Recipe cannot be empty"
+            ["zh-CN"] = "配方不能为空", ["en-US"] = "Recipe cannot be empty", ["ja-JP"] = "レシピを空にすることはできません", ["pt-BR"] = "Receita não pode estar vazia"
         },
         ["Core|RecipeNameEmpty"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "配方名称不能为空", ["en-US"] = "Recipe name cannot be empty", ["ja-JP"] = "レシピ名を入力してください", ["pt-BR"] = "Recipe name cannot be empty"
+            ["zh-CN"] = "配方名称不能为空", ["en-US"] = "Recipe name cannot be empty", ["ja-JP"] = "レシピ名を入力してください", ["pt-BR"] = "Nome da receita não pode estar vazio"
         },
         ["Core|RecipeItemsEmpty"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "配方至少需要一项参数", ["en-US"] = "Recipe requires at least one parameter", ["ja-JP"] = "レシピには少なくとも1つのパラメータが必要です", ["pt-BR"] = "Recipe requires at least one parameter"
+            ["zh-CN"] = "配方至少需要一项参数", ["en-US"] = "Recipe requires at least one parameter", ["ja-JP"] = "レシピには少なくとも1つのパラメータが必要です", ["pt-BR"] = "A receita requer pelo menos um parâmetro"
         },
         ["Core|RecipeParamNameEmpty"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "参数名称不能为空", ["en-US"] = "Parameter name cannot be empty", ["ja-JP"] = "パラメータ名を入力してください", ["pt-BR"] = "Parameter name cannot be empty"
+            ["zh-CN"] = "参数名称不能为空", ["en-US"] = "Parameter name cannot be empty", ["ja-JP"] = "パラメータ名を入力してください", ["pt-BR"] = "Nome do parâmetro não pode estar vazio"
         },
         ["Core|RecipeAddressEmpty"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "地址不能为空", ["en-US"] = "Address cannot be empty", ["ja-JP"] = "アドレスを入力してください", ["pt-BR"] = "Address cannot be empty"
+            ["zh-CN"] = "地址不能为空", ["en-US"] = "Address cannot be empty", ["ja-JP"] = "アドレスを入力してください", ["pt-BR"] = "Endereço não pode estar vazio"
         },
         ["Core|RecipeAddressDuplicate"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "地址 {0} 与配方内其他参数重复", ["en-US"] = "Address {0} duplicates another parameter in the recipe", ["ja-JP"] = "アドレス {0} はレシピ内の他のパラメータと重複しています", ["pt-BR"] = "Address {0} duplicates another parameter in the recipe"
+            ["zh-CN"] = "地址 {0} 与配方内其他参数重复", ["en-US"] = "Address {0} duplicates another parameter in the recipe", ["ja-JP"] = "アドレス {0} はレシピ内の他のパラメータと重複しています", ["pt-BR"] = "Endereço {0} duplica outro parâmetro da receita"
         },
         ["Core|RecipeAddressUnresolvable"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "地址 {0} 无法解析", ["en-US"] = "Address {0} cannot be parsed", ["ja-JP"] = "アドレス {0} を解析できません", ["pt-BR"] = "Address {0} cannot be parsed"
+            ["zh-CN"] = "地址 {0} 无法解析", ["en-US"] = "Address {0} cannot be parsed", ["ja-JP"] = "アドレス {0} を解析できません", ["pt-BR"] = "Não foi possível analisar o endereço {0}"
         },
         ["Core|RecipeAddressTypeMismatch"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "地址类型不匹配：{0} 需要 {1} 区域", ["en-US"] = "Address type mismatch: {0} requires {1} area", ["ja-JP"] = "アドレスタイプが一致しません：{0} には {1} エリアが必要です", ["pt-BR"] = "Address type mismatch: {0} requires {1} area"
+            ["zh-CN"] = "地址类型不匹配：{0} 需要 {1} 区域", ["en-US"] = "Address type mismatch: {0} requires {1} area", ["ja-JP"] = "アドレスタイプが一致しません：{0} には {1} エリアが必要です", ["pt-BR"] = "Tipo de endereço incompatível: {0} requer área {1}"
         },
         ["Core|RecipeValueInvalid"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "值 \"{0}\" 不是有效的 {1}", ["en-US"] = "Value \"{0}\" is not a valid {1}", ["ja-JP"] = "値 \"{0}\" は有効な {1} ではありません", ["pt-BR"] = "Value \"{0}\" is not a valid {1}"
+            ["zh-CN"] = "值 \"{0}\" 不是有效的 {1}", ["en-US"] = "Value \"{0}\" is not a valid {1}", ["ja-JP"] = "値 \"{0}\" は有効な {1} ではありません", ["pt-BR"] = "Valor \"{0}\" não é um {1} válido"
         },
         ["Core|RecipeBelowMin"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "值 {0} 低于下限 {1}", ["en-US"] = "Value {0} is below minimum {1}", ["ja-JP"] = "値 {0} は下限 {1} を下回っています", ["pt-BR"] = "Value {0} is below minimum {1}"
+            ["zh-CN"] = "值 {0} 低于下限 {1}", ["en-US"] = "Value {0} is below minimum {1}", ["ja-JP"] = "値 {0} は下限 {1} を下回っています", ["pt-BR"] = "Valor {0} está abaixo do mínimo {1}"
         },
         ["Core|RecipeAboveMax"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "值 {0} 高于上限 {1}", ["en-US"] = "Value {0} is above maximum {1}", ["ja-JP"] = "値 {0} は上限 {1} を超えています", ["pt-BR"] = "Value {0} is above maximum {1}"
+            ["zh-CN"] = "值 {0} 高于上限 {1}", ["en-US"] = "Value {0} is above maximum {1}", ["ja-JP"] = "値 {0} は上限 {1} を超えています", ["pt-BR"] = "Valor {0} está acima do máximo {1}"
         },
         ["Core|RecipeTypeInt32"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "32 位整数", ["en-US"] = "32-bit integer", ["ja-JP"] = "32ビット整数", ["pt-BR"] = "32-bit integer"
+            ["zh-CN"] = "32 位整数", ["en-US"] = "32-bit integer", ["ja-JP"] = "32ビット整数", ["pt-BR"] = "inteiro de 32 bits"
         },
         ["Core|RecipeTypeFloat"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "32 位浮点", ["en-US"] = "32-bit float", ["ja-JP"] = "32ビット浮動小数点", ["pt-BR"] = "32-bit float"
+            ["zh-CN"] = "32 位浮点", ["en-US"] = "32-bit float", ["ja-JP"] = "32ビット浮動小数点", ["pt-BR"] = "ponto flutuante de 32 bits"
         },
         ["Core|RecipeTypeBool"] = new Dictionary<string, string>
         {
@@ -7975,107 +7975,107 @@ public static class LocalizationCatalog
         },
         ["Core|RecipeTypeString"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "字符串", ["en-US"] = "string", ["ja-JP"] = "文字列", ["pt-BR"] = "string"
+            ["zh-CN"] = "字符串", ["en-US"] = "string", ["ja-JP"] = "文字列", ["pt-BR"] = "texto"
         },
         ["Core|RecipeTypeUInt16"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "16 位整数", ["en-US"] = "16-bit unsigned integer", ["ja-JP"] = "16ビット整数", ["pt-BR"] = "16-bit unsigned integer"
+            ["zh-CN"] = "16 位整数", ["en-US"] = "16-bit unsigned integer", ["ja-JP"] = "16ビット整数", ["pt-BR"] = "inteiro sem sinal de 16 bits"
         },
         ["Core|RecipeDeviceOrRecipeEmpty"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "设备或配方为空", ["en-US"] = "Device or recipe is empty", ["ja-JP"] = "設備またはレシピが空です", ["pt-BR"] = "Device or recipe is empty"
+            ["zh-CN"] = "设备或配方为空", ["en-US"] = "Device or recipe is empty", ["ja-JP"] = "設備またはレシピが空です", ["pt-BR"] = "Dispositivo ou receita está vazio"
         },
         ["Core|RecipePlcNotConnected"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "PLC 未连接，无法下发配方", ["en-US"] = "PLC is not connected, cannot apply recipe", ["ja-JP"] = "PLC 未接続のため、レシピを適用できません", ["pt-BR"] = "PLC is not connected, cannot apply recipe"
+            ["zh-CN"] = "PLC 未连接，无法下发配方", ["en-US"] = "PLC is not connected, cannot apply recipe", ["ja-JP"] = "PLC 未接続のため、レシピを適用できません", ["pt-BR"] = "PLC não está conectado; não é possível aplicar a receita"
         },
         ["Core|RecipeReadBackupFailed"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "读取地址 {0} 备份当前值失败", ["en-US"] = "Failed to read address {0} for backup", ["ja-JP"] = "アドレス {0} の現在値バックアップ読み取りに失敗しました", ["pt-BR"] = "Failed to read address {0} for backup"
+            ["zh-CN"] = "读取地址 {0} 备份当前值失败", ["en-US"] = "Failed to read address {0} for backup", ["ja-JP"] = "アドレス {0} の現在値バックアップ読み取りに失敗しました", ["pt-BR"] = "Falha ao ler o endereço {0} para backup"
         },
         ["Core|RecipeBackupAbort"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "下发前备份失败，已中止", ["en-US"] = "Backup failed before applying, aborted", ["ja-JP"] = "適用前のバックアップに失敗したため、中止しました", ["pt-BR"] = "Backup failed before applying, aborted"
+            ["zh-CN"] = "下发前备份失败，已中止", ["en-US"] = "Backup failed before applying, aborted", ["ja-JP"] = "適用前のバックアップに失敗したため、中止しました", ["pt-BR"] = "Backup falhou antes da aplicação; operação abortada"
         },
         ["Core|RecipeValueParseFailed"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "值 \"{0}\" 无法解析", ["en-US"] = "Value \"{0}\" cannot be parsed", ["ja-JP"] = "値 \"{0}\" を解析できません", ["pt-BR"] = "Value \"{0}\" cannot be parsed"
+            ["zh-CN"] = "值 \"{0}\" 无法解析", ["en-US"] = "Value \"{0}\" cannot be parsed", ["ja-JP"] = "値 \"{0}\" を解析できません", ["pt-BR"] = "Não foi possível analisar o valor \"{0}\""
         },
         ["Core|RecipeValueParseAbort"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "参数 {0} 值解析失败，已中止", ["en-US"] = "Value of parameter {0} cannot be parsed, aborted", ["ja-JP"] = "パラメータ {0} の値解析に失敗したため、中止しました", ["pt-BR"] = "Value of parameter {0} cannot be parsed, aborted"
+            ["zh-CN"] = "参数 {0} 值解析失败，已中止", ["en-US"] = "Value of parameter {0} cannot be parsed, aborted", ["ja-JP"] = "パラメータ {0} の値解析に失敗したため、中止しました", ["pt-BR"] = "Não foi possível analisar o valor do parâmetro {0}; operação abortada"
         },
         ["Core|RecipeWriteFailed"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "写入失败：{0}", ["en-US"] = "Write failed: {0}", ["ja-JP"] = "書き込み失敗：{0}", ["pt-BR"] = "Write failed: {0}"
+            ["zh-CN"] = "写入失败：{0}", ["en-US"] = "Write failed: {0}", ["ja-JP"] = "書き込み失敗：{0}", ["pt-BR"] = "Falha na gravação: {0}"
         },
         ["Core|RecipeWriteRollback"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "参数 {0} 写入失败，已回滚", ["en-US"] = "Parameter {0} write failed, rolled back", ["ja-JP"] = "パラメータ {0} の書き込みに失敗し、ロールバックしました", ["pt-BR"] = "Parameter {0} write failed, rolled back"
+            ["zh-CN"] = "参数 {0} 写入失败，已回滚", ["en-US"] = "Parameter {0} write failed, rolled back", ["ja-JP"] = "パラメータ {0} の書き込みに失敗し、ロールバックしました", ["pt-BR"] = "Falha ao gravar o parâmetro {0}; alterações revertidas"
         },
         ["Core|RecipeReadBackFailed"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "读回校验失败", ["en-US"] = "Read-back verification failed", ["ja-JP"] = "読み戻し検証に失敗しました", ["pt-BR"] = "Read-back verification failed"
+            ["zh-CN"] = "读回校验失败", ["en-US"] = "Read-back verification failed", ["ja-JP"] = "読み戻し検証に失敗しました", ["pt-BR"] = "Falha na verificação de leitura de retorno"
         },
         ["Core|RecipeReadBackRollback"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "参数 {0} 读回失败，已回滚", ["en-US"] = "Parameter {0} read-back failed, rolled back", ["ja-JP"] = "パラメータ {0} の読み戻しに失敗し、ロールバックしました", ["pt-BR"] = "Parameter {0} read-back failed, rolled back"
+            ["zh-CN"] = "参数 {0} 读回失败，已回滚", ["en-US"] = "Parameter {0} read-back failed, rolled back", ["ja-JP"] = "パラメータ {0} の読み戻しに失敗し、ロールバックしました", ["pt-BR"] = "Leitura de retorno do parâmetro {0} falhou; alterações revertidas"
         },
         ["Core|RecipeReadBackMismatch"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "读回校验不一致（期望 {0}，读到 {1}）", ["en-US"] = "Read-back mismatch (expected {0}, read {1})", ["ja-JP"] = "読み戻し検証が一致しません（期待値 {0}、読取値 {1}）", ["pt-BR"] = "Read-back mismatch (expected {0}, read {1})"
+            ["zh-CN"] = "读回校验不一致（期望 {0}，读到 {1}）", ["en-US"] = "Read-back mismatch (expected {0}, read {1})", ["ja-JP"] = "読み戻し検証が一致しません（期待値 {0}、読取値 {1}）", ["pt-BR"] = "Divergência na leitura de retorno (esperado {0}, lido {1})"
         },
         ["Core|RecipeMismatchRollback"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "参数 {0} 校验不一致，已回滚", ["en-US"] = "Parameter {0} verification mismatch, rolled back", ["ja-JP"] = "パラメータ {0} の検証が一致せず、ロールバックしました", ["pt-BR"] = "Parameter {0} verification mismatch, rolled back"
+            ["zh-CN"] = "参数 {0} 校验不一致，已回滚", ["en-US"] = "Parameter {0} verification mismatch, rolled back", ["ja-JP"] = "パラメータ {0} の検証が一致せず、ロールバックしました", ["pt-BR"] = "Verificação do parâmetro {0} divergente; alterações revertidas"
         },
         ["Core|RecipeApplySuccess"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "配方下发成功", ["en-US"] = "Recipe applied successfully", ["ja-JP"] = "レシピの適用に成功しました", ["pt-BR"] = "Recipe applied successfully"
+            ["zh-CN"] = "配方下发成功", ["en-US"] = "Recipe applied successfully", ["ja-JP"] = "レシピの適用に成功しました", ["pt-BR"] = "Receita aplicada com sucesso"
         },
         ["Core|RecipeApplyException"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "下发异常：{0}", ["en-US"] = "Apply exception: {0}", ["ja-JP"] = "適用例外：{0}", ["pt-BR"] = "Apply exception: {0}"
+            ["zh-CN"] = "下发异常：{0}", ["en-US"] = "Apply exception: {0}", ["ja-JP"] = "適用例外：{0}", ["pt-BR"] = "Exceção ao aplicar: {0}"
         },
         ["Core|RecipeUnsupportedType"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "不支持的数据类型 {0}", ["en-US"] = "Unsupported data type {0}", ["ja-JP"] = "サポートされていないデータ型 {0}", ["pt-BR"] = "Unsupported data type {0}"
+            ["zh-CN"] = "不支持的数据类型 {0}", ["en-US"] = "Unsupported data type {0}", ["ja-JP"] = "サポートされていないデータ型 {0}", ["pt-BR"] = "Tipo de dados sem suporte {0}"
         },
         ["Core|RecipeWriteVerified"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "写入并校验通过", ["en-US"] = "Written and verified", ["ja-JP"] = "書き込み・検証済み", ["pt-BR"] = "Written and verified"
+            ["zh-CN"] = "写入并校验通过", ["en-US"] = "Written and verified", ["ja-JP"] = "書き込み・検証済み", ["pt-BR"] = "Gravado e verificado"
         },
         ["Core|RecipeAddressReadonly"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "地址 {0} 所属区域只读，不支持写入", ["en-US"] = "Address {0} area is read-only, write not supported", ["ja-JP"] = "アドレス {0} のエリアは読み取り専用のため、書き込みはできません", ["pt-BR"] = "Address {0} area is read-only, write not supported"
+            ["zh-CN"] = "地址 {0} 所属区域只读，不支持写入", ["en-US"] = "Address {0} area is read-only, write not supported", ["ja-JP"] = "アドレス {0} のエリアは読み取り専用のため、書き込みはできません", ["pt-BR"] = "A área do endereço {0} é somente leitura; gravação não suportada"
         },
         ["Core|RecipeNameDuplicate"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "配方名 \"{0}\" 在当前机型下已存在", ["en-US"] = "Recipe name \"{0}\" already exists for this machine type", ["ja-JP"] = "レシピ名 \"{0}\" はこの機種で既に存在します", ["pt-BR"] = "Recipe name \"{0}\" already exists for this machine type"
+            ["zh-CN"] = "配方名 \"{0}\" 在当前机型下已存在", ["en-US"] = "Recipe name \"{0}\" already exists for this machine type", ["ja-JP"] = "レシピ名 \"{0}\" はこの機種で既に存在します", ["pt-BR"] = "O nome de receita \"{0}\" já existe para este tipo de máquina"
         },
         ["Core|RecipeMinMaxInverted"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "下限 {0} 大于上限 {1}", ["en-US"] = "Min value {0} is greater than max value {1}", ["ja-JP"] = "下限 {0} が上限 {1} を超えています", ["pt-BR"] = "Min value {0} is greater than max value {1}"
+            ["zh-CN"] = "下限 {0} 大于上限 {1}", ["en-US"] = "Min value {0} is greater than max value {1}", ["ja-JP"] = "下限 {0} が上限 {1} を超えています", ["pt-BR"] = "O valor mínimo {0} é maior que o valor máximo {1}"
         },
         ["Core|RecipeStringTooLong"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "字符串值超过最大长度 {0} 字符", ["en-US"] = "String value exceeds the max length of {0} characters", ["ja-JP"] = "文字列の値が最大長 {0} 文字を超えています", ["pt-BR"] = "String value exceeds the max length of {0} characters"
+            ["zh-CN"] = "字符串值超过最大长度 {0} 字符", ["en-US"] = "String value exceeds the max length of {0} characters", ["ja-JP"] = "文字列の値が最大長 {0} 文字を超えています", ["pt-BR"] = "O valor de texto excede o comprimento máximo de {0} caracteres"
         },
         ["Core|RecipeDeviceNotFound"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "设备不存在：{0}", ["en-US"] = "Device not found: {0}", ["ja-JP"] = "設備が見つかりません：{0}", ["pt-BR"] = "Device not found: {0}"
+            ["zh-CN"] = "设备不存在：{0}", ["en-US"] = "Device not found: {0}", ["ja-JP"] = "設備が見つかりません：{0}", ["pt-BR"] = "Dispositivo não encontrado: {0}"
         },
         ["Core|RecipeNotFound"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "配方不存在：{0}", ["en-US"] = "Recipe not found: {0}", ["ja-JP"] = "レシピが見つかりません：{0}", ["pt-BR"] = "Recipe not found: {0}"
+            ["zh-CN"] = "配方不存在：{0}", ["en-US"] = "Recipe not found: {0}", ["ja-JP"] = "レシピが見つかりません：{0}", ["pt-BR"] = "Receita não encontrada: {0}"
         },
         ["Core|RecipeApplyCancelled"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "下发已取消，已回滚", ["en-US"] = "Apply cancelled, rolled back", ["ja-JP"] = "適用をキャンセルし、ロールバックしました", ["pt-BR"] = "Apply cancelled, rolled back"
+            ["zh-CN"] = "下发已取消，已回滚", ["en-US"] = "Apply cancelled, rolled back", ["ja-JP"] = "適用をキャンセルし、ロールバックしました", ["pt-BR"] = "Aplicação cancelada; alterações revertidas"
         },
         ["Core|RecipeWriteInProgress"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "参数 {0} 写入中…", ["en-US"] = "Writing parameter {0}…", ["ja-JP"] = "パラメータ {0} を書き込み中…", ["pt-BR"] = "Writing parameter {0}…"
+            ["zh-CN"] = "参数 {0} 写入中…", ["en-US"] = "Writing parameter {0}…", ["ja-JP"] = "パラメータ {0} を書き込み中…", ["pt-BR"] = "Gravando parâmetro {0}…"
         },
         ["Core|RecipeStringNotRolledBack"] = new Dictionary<string, string>
         {
@@ -8087,23 +8087,23 @@ public static class LocalizationCatalog
         },
         ["Core|RecipeRollbackItemFailed"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "回滚失败：{0}", ["en-US"] = "Rollback failed: {0}", ["ja-JP"] = "ロールバック失敗：{0}", ["pt-BR"] = "Rollback failed: {0}"
+            ["zh-CN"] = "回滚失败：{0}", ["en-US"] = "Rollback failed: {0}", ["ja-JP"] = "ロールバック失敗：{0}", ["pt-BR"] = "Falha ao reverter: {0}"
         },
         ["Core|RecipeRollbackRestored"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "已恢复写入前的值", ["en-US"] = "Restored the value from before the write", ["ja-JP"] = "書き込み前の値に戻しました", ["pt-BR"] = "Restored the value from before the write"
+            ["zh-CN"] = "已恢复写入前的值", ["en-US"] = "Restored the value from before the write", ["ja-JP"] = "書き込み前の値に戻しました", ["pt-BR"] = "Valor anterior à gravação restaurado"
         },
         ["Core|RecipeDeviceRunning"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "设备正在运行，禁止下发配方", ["en-US"] = "Device is running; recipe apply is blocked", ["ja-JP"] = "設備が稼働中のため、レシピを適用できません", ["pt-BR"] = "Device is running; recipe apply is blocked"
+            ["zh-CN"] = "设备正在运行，禁止下发配方", ["en-US"] = "Device is running; recipe apply is blocked", ["ja-JP"] = "設備が稼働中のため、レシピを適用できません", ["pt-BR"] = "Dispositivo em execução; aplicação da receita bloqueada"
         },
         ["Core|RecipeApplyBusy"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "该设备正在下发配方，请等待当前下发完成", ["en-US"] = "A recipe apply is already running on this device; wait for it to finish", ["ja-JP"] = "この設備ではレシピ適用が進行中です。完了までお待ちください", ["pt-BR"] = "A recipe apply is already running on this device; wait for it to finish"
+            ["zh-CN"] = "该设备正在下发配方，请等待当前下发完成", ["en-US"] = "A recipe apply is already running on this device; wait for it to finish", ["ja-JP"] = "この設備ではレシピ適用が進行中です。完了までお待ちください", ["pt-BR"] = "Já há uma aplicação de receita em andamento neste dispositivo; aguarde a conclusão"
         },
         ["Core|RecipeLoadInvalid"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "配方未通过校验，禁止下发：{0}", ["en-US"] = "Recipe failed validation and cannot be applied: {0}", ["ja-JP"] = "レシピが検証を通過していないため、適用できません：{0}", ["pt-BR"] = "Recipe failed validation and cannot be applied: {0}"
+            ["zh-CN"] = "配方未通过校验，禁止下发：{0}", ["en-US"] = "Recipe failed validation and cannot be applied: {0}", ["ja-JP"] = "レシピが検証を通過していないため、適用できません：{0}", ["pt-BR"] = "A receita falhou na validação e não pode ser aplicada: {0}"
         },
         ["Wpf|Language_Portuguese"] = new Dictionary<string, string>
         {
@@ -8399,7 +8399,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Dsm_Bool"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "布尔", ["en-US"] = "Bool", ["ja-JP"] = "ブール", ["pt-BR"] = "Bool"
+            ["zh-CN"] = "布尔", ["en-US"] = "Bool", ["ja-JP"] = "ブール", ["pt-BR"] = "Booleano"
         },
         ["Wpf|Dsm_BoolFalse"] = new Dictionary<string, string>
         {
@@ -8623,11 +8623,11 @@ public static class LocalizationCatalog
         },
         ["Wpf|Dsm_Status"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "状态", ["en-US"] = "Status", ["ja-JP"] = "状態", ["pt-BR"] = "Status"
+            ["zh-CN"] = "状态", ["en-US"] = "Status", ["ja-JP"] = "状態", ["pt-BR"] = "Estado"
         },
         ["Wpf|Dsm_String"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "字符串", ["en-US"] = "String", ["ja-JP"] = "文字列", ["pt-BR"] = "String"
+            ["zh-CN"] = "字符串", ["en-US"] = "String", ["ja-JP"] = "文字列", ["pt-BR"] = "Texto"
         },
         ["Wpf|Dsm_Subtitle"] = new Dictionary<string, string>
         {
@@ -9547,11 +9547,11 @@ public static class LocalizationCatalog
         },
         ["Wpf|Validator_PrimaryStatus"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "状态", ["en-US"] = "Status", ["ja-JP"] = "状態", ["pt-BR"] = "Status"
+            ["zh-CN"] = "状态", ["en-US"] = "Status", ["ja-JP"] = "状態", ["pt-BR"] = "Estado"
         },
         ["Wpf|Validator_PrimaryReset"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "复位", ["en-US"] = "Reset", ["ja-JP"] = "リセット", ["pt-BR"] = "Reset"
+            ["zh-CN"] = "复位", ["en-US"] = "Reset", ["ja-JP"] = "リセット", ["pt-BR"] = "Redefinir"
         },
         ["Wpf|Validator_PrimaryRecipe"] = new Dictionary<string, string>
         {
@@ -10891,7 +10891,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Qm_Status"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "状态", ["en-US"] = "Status", ["ja-JP"] = "状態", ["pt-BR"] = "Status"
+            ["zh-CN"] = "状态", ["en-US"] = "Status", ["ja-JP"] = "状態", ["pt-BR"] = "Estado"
         },
         ["Wpf|Qm_DetailTitle"] = new Dictionary<string, string>
         {
@@ -10899,7 +10899,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Qm_ItemName"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "检验项", ["en-US"] = "Item", ["ja-JP"] = "検査項目", ["pt-BR"] = "Item"
+            ["zh-CN"] = "检验项", ["en-US"] = "Item", ["ja-JP"] = "検査項目", ["pt-BR"] = "Item de inspeção"
         },
         ["Wpf|Qm_Unit"] = new Dictionary<string, string>
         {
@@ -10991,7 +10991,7 @@ public static class LocalizationCatalog
         },
         ["Wpf|Qm_Type_FQC"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "成品检验", ["en-US"] = "Final (FQC)", ["ja-JP"] = "完成品検査（FQC）", ["pt-BR"] = "Final (FQC)"
+            ["zh-CN"] = "成品检验", ["en-US"] = "Final (FQC)", ["ja-JP"] = "完成品検査（FQC）", ["pt-BR"] = "Inspeção final (FQC)"
         },
         ["Wpf|Qm_Type_OQC"] = new Dictionary<string, string>
         {
@@ -11617,6 +11617,1362 @@ public static class LocalizationCatalog
         {
             ["zh-CN"] = "创建人", ["en-US"] = "Created By", ["ja-JP"] = "作成者", ["pt-BR"] = "Criado por"
         },
+        ["Wpf|AssistantUi_TabChat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "智能问答", ["en-US"] = "AI Q&A", ["ja-JP"] = "AI 質問応答", ["pt-BR"] = "Perguntas e respostas de IA"
+        },
+        ["Wpf|AssistantUi_TabDiscovery"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "主动发现", ["en-US"] = "Proactive insights", ["ja-JP"] = "アクティブ検出", ["pt-BR"] = "Detecção proativa"
+        },
+        ["Wpf|AssistantUi_TabDiagnosis"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障诊断", ["en-US"] = "Fault diagnosis", ["ja-JP"] = "故障診断", ["pt-BR"] = "Diagnóstico de falhas"
+        },
+        ["Wpf|AssistantUi_TabReports"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分析报告", ["en-US"] = "Analysis reports", ["ja-JP"] = "分析レポート", ["pt-BR"] = "Relatórios de análise"
+        },
+        ["Wpf|AssistantUi_TabKnowledge"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备知识库", ["en-US"] = "Equipment knowledge base", ["ja-JP"] = "設備ナレッジベース", ["pt-BR"] = "Base de conhecimento de equipamentos"
+        },
+        ["Wpf|AssistantUi_PageTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "AI 助手", ["en-US"] = "AI Assistant", ["ja-JP"] = "AI アシスタント", ["pt-BR"] = "Assistente de IA"
+        },
+        ["Wpf|AssistantUi_ActionViewRawData"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "查看原始数据", ["en-US"] = "View raw data", ["ja-JP"] = "生データを表示", ["pt-BR"] = "Ver dados brutos"
+        },
+        ["Wpf|AssistantUi_ActionViewTrendChart"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "查看趋势图", ["en-US"] = "View trend chart", ["ja-JP"] = "トレンドグラフを表示", ["pt-BR"] = "Ver gráfico de tendência"
+        },
+        ["Wpf|AssistantUi_ActionOpenAlarmCenter"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "跳转报警页面", ["en-US"] = "Go to alarms", ["ja-JP"] = "アラーム画面へ移動", ["pt-BR"] = "Ir para alarmes"
+        },
+        ["Wpf|AssistantUi_ActionOpenDeviceDetail"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "跳转设备详情", ["en-US"] = "Go to device detail", ["ja-JP"] = "設備詳細へ移動", ["pt-BR"] = "Ir para detalhes do dispositivo"
+        },
+        ["Wpf|AssistantUi_ActionComparePreviousShift"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "对比上一班次", ["en-US"] = "Compare with previous shift", ["ja-JP"] = "前回シフトと比較", ["pt-BR"] = "Comparar com turno anterior"
+        },
+        ["Wpf|AssistantUi_ActionExportReport"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出分析报告", ["en-US"] = "Export analysis report", ["ja-JP"] = "分析レポートをエクスポート", ["pt-BR"] = "Exportar relatório de análise"
+        },
+        ["Wpf|AssistantUi_ActionCreateFollowUpTask"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "创建跟踪任务", ["en-US"] = "Create follow-up task", ["ja-JP"] = "フォローアップタスクを作成", ["pt-BR"] = "Criar tarefa de acompanhamento"
+        },
+        ["Wpf|AssistantUi_ActionMarkCorrect"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "标记分析正确", ["en-US"] = "Mark analysis correct", ["ja-JP"] = "分析を正しいとマーク", ["pt-BR"] = "Marcar análise como correta"
+        },
+        ["Wpf|AssistantUi_ActionMarkWrong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "标记分析错误", ["en-US"] = "Mark analysis incorrect", ["ja-JP"] = "分析を誤りとマーク", ["pt-BR"] = "Marcar análise como incorreta"
+        },
+        ["Wpf|AssistantUi_DetailClose"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "关闭", ["en-US"] = "Close", ["ja-JP"] = "閉じる", ["pt-BR"] = "Fechar"
+        },
+        ["Wpf|AssistantUi_RawDataTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "查看原始数据", ["en-US"] = "View raw data", ["ja-JP"] = "生データを表示", ["pt-BR"] = "Ver dados brutos"
+        },
+        ["Wpf|AssistantUi_RawDataEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "本次回答没有可展示的原始查询记录。", ["en-US"] = "No raw query records to display for this answer.", ["ja-JP"] = "この回答には表示可能な生のクエリ記録がありません。", ["pt-BR"] = "Não há registros de consulta bruta para exibir nesta resposta."
+        },
+        ["Wpf|AssistantUi_TrendChartTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "趋势图", ["en-US"] = "Trend chart", ["ja-JP"] = "トレンドグラフ", ["pt-BR"] = "Gráfico de tendência"
+        },
+        ["Wpf|AssistantUi_TrendChartShown"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已生成趋势图。", ["en-US"] = "Trend chart generated.", ["ja-JP"] = "トレンドグラフを生成しました。", ["pt-BR"] = "Gráfico de tendência gerado."
+        },
+        ["Wpf|AssistantUi_TrendChartEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前回答没有可用于绘制趋势图的数据。", ["en-US"] = "No data available in this answer to plot a trend chart.", ["ja-JP"] = "この回答にはトレンドグラフ用のデータがありません。", ["pt-BR"] = "Não há dados nesta resposta para gerar um gráfico de tendência."
+        },
+        ["Wpf|AssistantUi_ComparePreviousShiftQuestion"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请对比上一班次和当前班次的产量、合格率和报警时长。", ["en-US"] = "Compare output, yield rate and alarm duration between the previous and current shifts.", ["ja-JP"] = "前回シフトと現在シフトの生産量、良品率、アラーム継続時間を比較してください。", ["pt-BR"] = "Compare a produção, a taxa de aprovação e a duração dos alarmes entre o turno anterior e o atual."
+        },
+        ["Wpf|AssistantUi_OpenAlarmCenterDone"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已跳转到报警页面。", ["en-US"] = "Navigated to the alarm page.", ["ja-JP"] = "アラーム画面へ移動しました。", ["pt-BR"] = "Navegado para a página de alarmes."
+        },
+        ["Wpf|AssistantUi_OpenDeviceDetailDone"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已跳转到设备详情。", ["en-US"] = "Navigated to the device detail page.", ["ja-JP"] = "設備詳細へ移動しました。", ["pt-BR"] = "Navegado para os detalhes do dispositivo."
+        },
+        ["Wpf|AssistantUi_ExportAnalysisTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "AI 分析报告", ["en-US"] = "AI Analysis Report", ["ja-JP"] = "AI 分析レポート", ["pt-BR"] = "Relatório de análise de IA"
+        },
+        ["Wpf|AssistantUi_ExportSucceeded"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已导出分析报告：{0}", ["en-US"] = "Analysis report exported: {0}", ["ja-JP"] = "分析レポートをエクスポートしました：{0}", ["pt-BR"] = "Relatório de análise exportado: {0}"
+        },
+        ["Wpf|AssistantUi_ExportFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出分析报告失败：{0}", ["en-US"] = "Failed to export analysis report: {0}", ["ja-JP"] = "分析レポートのエクスポートに失敗しました：{0}", ["pt-BR"] = "Falha ao exportar relatório de análise: {0}"
+        },
+        ["Wpf|AssistantUi_MarkedCorrect"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已标记为分析正确。", ["en-US"] = "Marked as correct analysis.", ["ja-JP"] = "分析が正しいとマークしました。", ["pt-BR"] = "Marcado como análise correta."
+        },
+        ["Wpf|AssistantUi_MarkedWrong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已标记为分析错误。", ["en-US"] = "Marked as incorrect analysis.", ["ja-JP"] = "分析が誤りとマークしました。", ["pt-BR"] = "Marcado como análise incorreta."
+        },
+        ["Wpf|AssistantUi_MarkedCorrectShort"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已标记正确", ["en-US"] = "Marked correct", ["ja-JP"] = "正解をマーク済み", ["pt-BR"] = "Marcado como correto"
+        },
+        ["Wpf|AssistantUi_MarkedWrongShort"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已标记错误", ["en-US"] = "Marked incorrect", ["ja-JP"] = "誤りをマーク済み", ["pt-BR"] = "Marcado como incorreto"
+        },
+        ["Wpf|AssistantUi_TrackingTaskTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "跟踪：{0}", ["en-US"] = "Follow-up: {0}", ["ja-JP"] = "フォローアップ：{0}", ["pt-BR"] = "Acompanhamento: {0}"
+        },
+        ["Wpf|AssistantUi_TrackingTaskCreated"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已创建跟踪任务：{0}", ["en-US"] = "Follow-up task created: {0}", ["ja-JP"] = "フォローアップタスクを作成しました：{0}", ["pt-BR"] = "Tarefa de acompanhamento criada: {0}"
+        },
+        ["Wpf|AssistantUi_TrackingTaskUnavailable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前环境没有配置跟踪任务服务。", ["en-US"] = "Follow-up task service is not configured in this environment.", ["ja-JP"] = "この環境ではフォローアップタスクサービスが設定されていません。", ["pt-BR"] = "O serviço de tarefas de acompanhamento não está configurado neste ambiente."
+        },
+        ["Wpf|AssistantUi_TrackingTaskFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "创建跟踪任务失败：{0}", ["en-US"] = "Failed to create follow-up task: {0}", ["ja-JP"] = "フォローアップタスクの作成に失敗しました：{0}", ["pt-BR"] = "Falha ao criar tarefa de acompanhamento: {0}"
+        },
+        ["Wpf|AssistantUi_ProgressReadDevice"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已读取设备运行状态", ["en-US"] = "Read equipment status", ["ja-JP"] = "設備の稼働状態を読み取りました", ["pt-BR"] = "Status do equipamento lido"
+        },
+        ["Wpf|AssistantUi_ProgressQueryProduction"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已查询生产数据", ["en-US"] = "Queried production data", ["ja-JP"] = "生産データを照会しました", ["pt-BR"] = "Dados de produção consultados"
+        },
+        ["Wpf|AssistantUi_ProgressQueryAlarms"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已查询报警记录", ["en-US"] = "Queried alarm records", ["ja-JP"] = "アラーム記録を照会しました", ["pt-BR"] = "Registros de alarmes consultados"
+        },
+        ["Wpf|AssistantUi_ProgressDowntime"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已完成停机时间计算", ["en-US"] = "Calculated downtime", ["ja-JP"] = "停止時間の計算が完了しました", ["pt-BR"] = "Tempo de parada calculado"
+        },
+        ["Wpf|AssistantUi_ProgressQuality"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已查询质量数据", ["en-US"] = "Queried quality data", ["ja-JP"] = "品質データを照会しました", ["pt-BR"] = "Dados de qualidade consultados"
+        },
+        ["Wpf|AssistantUi_ProgressOrders"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已查询工单进度", ["en-US"] = "Queried work order progress", ["ja-JP"] = "作業指示の進捗を照会しました", ["pt-BR"] = "Progresso das ordens de produção consultado"
+        },
+        ["Wpf|AssistantUi_ProgressKnowledge"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已检索设备知识库", ["en-US"] = "Searched equipment knowledge base", ["ja-JP"] = "設備ナレッジベースを検索しました", ["pt-BR"] = "Base de conhecimento pesquisada"
+        },
+        ["Wpf|AssistantUi_ProgressWeb"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已联网检索", ["en-US"] = "Searched the web", ["ja-JP"] = "Web を検索しました", ["pt-BR"] = "Pesquisa na Web concluída"
+        },
+        ["Wpf|AssistantUi_ProgressSql"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已查询数据库", ["en-US"] = "Queried the database", ["ja-JP"] = "データベースを照会しました", ["pt-BR"] = "Banco de dados consultado"
+        },
+        ["Wpf|AssistantUi_ProgressChart"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已生成趋势图", ["en-US"] = "Generated trend chart", ["ja-JP"] = "トレンドグラフを生成しました", ["pt-BR"] = "Gráfico de tendência gerado"
+        },
+        ["Wpf|AssistantUi_ProgressMemory"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已读取历史记忆", ["en-US"] = "Loaded conversation memory", ["ja-JP"] = "過去の記憶を読み込みました", ["pt-BR"] = "Memória histórica carregada"
+        },
+        ["Wpf|AssistantUi_ProgressDiagnosis"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已完成根因分析", ["en-US"] = "Completed root cause analysis", ["ja-JP"] = "根本原因分析が完了しました", ["pt-BR"] = "Análise de causa raiz concluída"
+        },
+        ["Wpf|AssistantUi_ProgressExecutedFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已执行查询：{0}", ["en-US"] = "Executed query: {0}", ["ja-JP"] = "クエリを実行しました：{0}", ["pt-BR"] = "Consulta executada: {0}"
+        },
+        ["Wpf|AssistantUi_GeneratingAnswer"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "正在生成回答", ["en-US"] = "Generating answer", ["ja-JP"] = "回答を生成中", ["pt-BR"] = "Gerando resposta"
+        },
+        ["Wpf|AssistantUi_GeneratedAnswer"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已生成回答", ["en-US"] = "Answer generated", ["ja-JP"] = "回答を生成しました", ["pt-BR"] = "Resposta gerada"
+        },
+        ["Wpf|AssistantUi_GeneratingReport"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "正在生成分析报告", ["en-US"] = "Generating analysis report", ["ja-JP"] = "分析レポートを生成中", ["pt-BR"] = "Gerando relatório de análise"
+        },
+        ["Wpf|AssistantUi_GeneratedReport"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已生成分析报告", ["en-US"] = "Analysis report generated", ["ja-JP"] = "分析レポートを生成しました", ["pt-BR"] = "Relatório de análise gerado"
+        },
+        ["Wpf|AssistantUi_ProgressTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分析执行过程", ["en-US"] = "Analysis steps", ["ja-JP"] = "分析実行過程", ["pt-BR"] = "Etapas da análise"
+        },
+        ["Wpf|AssistantUi_RawHeaderFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "查询时间：{0:yyyy-MM-dd HH:mm:ss}", ["en-US"] = "Query time: {0:yyyy-MM-dd HH:mm:ss}", ["ja-JP"] = "照会時刻：{0:yyyy-MM-dd HH:mm:ss}", ["pt-BR"] = "Hora da consulta: {0:yyyy-MM-dd HH:mm:ss}"
+        },
+        ["Wpf|AssistantUi_RawToolLineFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "[{0}] {1}（{2}）", ["en-US"] = "[{0}] {1} ({2})", ["ja-JP"] = "[{0}] {1}（{2}）", ["pt-BR"] = "[{0}] {1} ({2})"
+        },
+        ["Wpf|AssistantUi_RawArgsLineFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "参数：{0}", ["en-US"] = "Arguments: {0}", ["ja-JP"] = "パラメータ：{0}", ["pt-BR"] = "Parâmetros: {0}"
+        },
+        ["Wpf|AssistantUi_RawResultLineFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "结果：{0}", ["en-US"] = "Result: {0}", ["ja-JP"] = "結果：{0}", ["pt-BR"] = "Resultado: {0}"
+        },
+        ["Wpf|AssistantUi_RawStatusOk"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "成功", ["en-US"] = "Success", ["ja-JP"] = "成功", ["pt-BR"] = "Sucesso"
+        },
+        ["Wpf|AssistantUi_RawStatusEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "没有查到", ["en-US"] = "No results", ["ja-JP"] = "該当なし", ["pt-BR"] = "Sem resultados"
+        },
+        ["Wpf|AssistantUi_RawStatusFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "失败", ["en-US"] = "Failed", ["ja-JP"] = "失敗", ["pt-BR"] = "Falhou"
+        },
+        ["Wpf|AssistantUi_RawStatusDenied"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "无权限", ["en-US"] = "Denied", ["ja-JP"] = "権限なし", ["pt-BR"] = "Sem permissão"
+        },
+        ["Wpf|AssistantUi_RawStatusLimit"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已达上限", ["en-US"] = "Limit reached", ["ja-JP"] = "上限に達しました", ["pt-BR"] = "Limite atingido"
+        },
+        ["Wpf|AssistantUi_RawStatusTimeout"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "超时", ["en-US"] = "Timeout", ["ja-JP"] = "タイムアウト", ["pt-BR"] = "Tempo limite"
+        },
+        ["Wpf|AssistantUi_RawStatusDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "重复调用", ["en-US"] = "Duplicate call", ["ja-JP"] = "重複呼び出し", ["pt-BR"] = "Chamada duplicada"
+        },
+        ["Wpf|AssistantUi_RawStatusOther"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已执行", ["en-US"] = "Executed", ["ja-JP"] = "実行済み", ["pt-BR"] = "Executado"
+        },
+        ["Wpf|AssistantUi_DiscoveryTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "主动发现", ["en-US"] = "Proactive insights", ["ja-JP"] = "アクティブ検出", ["pt-BR"] = "Detecção proativa"
+        },
+        ["Wpf|AssistantUi_DiscoveryHint"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "后台自动检测异常与改善机会，展开卡片查看分析证据和处理状态。", ["en-US"] = "Background detection of anomalies and improvement opportunities. Expand a card to view evidence and status.", ["ja-JP"] = "バックグラウンドで異常と改善機会を自動検出します。カードを展開して根拠と処理状況を確認してください。", ["pt-BR"] = "Detecção automática de anomalias e oportunidades de melhoria. Expanda um cartão para ver evidências e situação."
+        },
+        ["Wpf|AssistantUi_DiscoveryRefresh"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "刷新", ["en-US"] = "Refresh", ["ja-JP"] = "更新", ["pt-BR"] = "Atualizar"
+        },
+        ["Wpf|AssistantUi_DiscoveryEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前没有发现异常或改善机会。", ["en-US"] = "No anomalies or improvement opportunities detected.", ["ja-JP"] = "異常や改善機会は検出されていません。", ["pt-BR"] = "Nenhuma anomalia ou oportunidade de melhoria detectada."
+        },
+        ["Wpf|AssistantUi_DiscoveryDisabled"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "主动监测未启用，可在系统设置中开启。", ["en-US"] = "Proactive monitoring is disabled. Enable it in system settings.", ["ja-JP"] = "アクティブ監視は無効です。システム設定で有効にできます。", ["pt-BR"] = "A monitoração proativa está desativada. Ative-a nas configurações do sistema."
+        },
+        ["Wpf|AssistantUi_DiscoverySummaryFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "共 {0} 项，其中高 {1} 项、中 {2} 项、低 {3} 项、建议 {4} 项", ["en-US"] = "Total {0}: {1} high, {2} medium, {3} low, {4} suggestions", ["ja-JP"] = "合計 {0} 件（高 {1}・中 {2}・低 {3}・提案 {4}）", ["pt-BR"] = "Total de {0}: {1} altas, {2} médias, {3} baixas, {4} sugestões"
+        },
+        ["Wpf|AssistantUi_DiscoveryLastUpdatedFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "最近刷新：{0:HH:mm:ss}", ["en-US"] = "Last refreshed: {0:HH:mm:ss}", ["ja-JP"] = "最終更新：{0:HH:mm:ss}", ["pt-BR"] = "Última atualização: {0:HH:mm:ss}"
+        },
+        ["Wpf|AssistantUi_SeverityHigh"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "高", ["en-US"] = "High", ["ja-JP"] = "高", ["pt-BR"] = "Alta"
+        },
+        ["Wpf|AssistantUi_SeverityMedium"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "中", ["en-US"] = "Medium", ["ja-JP"] = "中", ["pt-BR"] = "Média"
+        },
+        ["Wpf|AssistantUi_SeverityLow"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "低", ["en-US"] = "Low", ["ja-JP"] = "低", ["pt-BR"] = "Baixa"
+        },
+        ["Wpf|AssistantUi_SeveritySuggestion"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "建议", ["en-US"] = "Suggestion", ["ja-JP"] = "提案", ["pt-BR"] = "Sugestão"
+        },
+        ["Wpf|AssistantUi_DiscoveryStatusPending"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "待处理", ["en-US"] = "Pending", ["ja-JP"] = "未処理", ["pt-BR"] = "Pendente"
+        },
+        ["Wpf|AssistantUi_DiscoveryStatusAnalyzed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已分析", ["en-US"] = "Analyzed", ["ja-JP"] = "分析済み", ["pt-BR"] = "Analisado"
+        },
+        ["Wpf|AssistantUi_DiscoveryStatusIgnored"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已忽略", ["en-US"] = "Ignored", ["ja-JP"] = "無視済み", ["pt-BR"] = "Ignorado"
+        },
+        ["Wpf|AssistantUi_DiscoveryStatusTracked"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "跟踪中", ["en-US"] = "Tracking", ["ja-JP"] = "追跡中", ["pt-BR"] = "Em acompanhamento"
+        },
+        ["Wpf|AssistantUi_DiscoveryLabelDevice"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备", ["en-US"] = "Equipment", ["ja-JP"] = "設備", ["pt-BR"] = "Equipamento"
+        },
+        ["Wpf|AssistantUi_DiscoveryLabelDuration"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "持续时间", ["en-US"] = "Duration", ["ja-JP"] = "継続時間", ["pt-BR"] = "Duração"
+        },
+        ["Wpf|AssistantUi_DiscoveryLabelStatus"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "处理状态", ["en-US"] = "Status", ["ja-JP"] = "処理状況", ["pt-BR"] = "Situação"
+        },
+        ["Wpf|AssistantUi_DiscoveryLabelEvidence"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分析证据", ["en-US"] = "Analysis evidence", ["ja-JP"] = "分析根拠", ["pt-BR"] = "Evidências da análise"
+        },
+        ["Wpf|AssistantUi_DiscoveryExpand"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "展开证据", ["en-US"] = "Show evidence", ["ja-JP"] = "根拠を展開", ["pt-BR"] = "Mostrar evidências"
+        },
+        ["Wpf|AssistantUi_DiscoveryCollapse"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "收起证据", ["en-US"] = "Hide evidence", ["ja-JP"] = "根拠を閉じる", ["pt-BR"] = "Ocultar evidências"
+        },
+        ["Wpf|AssistantUi_DiscoveryAnalyze"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分析原因", ["en-US"] = "Analyze cause", ["ja-JP"] = "原因を分析", ["pt-BR"] = "Analisar causa"
+        },
+        ["Wpf|AssistantUi_DiscoveryIgnore"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "暂时忽略", ["en-US"] = "Ignore for now", ["ja-JP"] = "一時的に無視", ["pt-BR"] = "Ignorar por enquanto"
+        },
+        ["Wpf|AssistantUi_DiscoveryDurationEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "—", ["en-US"] = "—", ["ja-JP"] = "—", ["pt-BR"] = "—"
+        },
+        ["Wpf|AssistantUi_DiscoveryDurationMinutes"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} 分钟", ["en-US"] = "{0} min", ["ja-JP"] = "{0} 分", ["pt-BR"] = "{0} minutos"
+        },
+        ["Wpf|AssistantUi_DiscoveryMetricFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}：{1}{2}", ["en-US"] = "{0}: {1}{2}", ["ja-JP"] = "{0}：{1}{2}", ["pt-BR"] = "{0}: {1}{2}"
+        },
+        ["Wpf|AssistantUi_DiscoveryMetricBaselineFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}：{1}{2}（基线 {3}{4}）", ["en-US"] = "{0}: {1}{2} (baseline {3}{4})", ["ja-JP"] = "{0}：{1}{2}（基準 {3}{4}）", ["pt-BR"] = "{0}: {1}{2} (linha de base {3}{4})"
+        },
+        ["Wpf|AssistantUi_DiscoverySuggestionTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "存在产能改善机会", ["en-US"] = "Productivity improvement opportunity", ["ja-JP"] = "生産性改善の機会があります", ["pt-BR"] = "Oportunidade de melhoria de produtividade"
+        },
+        ["Wpf|AssistantUi_DiscoverySuggestionSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前 OEE {0:0.0}%，待机占比 {1:0.0}%，建议排查待机与微停机损失。", ["en-US"] = "Current OEE {0:0.0}%, idle share {1:0.0}%. Check idle and micro-stoppage losses.", ["ja-JP"] = "現在の OEE {0:0.0}%、待機割合 {1:0.0}%。待機と微停止の損失を確認してください。", ["pt-BR"] = "OEE atual {0:0.0}%, parcela ociosa {1:0.0}%. Verifique perdas por espera e microparadas."
+        },
+        ["Wpf|AssistantUi_DiscoverySuggestionAction"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请分析{0}的产能改善机会，并给出可执行的改善建议。", ["en-US"] = "Analyze productivity improvement opportunities for {0} and provide actionable recommendations.", ["ja-JP"] = "{0} の生産性改善機会を分析し、実行可能な改善提案を提示してください。", ["pt-BR"] = "Analise oportunidades de melhoria de produtividade para {0} e forneça recomendações práticas."
+        },
+        ["Wpf|AssistantUi_DiscoveryAnalyzeQuestion"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请分析{0}出现「{1}」的原因，并给出排查建议。", ["en-US"] = "Analyze why '{1}' occurred on {0} and suggest checks.", ["ja-JP"] = "{0} で「{1}」が発生した原因を分析し、調査手順を提案してください。", ["pt-BR"] = "Analise por que '{1}' ocorreu em {0} e sugira verificações."
+        },
+        ["Wpf|AssistantUi_DiscoveryActionDone"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已转入智能问答分析。", ["en-US"] = "Switched to AI Q&A for analysis.", ["ja-JP"] = "AI 質問応答での分析に切り替えました。", ["pt-BR"] = "Encaminhado para análise no assistente de IA."
+        },
+        ["Wpf|AssistantUi_DiagnosisTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障诊断", ["en-US"] = "Fault diagnosis", ["ja-JP"] = "故障診断", ["pt-BR"] = "Diagnóstico de falhas"
+        },
+        ["Wpf|AssistantUi_DiagnosisHint"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "把连续报警归组为事件，识别首发报警，结合历史共现、条件概率、相似序列与维修反馈给出带证据的根因分析。", ["en-US"] = "Groups consecutive alarms into events, identifies the first-out alarm, and combines historical co-occurrence, conditional probability, similar sequences and maintenance feedback into evidence-based root cause analysis.", ["ja-JP"] = "連続アラームをイベントにまとめ、最初のアラームを特定し、過去の同時発生・条件付き確率・類似シーケンス・保守フィードバックを組み合わせて根拠付きの根本原因分析を行います。", ["pt-BR"] = "Agrupa alarmes consecutivos em eventos, identifica o alarme inicial e combina coocorrência histórica, probabilidade condicional, sequências semelhantes e retorno da manutenção em análise de causa raiz com evidências."
+        },
+        ["Wpf|AssistantUi_DiagnosisDeviceLabel"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备", ["en-US"] = "Equipment", ["ja-JP"] = "設備", ["pt-BR"] = "Equipamento"
+        },
+        ["Wpf|AssistantUi_DiagnosisPeriodLabel"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "时间范围", ["en-US"] = "Time range", ["ja-JP"] = "期間", ["pt-BR"] = "Período"
+        },
+        ["Wpf|AssistantUi_DiagnosisRun"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "开始诊断", ["en-US"] = "Start diagnosis", ["ja-JP"] = "診断を開始", ["pt-BR"] = "Iniciar diagnóstico"
+        },
+        ["Wpf|AssistantUi_DiagnosisEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "选择设备和时间范围后开始诊断，查看报警时间轴与根因分析。", ["en-US"] = "Select equipment and a time range to start diagnosis and view the alarm timeline and root cause analysis.", ["ja-JP"] = "設備と期間を選択して診断を開始し、アラームタイムラインと根本原因分析を確認してください。", ["pt-BR"] = "Selecione o equipamento e o período para iniciar o diagnóstico e ver a linha do tempo de alarmes e a análise de causa raiz."
+        },
+        ["Wpf|AssistantUi_DiagnosisLoading"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "正在分析报警事件…", ["en-US"] = "Analyzing alarm events…", ["ja-JP"] = "アラームイベントを分析中…", ["pt-BR"] = "Analisando eventos de alarme…"
+        },
+        ["Wpf|AssistantUi_DiagnosisAllDevices"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "全部设备", ["en-US"] = "All equipment", ["ja-JP"] = "全設備", ["pt-BR"] = "Todos os equipamentos"
+        },
+        ["Wpf|AssistantUi_DiagnosisPeriodToday"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "今天", ["en-US"] = "Today", ["ja-JP"] = "今日", ["pt-BR"] = "Hoje"
+        },
+        ["Wpf|AssistantUi_DiagnosisPeriodYesterday"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "昨天", ["en-US"] = "Yesterday", ["ja-JP"] = "昨日", ["pt-BR"] = "Ontem"
+        },
+        ["Wpf|AssistantUi_DiagnosisPeriodCurrentShift"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前班次", ["en-US"] = "Current shift", ["ja-JP"] = "現在シフト", ["pt-BR"] = "Turno atual"
+        },
+        ["Wpf|AssistantUi_DiagnosisPeriodLast24"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "最近 24 小时", ["en-US"] = "Last 24 hours", ["ja-JP"] = "直近 24 時間", ["pt-BR"] = "Últimas 24 horas"
+        },
+        ["Wpf|AssistantUi_DiagnosisPeriodTodayQuery"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "今天", ["en-US"] = "Today", ["ja-JP"] = "今日", ["pt-BR"] = "Hoje"
+        },
+        ["Wpf|AssistantUi_DiagnosisPeriodYesterdayQuery"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "昨天", ["en-US"] = "Yesterday", ["ja-JP"] = "昨日", ["pt-BR"] = "Ontem"
+        },
+        ["Wpf|AssistantUi_DiagnosisPeriodCurrentShiftQuery"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前班次", ["en-US"] = "Current shift", ["ja-JP"] = "現在シフト", ["pt-BR"] = "Turno atual"
+        },
+        ["Wpf|AssistantUi_DiagnosisTimelineTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警时间轴", ["en-US"] = "Alarm timeline", ["ja-JP"] = "アラームタイムライン", ["pt-BR"] = "Linha do tempo de alarmes"
+        },
+        ["Wpf|AssistantUi_DiagnosisCausesTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "根因分析", ["en-US"] = "Root cause analysis", ["ja-JP"] = "根本原因分析", ["pt-BR"] = "Análise de causa raiz"
+        },
+        ["Wpf|AssistantUi_DiagnosisNoTimeline"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "没有报警时间轴记录。", ["en-US"] = "No alarm timeline records.", ["ja-JP"] = "アラームタイムラインの記録がありません。", ["pt-BR"] = "Não há registros na linha do tempo de alarmes."
+        },
+        ["Wpf|AssistantUi_DiagnosisFirstOut"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "首发报警", ["en-US"] = "First-out alarm", ["ja-JP"] = "最初のアラーム", ["pt-BR"] = "Alarme inicial"
+        },
+        ["Wpf|AssistantUi_DiagnosisAlarmCountFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "共 {0} 条报警", ["en-US"] = "{0} alarms in total", ["ja-JP"] = "アラーム合計 {0} 件", ["pt-BR"] = "{0} alarmes no total"
+        },
+        ["Wpf|AssistantUi_DiagnosisConfidenceFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "置信度 {0:0}%", ["en-US"] = "Confidence {0:0}%", ["ja-JP"] = "信頼度 {0:0}%", ["pt-BR"] = "Confiança {0:0}%"
+        },
+        ["Wpf|AssistantUi_DiagnosisEvidenceTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "证据", ["en-US"] = "Evidence", ["ja-JP"] = "根拠", ["pt-BR"] = "Evidências"
+        },
+        ["Wpf|AssistantUi_DiagnosisChecksTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "建议排查", ["en-US"] = "Recommended checks", ["ja-JP"] = "推奨調査項目", ["pt-BR"] = "Verificações recomendadas"
+        },
+        ["Wpf|AssistantUi_DiagnosisSourceLabel"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "来源", ["en-US"] = "Source", ["ja-JP"] = "出典", ["pt-BR"] = "Fonte"
+        },
+        ["Wpf|AssistantUi_DiagnosisSourceFeedback"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修反馈", ["en-US"] = "Maintenance feedback", ["ja-JP"] = "保守フィードバック", ["pt-BR"] = "Retorno da manutenção"
+        },
+        ["Wpf|AssistantUi_DiagnosisSourceStatistics"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史统计", ["en-US"] = "Historical statistics", ["ja-JP"] = "過去の統計", ["pt-BR"] = "Estatísticas históricas"
+        },
+        ["Wpf|AssistantUi_DiagnosisGeneratedAtFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分析时间：{0:yyyy-MM-dd HH:mm:ss}", ["en-US"] = "Analyzed at: {0:yyyy-MM-dd HH:mm:ss}", ["ja-JP"] = "分析時刻：{0:yyyy-MM-dd HH:mm:ss}", ["pt-BR"] = "Analisado em: {0:yyyy-MM-dd HH:mm:ss}"
+        },
+        ["Wpf|AssistantUi_DiagnosisNoAlarmText"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "所选范围没有报警", ["en-US"] = "No alarms in the selected range", ["ja-JP"] = "選択範囲にアラームはありません", ["pt-BR"] = "Nenhum alarme no período selecionado"
+        },
+        ["Wpf|AssistantUi_DiagnosisExportTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出诊断报告", ["en-US"] = "Export diagnosis report", ["ja-JP"] = "診断レポートをエクスポート", ["pt-BR"] = "Exportar relatório de diagnóstico"
+        },
+        ["Wpf|AssistantUi_DiagnosisExportSucceeded"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已导出诊断报告：{0}", ["en-US"] = "Diagnosis report exported: {0}", ["ja-JP"] = "診断レポートをエクスポートしました：{0}", ["pt-BR"] = "Relatório de diagnóstico exportado: {0}"
+        },
+        ["Wpf|AssistantUi_DiagnosisExportFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出诊断报告失败：{0}", ["en-US"] = "Failed to export diagnosis report: {0}", ["ja-JP"] = "診断レポートのエクスポートに失敗しました：{0}", ["pt-BR"] = "Falha ao exportar relatório de diagnóstico: {0}"
+        },
+        ["Wpf|AssistantUi_DiagnosisUnavailable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前环境没有配置根因分析服务。", ["en-US"] = "Root cause analysis service is not configured in this environment.", ["ja-JP"] = "この環境では根本原因分析サービスが設定されていません。", ["pt-BR"] = "O serviço de análise de causa raiz não está configurado neste ambiente."
+        },
+        ["Wpf|AssistantUi_DiagnosisFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "诊断失败：{0}", ["en-US"] = "Diagnosis failed: {0}", ["ja-JP"] = "診断に失敗しました：{0}", ["pt-BR"] = "Falha no diagnóstico: {0}"
+        },
+        ["Wpf|AssistantUi_DiagnosisTimeLineFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "时间：{0}", ["en-US"] = "Time: {0}", ["ja-JP"] = "時刻：{0}", ["pt-BR"] = "Hora: {0}"
+        },
+        ["Wpf|AssistantUi_ReportsTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分析报告", ["en-US"] = "Analysis reports", ["ja-JP"] = "分析レポート", ["pt-BR"] = "Relatórios de análise"
+        },
+        ["Wpf|AssistantUi_ReportsHint"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "按设备生成日报、周报与交接班报告，可导出为 Markdown 文件并保留历史记录。", ["en-US"] = "Generate daily, weekly and shift handover reports per equipment, export as Markdown and keep history.", ["ja-JP"] = "設備ごとに日報・週報・引き継ぎ報告を生成し、Markdown でエクスポートして履歴を保存できます。", ["pt-BR"] = "Gere relatórios diários, semanais e de passagem de turno por equipamento, exporte em Markdown e mantenha o histórico."
+        },
+        ["Wpf|AssistantUi_ReportKindLabel"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报告类型", ["en-US"] = "Report type", ["ja-JP"] = "レポート種別", ["pt-BR"] = "Tipo de relatório"
+        },
+        ["Wpf|AssistantUi_ReportDeviceLabel"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备", ["en-US"] = "Equipment", ["ja-JP"] = "設備", ["pt-BR"] = "Equipamento"
+        },
+        ["Wpf|AssistantUi_ReportDaily"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "日报", ["en-US"] = "Daily report", ["ja-JP"] = "日報", ["pt-BR"] = "Relatório diário"
+        },
+        ["Wpf|AssistantUi_ReportWeekly"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "周报", ["en-US"] = "Weekly report", ["ja-JP"] = "週報", ["pt-BR"] = "Relatório semanal"
+        },
+        ["Wpf|AssistantUi_ReportHandover"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "交接班报告", ["en-US"] = "Shift handover report", ["ja-JP"] = "引き継ぎ報告", ["pt-BR"] = "Relatório de passagem de turno"
+        },
+        ["Wpf|AssistantUi_ReportGenerate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生成报告", ["en-US"] = "Generate report", ["ja-JP"] = "レポートを生成", ["pt-BR"] = "Gerar relatório"
+        },
+        ["Wpf|AssistantUi_ReportExport"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出报告", ["en-US"] = "Export report", ["ja-JP"] = "レポートをエクスポート", ["pt-BR"] = "Exportar relatório"
+        },
+        ["Wpf|AssistantUi_ReportEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "选择报告类型后生成日报、周报或交接班报告。", ["en-US"] = "Select a report type to generate a daily, weekly or shift handover report.", ["ja-JP"] = "レポート種別を選択して日報・週報・引き継ぎ報告を生成してください。", ["pt-BR"] = "Selecione o tipo de relatório para gerar um relatório diário, semanal ou de passagem de turno."
+        },
+        ["Wpf|AssistantUi_ReportGenerating"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "正在生成报告…", ["en-US"] = "Generating report…", ["ja-JP"] = "レポートを生成中…", ["pt-BR"] = "Gerando relatório…"
+        },
+        ["Wpf|AssistantUi_ReportUnavailable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前环境没有配置报告生成服务。", ["en-US"] = "Report generation service is not configured in this environment.", ["ja-JP"] = "この環境ではレポート生成サービスが設定されていません。", ["pt-BR"] = "O serviço de geração de relatórios não está configurado neste ambiente."
+        },
+        ["Wpf|AssistantUi_ReportFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生成报告失败：{0}", ["en-US"] = "Failed to generate report: {0}", ["ja-JP"] = "レポートの生成に失敗しました：{0}", ["pt-BR"] = "Falha ao gerar relatório: {0}"
+        },
+        ["Wpf|AssistantUi_ReportExportSucceeded"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已导出报告：{0}", ["en-US"] = "Report exported: {0}", ["ja-JP"] = "レポートをエクスポートしました：{0}", ["pt-BR"] = "Relatório exportado: {0}"
+        },
+        ["Wpf|AssistantUi_ReportExportFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出报告失败：{0}", ["en-US"] = "Failed to export report: {0}", ["ja-JP"] = "レポートのエクスポートに失敗しました：{0}", ["pt-BR"] = "Falha ao exportar relatório: {0}"
+        },
+        ["Wpf|AssistantUi_ReportSavedTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史报告", ["en-US"] = "Saved reports", ["ja-JP"] = "保存済みレポート", ["pt-BR"] = "Relatórios salvos"
+        },
+        ["Wpf|AssistantUi_ReportSavedEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "还没有生成或导出的报告记录。", ["en-US"] = "No generated or exported report records yet.", ["ja-JP"] = "生成またはエクスポートされたレポートはまだありません。", ["pt-BR"] = "Ainda não há registros de relatórios gerados ou exportados."
+        },
+        ["Wpf|AssistantUi_ReportSavedCountFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "共 {0} 份", ["en-US"] = "{0} reports in total", ["ja-JP"] = "合計 {0} 件", ["pt-BR"] = "{0} relatórios no total"
+        },
+        ["Wpf|AssistantUi_ReportSavedItemFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} · {1}", ["en-US"] = "{0} · {1}", ["ja-JP"] = "{0} · {1}", ["pt-BR"] = "{0} · {1}"
+        },
+        ["Wpf|AssistantUi_ReportSavedAtFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生成于 {0:yyyy-MM-dd HH:mm}", ["en-US"] = "Generated at {0:yyyy-MM-dd HH:mm}", ["ja-JP"] = "生成時刻：{0:yyyy-MM-dd HH:mm}", ["pt-BR"] = "Gerado em {0:yyyy-MM-dd HH:mm}"
+        },
+        ["Wpf|AssistantUi_ReportAllDevices"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "全部设备", ["en-US"] = "All equipment", ["ja-JP"] = "全設備", ["pt-BR"] = "Todos os equipamentos"
+        },
+        ["Wpf|AssistantUi_ReportPeriodDaily"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "昨天", ["en-US"] = "Yesterday", ["ja-JP"] = "昨日", ["pt-BR"] = "Ontem"
+        },
+        ["Wpf|AssistantUi_ReportPeriodWeekly"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "本周", ["en-US"] = "This week", ["ja-JP"] = "今週", ["pt-BR"] = "Esta semana"
+        },
+        ["Wpf|AssistantUi_ReportPeriodHandover"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前班次", ["en-US"] = "Current shift", ["ja-JP"] = "現在シフト", ["pt-BR"] = "Turno atual"
+        },
+        ["Wpf|AssistantUi_ReportTitleDaily"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生产日报（{0:yyyy-MM-dd}）", ["en-US"] = "Production daily report ({0:yyyy-MM-dd})", ["ja-JP"] = "生産日報（{0:yyyy-MM-dd}）", ["pt-BR"] = "Relatório diário de produção ({0:yyyy-MM-dd})"
+        },
+        ["Wpf|AssistantUi_ReportTitleWeekly"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生产周报（{0:MM-dd} 至 {1:MM-dd}）", ["en-US"] = "Production weekly report ({0:MM-dd} to {1:MM-dd})", ["ja-JP"] = "生産週報（{0:MM-dd}～{1:MM-dd}）", ["pt-BR"] = "Relatório semanal de produção ({0:MM-dd} a {1:MM-dd})"
+        },
+        ["Wpf|AssistantUi_ReportTitleHandover"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "交接班报告（{0:yyyy-MM-dd HH:mm}）", ["en-US"] = "Shift handover report ({0:yyyy-MM-dd HH:mm})", ["ja-JP"] = "引き継ぎ報告（{0:yyyy-MM-dd HH:mm}）", ["pt-BR"] = "Relatório de passagem de turno ({0:yyyy-MM-dd HH:mm})"
+        },
+        ["Wpf|AssistantUi_ReportHeaderGeneratedAt"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生成时间：{0:yyyy-MM-dd HH:mm:ss}", ["en-US"] = "Generated at: {0:yyyy-MM-dd HH:mm:ss}", ["ja-JP"] = "生成時刻：{0:yyyy-MM-dd HH:mm:ss}", ["pt-BR"] = "Gerado em: {0:yyyy-MM-dd HH:mm:ss}"
+        },
+        ["Wpf|AssistantUi_ReportHeaderDevice"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备范围：{0}", ["en-US"] = "Equipment scope: {0}", ["ja-JP"] = "設備範囲：{0}", ["pt-BR"] = "Escopo de equipamentos: {0}"
+        },
+        ["Wpf|AssistantUi_ReportHeaderPeriod"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "统计口径：{0}", ["en-US"] = "Statistics basis: {0}", ["ja-JP"] = "集計基準：{0}", ["pt-BR"] = "Base estatística: {0}"
+        },
+        ["Wpf|AssistantUi_ReportSectionOutput"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "一、产量与质量", ["en-US"] = "1. Output and quality", ["ja-JP"] = "1. 生産量と品質", ["pt-BR"] = "1. Produção e qualidade"
+        },
+        ["Wpf|AssistantUi_ReportSectionOee"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "二、OEE 与停机", ["en-US"] = "2. OEE and downtime", ["ja-JP"] = "2. OEE と停止時間", ["pt-BR"] = "2. OEE e tempo de parada"
+        },
+        ["Wpf|AssistantUi_ReportSectionAlarms"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "三、报警记录", ["en-US"] = "3. Alarm records", ["ja-JP"] = "3. アラーム記録", ["pt-BR"] = "3. Registros de alarmes"
+        },
+        ["Wpf|AssistantUi_ReportSectionOrders"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "四、工单进度", ["en-US"] = "4. Work order progress", ["ja-JP"] = "4. 作業指示の進捗", ["pt-BR"] = "4. Progresso das ordens de produção"
+        },
+        ["Wpf|AssistantUi_ReportSectionAnomalies"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "五、主动发现异常", ["en-US"] = "5. Proactive anomalies", ["ja-JP"] = "5. アクティブ検出された異常", ["pt-BR"] = "5. Anomalias detectadas proativamente"
+        },
+        ["Wpf|AssistantUi_ReportSectionOutputQuestion"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}的产量", ["en-US"] = "output of {0}", ["ja-JP"] = "{0} の生産量", ["pt-BR"] = "produção de {0}"
+        },
+        ["Wpf|AssistantUi_ReportSectionUnavailable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "本节数据暂不可用。", ["en-US"] = "Data for this section is currently unavailable.", ["ja-JP"] = "このセクションのデータは現在利用できません。", ["pt-BR"] = "Os dados desta seção não estão disponíveis no momento."
+        },
+        ["Wpf|AssistantUi_ReportAnomaliesEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "本时段没有主动发现异常记录。", ["en-US"] = "No proactive anomaly records in this period.", ["ja-JP"] = "この期間にアクティブ検出された異常はありません。", ["pt-BR"] = "Nenhum registro de anomalia proativa neste período."
+        },
+        ["Wpf|AssistantUi_ReportAnomalyLineFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "- {0}｜{1}｜{2}", ["en-US"] = "- {0} | {1} | {2}", ["ja-JP"] = "- {0}｜{1}｜{2}", ["pt-BR"] = "- {0} | {1} | {2}"
+        },
+        ["Wpf|AssistantUi_ReportFooter"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "本报告由系统按查询时间自动生成；历史数据有统计口径，实时状态请以页面最新数据为准。", ["en-US"] = "This report is generated automatically at query time. Historical data follows statistical definitions; refer to the dashboard for real-time status.", ["ja-JP"] = "本レポートは照会時点で自動生成されます。過去データは集計基準に基づきます。リアルタイム状態は画面の最新データをご確認ください。", ["pt-BR"] = "Este relatório é gerado automaticamente no momento da consulta. Dados históricos seguem critérios estatísticos; para status em tempo real, consulte os dados mais recentes da tela."
+        },
+        ["Wpf|AssistantUi_ReportContentUnavailable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报告生成服务未返回内容。", ["en-US"] = "The report generation service returned no content.", ["ja-JP"] = "レポート生成サービスから内容が返されませんでした。", ["pt-BR"] = "O serviço de geração de relatórios não retornou conteúdo."
+        },
+        ["Wpf|AssistantUi_KnowledgeTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备知识库", ["en-US"] = "Equipment knowledge base", ["ja-JP"] = "設備ナレッジベース", ["pt-BR"] = "Base de conhecimento de equipamentos"
+        },
+        ["Wpf|AssistantUi_KnowledgeHint"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "集中管理技术资料与维修经验，支持关键词检索并标注文件名称、页码或章节出处。", ["en-US"] = "Centralized technical documents and maintenance experience with keyword search and file, page or section references.", ["ja-JP"] = "技術資料と保守経験を一元管理し、キーワード検索とファイル名・ページ・章の出典表示に対応します。", ["pt-BR"] = "Documentos técnicos e experiências de manutenção centralizados, com pesquisa por palavra-chave e referência de arquivo, página ou seção."
+        },
+        ["Wpf|AssistantUi_KnowledgeSearch"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检索", ["en-US"] = "Search", ["ja-JP"] = "検索", ["pt-BR"] = "Pesquisar"
+        },
+        ["Wpf|AssistantUi_KnowledgeRefresh"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "刷新", ["en-US"] = "Refresh", ["ja-JP"] = "更新", ["pt-BR"] = "Atualizar"
+        },
+        ["Wpf|AssistantUi_KnowledgeSearchPlaceholder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "输入关键词检索技术资料、报警代码、维修经验…", ["en-US"] = "Enter keywords to search documents, alarm codes, maintenance notes…", ["ja-JP"] = "キーワードを入力して技術資料・アラームコード・保守経験を検索…", ["pt-BR"] = "Digite palavras-chave para pesquisar documentos, códigos de alarme e notas de manutenção…"
+        },
+        ["Wpf|AssistantUi_KnowledgeDocsTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "技术资料与维修经验", ["en-US"] = "Technical documents and maintenance experience", ["ja-JP"] = "技術資料と保守経験", ["pt-BR"] = "Documentos técnicos e experiências de manutenção"
+        },
+        ["Wpf|AssistantUi_KnowledgeHitsTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检索结果", ["en-US"] = "Search results", ["ja-JP"] = "検索結果", ["pt-BR"] = "Resultados da pesquisa"
+        },
+        ["Wpf|AssistantUi_KnowledgeEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "知识库还没有导入资料。可在智能问答中要求导入 PDF、DOCX、XLSX、TXT、MD 文件。", ["en-US"] = "No documents imported yet. Ask the AI assistant to import PDF, DOCX, XLSX, TXT or MD files.", ["ja-JP"] = "資料はまだインポートされていません。AI 質問応答で PDF・DOCX・XLSX・TXT・MD ファイルの取り込みを依頼できます。", ["pt-BR"] = "Nenhum documento importado ainda. Peça ao assistente de IA para importar arquivos PDF, DOCX, XLSX, TXT ou MD."
+        },
+        ["Wpf|AssistantUi_KnowledgeHitsEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "没有检索到匹配内容。", ["en-US"] = "No matching content found.", ["ja-JP"] = "一致する内容が見つかりませんでした。", ["pt-BR"] = "Nenhum conteúdo correspondente encontrado."
+        },
+        ["Wpf|AssistantUi_KnowledgeSearchPrompt"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "输入关键词开始检索，结果会标注文件与页码/章节。", ["en-US"] = "Enter keywords to search; results show the file and page or section.", ["ja-JP"] = "キーワードを入力して検索してください。結果にはファイル名とページ／章が表示されます。", ["pt-BR"] = "Digite palavras-chave para pesquisar; os resultados indicam o arquivo e a página ou seção."
+        },
+        ["Wpf|AssistantUi_KnowledgeDocCountFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "共 {0} 份资料", ["en-US"] = "{0} documents in total", ["ja-JP"] = "資料合計 {0} 件", ["pt-BR"] = "{0} documentos no total"
+        },
+        ["Wpf|AssistantUi_KnowledgeDocMetaFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} · {1} 页 · {2} 个片段 · 导入于 {3:yyyy-MM-dd}", ["en-US"] = "{0} · {1} pages · {2} chunks · imported {3:yyyy-MM-dd}", ["ja-JP"] = "{0} · {1} ページ · {2} チャンク · 取込 {3:yyyy-MM-dd}", ["pt-BR"] = "{0} · {1} páginas · {2} trechos · importado em {3:yyyy-MM-dd}"
+        },
+        ["Wpf|AssistantUi_KnowledgeDocMetaNoPagesFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} · {1} 个片段 · 导入于 {2:yyyy-MM-dd}", ["en-US"] = "{0} · {1} chunks · imported {2:yyyy-MM-dd}", ["ja-JP"] = "{0} · {1} チャンク · 取込 {2:yyyy-MM-dd}", ["pt-BR"] = "{0} · {1} trechos · importado em {2:yyyy-MM-dd}"
+        },
+        ["Wpf|AssistantUi_KnowledgeHitPageFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "第 {0} 页", ["en-US"] = "Page {0}", ["ja-JP"] = "{0} ページ", ["pt-BR"] = "Página {0}"
+        },
+        ["Wpf|AssistantUi_KnowledgeHitSectionFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "章节：{0}", ["en-US"] = "Section: {0}", ["ja-JP"] = "章：{0}", ["pt-BR"] = "Seção: {0}"
+        },
+        ["Wpf|AssistantUi_KnowledgeHitMetaFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} · {1}", ["en-US"] = "{0} · {1}", ["ja-JP"] = "{0} · {1}", ["pt-BR"] = "{0} · {1}"
+        },
+        ["Wpf|AssistantUi_KnowledgeLoadFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "读取知识库失败：{0}", ["en-US"] = "Failed to load knowledge base: {0}", ["ja-JP"] = "ナレッジベースの読み込みに失敗しました：{0}", ["pt-BR"] = "Falha ao carregar base de conhecimento: {0}"
+        },
+        ["Wpf|AssistantUi_KnowledgeSearchFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检索知识库失败：{0}", ["en-US"] = "Knowledge base search failed: {0}", ["ja-JP"] = "ナレッジベースの検索に失敗しました：{0}", ["pt-BR"] = "Falha na pesquisa da base de conhecimento: {0}"
+        },
+        ["Wpf|AssistantUi_KnowledgeUnavailable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前环境没有配置设备知识库服务。", ["en-US"] = "Equipment knowledge base service is not configured in this environment.", ["ja-JP"] = "この環境では設備ナレッジベースサービスが設定されていません。", ["pt-BR"] = "O serviço de base de conhecimento de equipamentos não está configurado neste ambiente."
+        },
+        ["Wpf|AssistantUi_KnowledgeQueryTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检索关键词不能超过 {0} 个字符。", ["en-US"] = "Search keywords cannot exceed {0} characters.", ["ja-JP"] = "検索キーワードは {0} 文字以内にしてください。", ["pt-BR"] = "As palavras-chave de pesquisa não podem exceder {0} caracteres."
+        },
+        ["Wpf|AssistantUi_ActionFeedbackClose"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "关闭提示", ["en-US"] = "Dismiss", ["ja-JP"] = "ヒントを閉じる", ["pt-BR"] = "Fechar aviso"
+        },
+        ["Wpf|AssistantUi_DetailPanelTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "详情", ["en-US"] = "Details", ["ja-JP"] = "詳細", ["pt-BR"] = "Detalhes"
+        },
+        ["Wpf|AssistantMon_ViewAction"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "查看异常", ["en-US"] = "View anomaly", ["ja-JP"] = "異常を表示", ["pt-BR"] = "Ver anomalia"
+        },
+        ["Wpf|AssistantMon_AnalyzeAction"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分析原因", ["en-US"] = "Analyze cause", ["ja-JP"] = "原因を分析", ["pt-BR"] = "Analisar causa"
+        },
+        ["Wpf|AssistantMon_IgnoreAction"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "暂时忽略", ["en-US"] = "Ignore for now", ["ja-JP"] = "一時的に無視", ["pt-BR"] = "Ignorar por enquanto"
+        },
+        ["Wpf|AssistantMon_EnableLabel"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "启用 AI 主动异常监测", ["en-US"] = "Enable AI proactive anomaly monitoring", ["ja-JP"] = "AI アクティブ異常監視を有効にする", ["pt-BR"] = "Ativar monitoração proativa de anomalias por IA"
+        },
+        ["Wpf|AssistantMon_EnableTooltip"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "后台检测产量、节拍、OEE、报警、停机、良率等异常并主动提醒，无需打开 AI 对话窗口。", ["en-US"] = "Detects anomalies in output, cycle time, OEE, alarms, downtime and yield in the background and alerts you without opening the AI chat.", ["ja-JP"] = "バックグラウンドで生産量・タクトタイム・OEE・アラーム・停止時間・良品率などの異常を検出し、AI チャットを開かずに通知します。", ["pt-BR"] = "Detecta anomalias de produção, tempo de ciclo, OEE, alarmes, paradas e taxa de aprovação em segundo plano e alerta sem abrir o chat de IA."
+        },
+        ["Wpf|AssistantSr_EnableLabel"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "自动生成交接班报告", ["en-US"] = "Auto-generate shift handover reports", ["ja-JP"] = "引き継ぎ報告を自動生成", ["pt-BR"] = "Gerar relatórios de passagem de turno automaticamente"
+        },
+        ["Wpf|AssistantSr_EnableTooltip"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次结束后自动生成交接班报告；重启后自动补生成遗漏报告，下一班可直接查看。", ["en-US"] = "Automatically generates a handover report after each shift and backfills missing reports after restart.", ["ja-JP"] = "シフト終了後に引き継ぎ報告を自動生成し、再起動後には未生成分を自動補完します。", ["pt-BR"] = "Gera automaticamente o relatório ao fim do turno e recupera relatórios pendentes após reinício."
+        },
+        ["Wpf|AssistantSr_UiTypeShift"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次报告", ["en-US"] = "Shift report", ["ja-JP"] = "シフト報告", ["pt-BR"] = "Relatório de turno"
+        },
+        ["Wpf|AssistantSr_UiTypeDaily"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "日报", ["en-US"] = "Daily report", ["ja-JP"] = "日報", ["pt-BR"] = "Relatório diário"
+        },
+        ["Wpf|AssistantSr_UiTypeWeekly"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "周报", ["en-US"] = "Weekly report", ["ja-JP"] = "週報", ["pt-BR"] = "Relatório semanal"
+        },
+        ["Core|Sv_Audit_SaveDevices"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "保存 {0} 台设备配置", ["en-US"] = "Saved {0} device configurations", ["ja-JP"] = "設備設定 {0} 件を保存", ["pt-BR"] = "{0} configurações de dispositivo salvas"
+        },
+        ["Core|Sv_Audit_NoDeviceBackup"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "没有可用设备备份", ["en-US"] = "No device backup available", ["ja-JP"] = "利用可能な設備バックアップがありません", ["pt-BR"] = "Nenhum backup de dispositivo disponível"
+        },
+        ["Core|Sv_Audit_RestoreDevices"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "恢复 {0} 台设备配置", ["en-US"] = "Restored {0} device configurations", ["ja-JP"] = "設備設定 {0} 件を復元", ["pt-BR"] = "{0} configurações de dispositivo restauradas"
+        },
+        ["Core|Sv_Audit_UpdateWorkOrder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "更新工单", ["en-US"] = "Updated work order", ["ja-JP"] = "作業指示を更新", ["pt-BR"] = "Ordem de produção atualizada"
+        },
+        ["Core|Sv_Audit_AddWorkOrder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "新增工单", ["en-US"] = "Added work order", ["ja-JP"] = "作業指示を追加", ["pt-BR"] = "Ordem de produção adicionada"
+        },
+        ["Core|Sv_Audit_DeleteWorkOrder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "删除工单", ["en-US"] = "Deleted work order", ["ja-JP"] = "作業指示を削除", ["pt-BR"] = "Ordem de produção excluída"
+        },
+        ["Core|Sv_Audit_SaveAcqSettings"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "远程保存采集设置", ["en-US"] = "Saved acquisition settings remotely", ["ja-JP"] = "収集設定をリモート保存", ["pt-BR"] = "Configurações de aquisição salvas remotamente"
+        },
+        ["Core|Sv_Audit_SaveRecipes"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "保存 {0} 条配方", ["en-US"] = "Saved {0} recipes", ["ja-JP"] = "レシピ {0} 件を保存", ["pt-BR"] = "{0} receitas salvas"
+        },
+        ["Core|Sv_Audit_ApplyRecipe"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "下发配方到设备 {0}", ["en-US"] = "Applied recipe to device {0}", ["ja-JP"] = "設備 {0} にレシピを配信", ["pt-BR"] = "Receita aplicada ao dispositivo {0}"
+        },
+        ["Core|Sv_Audit_PlcUnavailable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "PLC 采集服务不可用，无法执行全部设备 OEE 清零", ["en-US"] = "PLC acquisition service is unavailable; cannot reset OEE for all devices", ["ja-JP"] = "PLC 収集サービスが利用できないため、全設備の OEE をゼロにできません", ["pt-BR"] = "Serviço de aquisição PLC indisponível; não é possível zerar o OEE de todos os dispositivos"
+        },
+        ["Core|Sv_Audit_ResetAllOee"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "远程一键清零全部设备 OEE（{0}/{1} 台 PLC 触发成功）", ["en-US"] = "Remote reset of OEE for all devices ({0}/{1} PLC triggers succeeded)", ["ja-JP"] = "全設備 OEE の一括リモートゼロクリア（PLC トリガ成功 {0}/{1} 台）", ["pt-BR"] = "Zeramento remoto de OEE de todos os dispositivos ({0}/{1} gatilhos PLC bem-sucedidos)"
+        },
+        ["Core|Sv_Audit_UpdateInspection"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "更新质量检验单", ["en-US"] = "Updated quality inspection", ["ja-JP"] = "品質検査票を更新", ["pt-BR"] = "Inspeção de qualidade atualizada"
+        },
+        ["Core|Sv_Audit_AddInspection"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "新增质量检验单", ["en-US"] = "Added quality inspection", ["ja-JP"] = "品質検査票を追加", ["pt-BR"] = "Inspeção de qualidade adicionada"
+        },
+        ["Core|Sv_Audit_CloseInspection"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "关闭质量检验单", ["en-US"] = "Closed quality inspection", ["ja-JP"] = "品質検査票を完了", ["pt-BR"] = "Inspeção de qualidade encerrada"
+        },
+        ["Core|Sv_Audit_CloseInspectionMissing"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "关闭质量检验单（不存在）", ["en-US"] = "Closed quality inspection (not found)", ["ja-JP"] = "品質検査票を完了（存在しない）", ["pt-BR"] = "Inspeção de qualidade encerrada (não encontrada)"
+        },
+        ["Core|Sv_Audit_VoidInspection"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "作废质量检验单", ["en-US"] = "Voided quality inspection", ["ja-JP"] = "品質検査票を無効化", ["pt-BR"] = "Inspeção de qualidade anulada"
+        },
+        ["Core|Sv_Audit_VoidInspectionMissing"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "作废质量检验单（不存在）", ["en-US"] = "Voided quality inspection (not found)", ["ja-JP"] = "品質検査票を無効化（存在しない）", ["pt-BR"] = "Inspeção de qualidade anulada (não encontrada)"
+        },
+        ["Core|Sv_Audit_DeleteInspection"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "删除质量检验单", ["en-US"] = "Deleted quality inspection", ["ja-JP"] = "品質検査票を削除", ["pt-BR"] = "Inspeção de qualidade excluída"
+        },
+        ["Core|Sv_Audit_UpdateNonconformance"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "更新不良处置单", ["en-US"] = "Updated nonconformance record", ["ja-JP"] = "不適合処理票を更新", ["pt-BR"] = "Registro de não conformidade atualizado"
+        },
+        ["Core|Sv_Audit_AddNonconformance"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "新增不良处置单", ["en-US"] = "Added nonconformance record", ["ja-JP"] = "不適合処理票を追加", ["pt-BR"] = "Registro de não conformidade adicionado"
+        },
+        ["Core|Sv_Audit_UpdateNonconformanceStatus"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "更新不良处置单状态为 {0}", ["en-US"] = "Updated nonconformance status to {0}", ["ja-JP"] = "不適合処理票の状態を {0} に更新", ["pt-BR"] = "Situação do registro de não conformidade atualizada para {0}"
+        },
+        ["Core|Sv_Audit_QualityStoreUnavailable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "质量体系仓储不可用，无法执行质量写操作", ["en-US"] = "Quality repository is unavailable; cannot perform quality write operations", ["ja-JP"] = "品質リポジトリが利用できないため、品質データの書き込みができません", ["pt-BR"] = "Repositório de qualidade indisponível; não é possível gravar dados de qualidade"
+        },
+        ["Core|Sv_Rc_InitFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "采集初始化失败：{0}", ["en-US"] = "Acquisition initialization failed: {0}", ["ja-JP"] = "収集の初期化に失敗しました：{0}", ["pt-BR"] = "Falha na inicialização da aquisição: {0}"
+        },
+        ["Core|Sv_Rc_InitPending"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "采集初始化尚未完成", ["en-US"] = "Acquisition initialization is not complete", ["ja-JP"] = "収集の初期化が完了していません", ["pt-BR"] = "Inicialização da aquisição ainda não concluída"
+        },
+        ["Core|Sv_Rc_LoopStopped"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "采集循环已停止（进程存活但采集未运行）", ["en-US"] = "Acquisition loop has stopped (process alive but not acquiring)", ["ja-JP"] = "収集ループが停止しました（プロセスは生存中だが収集未実行）", ["pt-BR"] = "Loop de aquisição parado (processo ativo, mas sem coleta)"
+        },
+        ["Core|Sv_Rc_StaleAcquisition"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "最近成功采集时间超过 {0:0} 分钟（LastSuccessfulAt={1:o}）", ["en-US"] = "Last successful acquisition was more than {0:0} minutes ago (LastSuccessfulAt={1:o})", ["ja-JP"] = "直近の成功収集から {0:0} 分以上経過（LastSuccessfulAt={1:o}）", ["pt-BR"] = "Última aquisição bem-sucedida há mais de {0:0} minutos (LastSuccessfulAt={1:o})"
+        },
+        ["Core|Sv_Rc_NeverSucceeded"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "采集从未成功（已配置设备但无成功采集记录）", ["en-US"] = "Acquisition has never succeeded (devices configured but no successful acquisition)", ["ja-JP"] = "収集が一度も成功していません（設備設定済みだが成功記録なし）", ["pt-BR"] = "A aquisição nunca teve sucesso (dispositivos configurados, sem registros de coleta)"
+        },
+        ["Core|Sv_Rc_ConsecutiveFailures"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "连续 {0} 轮采集失败（PLC 断线或全部设备读取失败）", ["en-US"] = "{0} consecutive acquisition cycles failed (PLC disconnected or all device reads failed)", ["ja-JP"] = "{0} 回連続で収集が失敗しました（PLC 断線または全設備の読取失敗）", ["pt-BR"] = "{0} ciclos consecutivos de aquisição falharam (PLC desconectado ou falha em todas as leituras)"
+        },
+        ["Core|Sv_Rc_HistoryNotWritable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史库不可写：{0}", ["en-US"] = "History database is not writable: {0}", ["ja-JP"] = "履歴 DB に書き込めません：{0}", ["pt-BR"] = "Banco de histórico não gravável: {0}"
+        },
+        ["Core|Sv_Rc_RecoveryBacklog"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "恢复文件 {0} 超过回放上限，历史数据积压中", ["en-US"] = "Recovery files {0} exceed the replay limit; historical data is backing up", ["ja-JP"] = "復旧ファイル {0} が再生上限を超え、履歴データが蓄積中です", ["pt-BR"] = "Arquivos de recuperação {0} excedem o limite de reprodução; histórico acumulado"
+        },
+        ["Core|Sv_Rc_AuditDropped"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "审计已丢弃 {0} 条记录（队列满或落库失败，审计链完整性受损）", ["en-US"] = "Audit dropped {0} records (queue full or persistence failed; audit chain integrity affected)", ["ja-JP"] = "監査で {0} 件が破棄されました（キュー満杯または保存失敗、監査チェーンの完全性に影響）", ["pt-BR"] = "Auditoria descartou {0} registros (fila cheia ou falha de gravação; integridade da cadeia de auditoria afetada)"
+        },
+        ["Core|Sv_Rc_ProbeException"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "readiness 探针异常：{0}", ["en-US"] = "Readiness probe error: {0}", ["ja-JP"] = "readiness プローブ例外：{0}", ["pt-BR"] = "Erro na sonda de prontidão: {0}"
+        },
+        ["Core|Sv_Rc_ProfileStatusUnreadable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "无法读取 PLC profile 运行状态", ["en-US"] = "Cannot read PLC profile runtime status", ["ja-JP"] = "PLC profile の稼働状態を読み取れません", ["pt-BR"] = "Não foi possível ler o status de execução do perfil PLC"
+        },
+        ["Core|Sv_Rc_ProfileNotRegistered"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}: 未注册", ["en-US"] = "{0}: not registered", ["ja-JP"] = "{0}: 未登録", ["pt-BR"] = "{0}: não registrado"
+        },
+        ["Core|Sv_Rc_ProfileNoSuccess"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}: 尚无成功采集", ["en-US"] = "{0}: no successful acquisition yet", ["ja-JP"] = "{0}: 成功収集なし", ["pt-BR"] = "{0}: nenhuma aquisição bem-sucedida"
+        },
+        ["Core|Sv_Rc_ProfileStale"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}: 成功采集已过期", ["en-US"] = "{0}: last successful acquisition is stale", ["ja-JP"] = "{0}: 成功収集が期限切れ", ["pt-BR"] = "{0}: última aquisição bem-sucedida expirada"
+        },
+        ["Core|Sv_Rc_ProfileConsecutiveFailures"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}: 连续 {1} 轮失败", ["en-US"] = "{0}: {1} consecutive failures", ["ja-JP"] = "{0}: {1} 回連続失敗", ["pt-BR"] = "{0}: {1} falhas consecutivas"
+        },
+        ["Core|Sv_Rc_AllProfilesUnhealthy"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "所有 {0} 个 PLC profile 均不健康：{1}", ["en-US"] = "All {0} PLC profiles are unhealthy: {1}", ["ja-JP"] = "全 {0} 件の PLC profile が異常：{1}", ["pt-BR"] = "Todos os {0} perfis PLC estão não saudáveis: {1}"
+        },
+        ["Core|Sv_Rc_SomeProfilesUnhealthy"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "部分 PLC profile 不健康（{0}/{1}）：{2}", ["en-US"] = "Some PLC profiles are unhealthy ({0}/{1}): {2}", ["ja-JP"] = "一部の PLC profile が異常（{0}/{1}）：{2}", ["pt-BR"] = "Alguns perfis PLC estão não saudáveis ({0}/{1}): {2}"
+        },
+        ["Core|Sv_Hq_ProductionAnalysisFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "产量窗口分析失败: {0}", ["en-US"] = "Production window analysis failed: {0}", ["ja-JP"] = "生産ウィンドウ分析に失敗しました: {0}", ["pt-BR"] = "Falha na análise da janela de produção: {0}"
+        },
+        ["Core|Sv_Hq_AlarmStatsFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警窗口统计失败: {0}", ["en-US"] = "Alarm window statistics failed: {0}", ["ja-JP"] = "アラームウィンドウ集計に失敗しました: {0}", ["pt-BR"] = "Falha nas estatísticas da janela de alarmes: {0}"
+        },
+        ["Core|Sv_Hq_StatusAnalysisFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "状态窗口分析失败: {0}", ["en-US"] = "Status window analysis failed: {0}", ["ja-JP"] = "状態ウィンドウ分析に失敗しました: {0}", ["pt-BR"] = "Falha na análise da janela de status: {0}"
+        },
+        ["Core|Sv_Hq_ReviewAnalysisFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "复盘窗口分析失败: {0}", ["en-US"] = "Review window analysis failed: {0}", ["ja-JP"] = "レビューウィンドウ分析に失敗しました: {0}", ["pt-BR"] = "Falha na análise da janela de revisão: {0}"
+        },
+        ["Core|Sv_Hq_QueryFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史查询失败: {0}", ["en-US"] = "History query failed: {0}", ["ja-JP"] = "履歴照会に失敗しました: {0}", ["pt-BR"] = "Falha na consulta do histórico: {0}"
+        },
+        ["Core|Sv_Sp_NoShift"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "非班次时段", ["en-US"] = "Outside shift", ["ja-JP"] = "シフト外時間帯", ["pt-BR"] = "Fora do turno"
+        },
+        ["Core|Sv_ShiftsNull"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次配置为空", ["en-US"] = "Shift configuration is empty", ["ja-JP"] = "シフト設定が空です", ["pt-BR"] = "Configuração de turnos vazia"
+        },
+        ["Core|Sv_NoShifts"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "至少配置一个班次", ["en-US"] = "Configure at least one shift", ["ja-JP"] = "シフトを 1 件以上設定してください", ["pt-BR"] = "Configure pelo menos um turno"
+        },
+        ["Core|Sv_ShiftNameEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "第 {0} 个班次名称不能为空", ["en-US"] = "Shift #{0} name cannot be empty", ["ja-JP"] = "シフト {0} 件目の名称を入力してください", ["pt-BR"] = "O nome do turno #{0} não pode estar vazio"
+        },
+        ["Core|Sv_ShiftStartEndEqual"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次「{0}」开始时间和结束时间不能相同", ["en-US"] = "Shift '{0}' cannot have identical start and end times", ["ja-JP"] = "シフト「{0}」の開始時刻と終了時刻は同じにできません", ["pt-BR"] = "O turno '{0}' não pode ter o mesmo horário de início e fim"
+        },
+        ["Core|Sv_ShiftNameDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "存在重名班次：「{0}」", ["en-US"] = "Duplicate shift name: '{0}'", ["ja-JP"] = "重複するシフト名があります：「{0}」", ["pt-BR"] = "Nome de turno duplicado: '{0}'"
+        },
+        ["Core|Sv_ShiftOverlap"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次「{0}」与其他班次在 {1} 重叠", ["en-US"] = "Shift '{0}' overlaps another shift at {1}", ["ja-JP"] = "シフト「{0}」が他のシフトと {1} で重複しています", ["pt-BR"] = "O turno '{0}' sobrepõe outro turno às {1}"
+        },
+        ["Core|Sv_ShiftGap"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次配置存在时间空隙：{0} 不属于任何班次", ["en-US"] = "Shift configuration has a gap: {0} is not covered by any shift", ["ja-JP"] = "シフト設定に時間の隙間があります：{0} はどのシフトにも属しません", ["pt-BR"] = "A configuração de turnos tem uma lacuna: {0} não pertence a nenhum turno"
+        },
+        ["Core|Sv_DefaultAppTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生产看板", ["en-US"] = "Production Dashboard", ["ja-JP"] = "生産ダッシュボード", ["pt-BR"] = "Painel de Produção"
+        },
+        ["Core|Sv_AppVersionTooHigh"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "settings.json 版本 {0} 高于当前程序支持的版本 {1}，请升级程序后再使用此配置文件。原文件已保留。", ["en-US"] = "settings.json version {0} is newer than the supported version {1}. Upgrade the application before using this file. The original file has been kept.", ["ja-JP"] = "settings.json のバージョン {0} はサポート上限 {1} を超えています。プログラムをアップグレードしてから使用してください。元ファイルは保持されました。", ["pt-BR"] = "A versão {0} de settings.json é superior à versão suportada {1}. Atualize o aplicativo antes de usar este arquivo. O arquivo original foi mantido."
+        },
+        ["Core|Sv_AppConfigCorrupt"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "配置文件 settings.json 损坏（{0}），已备份为 settings.json.corrupt。已恢复为默认设置，请重新保存配置。", ["en-US"] = "Configuration file settings.json is corrupt ({0}) and was backed up as settings.json.corrupt. Default settings were restored; please save your configuration again.", ["ja-JP"] = "設定ファイル settings.json が破損しています（{0}）。settings.json.corrupt にバックアップし、既定設定に戻しました。再度保存してください。", ["pt-BR"] = "O arquivo settings.json está corrompido ({0}) e foi copiado para settings.json.corrupt. As configurações padrão foram restauradas; salve a configuração novamente."
+        },
+        ["Core|Sv_Dev_ConfigEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备配置为空或格式无效", ["en-US"] = "Device configuration is empty or invalid", ["ja-JP"] = "設備設定が空または形式が無効です", ["pt-BR"] = "Configuração de dispositivos vazia ou inválida"
+        },
+        ["Core|Sv_Dev_LoadFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备配置文件读取失败：{0}。原文件已保留。", ["en-US"] = "Failed to read the device configuration file: {0}. The original file has been kept.", ["ja-JP"] = "設備設定ファイルの読み取りに失敗しました：{0}。元ファイルは保持されました。", ["pt-BR"] = "Falha ao ler o arquivo de configuração de dispositivos: {0}. O arquivo original foi mantido."
+        },
+        ["Core|Sv_Dev_NoAccess"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备配置文件无权访问：{0}。原文件已保留。", ["en-US"] = "No permission to access the device configuration file: {0}. The original file has been kept.", ["ja-JP"] = "設備設定ファイルへのアクセス権がありません：{0}。元ファイルは保持されました。", ["pt-BR"] = "Sem permissão para acessar o arquivo de configuração de dispositivos: {0}. O arquivo original foi mantido."
+        },
+        ["Core|Sv_Dev_RemoteSaveUnsupported"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "Remote 模式不支持同步保存设备配置，请使用 SaveAllAsync。", ["en-US"] = "Remote mode does not support synchronous saving of device configuration; use SaveAllAsync.", ["ja-JP"] = "Remote モードでは設備設定の同期保存はサポートされません。SaveAllAsync を使用してください。", ["pt-BR"] = "O modo Remote não oferece suporte à gravação síncrona da configuração de dispositivos; use SaveAllAsync."
+        },
+        ["Core|Sv_Dev_IdDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备 Id 重复：{0}", ["en-US"] = "Duplicate device Id: {0}", ["ja-JP"] = "設備 Id が重複しています：{0}", ["pt-BR"] = "Id de dispositivo duplicado: {0}"
+        },
+        ["Core|Sv_Dev_ConfigInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备配置文件 devices.json 无效（{0}），已备份为 devices.json.corrupt。当前内存配置未改变。", ["en-US"] = "Device configuration file devices.json is invalid ({0}) and was backed up as devices.json.corrupt. In-memory configuration is unchanged.", ["ja-JP"] = "設備設定ファイル devices.json が無効です（{0}）。devices.json.corrupt にバックアップしました。メモリ上の設定は変更されていません。", ["pt-BR"] = "O arquivo devices.json é inválido ({0}) e foi copiado para devices.json.corrupt. A configuração em memória não foi alterada."
+        },
+        ["Core|Sv_Dev_ConfigInvalidBackupFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备配置文件 devices.json 无效（{0}），备份失败，原文件已保留。当前内存配置未改变。", ["en-US"] = "Device configuration file devices.json is invalid ({0}); backup failed and the original file was kept. In-memory configuration is unchanged.", ["ja-JP"] = "設備設定ファイル devices.json が無効です（{0}）。バックアップに失敗し元ファイルを保持しました。メモリ上の設定は変更されていません。", ["pt-BR"] = "O arquivo devices.json é inválido ({0}); a cópia de segurança falhou e o arquivo original foi mantido. A configuração em memória não foi alterada."
+        },
+        ["Core|Sv_Addr_Empty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "地址不能为空", ["en-US"] = "Address cannot be empty", ["ja-JP"] = "アドレスを入力してください", ["pt-BR"] = "O endereço não pode estar vazio"
+        },
+        ["Core|Sv_Addr_MitsubishiInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不是有效的三菱 D/M 地址: {0}", ["en-US"] = "Not a valid Mitsubishi D/M address: {0}", ["ja-JP"] = "有効な三菱 D/M アドレスではありません: {0}", ["pt-BR"] = "Endereço D/M Mitsubishi inválido: {0}"
+        },
+        ["Core|Sv_Addr_SiemensUnsupported"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不支持的 Siemens 地址: {0}", ["en-US"] = "Unsupported Siemens address: {0}", ["ja-JP"] = "サポートされていない Siemens アドレス: {0}", ["pt-BR"] = "Endereço Siemens sem suporte: {0}"
+        },
+        ["Core|Sv_Addr_SiemensDbInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不是有效的 Siemens DB 地址: {0}", ["en-US"] = "Not a valid Siemens DB address: {0}", ["ja-JP"] = "有効な Siemens DB アドレスではありません: {0}", ["pt-BR"] = "Endereço DB Siemens inválido: {0}"
+        },
+        ["Core|Sv_Addr_ModbusInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不是有效的 Modbus 地址（HR/IR/C/DI）: {0}", ["en-US"] = "Not a valid Modbus address (HR/IR/C/DI): {0}", ["ja-JP"] = "有効な Modbus アドレス（HR/IR/C/DI）ではありません: {0}", ["pt-BR"] = "Endereço Modbus inválido (HR/IR/C/DI): {0}"
+        },
+        ["Core|Sv_Addr_InovanceInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不是有效的汇川 {0} 地址: {1}", ["en-US"] = "Not a valid Inovance {0} address: {1}", ["ja-JP"] = "有効な汇川 {0} アドレスではありません: {1}", ["pt-BR"] = "Endereço Inovance {0} inválido: {1}"
+        },
+        ["Core|Sv_Addr_InovanceBitOffset"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "汇川位地址 {0} 不能按偏移推进", ["en-US"] = "Inovance bit address {0} cannot be advanced by an offset", ["ja-JP"] = "汇川ビットアドレス {0} はオフセットで進められません", ["pt-BR"] = "O endereço de bit Inovance {0} não pode ser avançado por deslocamento"
+        },
+        ["Core|Sv_Cs_DeviceListNull"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备列表包含 null 元素", ["en-US"] = "Device list contains a null element", ["ja-JP"] = "設備リストに null 要素が含まれています", ["pt-BR"] = "A lista de dispositivos contém um elemento nulo"
+        },
+        ["Core|Sv_Cs_DeviceIdNameEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备 Id/Name 不能为空（Id='{0}' Name='{1}'）", ["en-US"] = "Device Id/Name cannot be empty (Id='{0}' Name='{1}')", ["ja-JP"] = "設備の Id/Name を入力してください（Id='{0}' Name='{1}'）", ["pt-BR"] = "Id/Nome do dispositivo não pode estar vazio (Id='{0}' Name='{1}')"
+        },
+        ["Core|Sv_Cs_DeviceIdDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备 Id 重复：{0}", ["en-US"] = "Duplicate device Id: {0}", ["ja-JP"] = "設備 Id が重複しています：{0}", ["pt-BR"] = "Id de dispositivo duplicado: {0}"
+        },
+        ["Core|Sv_Cs_DeviceNameDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备名称重复：{0}", ["en-US"] = "Duplicate device name: {0}", ["ja-JP"] = "設備名が重複しています：{0}", ["pt-BR"] = "Nome de dispositivo duplicado: {0}"
+        },
+        ["Core|Sv_Cs_DeviceTargetCycleInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」目标周期必须大于 0", ["en-US"] = "Device '{0}' target cycle must be greater than 0", ["ja-JP"] = "設備「{0}」の目標サイクルは 0 より大きくしてください", ["pt-BR"] = "O ciclo alvo do dispositivo '{0}' deve ser maior que 0"
+        },
+        ["Core|Sv_Cs_DeviceBackupEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备备份为空或格式无效", ["en-US"] = "Device backup is empty or invalid", ["ja-JP"] = "設備バックアップが空または形式が無効です", ["pt-BR"] = "Backup de dispositivos vazio ou inválido"
+        },
+        ["Core|Sv_Cs_WorkOrderIdNegative"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单 Id 不能为负", ["en-US"] = "Work order Id cannot be negative", ["ja-JP"] = "作業指示 Id に負の値は指定できません", ["pt-BR"] = "O Id da ordem de produção não pode ser negativo"
+        },
+        ["Core|Sv_Cs_WorkOrderFieldsEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单 OrderNo/DeviceId 不能为空（OrderNo='{0}' DeviceId='{1}'）", ["en-US"] = "Work order OrderNo/DeviceId cannot be empty (OrderNo='{0}' DeviceId='{1}')", ["ja-JP"] = "作業指示の OrderNo/DeviceId を入力してください（OrderNo='{0}' DeviceId='{1}'）", ["pt-BR"] = "OrderNo/DeviceId da ordem não pode estar vazio (OrderNo='{0}' DeviceId='{1}')"
+        },
+        ["Core|Sv_Cs_WorkOrderIdMustPositive"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单 Id 必须为正数", ["en-US"] = "Work order Id must be positive", ["ja-JP"] = "作業指示 Id は正の数である必要があります", ["pt-BR"] = "O Id da ordem de produção deve ser positivo"
+        },
+        ["Core|Sv_Cs_ShiftValidationFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次配置校验失败：{0}", ["en-US"] = "Shift configuration validation failed: {0}", ["ja-JP"] = "シフト設定の検証に失敗しました：{0}", ["pt-BR"] = "Falha na validação da configuração de turnos: {0}"
+        },
+        ["Core|Sv_Cs_AcqSettingsValidationFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "采集设置校验失败：{0}", ["en-US"] = "Acquisition settings validation failed: {0}", ["ja-JP"] = "収集設定の検証に失敗しました：{0}", ["pt-BR"] = "Falha na validação das configurações de aquisição: {0}"
+        },
+        ["Core|Sv_Cs_RecipeValidationFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "配方校验失败：{0}", ["en-US"] = "Recipe validation failed: {0}", ["ja-JP"] = "レシピの検証に失敗しました：{0}", ["pt-BR"] = "Falha na validação da receita: {0}"
+        },
+        ["Core|Sv_Cs_RecipeListNull"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "配方列表包含 null 元素", ["en-US"] = "Recipe list contains a null element", ["ja-JP"] = "レシピリストに null 要素が含まれています", ["pt-BR"] = "A lista de receitas contém um elemento nulo"
+        },
+        ["Core|Sv_Cs_ChildNull"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」{1}列表包含 null 元素", ["en-US"] = "Device '{0}' {1} list contains a null element", ["ja-JP"] = "設備「{0}」の{1}リストに null 要素が含まれています", ["pt-BR"] = "A lista de {1} do dispositivo '{0}' contém um elemento nulo"
+        },
+        ["Core|Sv_Cs_ChildIdNameEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」{1} Id/Name 不能为空", ["en-US"] = "Device '{0}' {1} Id/Name cannot be empty", ["ja-JP"] = "設備「{0}」の{1}の Id/Name を入力してください", ["pt-BR"] = "Id/Nome de {1} do dispositivo '{0}' não pode estar vazio"
+        },
+        ["Core|Sv_Cs_ChildDeviceIdMismatch"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」{1}「{2}」DeviceId 不匹配", ["en-US"] = "Device '{0}' {1} '{2}' has a mismatched DeviceId", ["ja-JP"] = "設備「{0}」の{1}「{2}」の DeviceId が一致しません", ["pt-BR"] = "O DeviceId de {1} '{2}' do dispositivo '{0}' não corresponde"
+        },
+        ["Core|Sv_Cs_ChildIdDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」{1} Id 重复：{2}", ["en-US"] = "Device '{0}' {1} Id duplicate: {2}", ["ja-JP"] = "設備「{0}」の{1} Id が重複しています：{2}", ["pt-BR"] = "Id de {1} duplicado no dispositivo '{0}': {2}"
+        },
+        ["Core|Sv_Cs_ChildNameDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」{1} 名称重复：{2}", ["en-US"] = "Device '{0}' {1} name duplicate: {2}", ["ja-JP"] = "設備「{0}」の{1}名が重複しています：{2}", ["pt-BR"] = "Nome de {1} duplicado no dispositivo '{0}': {2}"
+        },
+        ["Core|Sv_Cs_AddressConflict"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」地址「{1}」与设备 Id「{2}」冲突", ["en-US"] = "Device '{0}' address '{1}' conflicts with device Id '{2}'", ["ja-JP"] = "設備「{0}」のアドレス「{1}」が設備 Id「{2}」と競合しています", ["pt-BR"] = "O endereço '{1}' do dispositivo '{0}' conflita com o Id '{2}'"
+        },
+        ["Core|Sv_Cs_MainAddressDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」主地址重复：{1}", ["en-US"] = "Device '{0}' has duplicate main address: {1}", ["ja-JP"] = "設備「{0}」の主アドレスが重複しています：{1}", ["pt-BR"] = "Endereço principal duplicado no dispositivo '{0}': {1}"
+        },
+        ["Core|Sv_Cs_DataSourceNull"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」数据源列表包含 null 元素", ["en-US"] = "Device '{0}' data source list contains a null element", ["ja-JP"] = "設備「{0}」のデータソースリストに null 要素が含まれています", ["pt-BR"] = "A lista de fontes de dados do dispositivo '{0}' contém um elemento nulo"
+        },
+        ["Core|Sv_Cs_DataSourceIdNameEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」数据源 Id/Name 不能为空", ["en-US"] = "Device '{0}' data source Id/Name cannot be empty", ["ja-JP"] = "設備「{0}」のデータソース Id/Name を入力してください", ["pt-BR"] = "Id/Nome da fonte de dados do dispositivo '{0}' não pode estar vazio"
+        },
+        ["Core|Sv_Cs_DataSourceDeviceIdMismatch"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」数据源「{1}」DeviceId 不匹配", ["en-US"] = "Device '{0}' data source '{1}' has a mismatched DeviceId", ["ja-JP"] = "設備「{0}」のデータソース「{1}」の DeviceId が一致しません", ["pt-BR"] = "O DeviceId da fonte de dados '{1}' do dispositivo '{0}' não corresponde"
+        },
+        ["Core|Sv_Cs_DataSourceIdDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」数据源 Id 重复：{1}", ["en-US"] = "Device '{0}' data source Id duplicate: {1}", ["ja-JP"] = "設備「{0}」のデータソース Id が重複しています：{1}", ["pt-BR"] = "Id de fonte de dados duplicado no dispositivo '{0}': {1}"
+        },
+        ["Core|Sv_Cs_DataSourceNameDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」数据源名称重复：{1}", ["en-US"] = "Device '{0}' data source name duplicate: {1}", ["ja-JP"] = "設備「{0}」のデータソース名が重複しています：{1}", ["pt-BR"] = "Nome de fonte de dados duplicado no dispositivo '{0}': {1}"
+        },
+        ["Core|Sv_Cs_DataSourceNoValues"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」数据源「{1}」至少需要一个值项", ["en-US"] = "Device '{0}' data source '{1}' requires at least one value item", ["ja-JP"] = "設備「{0}」のデータソース「{1}」には値項目が 1 つ以上必要です", ["pt-BR"] = "A fonte de dados '{1}' do dispositivo '{0}' requer pelo menos um item de valor"
+        },
+        ["Core|Sv_Cs_DataSourceSnTriggerRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」数据源「{1}」为 SN 类型，必须配置触发地址（TriggerAddress）才能采集序列号事件", ["en-US"] = "Device '{0}' data source '{1}' is of SN type and requires a TriggerAddress to collect serial number events", ["ja-JP"] = "設備「{0}」のデータソース「{1}」は SN 型のため、シリアル番号イベント収集には TriggerAddress が必要です", ["pt-BR"] = "A fonte de dados '{1}' do dispositivo '{0}' é do tipo SN e requer TriggerAddress para coletar eventos de número de série"
+        },
+        ["Core|Sv_Cs_DataSourceTriggerSameAsAck"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」数据源「{1}」触发值与回执值不能相同", ["en-US"] = "Device '{0}' data source '{1}' trigger value and acknowledgment value cannot be identical", ["ja-JP"] = "設備「{0}」のデータソース「{1}」のトリガ値と応答値は同じにできません", ["pt-BR"] = "O valor de gatilho e o valor de confirmação da fonte '{1}' do dispositivo '{0}' não podem ser iguais"
+        },
+        ["Core|Sv_Cs_DataSourceValueNull"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项列表包含 null 元素", ["en-US"] = "Data source '{0}' value item list contains a null element", ["ja-JP"] = "データソース「{0}」の値項目リストに null 要素が含まれています", ["pt-BR"] = "A lista de itens de valor da fonte '{0}' contém um elemento nulo"
+        },
+        ["Core|Sv_Cs_DataSourceValueIdNameEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项 Id/Name 不能为空", ["en-US"] = "Data source '{0}' value item Id/Name cannot be empty", ["ja-JP"] = "データソース「{0}」の値項目 Id/Name を入力してください", ["pt-BR"] = "Id/Nome do item de valor da fonte '{0}' não pode estar vazio"
+        },
+        ["Core|Sv_Cs_DataSourceValueIdDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项 Id 重复：{1}", ["en-US"] = "Data source '{0}' value item Id duplicate: {1}", ["ja-JP"] = "データソース「{0}」の値項目 Id が重複しています：{1}", ["pt-BR"] = "Id de item de valor duplicado na fonte '{0}': {1}"
+        },
+        ["Core|Sv_Cs_DataSourceValueNameDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项名称重复：{1}", ["en-US"] = "Data source '{0}' value item name duplicate: {1}", ["ja-JP"] = "データソース「{0}」の値項目名が重複しています：{1}", ["pt-BR"] = "Nome de item de valor duplicado na fonte '{0}': {1}"
+        },
+        ["Core|Sv_Cs_DataSourceValueDataTypeInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项「{1}」DataType 非法", ["en-US"] = "Data source '{0}' value item '{1}' has an invalid DataType", ["ja-JP"] = "データソース「{0}」の値項目「{1}」の DataType が無効です", ["pt-BR"] = "DataType inválido no item de valor '{1}' da fonte '{0}'"
+        },
+        ["Core|Sv_Cs_DataSourceValueNoAddress"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项「{1}」未配置采集地址", ["en-US"] = "Data source '{0}' value item '{1}' has no acquisition address configured", ["ja-JP"] = "データソース「{0}」の値項目「{1}」に収集アドレスが設定されていません", ["pt-BR"] = "O item de valor '{1}' da fonte '{0}' não tem endereço de aquisição configurado"
+        },
+        ["Core|Sv_Cs_DataSourceValueAddressDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项「{1}」采集地址重复：{2}", ["en-US"] = "Data source '{0}' value item '{1}' acquisition address duplicate: {2}", ["ja-JP"] = "データソース「{0}」の値項目「{1}」の収集アドレスが重複しています：{2}", ["pt-BR"] = "Endereço de aquisição duplicado no item '{1}' da fonte '{0}': {2}"
+        },
+        ["Core|Sv_Cs_DataSourceValueAddressSameAsTrigger"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项「{1}」采集地址不能与触发地址相同", ["en-US"] = "Data source '{0}' value item '{1}' acquisition address cannot equal the trigger address", ["ja-JP"] = "データソース「{0}」の値項目「{1}」の収集アドレスはトリガアドレスと同じにできません", ["pt-BR"] = "O endereço de aquisição do item '{1}' da fonte '{0}' não pode ser igual ao endereço de gatilho"
+        },
+        ["Core|Sv_Cs_DataSourceValueStringLengthNonPositive"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项「{1}」字符串长度必须大于 0", ["en-US"] = "Data source '{0}' value item '{1}' string length must be greater than 0", ["ja-JP"] = "データソース「{0}」の値項目「{1}」の文字列長は 0 より大きくしてください", ["pt-BR"] = "O comprimento da string do item '{1}' da fonte '{0}' deve ser maior que 0"
+        },
+        ["Core|Sv_Cs_DataSourceValueStringLengthTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项「{1}」字符串长度不能超过 1024", ["en-US"] = "Data source '{0}' value item '{1}' string length cannot exceed 1024", ["ja-JP"] = "データソース「{0}」の値項目「{1}」の文字列長は 1024 以下にしてください", ["pt-BR"] = "O comprimento da string do item '{1}' da fonte '{0}' não pode exceder 1024"
+        },
+        ["Core|Sv_Cs_DataSourceValueHysteresisNegative"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项「{1}」确认时间和滞回不能为负", ["en-US"] = "Data source '{0}' value item '{1}' confirmation time and hysteresis cannot be negative", ["ja-JP"] = "データソース「{0}」の値項目「{1}」の確認時間とヒステリシスに負の値は指定できません", ["pt-BR"] = "O tempo de confirmação e a histerese do item '{1}' da fonte '{0}' não podem ser negativos"
+        },
+        ["Core|Sv_Cs_DataSourceValueFloatLimitsInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项「{1}」浮点限值无效", ["en-US"] = "Data source '{0}' value item '{1}' has invalid floating-point limits", ["ja-JP"] = "データソース「{0}」の値項目「{1}」の浮動小数点上限・下限が無効です", ["pt-BR"] = "Limites de ponto flutuante inválidos no item '{1}' da fonte '{0}'"
+        },
+        ["Core|Sv_Cs_DataSourceValueMaxNotGreaterMin"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项「{1}」上限必须大于下限", ["en-US"] = "Data source '{0}' value item '{1}' maximum must be greater than minimum", ["ja-JP"] = "データソース「{0}」の値項目「{1}」の上限は下限より大きくしてください", ["pt-BR"] = "O máximo do item '{1}' da fonte '{0}' deve ser maior que o mínimo"
+        },
+        ["Core|Sv_Cs_DataSourceValueBothLimitsAndExpected"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项「{1}」不能同时配置上下限和预期值", ["en-US"] = "Data source '{0}' value item '{1}' cannot configure both limits and an expected value", ["ja-JP"] = "データソース「{0}」の値項目「{1}」に上限・下限と期待値を同時に設定できません", ["pt-BR"] = "O item '{1}' da fonte '{0}' não pode ter limites e valor esperado configurados ao mesmo tempo"
+        },
+        ["Core|Sv_Cs_DataSourceValueEnumNameEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项「{1}」枚举映射显示名不能为空", ["en-US"] = "Data source '{0}' value item '{1}' enum mapping display name cannot be empty", ["ja-JP"] = "データソース「{0}」の値項目「{1}」の列挙マップ表示名を入力してください", ["pt-BR"] = "O nome de exibição do mapeamento de enum do item '{1}' da fonte '{0}' não pode estar vazio"
+        },
+        ["Core|Sv_Cs_DataSourceValueEnumValueDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项「{1}」枚举映射值重复", ["en-US"] = "Data source '{0}' value item '{1}' has duplicate enum mapping values", ["ja-JP"] = "データソース「{0}」の値項目「{1}」の列挙マップ値が重複しています", ["pt-BR"] = "Valores de mapeamento de enum duplicados no item '{1}' da fonte '{0}'"
+        },
+        ["Core|Sv_Cs_ValidateAddressRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}不能为空", ["en-US"] = "{0} cannot be empty", ["ja-JP"] = "{0} を入力してください", ["pt-BR"] = "{0} não pode estar vazio"
+        },
+        ["Core|Sv_Cs_ValidateAddressInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}格式无效（需要{1}）：{2}", ["en-US"] = "{0} has an invalid format (expected {1}): {2}", ["ja-JP"] = "{0} の形式が無効です（{1} が必要）：{2}", ["pt-BR"] = "{0} tem formato inválido (esperado {1}): {2}"
+        },
+        ["Core|Sv_Cs_InvalidEnumValue"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "非法的枚举值 {0}（{1}）", ["en-US"] = "Invalid enum value {0} ({1})", ["ja-JP"] = "無効な列挙値 {0}（{1}）", ["pt-BR"] = "Valor de enum inválido {0} ({1})"
+        },
+        ["Core|Sv_Rc_RecoveryHistory"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生产历史 {0}MB", ["en-US"] = "Production history {0}MB", ["ja-JP"] = "生産履歴 {0}MB", ["pt-BR"] = "Histórico de produção {0}MB"
+        },
+        ["Core|Sv_Rc_RecoveryDataSource"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源快照 {0}MB", ["en-US"] = "Data source snapshot {0}MB", ["ja-JP"] = "データソーススナップショット {0}MB", ["pt-BR"] = "Snapshot de fonte de dados {0}MB"
+        },
+        ["Core|Sv_Cs_AddrDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」{1}", ["en-US"] = "Device '{0}' {1}", ["ja-JP"] = "設備「{0}」の{1}", ["pt-BR"] = "{1} do dispositivo '{0}'"
+        },
+        ["Core|Sv_Cs_AddrLabel_OkCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "OK 计数地址", ["en-US"] = "OK count address", ["ja-JP"] = "OK カウントアドレス", ["pt-BR"] = "endereço de contagem OK"
+        },
+        ["Core|Sv_Cs_AddrLabel_NgCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "NG 计数地址", ["en-US"] = "NG count address", ["ja-JP"] = "NG カウントアドレス", ["pt-BR"] = "endereço de contagem NG"
+        },
+        ["Core|Sv_Cs_AddrLabel_Status"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "状态地址", ["en-US"] = "status address", ["ja-JP"] = "状態アドレス", ["pt-BR"] = "endereço de status"
+        },
+        ["Core|Sv_Cs_AddrLabel_Reset"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "产量复位地址", ["en-US"] = "production reset address", ["ja-JP"] = "生産リセットアドレス", ["pt-BR"] = "endereço de reset de produção"
+        },
+        ["Core|Sv_Cs_AddrLabel_Recipe"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "配方地址", ["en-US"] = "recipe address", ["ja-JP"] = "レシピアドレス", ["pt-BR"] = "endereço de receita"
+        },
+        ["Core|Sv_Cs_AddrLabel_Alarm"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警「{0}」地址", ["en-US"] = "alarm '{0}' address", ["ja-JP"] = "アラーム「{0}」アドレス", ["pt-BR"] = "endereço do alarme '{0}'"
+        },
+        ["Core|Sv_Cs_AddrLabel_Defect"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺陷「{0}」地址", ["en-US"] = "defect '{0}' address", ["ja-JP"] = "不良「{0}」アドレス", ["pt-BR"] = "endereço do defeito '{0}'"
+        },
+        ["Core|Sv_Cs_AddrLabel_CounterAlarm"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "计数报警「{0}」地址", ["en-US"] = "counter alarm '{0}' address", ["ja-JP"] = "カウントアラーム「{0}」アドレス", ["pt-BR"] = "endereço do alarme de contagem '{0}'"
+        },
+        ["Core|Sv_Cs_AddrLabel_Trigger"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」触发地址", ["en-US"] = "data source '{0}' trigger address", ["ja-JP"] = "データソース「{0}」トリガアドレス", ["pt-BR"] = "endereço de gatilho da fonte '{0}'"
+        },
+        ["Core|Sv_Cs_AddrLabel_Value"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据源「{0}」值项「{1}」采集地址", ["en-US"] = "data source '{0}' value item '{1}' acquisition address", ["ja-JP"] = "データソース「{0}」の値項目「{1}」収集アドレス", ["pt-BR"] = "endereço de aquisição do item '{1}' da fonte '{0}'"
+        },
+        ["Core|Sv_Cs_Label_Defect"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺陷", ["en-US"] = "Defect", ["ja-JP"] = "不良", ["pt-BR"] = "Defeito"
+        },
+        ["Core|Sv_Cs_Label_CounterAlarm"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "计数报警", ["en-US"] = "Counter alarm", ["ja-JP"] = "カウントアラーム", ["pt-BR"] = "Alarme de contagem"
+        },
+        ["Core|Sv_Cs_Label_Alarm"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警", ["en-US"] = "Alarm", ["ja-JP"] = "アラーム", ["pt-BR"] = "Alarme"
+        },
+        ["Core|Sv_Cs_UnsupportedLanguage"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不支持的界面语言", ["en-US"] = "Unsupported UI language", ["ja-JP"] = "サポートされていない表示言語", ["pt-BR"] = "Idioma de interface sem suporte"
+        },
+        ["Wpf|Settings_AiContextTokensPlaceholder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "0 = 自动推断", ["en-US"] = "0 = auto", ["ja-JP"] = "0 = 自動推定", ["pt-BR"] = "0 = automático"
+        },
+        ["Wpf|Web_QueryConnUnavailable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "查询连接暂不可用（上次连接失败），请稍后重试", ["en-US"] = "Query connection is temporarily unavailable (last connection failed); please try again later", ["ja-JP"] = "照会接続を一時的に利用できません（前回の接続に失敗）。後でもう一度お試しください", ["pt-BR"] = "A conexão de consulta está temporariamente indisponível (última conexão falhou); tente novamente mais tarde"
+        },
         };
 
     private static readonly Dictionary<string, Dictionary<string, string>> LanguageNames =
@@ -11715,7 +13071,7 @@ namespace MainAPP.Resources
 /// 多语言资源强类型访问。译文在 <see cref="Kanban.Localization.LocalizationCatalog"/>，
 /// 本类只保留当前文化和启动覆盖回调。
 /// WARNING: AUTO-GENERATED by ci/generate_localization.py. DO NOT EDIT MANUALLY.
-/// All 2808 Wpf keys come from MainAPP/Resources/Localization.csv.
+/// All 3014 Wpf keys come from MainAPP/Resources/Localization.csv.
 /// </summary>
 public static class Strings
 {
@@ -11750,6 +13106,210 @@ public static class Strings
     public static string Alarm_NameEn => S("Alarm_NameEn", "Alarm_NameEn");
     public static string Alarm_NameJa => S("Alarm_NameJa", "Alarm_NameJa");
     public static string Alarm_NamePt => S("Alarm_NamePt", "Alarm_NamePt");
+    public static string AssistantMon_AnalyzeAction => S("AssistantMon_AnalyzeAction", "AssistantMon_AnalyzeAction");
+    public static string AssistantMon_EnableLabel => S("AssistantMon_EnableLabel", "AssistantMon_EnableLabel");
+    public static string AssistantMon_EnableTooltip => S("AssistantMon_EnableTooltip", "AssistantMon_EnableTooltip");
+    public static string AssistantMon_IgnoreAction => S("AssistantMon_IgnoreAction", "AssistantMon_IgnoreAction");
+    public static string AssistantMon_ViewAction => S("AssistantMon_ViewAction", "AssistantMon_ViewAction");
+    public static string AssistantSr_EnableLabel => S("AssistantSr_EnableLabel", "AssistantSr_EnableLabel");
+    public static string AssistantSr_EnableTooltip => S("AssistantSr_EnableTooltip", "AssistantSr_EnableTooltip");
+    public static string AssistantSr_UiTypeDaily => S("AssistantSr_UiTypeDaily", "AssistantSr_UiTypeDaily");
+    public static string AssistantSr_UiTypeShift => S("AssistantSr_UiTypeShift", "AssistantSr_UiTypeShift");
+    public static string AssistantSr_UiTypeWeekly => S("AssistantSr_UiTypeWeekly", "AssistantSr_UiTypeWeekly");
+    public static string AssistantUi_ActionComparePreviousShift => S("AssistantUi_ActionComparePreviousShift", "AssistantUi_ActionComparePreviousShift");
+    public static string AssistantUi_ActionCreateFollowUpTask => S("AssistantUi_ActionCreateFollowUpTask", "AssistantUi_ActionCreateFollowUpTask");
+    public static string AssistantUi_ActionExportReport => S("AssistantUi_ActionExportReport", "AssistantUi_ActionExportReport");
+    public static string AssistantUi_ActionFeedbackClose => S("AssistantUi_ActionFeedbackClose", "AssistantUi_ActionFeedbackClose");
+    public static string AssistantUi_ActionMarkCorrect => S("AssistantUi_ActionMarkCorrect", "AssistantUi_ActionMarkCorrect");
+    public static string AssistantUi_ActionMarkWrong => S("AssistantUi_ActionMarkWrong", "AssistantUi_ActionMarkWrong");
+    public static string AssistantUi_ActionOpenAlarmCenter => S("AssistantUi_ActionOpenAlarmCenter", "AssistantUi_ActionOpenAlarmCenter");
+    public static string AssistantUi_ActionOpenDeviceDetail => S("AssistantUi_ActionOpenDeviceDetail", "AssistantUi_ActionOpenDeviceDetail");
+    public static string AssistantUi_ActionViewRawData => S("AssistantUi_ActionViewRawData", "AssistantUi_ActionViewRawData");
+    public static string AssistantUi_ActionViewTrendChart => S("AssistantUi_ActionViewTrendChart", "AssistantUi_ActionViewTrendChart");
+    public static string AssistantUi_ComparePreviousShiftQuestion => S("AssistantUi_ComparePreviousShiftQuestion", "AssistantUi_ComparePreviousShiftQuestion");
+    public static string AssistantUi_DetailClose => S("AssistantUi_DetailClose", "AssistantUi_DetailClose");
+    public static string AssistantUi_DetailPanelTitle => S("AssistantUi_DetailPanelTitle", "AssistantUi_DetailPanelTitle");
+    public static string AssistantUi_DiagnosisAlarmCountFormat => S("AssistantUi_DiagnosisAlarmCountFormat", "AssistantUi_DiagnosisAlarmCountFormat");
+    public static string AssistantUi_DiagnosisAllDevices => S("AssistantUi_DiagnosisAllDevices", "AssistantUi_DiagnosisAllDevices");
+    public static string AssistantUi_DiagnosisCausesTitle => S("AssistantUi_DiagnosisCausesTitle", "AssistantUi_DiagnosisCausesTitle");
+    public static string AssistantUi_DiagnosisChecksTitle => S("AssistantUi_DiagnosisChecksTitle", "AssistantUi_DiagnosisChecksTitle");
+    public static string AssistantUi_DiagnosisConfidenceFormat => S("AssistantUi_DiagnosisConfidenceFormat", "AssistantUi_DiagnosisConfidenceFormat");
+    public static string AssistantUi_DiagnosisDeviceLabel => S("AssistantUi_DiagnosisDeviceLabel", "AssistantUi_DiagnosisDeviceLabel");
+    public static string AssistantUi_DiagnosisEmpty => S("AssistantUi_DiagnosisEmpty", "AssistantUi_DiagnosisEmpty");
+    public static string AssistantUi_DiagnosisEvidenceTitle => S("AssistantUi_DiagnosisEvidenceTitle", "AssistantUi_DiagnosisEvidenceTitle");
+    public static string AssistantUi_DiagnosisExportFailed => S("AssistantUi_DiagnosisExportFailed", "AssistantUi_DiagnosisExportFailed");
+    public static string AssistantUi_DiagnosisExportSucceeded => S("AssistantUi_DiagnosisExportSucceeded", "AssistantUi_DiagnosisExportSucceeded");
+    public static string AssistantUi_DiagnosisExportTitle => S("AssistantUi_DiagnosisExportTitle", "AssistantUi_DiagnosisExportTitle");
+    public static string AssistantUi_DiagnosisFailed => S("AssistantUi_DiagnosisFailed", "AssistantUi_DiagnosisFailed");
+    public static string AssistantUi_DiagnosisFirstOut => S("AssistantUi_DiagnosisFirstOut", "AssistantUi_DiagnosisFirstOut");
+    public static string AssistantUi_DiagnosisGeneratedAtFormat => S("AssistantUi_DiagnosisGeneratedAtFormat", "AssistantUi_DiagnosisGeneratedAtFormat");
+    public static string AssistantUi_DiagnosisHint => S("AssistantUi_DiagnosisHint", "AssistantUi_DiagnosisHint");
+    public static string AssistantUi_DiagnosisLoading => S("AssistantUi_DiagnosisLoading", "AssistantUi_DiagnosisLoading");
+    public static string AssistantUi_DiagnosisNoAlarmText => S("AssistantUi_DiagnosisNoAlarmText", "AssistantUi_DiagnosisNoAlarmText");
+    public static string AssistantUi_DiagnosisNoTimeline => S("AssistantUi_DiagnosisNoTimeline", "AssistantUi_DiagnosisNoTimeline");
+    public static string AssistantUi_DiagnosisPeriodCurrentShift => S("AssistantUi_DiagnosisPeriodCurrentShift", "AssistantUi_DiagnosisPeriodCurrentShift");
+    public static string AssistantUi_DiagnosisPeriodCurrentShiftQuery => S("AssistantUi_DiagnosisPeriodCurrentShiftQuery", "AssistantUi_DiagnosisPeriodCurrentShiftQuery");
+    public static string AssistantUi_DiagnosisPeriodLabel => S("AssistantUi_DiagnosisPeriodLabel", "AssistantUi_DiagnosisPeriodLabel");
+    public static string AssistantUi_DiagnosisPeriodLast24 => S("AssistantUi_DiagnosisPeriodLast24", "AssistantUi_DiagnosisPeriodLast24");
+    public static string AssistantUi_DiagnosisPeriodToday => S("AssistantUi_DiagnosisPeriodToday", "AssistantUi_DiagnosisPeriodToday");
+    public static string AssistantUi_DiagnosisPeriodTodayQuery => S("AssistantUi_DiagnosisPeriodTodayQuery", "AssistantUi_DiagnosisPeriodTodayQuery");
+    public static string AssistantUi_DiagnosisPeriodYesterday => S("AssistantUi_DiagnosisPeriodYesterday", "AssistantUi_DiagnosisPeriodYesterday");
+    public static string AssistantUi_DiagnosisPeriodYesterdayQuery => S("AssistantUi_DiagnosisPeriodYesterdayQuery", "AssistantUi_DiagnosisPeriodYesterdayQuery");
+    public static string AssistantUi_DiagnosisRun => S("AssistantUi_DiagnosisRun", "AssistantUi_DiagnosisRun");
+    public static string AssistantUi_DiagnosisSourceFeedback => S("AssistantUi_DiagnosisSourceFeedback", "AssistantUi_DiagnosisSourceFeedback");
+    public static string AssistantUi_DiagnosisSourceLabel => S("AssistantUi_DiagnosisSourceLabel", "AssistantUi_DiagnosisSourceLabel");
+    public static string AssistantUi_DiagnosisSourceStatistics => S("AssistantUi_DiagnosisSourceStatistics", "AssistantUi_DiagnosisSourceStatistics");
+    public static string AssistantUi_DiagnosisTimeLineFormat => S("AssistantUi_DiagnosisTimeLineFormat", "AssistantUi_DiagnosisTimeLineFormat");
+    public static string AssistantUi_DiagnosisTimelineTitle => S("AssistantUi_DiagnosisTimelineTitle", "AssistantUi_DiagnosisTimelineTitle");
+    public static string AssistantUi_DiagnosisTitle => S("AssistantUi_DiagnosisTitle", "AssistantUi_DiagnosisTitle");
+    public static string AssistantUi_DiagnosisUnavailable => S("AssistantUi_DiagnosisUnavailable", "AssistantUi_DiagnosisUnavailable");
+    public static string AssistantUi_DiscoveryActionDone => S("AssistantUi_DiscoveryActionDone", "AssistantUi_DiscoveryActionDone");
+    public static string AssistantUi_DiscoveryAnalyze => S("AssistantUi_DiscoveryAnalyze", "AssistantUi_DiscoveryAnalyze");
+    public static string AssistantUi_DiscoveryAnalyzeQuestion => S("AssistantUi_DiscoveryAnalyzeQuestion", "AssistantUi_DiscoveryAnalyzeQuestion");
+    public static string AssistantUi_DiscoveryCollapse => S("AssistantUi_DiscoveryCollapse", "AssistantUi_DiscoveryCollapse");
+    public static string AssistantUi_DiscoveryDisabled => S("AssistantUi_DiscoveryDisabled", "AssistantUi_DiscoveryDisabled");
+    public static string AssistantUi_DiscoveryDurationEmpty => S("AssistantUi_DiscoveryDurationEmpty", "AssistantUi_DiscoveryDurationEmpty");
+    public static string AssistantUi_DiscoveryDurationMinutes => S("AssistantUi_DiscoveryDurationMinutes", "AssistantUi_DiscoveryDurationMinutes");
+    public static string AssistantUi_DiscoveryEmpty => S("AssistantUi_DiscoveryEmpty", "AssistantUi_DiscoveryEmpty");
+    public static string AssistantUi_DiscoveryExpand => S("AssistantUi_DiscoveryExpand", "AssistantUi_DiscoveryExpand");
+    public static string AssistantUi_DiscoveryHint => S("AssistantUi_DiscoveryHint", "AssistantUi_DiscoveryHint");
+    public static string AssistantUi_DiscoveryIgnore => S("AssistantUi_DiscoveryIgnore", "AssistantUi_DiscoveryIgnore");
+    public static string AssistantUi_DiscoveryLabelDevice => S("AssistantUi_DiscoveryLabelDevice", "AssistantUi_DiscoveryLabelDevice");
+    public static string AssistantUi_DiscoveryLabelDuration => S("AssistantUi_DiscoveryLabelDuration", "AssistantUi_DiscoveryLabelDuration");
+    public static string AssistantUi_DiscoveryLabelEvidence => S("AssistantUi_DiscoveryLabelEvidence", "AssistantUi_DiscoveryLabelEvidence");
+    public static string AssistantUi_DiscoveryLabelStatus => S("AssistantUi_DiscoveryLabelStatus", "AssistantUi_DiscoveryLabelStatus");
+    public static string AssistantUi_DiscoveryLastUpdatedFormat => S("AssistantUi_DiscoveryLastUpdatedFormat", "AssistantUi_DiscoveryLastUpdatedFormat");
+    public static string AssistantUi_DiscoveryMetricBaselineFormat => S("AssistantUi_DiscoveryMetricBaselineFormat", "AssistantUi_DiscoveryMetricBaselineFormat");
+    public static string AssistantUi_DiscoveryMetricFormat => S("AssistantUi_DiscoveryMetricFormat", "AssistantUi_DiscoveryMetricFormat");
+    public static string AssistantUi_DiscoveryRefresh => S("AssistantUi_DiscoveryRefresh", "AssistantUi_DiscoveryRefresh");
+    public static string AssistantUi_DiscoveryStatusAnalyzed => S("AssistantUi_DiscoveryStatusAnalyzed", "AssistantUi_DiscoveryStatusAnalyzed");
+    public static string AssistantUi_DiscoveryStatusIgnored => S("AssistantUi_DiscoveryStatusIgnored", "AssistantUi_DiscoveryStatusIgnored");
+    public static string AssistantUi_DiscoveryStatusPending => S("AssistantUi_DiscoveryStatusPending", "AssistantUi_DiscoveryStatusPending");
+    public static string AssistantUi_DiscoveryStatusTracked => S("AssistantUi_DiscoveryStatusTracked", "AssistantUi_DiscoveryStatusTracked");
+    public static string AssistantUi_DiscoverySuggestionAction => S("AssistantUi_DiscoverySuggestionAction", "AssistantUi_DiscoverySuggestionAction");
+    public static string AssistantUi_DiscoverySuggestionSummary => S("AssistantUi_DiscoverySuggestionSummary", "AssistantUi_DiscoverySuggestionSummary");
+    public static string AssistantUi_DiscoverySuggestionTitle => S("AssistantUi_DiscoverySuggestionTitle", "AssistantUi_DiscoverySuggestionTitle");
+    public static string AssistantUi_DiscoverySummaryFormat => S("AssistantUi_DiscoverySummaryFormat", "AssistantUi_DiscoverySummaryFormat");
+    public static string AssistantUi_DiscoveryTitle => S("AssistantUi_DiscoveryTitle", "AssistantUi_DiscoveryTitle");
+    public static string AssistantUi_ExportAnalysisTitle => S("AssistantUi_ExportAnalysisTitle", "AssistantUi_ExportAnalysisTitle");
+    public static string AssistantUi_ExportFailed => S("AssistantUi_ExportFailed", "AssistantUi_ExportFailed");
+    public static string AssistantUi_ExportSucceeded => S("AssistantUi_ExportSucceeded", "AssistantUi_ExportSucceeded");
+    public static string AssistantUi_GeneratedAnswer => S("AssistantUi_GeneratedAnswer", "AssistantUi_GeneratedAnswer");
+    public static string AssistantUi_GeneratedReport => S("AssistantUi_GeneratedReport", "AssistantUi_GeneratedReport");
+    public static string AssistantUi_GeneratingAnswer => S("AssistantUi_GeneratingAnswer", "AssistantUi_GeneratingAnswer");
+    public static string AssistantUi_GeneratingReport => S("AssistantUi_GeneratingReport", "AssistantUi_GeneratingReport");
+    public static string AssistantUi_KnowledgeDocCountFormat => S("AssistantUi_KnowledgeDocCountFormat", "AssistantUi_KnowledgeDocCountFormat");
+    public static string AssistantUi_KnowledgeDocMetaFormat => S("AssistantUi_KnowledgeDocMetaFormat", "AssistantUi_KnowledgeDocMetaFormat");
+    public static string AssistantUi_KnowledgeDocMetaNoPagesFormat => S("AssistantUi_KnowledgeDocMetaNoPagesFormat", "AssistantUi_KnowledgeDocMetaNoPagesFormat");
+    public static string AssistantUi_KnowledgeDocsTitle => S("AssistantUi_KnowledgeDocsTitle", "AssistantUi_KnowledgeDocsTitle");
+    public static string AssistantUi_KnowledgeEmpty => S("AssistantUi_KnowledgeEmpty", "AssistantUi_KnowledgeEmpty");
+    public static string AssistantUi_KnowledgeHint => S("AssistantUi_KnowledgeHint", "AssistantUi_KnowledgeHint");
+    public static string AssistantUi_KnowledgeHitMetaFormat => S("AssistantUi_KnowledgeHitMetaFormat", "AssistantUi_KnowledgeHitMetaFormat");
+    public static string AssistantUi_KnowledgeHitPageFormat => S("AssistantUi_KnowledgeHitPageFormat", "AssistantUi_KnowledgeHitPageFormat");
+    public static string AssistantUi_KnowledgeHitSectionFormat => S("AssistantUi_KnowledgeHitSectionFormat", "AssistantUi_KnowledgeHitSectionFormat");
+    public static string AssistantUi_KnowledgeHitsEmpty => S("AssistantUi_KnowledgeHitsEmpty", "AssistantUi_KnowledgeHitsEmpty");
+    public static string AssistantUi_KnowledgeHitsTitle => S("AssistantUi_KnowledgeHitsTitle", "AssistantUi_KnowledgeHitsTitle");
+    public static string AssistantUi_KnowledgeLoadFailed => S("AssistantUi_KnowledgeLoadFailed", "AssistantUi_KnowledgeLoadFailed");
+    public static string AssistantUi_KnowledgeQueryTooLong => S("AssistantUi_KnowledgeQueryTooLong", "AssistantUi_KnowledgeQueryTooLong");
+    public static string AssistantUi_KnowledgeRefresh => S("AssistantUi_KnowledgeRefresh", "AssistantUi_KnowledgeRefresh");
+    public static string AssistantUi_KnowledgeSearch => S("AssistantUi_KnowledgeSearch", "AssistantUi_KnowledgeSearch");
+    public static string AssistantUi_KnowledgeSearchFailed => S("AssistantUi_KnowledgeSearchFailed", "AssistantUi_KnowledgeSearchFailed");
+    public static string AssistantUi_KnowledgeSearchPlaceholder => S("AssistantUi_KnowledgeSearchPlaceholder", "AssistantUi_KnowledgeSearchPlaceholder");
+    public static string AssistantUi_KnowledgeSearchPrompt => S("AssistantUi_KnowledgeSearchPrompt", "AssistantUi_KnowledgeSearchPrompt");
+    public static string AssistantUi_KnowledgeTitle => S("AssistantUi_KnowledgeTitle", "AssistantUi_KnowledgeTitle");
+    public static string AssistantUi_KnowledgeUnavailable => S("AssistantUi_KnowledgeUnavailable", "AssistantUi_KnowledgeUnavailable");
+    public static string AssistantUi_MarkedCorrect => S("AssistantUi_MarkedCorrect", "AssistantUi_MarkedCorrect");
+    public static string AssistantUi_MarkedCorrectShort => S("AssistantUi_MarkedCorrectShort", "AssistantUi_MarkedCorrectShort");
+    public static string AssistantUi_MarkedWrong => S("AssistantUi_MarkedWrong", "AssistantUi_MarkedWrong");
+    public static string AssistantUi_MarkedWrongShort => S("AssistantUi_MarkedWrongShort", "AssistantUi_MarkedWrongShort");
+    public static string AssistantUi_OpenAlarmCenterDone => S("AssistantUi_OpenAlarmCenterDone", "AssistantUi_OpenAlarmCenterDone");
+    public static string AssistantUi_OpenDeviceDetailDone => S("AssistantUi_OpenDeviceDetailDone", "AssistantUi_OpenDeviceDetailDone");
+    public static string AssistantUi_PageTitle => S("AssistantUi_PageTitle", "AssistantUi_PageTitle");
+    public static string AssistantUi_ProgressChart => S("AssistantUi_ProgressChart", "AssistantUi_ProgressChart");
+    public static string AssistantUi_ProgressDiagnosis => S("AssistantUi_ProgressDiagnosis", "AssistantUi_ProgressDiagnosis");
+    public static string AssistantUi_ProgressDowntime => S("AssistantUi_ProgressDowntime", "AssistantUi_ProgressDowntime");
+    public static string AssistantUi_ProgressExecutedFormat => S("AssistantUi_ProgressExecutedFormat", "AssistantUi_ProgressExecutedFormat");
+    public static string AssistantUi_ProgressKnowledge => S("AssistantUi_ProgressKnowledge", "AssistantUi_ProgressKnowledge");
+    public static string AssistantUi_ProgressMemory => S("AssistantUi_ProgressMemory", "AssistantUi_ProgressMemory");
+    public static string AssistantUi_ProgressOrders => S("AssistantUi_ProgressOrders", "AssistantUi_ProgressOrders");
+    public static string AssistantUi_ProgressQuality => S("AssistantUi_ProgressQuality", "AssistantUi_ProgressQuality");
+    public static string AssistantUi_ProgressQueryAlarms => S("AssistantUi_ProgressQueryAlarms", "AssistantUi_ProgressQueryAlarms");
+    public static string AssistantUi_ProgressQueryProduction => S("AssistantUi_ProgressQueryProduction", "AssistantUi_ProgressQueryProduction");
+    public static string AssistantUi_ProgressReadDevice => S("AssistantUi_ProgressReadDevice", "AssistantUi_ProgressReadDevice");
+    public static string AssistantUi_ProgressSql => S("AssistantUi_ProgressSql", "AssistantUi_ProgressSql");
+    public static string AssistantUi_ProgressTitle => S("AssistantUi_ProgressTitle", "AssistantUi_ProgressTitle");
+    public static string AssistantUi_ProgressWeb => S("AssistantUi_ProgressWeb", "AssistantUi_ProgressWeb");
+    public static string AssistantUi_RawArgsLineFormat => S("AssistantUi_RawArgsLineFormat", "AssistantUi_RawArgsLineFormat");
+    public static string AssistantUi_RawDataEmpty => S("AssistantUi_RawDataEmpty", "AssistantUi_RawDataEmpty");
+    public static string AssistantUi_RawDataTitle => S("AssistantUi_RawDataTitle", "AssistantUi_RawDataTitle");
+    public static string AssistantUi_RawHeaderFormat => S("AssistantUi_RawHeaderFormat", "AssistantUi_RawHeaderFormat");
+    public static string AssistantUi_RawResultLineFormat => S("AssistantUi_RawResultLineFormat", "AssistantUi_RawResultLineFormat");
+    public static string AssistantUi_RawStatusDenied => S("AssistantUi_RawStatusDenied", "AssistantUi_RawStatusDenied");
+    public static string AssistantUi_RawStatusDuplicate => S("AssistantUi_RawStatusDuplicate", "AssistantUi_RawStatusDuplicate");
+    public static string AssistantUi_RawStatusEmpty => S("AssistantUi_RawStatusEmpty", "AssistantUi_RawStatusEmpty");
+    public static string AssistantUi_RawStatusFailed => S("AssistantUi_RawStatusFailed", "AssistantUi_RawStatusFailed");
+    public static string AssistantUi_RawStatusLimit => S("AssistantUi_RawStatusLimit", "AssistantUi_RawStatusLimit");
+    public static string AssistantUi_RawStatusOk => S("AssistantUi_RawStatusOk", "AssistantUi_RawStatusOk");
+    public static string AssistantUi_RawStatusOther => S("AssistantUi_RawStatusOther", "AssistantUi_RawStatusOther");
+    public static string AssistantUi_RawStatusTimeout => S("AssistantUi_RawStatusTimeout", "AssistantUi_RawStatusTimeout");
+    public static string AssistantUi_RawToolLineFormat => S("AssistantUi_RawToolLineFormat", "AssistantUi_RawToolLineFormat");
+    public static string AssistantUi_ReportAllDevices => S("AssistantUi_ReportAllDevices", "AssistantUi_ReportAllDevices");
+    public static string AssistantUi_ReportAnomaliesEmpty => S("AssistantUi_ReportAnomaliesEmpty", "AssistantUi_ReportAnomaliesEmpty");
+    public static string AssistantUi_ReportAnomalyLineFormat => S("AssistantUi_ReportAnomalyLineFormat", "AssistantUi_ReportAnomalyLineFormat");
+    public static string AssistantUi_ReportContentUnavailable => S("AssistantUi_ReportContentUnavailable", "AssistantUi_ReportContentUnavailable");
+    public static string AssistantUi_ReportDaily => S("AssistantUi_ReportDaily", "AssistantUi_ReportDaily");
+    public static string AssistantUi_ReportDeviceLabel => S("AssistantUi_ReportDeviceLabel", "AssistantUi_ReportDeviceLabel");
+    public static string AssistantUi_ReportEmpty => S("AssistantUi_ReportEmpty", "AssistantUi_ReportEmpty");
+    public static string AssistantUi_ReportExport => S("AssistantUi_ReportExport", "AssistantUi_ReportExport");
+    public static string AssistantUi_ReportExportFailed => S("AssistantUi_ReportExportFailed", "AssistantUi_ReportExportFailed");
+    public static string AssistantUi_ReportExportSucceeded => S("AssistantUi_ReportExportSucceeded", "AssistantUi_ReportExportSucceeded");
+    public static string AssistantUi_ReportFailed => S("AssistantUi_ReportFailed", "AssistantUi_ReportFailed");
+    public static string AssistantUi_ReportFooter => S("AssistantUi_ReportFooter", "AssistantUi_ReportFooter");
+    public static string AssistantUi_ReportGenerate => S("AssistantUi_ReportGenerate", "AssistantUi_ReportGenerate");
+    public static string AssistantUi_ReportGenerating => S("AssistantUi_ReportGenerating", "AssistantUi_ReportGenerating");
+    public static string AssistantUi_ReportHandover => S("AssistantUi_ReportHandover", "AssistantUi_ReportHandover");
+    public static string AssistantUi_ReportHeaderDevice => S("AssistantUi_ReportHeaderDevice", "AssistantUi_ReportHeaderDevice");
+    public static string AssistantUi_ReportHeaderGeneratedAt => S("AssistantUi_ReportHeaderGeneratedAt", "AssistantUi_ReportHeaderGeneratedAt");
+    public static string AssistantUi_ReportHeaderPeriod => S("AssistantUi_ReportHeaderPeriod", "AssistantUi_ReportHeaderPeriod");
+    public static string AssistantUi_ReportKindLabel => S("AssistantUi_ReportKindLabel", "AssistantUi_ReportKindLabel");
+    public static string AssistantUi_ReportPeriodDaily => S("AssistantUi_ReportPeriodDaily", "AssistantUi_ReportPeriodDaily");
+    public static string AssistantUi_ReportPeriodHandover => S("AssistantUi_ReportPeriodHandover", "AssistantUi_ReportPeriodHandover");
+    public static string AssistantUi_ReportPeriodWeekly => S("AssistantUi_ReportPeriodWeekly", "AssistantUi_ReportPeriodWeekly");
+    public static string AssistantUi_ReportSavedAtFormat => S("AssistantUi_ReportSavedAtFormat", "AssistantUi_ReportSavedAtFormat");
+    public static string AssistantUi_ReportSavedCountFormat => S("AssistantUi_ReportSavedCountFormat", "AssistantUi_ReportSavedCountFormat");
+    public static string AssistantUi_ReportSavedEmpty => S("AssistantUi_ReportSavedEmpty", "AssistantUi_ReportSavedEmpty");
+    public static string AssistantUi_ReportSavedItemFormat => S("AssistantUi_ReportSavedItemFormat", "AssistantUi_ReportSavedItemFormat");
+    public static string AssistantUi_ReportSavedTitle => S("AssistantUi_ReportSavedTitle", "AssistantUi_ReportSavedTitle");
+    public static string AssistantUi_ReportSectionAlarms => S("AssistantUi_ReportSectionAlarms", "AssistantUi_ReportSectionAlarms");
+    public static string AssistantUi_ReportSectionAnomalies => S("AssistantUi_ReportSectionAnomalies", "AssistantUi_ReportSectionAnomalies");
+    public static string AssistantUi_ReportSectionOee => S("AssistantUi_ReportSectionOee", "AssistantUi_ReportSectionOee");
+    public static string AssistantUi_ReportSectionOrders => S("AssistantUi_ReportSectionOrders", "AssistantUi_ReportSectionOrders");
+    public static string AssistantUi_ReportSectionOutput => S("AssistantUi_ReportSectionOutput", "AssistantUi_ReportSectionOutput");
+    public static string AssistantUi_ReportSectionOutputQuestion => S("AssistantUi_ReportSectionOutputQuestion", "AssistantUi_ReportSectionOutputQuestion");
+    public static string AssistantUi_ReportSectionUnavailable => S("AssistantUi_ReportSectionUnavailable", "AssistantUi_ReportSectionUnavailable");
+    public static string AssistantUi_ReportTitleDaily => S("AssistantUi_ReportTitleDaily", "AssistantUi_ReportTitleDaily");
+    public static string AssistantUi_ReportTitleHandover => S("AssistantUi_ReportTitleHandover", "AssistantUi_ReportTitleHandover");
+    public static string AssistantUi_ReportTitleWeekly => S("AssistantUi_ReportTitleWeekly", "AssistantUi_ReportTitleWeekly");
+    public static string AssistantUi_ReportUnavailable => S("AssistantUi_ReportUnavailable", "AssistantUi_ReportUnavailable");
+    public static string AssistantUi_ReportWeekly => S("AssistantUi_ReportWeekly", "AssistantUi_ReportWeekly");
+    public static string AssistantUi_ReportsHint => S("AssistantUi_ReportsHint", "AssistantUi_ReportsHint");
+    public static string AssistantUi_ReportsTitle => S("AssistantUi_ReportsTitle", "AssistantUi_ReportsTitle");
+    public static string AssistantUi_SeverityHigh => S("AssistantUi_SeverityHigh", "AssistantUi_SeverityHigh");
+    public static string AssistantUi_SeverityLow => S("AssistantUi_SeverityLow", "AssistantUi_SeverityLow");
+    public static string AssistantUi_SeverityMedium => S("AssistantUi_SeverityMedium", "AssistantUi_SeverityMedium");
+    public static string AssistantUi_SeveritySuggestion => S("AssistantUi_SeveritySuggestion", "AssistantUi_SeveritySuggestion");
+    public static string AssistantUi_TabChat => S("AssistantUi_TabChat", "AssistantUi_TabChat");
+    public static string AssistantUi_TabDiagnosis => S("AssistantUi_TabDiagnosis", "AssistantUi_TabDiagnosis");
+    public static string AssistantUi_TabDiscovery => S("AssistantUi_TabDiscovery", "AssistantUi_TabDiscovery");
+    public static string AssistantUi_TabKnowledge => S("AssistantUi_TabKnowledge", "AssistantUi_TabKnowledge");
+    public static string AssistantUi_TabReports => S("AssistantUi_TabReports", "AssistantUi_TabReports");
+    public static string AssistantUi_TrackingTaskCreated => S("AssistantUi_TrackingTaskCreated", "AssistantUi_TrackingTaskCreated");
+    public static string AssistantUi_TrackingTaskFailed => S("AssistantUi_TrackingTaskFailed", "AssistantUi_TrackingTaskFailed");
+    public static string AssistantUi_TrackingTaskTitle => S("AssistantUi_TrackingTaskTitle", "AssistantUi_TrackingTaskTitle");
+    public static string AssistantUi_TrackingTaskUnavailable => S("AssistantUi_TrackingTaskUnavailable", "AssistantUi_TrackingTaskUnavailable");
+    public static string AssistantUi_TrendChartEmpty => S("AssistantUi_TrendChartEmpty", "AssistantUi_TrendChartEmpty");
+    public static string AssistantUi_TrendChartShown => S("AssistantUi_TrendChartShown", "AssistantUi_TrendChartShown");
+    public static string AssistantUi_TrendChartTitle => S("AssistantUi_TrendChartTitle", "AssistantUi_TrendChartTitle");
     public static string Assistant_Answering => S("Assistant_Answering", "Assistant_Answering");
     public static string Assistant_Clear => S("Assistant_Clear", "Assistant_Clear");
     public static string Assistant_Compare => S("Assistant_Compare", "Assistant_Compare");
@@ -13905,6 +15465,7 @@ public static class Strings
     public static string Settings_AiAssistant => S("Settings_AiAssistant", "Settings_AiAssistant");
     public static string Settings_AiContextTokens => S("Settings_AiContextTokens", "Settings_AiContextTokens");
     public static string Settings_AiContextTokensHint => S("Settings_AiContextTokensHint", "Settings_AiContextTokensHint");
+    public static string Settings_AiContextTokensPlaceholder => S("Settings_AiContextTokensPlaceholder", "Settings_AiContextTokensPlaceholder");
     public static string Settings_AiEndpointUrl => S("Settings_AiEndpointUrl", "Settings_AiEndpointUrl");
     public static string Settings_AiEndpointUrlHint => S("Settings_AiEndpointUrlHint", "Settings_AiEndpointUrlHint");
     public static string Settings_AiMemoryDays => S("Settings_AiMemoryDays", "Settings_AiMemoryDays");
@@ -14405,6 +15966,7 @@ public static class Strings
     public static string Web_Pl_ResetAllOk => S("Web_Pl_ResetAllOk", "Web_Pl_ResetAllOk");
     public static string Web_Pl_ResetAllTypeHint => S("Web_Pl_ResetAllTypeHint", "Web_Pl_ResetAllTypeHint");
     public static string Web_Pl_ResetAllTypeToken => S("Web_Pl_ResetAllTypeToken", "Web_Pl_ResetAllTypeToken");
+    public static string Web_QueryConnUnavailable => S("Web_QueryConnUnavailable", "Web_QueryConnUnavailable");
     public static string Web_Rc_ItemCount => S("Web_Rc_ItemCount", "Web_Rc_ItemCount");
     public static string Web_Rc_None => S("Web_Rc_None", "Web_Rc_None");
     public static string Web_Rc_Title => S("Web_Rc_Title", "Web_Rc_Title");

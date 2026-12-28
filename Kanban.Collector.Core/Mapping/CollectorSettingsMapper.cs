@@ -80,13 +80,13 @@ public static class CollectorSettingsMapper
         if (!string.IsNullOrWhiteSpace(dto.LanguageCode))
         {
             if (!LocalizationCatalog.IsSupported(dto.LanguageCode))
-                throw new ArgumentOutOfRangeException(nameof(dto.LanguageCode), dto.LanguageCode, "不支持的界面语言");
+                throw new ArgumentOutOfRangeException(nameof(dto.LanguageCode), dto.LanguageCode, ServerText.Get("Sv_Cs_UnsupportedLanguage", "不支持的界面语言"));
             target.LanguageCode = LocalizationCatalog.Normalize(dto.LanguageCode);
         }
         else if (dto.Language.HasValue)
         {
             if (!Enum.IsDefined(typeof(AppLanguage), dto.Language.Value))
-                throw new ArgumentOutOfRangeException(nameof(dto.Language), dto.Language.Value, "不支持的界面语言");
+                throw new ArgumentOutOfRangeException(nameof(dto.Language), dto.Language.Value, ServerText.Get("Sv_Cs_UnsupportedLanguage", "不支持的界面语言"));
             target.Language = (AppLanguage)dto.Language.Value;
             target.LanguageCode = AppSettings.LegacyLanguageCode(target.Language);
         }

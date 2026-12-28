@@ -209,27 +209,143 @@ public sealed class LocalizationGuardTests
         Assert.Contains(lines, line => line.Contains(",Language_Portuguese,"));
     }
 
-    // ─── 测试 9：目录扫描 — 不得新增硬编码中文显示字符串 ───
-    // 扫描 MainAPP/ViewModels/ + MainAPP/Services/ + MainAPP/Converters/ 全目录，
-    // 排除：注释行、nameof()、日志调用（_logger.Log* / Log.* / Serilog.Log.*）、
-    //       异常构造（throw new *Exception）、测试特性（[Trait]/[Theory]/[InlineData]/[Fact]）、
-    //       样本数据文件（SampleDeviceBuilder/SampleDataSeeder/SampleWorkOrderBuilder）。
-    // baseline 记录已有违规（LocalizationChineseLeakBaseline.txt），新增违规会失败。
-    // 清理已有违规后，运行 python ci/scan_chinese_leaks.py 更新 baseline（可选，不更新也不会失败）。
+    // ─── 测试 9：全仓硬编码中文守卫（分层，2026-12-28 P2 扩展）───
+    // 零容忍层：WPF XAML、Blazor Razor、已完全迁入 CSV 的 AssistantUiVocabulary.cs。
+    // 存量基线层：MainAPP 其余 .cs、Kanban.Web .cs、Kanban.Collector(.Core) .cs、
+    //             Kanban.Contracts .cs、Kanban.Client .cs；baseline 记录存量，新增即失败。
+    // 排除：生成物、测试/基准/UIAutomation/PLC 模拟器/许可证工具、样本数据文件、
+    //       注释、nameof、日志调用、throw new、测试特性、ServerText.Get/Format 的中文 fallback。
+    // 规则须与 ci/scan_chinese_leaks.py 完全一致；改任一侧时都要同步另一侧。
+    private static readonly HashSet<string> SkipTopDirs = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "MainAPP.Tests", "MainAPP.E2E", "MainAPP.UIAutomation", "MainAPP.Benchmarks",
+        "PlcSimulator.Tests", "PlcSimulator", "LicenseManager.App", "LicenseIssuer.Wpf",
+        "Kanban.Localization", "oxyplot", ".git", "node_modules", ".workbuddy", "bin", "obj", "artifacts",
+    };
+
+    private static readonly HashSet<string> SkipFiles = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "SampleDeviceBuilder.cs", "SampleDataSeeder.cs", "SampleWorkOrderBuilder.cs",
+        "Localization.cs", "LocalizationCatalog.cs", "Strings.cs",
+    };
+
+    private static readonly HashSet<string> StrictFiles = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "AssistantUiVocabulary.cs",
+    };
+
+    private static readonly string[] LogMarkers =
+    [
+        "_logger.Log", "Log.Warning", "Log.Error", "Log.Information",
+        "Log.Debug", "Log.Fatal", "Serilog.Log.", "logger.Log", "_log.", "Logger.Log",
+    ];
+
+    private static readonly string[] TestAttrs =
+        ["[Trait", "[Theory", "[InlineData", "[Fact", "[Collection"];
+
+    private static string RepoRoot() =>
+        Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "..", ".."));
+
+    private static bool IsExcluded(string trimmed)
+    {
+        if (trimmed.StartsWith("//") || trimmed.StartsWith("*")) return true;
+        if (trimmed.Contains("nameof(")) return true;
+        if (LogMarkers.Any(m => trimmed.Contains(m))) return true;
+        if (trimmed.Contains("throw new ")) return true;
+        if (TestAttrs.Any(a => trimmed.StartsWith(a))) return true;
+        return false;
+    }
+
+    private static string CleanLiteral(string literal)
+    {
+        var clean = literal.Trim().TrimStart('$').Trim('"').Trim();
+        return clean.Length > 100 ? clean[..100] : clean;
+    }
+
+    private static IEnumerable<string> ScanCs(string relPath, string content)
+    {
+        foreach (var line in content.Split('\n'))
+        {
+            if (IsExcluded(line.TrimStart())) continue;
+            var stripped = Regex.Replace(line,
+                @"ServerText\.(?:Get|Format)\s*\(\s*""[^""]*""\s*,\s*@?\$?""[^""]*""",
+                "ServerText.__FALLBACK__");
+            foreach (Match m in Regex.Matches(stripped, "@?\\$?\"[^\"]*\""))
+            {
+                if (Regex.IsMatch(m.Value, @"[\u4e00-\u9fff]"))
+                    yield return CleanLiteral(m.Value);
+            }
+        }
+    }
+
+    private static IEnumerable<string> ScanXaml(string content)
+    {
+        var text = Regex.Replace(content, @"<!--.*?-->", "", RegexOptions.Singleline);
+        foreach (Match m in Regex.Matches(text, @"([\w:]+)\s*=\s*""([^""]*)"""))
+        {
+            var key = m.Groups[1].Value;
+            var val = m.Groups[2].Value;
+            if (Regex.IsMatch(val, @"[\u4e00-\u9fff]") &&
+                !key.StartsWith("x:") && !key.StartsWith("xmlns") && !key.StartsWith("mc:") &&
+                !key.StartsWith("d:") && !key.StartsWith("Style") && !key.StartsWith("Binding"))
+                yield return CleanLiteral(val);
+        }
+        foreach (var line in Regex.Replace(text, @"<[^>]*>", " ").Split('\n'))
+        {
+            if (Regex.IsMatch(line, @"[\u4e00-\u9fff]"))
+                yield return CleanLiteral(line);
+        }
+    }
+
+    private static IEnumerable<string> ScanRazor(string content)
+    {
+        var text = Regex.Replace(content, @"@\*.*?\*@", "", RegexOptions.Singleline);
+        text = Regex.Replace(text, @"<!--.*?-->", "", RegexOptions.Singleline);
+        foreach (var line in text.Split('\n'))
+        {
+            var trimmed = line.Trim();
+            if (trimmed.StartsWith("@") || trimmed.StartsWith("//") || trimmed.StartsWith("*") ||
+                LogMarkers.Any(m => trimmed.Contains(m)))
+                continue;
+            var body = line.Split("//")[0];
+            if (Regex.IsMatch(body, @"[\u4e00-\u9fff]"))
+                yield return CleanLiteral(body);
+        }
+    }
+
+    [Fact]
+    public void Strict_Ui_Layers_Have_No_Hardcoded_Chinese()
+    {
+        var root = RepoRoot();
+        var strict = new List<string>();
+        foreach (var file in Directory.EnumerateFiles(root, "*.*", SearchOption.AllDirectories))
+        {
+            var rel = Path.GetRelativePath(root, file).Replace('\\', '/');
+            var parts = rel.Split('/');
+            if (parts.Any(p => SkipTopDirs.Contains(p) || p == "bin" || p == "obj")) continue;
+            var name = Path.GetFileName(file);
+            if (SkipFiles.Contains(name)) continue;
+            var ext = Path.GetExtension(file);
+            IEnumerable<string> leaks;
+            if (ext == ".xaml" && rel.StartsWith("MainAPP/"))
+                leaks = ScanXaml(File.ReadAllText(file));
+            else if (ext == ".razor" && rel.StartsWith("Kanban.Web/"))
+                leaks = ScanRazor(File.ReadAllText(file));
+            else if (ext == ".cs" && StrictFiles.Contains(name))
+                leaks = ScanCs(rel, File.ReadAllText(file));
+            else
+                continue;
+            strict.AddRange(leaks.Select(leak => $"{rel}\t{leak}"));
+        }
+        Assert.True(strict.Count == 0,
+            $"零容忍界面层（XAML/Razor/AssistantUiVocabulary）发现 {strict.Count} 处硬编码中文：\n" +
+            string.Join("\n", strict.Take(30)));
+    }
+
     [Fact]
     public void No_New_Hardcoded_Chinese_DisplayStrings_In_Scanned_Dirs()
     {
-        var scanDirs = new[]
-        {
-            "../../../../MainAPP/ViewModels",
-            "../../../../MainAPP/Services",
-            "../../../../MainAPP/Converters",
-        };
-        var excludeFiles = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
-            "SampleDeviceBuilder.cs", "SampleDataSeeder.cs", "SampleWorkOrderBuilder.cs",
-        };
-
+        var root = RepoRoot();
         var baselinePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
             "LocalizationChineseLeakBaseline.txt");
         var baseline = File.Exists(baselinePath)
@@ -237,68 +353,22 @@ public sealed class LocalizationGuardTests
             : new HashSet<string>();
 
         var actual = new HashSet<string>();
-        foreach (var dir in scanDirs)
+        foreach (var file in Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories))
         {
-            var fullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, dir);
-            if (!Directory.Exists(fullPath)) continue;
-            foreach (var file in Directory.EnumerateFiles(fullPath, "*.cs", SearchOption.AllDirectories))
-            {
-                var fileName = Path.GetFileName(file);
-                if (excludeFiles.Contains(fileName)) continue;
-                var content = File.ReadAllText(file);
-                foreach (var leak in FindChineseDisplayStrings(content))
-                    actual.Add($"{fileName}\t{leak}");
-            }
+            var rel = Path.GetRelativePath(root, file).Replace('\\', '/');
+            var parts = rel.Split('/');
+            if (parts.Any(p => SkipTopDirs.Contains(p) || p == "bin" || p == "obj")) continue;
+            var name = Path.GetFileName(file);
+            if (SkipFiles.Contains(name) || StrictFiles.Contains(name)) continue;
+            foreach (var leak in ScanCs(rel, File.ReadAllText(file)))
+                actual.Add($"{rel}\t{leak}");
         }
 
-        // 不在 baseline 中的违规 = 新增违规
         var newLeaks = actual.Except(baseline).ToList();
         Assert.True(newLeaks.Count == 0,
             $"Found {newLeaks.Count} NEW hardcoded Chinese display strings (not in baseline).\n" +
-            $"Either migrate to resx (preferred) or add to baseline if intentional:\n" +
+            $"Either migrate to CSV/resx (preferred) or add to baseline if intentional:\n" +
             string.Join("\n", newLeaks.Take(30)));
-    }
-
-    // ─── 辅助：检测代码中的中文显示字符串（排除注释/日志/异常/nameof/测试特性）───
-    private static List<string> FindChineseDisplayStrings(string code)
-    {
-        var leaks = new List<string>();
-        if (string.IsNullOrEmpty(code)) return leaks;
-        foreach (var line in code.Split('\n'))
-        {
-            var trimmed = line.TrimStart();
-            // 排除注释行（// /// *）
-            if (trimmed.StartsWith("//") || trimmed.StartsWith("*"))
-                continue;
-            // 排除 nameof()
-            if (trimmed.Contains("nameof("))
-                continue;
-            // 排除日志调用（_logger.Log*/Log.*/Serilog.Log.* 以及 _log.* 字段命名变体）
-            if (trimmed.Contains("_logger.Log") || trimmed.Contains("Log.Warning") ||
-                trimmed.Contains("Log.Error") || trimmed.Contains("Log.Information") ||
-                trimmed.Contains("Log.Debug") || trimmed.Contains("Log.Fatal") ||
-                trimmed.Contains("Serilog.Log.") || trimmed.Contains("logger.Log") ||
-                trimmed.Contains("_log."))
-                continue;
-            // 排除异常构造
-            if (trimmed.Contains("throw new "))
-                continue;
-            // 排除测试特性
-            if (trimmed.StartsWith("[Trait") || trimmed.StartsWith("[Theory") ||
-                trimmed.StartsWith("[InlineData") || trimmed.StartsWith("[Fact") ||
-                trimmed.StartsWith("[Collection"))
-                continue;
-            // 检测字符串字面量（"..." / $"..." / @"..."）中的中文
-            foreach (Match m in Regex.Matches(line, @"@?\$?""[^""]*"""))
-            {
-                if (Regex.IsMatch(m.Value, @"[\u4e00-\u9fff]"))
-                {
-                    var clean = m.Value.Trim().TrimStart('$').Trim('"').Trim();
-                    leaks.Add(clean.Length > 100 ? clean[..100] : clean);
-                }
-            }
-        }
-        return leaks;
     }
 
     // ─── 测试 11：导出服务（PDF/CSV/日报）必须引用 resx 命名空间并调用 Strings.* ───

@@ -289,6 +289,11 @@ def load_csv() -> list[dict[str, str]]:
                     f"row {line_number}: {len(rest)} extra column(s) — value likely contains an unquoted comma; key={raw.get('Key', '?')!r}"
                 )
             row = {column: (raw.get(column) or "") for column in [*CSV_PREFIX, *LANGUAGES]}
+            # Git core.autocrlf=true rewrites line endings inside quoted CSV fields on
+            # Windows checkouts, while the repository stores pure LF. Normalize field
+            # newlines so generated C# is byte-identical on Windows and Linux/CI.
+            for language in LANGUAGES:
+                row[language] = row[language].replace("\r\n", "\n")
             row["Resource"] = row["Resource"].strip()
             row["Key"] = row["Key"].strip()
             rows.append(row)
@@ -334,6 +339,18 @@ def validate_rows(rows: list[dict[str, str]]) -> None:
                 f"{language}={dict(placeholder_counts[language])}" for language in LANGUAGES
             )
             errors.append(f"row {index}: placeholder mismatch for {resource}/{key}: {details}")
+
+        # Multi-line messages must use the same newline convention across all languages:
+        # real newlines for dialogs/messages, literal "\\n" for FormatHelper.Tip/L.Tip
+        # templates. A mismatch means one locale shows raw "\n" or drops a sentence.
+        for label, needle in (("real newline", "\n"), ("literal \\n", "\\n")):
+            if len({needle in row[language] for language in LANGUAGES}) != 1:
+                present = ", ".join(
+                    language for language in LANGUAGES if needle in row[language]
+                )
+                errors.append(
+                    f"row {index}: inconsistent {label} for {resource}/{key} (present in: {present})"
+                )
 
     if errors:
         raise ValueError("Localization CSV validation failed:\n" + "\n".join(errors[:50]))

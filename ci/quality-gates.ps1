@@ -19,7 +19,8 @@ try {
     & "$repoRoot\bin-shim\python.cmd" "$PSScriptRoot\generate_localization.py" --check --coverage-report --max-wpf-english-fallback-ratio $MaxWpfEnglishFallbackRatio --max-wpf-english-fallback-count $MaxWpfEnglishFallbackCount
     if ($LASTEXITCODE -ne 0) { throw "localization generation check failed" }
 
-    Write-Host "==> hardcoded Chinese display strings (baseline guard)"
+    # 分层守卫：XAML/Razor/AssistantUiVocabulary 零容忍；其余生产代码按 baseline 只拦新增。
+    Write-Host "==> hardcoded Chinese display strings (strict + baseline guard)"
     & "$repoRoot\bin-shim\python.cmd" "$PSScriptRoot\scan_chinese_leaks.py" --check
     if ($LASTEXITCODE -ne 0) { throw "new hardcoded Chinese display strings detected" }
 

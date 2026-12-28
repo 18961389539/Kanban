@@ -1,4 +1,5 @@
 using System.Globalization;
+using Kanban.Collector.Core.Localization;
 using Kanban.Collector.Core.Models;
 
 namespace Kanban.Collector.Core.Services;
@@ -73,7 +74,7 @@ internal sealed class InovanceAddressCodec : IPlcAddressCodec
     public PlcAddressParseResult Parse(string? address)
     {
         if (string.IsNullOrWhiteSpace(address))
-            return PlcAddressParseResult.Invalid(address ?? string.Empty, "地址不能为空");
+            return PlcAddressParseResult.Invalid(address ?? string.Empty, ServerText.Get("Sv_Addr_Empty", "地址不能为空"));
         var key = $"{_series}|{address}";
         return ParseCache.GetOrAdd(key, _ => ParseCore(address, _series));
     }
@@ -90,7 +91,7 @@ internal sealed class InovanceAddressCodec : IPlcAddressCodec
                 continue;
             var rest = original[rule.Name.Length..];
             if (!TryParseRest(rest, rule, out var word, out var dotted))
-                return PlcAddressParseResult.Invalid(original, $"不是有效的汇川 {series} 地址: {address}");
+                return PlcAddressParseResult.Invalid(original, ServerText.Format("Sv_Addr_InovanceInvalid", "不是有效的汇川 {0} 地址: {1}", series, address));
 
             if (dotted)
             {
@@ -101,7 +102,7 @@ internal sealed class InovanceAddressCodec : IPlcAddressCodec
             return PlcAddressParseResult.Valid(original, rule.Type, word, rule.Stride, rule.Name);
         }
 
-        return PlcAddressParseResult.Invalid(original, $"不是有效的汇川 {series} 地址: {address}");
+        return PlcAddressParseResult.Invalid(original, ServerText.Format("Sv_Addr_InovanceInvalid", "不是有效的汇川 {0} 地址: {1}", series, address));
     }
 
     public string Normalize(string? address)
@@ -122,7 +123,7 @@ internal sealed class InovanceAddressCodec : IPlcAddressCodec
         if (!parsed.IsValid) throw new FormatException(parsed.ErrorMessage);
         if (logicalOffset == 0) return parsed.Original;
         if (string.Equals(parsed.AddressGroup, parsed.Original, StringComparison.Ordinal))
-            throw new FormatException($"汇川位地址 {parsed.Original} 不能按偏移推进");
+            throw new FormatException(ServerText.Format("Sv_Addr_InovanceBitOffset", "汇川位地址 {0} 不能按偏移推进", parsed.Original));
 
         var next = checked(parsed.AddressOffset + logicalOffset * parsed.AddressStride);
         if (next < 0) throw new ArgumentOutOfRangeException(nameof(logicalOffset));

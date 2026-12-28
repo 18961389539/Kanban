@@ -1,36 +1,59 @@
 #!/usr/bin/env python3
-"""Baseline 维护工具：扫描 ViewModels/Services/Converters 中的硬编码中文显示串，
-生成 LocalizationChineseLeakBaseline.txt（供 LocalizationGuardTests 使用）。
+"""多语言硬编码中文守卫：扫描全仓生产代码的中文显示串，维护/校验 baseline。
 
-排除：注释行、nameof()、日志调用、异常构造、测试特性、样本数据文件。
+分两层（2026-12-28 P2 扩展，覆盖此前只扫 ViewModels/Services/Converters 的盲区）：
+
+1. 零容忍层（STRICT）：WPF XAML、Blazor Razor、已完全迁入 CSV 的 AssistantUiVocabulary.cs。
+   这些界面层已清零，出现任何中文显示文案即失败，不使用 baseline 放行。
+2. 存量基线层（BASELINE）：MainAPP 其余 .cs（含 Models/Controls/Views/Resources）、
+   Kanban.Web .cs、Kanban.Collector(.Core) .cs、Kanban.Contracts .cs、Kanban.Client .cs。
+   存量记录在 LocalizationChineseLeakBaseline.txt，新增即失败。
+
+豁免（语义正确，非放宽）：
+- 生成物：Kanban.Localization/LocalizationCatalog.cs、Kanban.Web/Localization.cs、
+  MainAPP/Resources/Strings.cs 等；
+- 测试/基准/UI 自动化/PLC 模拟器/许可证工具项目与样本数据文件；
+- 注释行、nameof()、日志调用（_logger.Log*/Log.*/Logger.Log*/_log.*）、
+  throw new 异常诊断、测试特性；
+- ServerText.Get/Format 的第二参数（本地化托管的中文 fallback，非中文语言取目录译文）；
+- XAML 的 x:/xmlns/mc:/d:/Style/Binding 属性、Razor 的 @ 代码块与行内 // 注释。
 
 用法：
   python ci/scan_chinese_leaks.py          # 维护模式：打印违规 + 重写 baseline
-  python ci/scan_chinese_leaks.py --check  # CI 模式：只读，不写文件
-                                           #   存在 baseline 之外的「新违规」时退出码 1
-                                           #   baseline 缺失或文件不可读时退出码 1（拒绝静默放行）
+  python ci/scan_chinese_leaks.py --check  # CI 模式：只读，有新增严格层命中或基线层违规时退出码 1
 
-清理已有违规后运行本脚本（不带 --check）更新 baseline。
-
-⚠ 本脚本的排除规则与 MainAPP.Tests/Unit/LocalizationGuardTests.cs 的
-  FindChineseDisplayStrings 必须保持一致，否则两侧算出的条目对不上，
-  --check 会与实际测试结果互相矛盾。改任一侧时都要同步另一侧。
+⚠ 本脚本的扫描与豁免规则必须与 MainAPP.Tests/Unit/LocalizationGuardTests.cs 的
+  FindChineseDisplayStrings / ScanXaml / ScanRazor 保持一致，否则 --check 与单测结果矛盾。
 """
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DIRS = [
-    ROOT / "MainAPP" / "ViewModels",
-    ROOT / "MainAPP" / "Services",
-    ROOT / "MainAPP" / "Converters",
-]
 BASELINE_PATH = ROOT / "MainAPP.Tests" / "Unit" / "LocalizationChineseLeakBaseline.txt"
 
 CJK = re.compile(r"[\u4e00-\u9fff]")
 STRING_LIT = re.compile(r'@?\$?"[^"]*"')
-EXCLUDE_FILES = {"SampleDeviceBuilder.cs", "SampleDataSeeder.cs", "SampleWorkOrderBuilder.cs"}
+SERVER_TEXT_FALLBACK = re.compile(
+    r'ServerText\.(?:Get|Format)\s*\(\s*"[^"]*"\s*,\s*@?\$?"[^"]*"'
+)
+
+SKIP_TOP_DIRS = {
+    "MainAPP.Tests", "MainAPP.E2E", "MainAPP.UIAutomation", "MainAPP.Benchmarks",
+    "PlcSimulator.Tests", "PlcSimulator", "LicenseManager.App", "LicenseIssuer.Wpf",
+    "Kanban.Localization", "oxyplot", ".git", "node_modules", ".workbuddy",
+    "bin", "obj", "artifacts",
+}
+SKIP_FILES = {
+    "SampleDeviceBuilder.cs", "SampleDataSeeder.cs", "SampleWorkOrderBuilder.cs",
+    "Localization.cs", "LocalizationCatalog.cs", "Strings.cs",
+}
+STRICT_FILES = {"AssistantUiVocabulary.cs"}
+LOG_MARKERS = [
+    "_logger.Log", "Log.Warning", "Log.Error", "Log.Information",
+    "Log.Debug", "Log.Fatal", "Serilog.Log.", "logger.Log", "_log.", "Logger.Log",
+]
+TEST_ATTRS = ["[Trait", "[Theory", "[InlineData", "[Fact", "[Collection"]
 
 
 def is_excluded(trimmed):
@@ -38,40 +61,88 @@ def is_excluded(trimmed):
         return True
     if "nameof(" in trimmed:
         return True
-    log_markers = ["_logger.Log", "Log.Warning", "Log.Error", "Log.Information",
-                   "Log.Debug", "Log.Fatal", "Serilog.Log.", "logger.Log"]
-    if any(m in trimmed for m in log_markers):
+    if any(m in trimmed for m in LOG_MARKERS):
         return True
     if "throw new " in trimmed:
         return True
-    test_attrs = ["[Trait", "[Theory", "[InlineData", "[Fact", "[Collection"]
-    if any(trimmed.startswith(a) for a in test_attrs):
+    if any(trimmed.startswith(a) for a in TEST_ATTRS):
         return True
     return False
 
 
-def scan():
-    """返回 [(文件名, 行号, 原始字面量)]。"""
-    leaks = []
-    for d in DIRS:
-        if not d.exists():
+def clean_literal(literal):
+    return literal.strip().lstrip("$").strip('"').strip()[:100]
+
+
+def iter_source_files():
+    """产出 (相对路径, 后缀)，已过滤生成物/测试/样本目录。"""
+    for path in sorted(ROOT.rglob("*")):
+        if not path.is_file() or path.suffix not in (".cs", ".xaml", ".razor"):
             continue
-        for f in sorted(d.rglob("*.cs")):
-            if f.name in EXCLUDE_FILES:
-                continue
-            for i, line in enumerate(f.read_text(encoding="utf-8").split("\n"), 1):
-                if is_excluded(line.strip()):
-                    continue
-                for m in STRING_LIT.finditer(line):
-                    if CJK.search(m.group()):
-                        leaks.append((f.name, i, m.group()))
-    return leaks
+        rel = path.relative_to(ROOT)
+        if any(p in SKIP_TOP_DIRS for p in rel.parts):
+            continue
+        if path.name in SKIP_FILES:
+            continue
+        yield rel.as_posix(), path.suffix
 
 
-def to_entry(file_name, literal):
-    """转成 baseline 条目，规则须与 C# 侧 FindChineseDisplayStrings 完全一致。"""
-    clean = literal.strip().lstrip("$").strip('"').strip()
-    return f"{file_name}\t{clean[:100]}"
+def scan_cs(rel, path):
+    for i, line in enumerate(path.read_text(encoding="utf-8-sig", errors="ignore").split("\n"), 1):
+        if is_excluded(line.strip()):
+            continue
+        stripped = SERVER_TEXT_FALLBACK.sub("ServerText.__FALLBACK__", line)
+        for m in STRING_LIT.finditer(stripped):
+            if CJK.search(m.group()):
+                yield rel, i, clean_literal(m.group())
+
+
+def scan_xaml(rel, path):
+    if not rel.startswith("MainAPP/"):
+        return
+    text = re.sub(r"<!--.*?-->", "", path.read_text(encoding="utf-8-sig", errors="ignore"), flags=re.S)
+    for m in re.finditer(r"([\w:]+)\s*=\s*\"([^\"]*)\"", text):
+        if CJK.search(m.group(2)) and not m.group(1).startswith(("x:", "xmlns", "mc:", "d:", "Style", "Binding")):
+            yield rel, 0, clean_literal(m.group(2))
+    for line in re.sub(r"<[^>]*>", " ", text).splitlines():
+        if CJK.search(line):
+            yield rel, 0, clean_literal(line)
+
+
+def scan_razor(rel, path):
+    if not rel.startswith("Kanban.Web/"):
+        return
+    text = path.read_text(encoding="utf-8-sig", errors="ignore")
+    text = re.sub(r"@\*.*?\*@", "", text, flags=re.S)
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    for i, line in enumerate(text.splitlines(), 1):
+        s = line.strip()
+        if s.startswith(("@", "//", "*")) or any(m in s for m in LOG_MARKERS):
+            continue
+        body = line.split("//")[0]
+        if CJK.search(body):
+            yield rel, i, clean_literal(body)
+
+
+def scan():
+    """返回 (strict_hits, baseline_hits)，元素为 (相对路径, 行号, 清理后字面量)。"""
+    strict, baseline = [], []
+    for rel, suffix in iter_source_files():
+        path = ROOT / rel
+        if suffix == ".cs":
+            hits = list(scan_cs(rel, path))
+        elif suffix == ".xaml":
+            hits = list(scan_xaml(rel, path))
+        else:
+            hits = list(scan_razor(rel, path))
+        target = strict if (suffix in (".xaml", ".razor") or Path(rel).name in STRICT_FILES) else baseline
+        target.extend(hits)
+    return strict, baseline
+
+
+def to_entry(rel, literal):
+    """转成 baseline 条目，规则须与 C# 侧完全一致。"""
+    return f"{rel}\t{literal}"
 
 
 def read_baseline():
@@ -93,29 +164,43 @@ def main():
         print(f"ERROR: 未知参数 {unknown}", file=sys.stderr)
         return 2
 
-    leaks = scan()
-    for file_name, line_no, literal in leaks:
-        print(f"{file_name}:{line_no}:{literal}")
-    print(f"\nTotal: {len(leaks)} leaks")
+    strict, baseline = scan()
+    for rel, line_no, literal in strict:
+        print(f"[STRICT] {rel}:{line_no}:{literal}")
+    for rel, line_no, literal in baseline:
+        print(f"{rel}:{line_no}:{literal}")
+    print(f"\nTotal: {len(strict)} strict hits, {len(baseline)} baseline hits")
 
-    entries = {to_entry(n, lit) for n, _, lit in leaks}
+    strict_entries = {to_entry(rel, lit) for rel, _, lit in strict}
+    entries = {to_entry(rel, lit) for rel, _, lit in baseline}
 
     if check_only:
-        baseline = read_baseline()
-        if baseline is None:
+        baseline_set = read_baseline()
+        if baseline_set is None:
             return 1
-        new_leaks = sorted(entries - baseline)
-        if new_leaks:
-            print(f"\n发现 {len(new_leaks)} 处 baseline 之外的新增硬编码中文：", file=sys.stderr)
-            for item in new_leaks:
-                print(f"  {item}", file=sys.stderr)
-            print("\n处理：优先迁移到 resx；确属有意的再不带 --check 重跑以更新 baseline。",
+        problems = sorted(strict_entries)
+        new_leaks = sorted(entries - baseline_set)
+        if problems or new_leaks:
+            if problems:
+                print(f"\n零容忍界面层发现 {len(problems)} 处硬编码中文：", file=sys.stderr)
+                for item in problems:
+                    print(f"  {item}", file=sys.stderr)
+            if new_leaks:
+                print(f"\n发现 {len(new_leaks)} 处 baseline 之外的新增硬编码中文：", file=sys.stderr)
+                for item in new_leaks:
+                    print(f"  {item}", file=sys.stderr)
+            print("\n处理：优先迁移到 CSV/resx；确属有意的再不带 --check 重跑以更新 baseline。",
                   file=sys.stderr)
             return 1
-        removed = len(baseline - entries)
-        print(f"\nOK: 无新增硬编码中文（baseline 内 {len(entries)} 项"
+        removed = len(baseline_set - entries)
+        print(f"\nOK: 无新增硬编码中文（严格层 0 项，baseline 内 {len(entries)} 项"
               + (f"，其中 {removed} 项已修复、可清理 baseline" if removed else "") + "）")
         return 0
+
+    if strict_entries:
+        print(f"\nERROR: 零容忍界面层存在 {len(strict_entries)} 处中文，无法更新 baseline；"
+              "请先迁移到 CSV/resx。", file=sys.stderr)
+        return 1
 
     BASELINE_PATH.write_text(
         "".join(line + "\n" for line in sorted(entries)), encoding="utf-8")
