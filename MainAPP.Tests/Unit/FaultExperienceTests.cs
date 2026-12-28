@@ -514,6 +514,33 @@ public sealed class FaultExperienceTests
         Assert.Single(fixture.Service.ListCases(null, null, null, Now));
     }
 
+    [Fact]
+    public void SaveFromDiagnosis_PersistsConfirmedCase_AndMatchesFutureDiagnosis()
+    {
+        using var fixture = new Fixture();
+        fixture.AddIncident(IncidentStart);
+
+        var report = fixture.Analyzer.Analyze(Now, "ABB机器人工作站", null, null);
+        Assert.NotNull(report.Incident);
+
+        var saved = fixture.Service.SaveFromDiagnosis(
+            report,
+            "夹具气缸磁性开关松动",
+            "紧固磁性开关并重新示教限位",
+            Now);
+
+        Assert.NotNull(saved);
+        Assert.Equal(FaultCaseStatus.Confirmed, saved!.Status);
+        Assert.Equal("夹具气缸磁性开关松动", saved.ActualCause);
+
+        // 新增另一次更晚的同类故障事件，诊断应能检索到刚才沉淀的案例
+        fixture.AddIncident(IncidentStart.AddHours(2));
+        var reportLater = fixture.Analyzer.Analyze(Now.AddHours(3), "ABB机器人工作站", null, null);
+        var matches = fixture.Service.FindSimilarForDiagnosis(reportLater);
+        Assert.NotEmpty(matches);
+        Assert.Contains(matches, m => m.Case.CaseId == saved.CaseId);
+    }
+
     // ──────────── 测试夹具 ────────────
 
     private sealed class Fixture : IDisposable

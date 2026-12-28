@@ -16,11 +16,11 @@ namespace MainAPP.ViewModels;
 
 public sealed partial class AssistantTurn : ObservableObject
 {
-    public AssistantTurn(bool isUser, string text)
+    public AssistantTurn(bool isUser, string text, string? time = null)
     {
         IsUser = isUser;
         Text = text;
-        Time = DateTime.Now.ToString("HH:mm");
+        Time = string.IsNullOrWhiteSpace(time) ? DateTime.Now.ToString("HH:mm") : time;
     }
 
     public bool IsUser { get; }
@@ -89,6 +89,7 @@ public partial class AssistantViewModel : ObservableObject
     private readonly AssistantFeedbackStore? _feedback;
     private readonly IAssistantActionService? _actions;
     private readonly UserSession? _userSession;
+    private readonly AssistantSessionStore? _sessionStore;
     private readonly Func<DateTime> _clock;
     private readonly string _exportDirectory;
     private readonly AssistantProgressTracker _progress = new();
@@ -96,6 +97,7 @@ public partial class AssistantViewModel : ObservableObject
     private string? _lastQuestion;
     private AssistantTurn? _failedTurn;
     private readonly List<string> _queriedTools = [];
+    private string? _currentSessionId;
 
     public AssistantViewModel(
         ILocalLlamaChatClient chat,
@@ -118,7 +120,8 @@ public partial class AssistantViewModel : ObservableObject
         IAssistantActionService? actions = null,
         UserSession? userSession = null,
         Func<DateTime>? clock = null,
-        string? exportDirectory = null)
+        string? exportDirectory = null,
+        AssistantSessionStore? sessionStore = null)
     {
         _context = context;
         _router = router ?? new AssistantModelRouter();
@@ -132,6 +135,7 @@ public partial class AssistantViewModel : ObservableObject
         _feedback = feedback;
         _actions = actions;
         _userSession = userSession;
+        _sessionStore = sessionStore;
         _clock = clock ?? (() => DateTime.Now);
         _exportDirectory = exportDirectory ?? AssistantReportExporter.DefaultDirectory();
         Discovery = discovery ?? new AssistantDiscoveryViewModel();
@@ -141,9 +145,24 @@ public partial class AssistantViewModel : ObservableObject
         Discovery.AskHandler = SwitchToChatAndAskAsync;
         Messages.CollectionChanged += OnMessagesChanged;
         RefreshContext();
+        LoadSessionsOnStartup();
     }
 
     public ObservableCollection<AssistantTurn> Messages { get; } = new();
+
+    public ObservableCollection<AssistantSessionSummary> Sessions { get; } = new();
+
+    public ObservableCollection<string> FollowUpSuggestions { get; } = new();
+
+    public bool HasFollowUpSuggestions => FollowUpSuggestions.Count > 0;
+
+    [ObservableProperty]
+    private string _healthSummaryText = "";
+
+    [ObservableProperty]
+    private AssistantSessionSummary? _currentSession;
+
+    public bool HasSessions => Sessions.Count > 0;
 
     /// <summary>五个功能区域（P1-08）：智能问答 / 主动发现 / 故障诊断 / 分析报告 / 设备知识库。</summary>
     public AssistantDiscoveryViewModel Discovery { get; }
@@ -462,7 +481,79 @@ public partial class AssistantViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanClear))]
     private void Clear()
     {
+        ResetConversationState();
+        if (_sessionStore != null && _currentSessionId != null)
+        {
+            _sessionStore.SaveSessionState(
+                _currentSessionId,
+                CurrentSession?.Title ?? "新对话",
+                _context.Capture().DeviceName,
+                [],
+                [],
+                _clock());
+            RefreshSessionsList();
+        }
+    }
+
+    [RelayCommand(CanExecute = nameof(CanManageSessions))]
+    private void NewSession()
+    {
+        if (IsBusy)
+            return;
+        ResetConversationState();
+        _currentSessionId = null;
+        CurrentSession = null;
+    }
+
+    [RelayCommand(CanExecute = nameof(CanManageSessions))]
+    private void SelectSession(AssistantSessionSummary? session)
+    {
+        if (IsBusy || session is null || _sessionStore is null)
+            return;
+        var data = _sessionStore.LoadSession(session.Id);
+        if (data is null)
+            return;
+
+        ResetConversationState();
+        _currentSessionId = data.Summary.Id;
+        CurrentSession = data.Summary;
+        foreach (var item in data.Turns)
+        {
+            var turn = new AssistantTurn(item.IsUser, item.Text, item.TimeLabel)
+            {
+                Question = item.Question,
+                Notice = item.Notice,
+                QueryTrace = item.QueryTrace,
+                QueriedAt = item.QueriedAt,
+            };
+            Messages.Add(turn);
+        }
+
+        _conversation.RestoreTranscript(data.Transcript);
+    }
+
+    [RelayCommand(CanExecute = nameof(CanManageSessions))]
+    private void DeleteSession(AssistantSessionSummary? session)
+    {
+        if (IsBusy || session is null || _sessionStore is null)
+            return;
+        _sessionStore.DeleteSession(session.Id);
+        if (string.Equals(_currentSessionId, session.Id, StringComparison.Ordinal))
+        {
+            ResetConversationState();
+            _currentSessionId = null;
+            CurrentSession = null;
+        }
+        RefreshSessionsList();
+    }
+
+    private bool CanManageSessions() => !IsBusy;
+
+    private void ResetConversationState()
+    {
         Messages.Clear();
+        FollowUpSuggestions.Clear();
+        OnPropertyChanged(nameof(HasFollowUpSuggestions));
         _conversation.Clear();
         _lastQuestion = null;
         _failedTurn = null;
@@ -478,6 +569,95 @@ public partial class AssistantViewModel : ObservableObject
         Draft = "";
         RefreshContext();
     }
+
+    private void LoadSessionsOnStartup()
+    {
+        if (_sessionStore is null)
+            return;
+        var list = _sessionStore.ListSessions();
+        Sessions.Clear();
+        foreach (var item in list)
+            Sessions.Add(item);
+        OnPropertyChanged(nameof(HasSessions));
+        if (list.Count > 0)
+            SelectSession(list[0]);
+    }
+
+    private void RefreshSessionsList()
+    {
+        if (_sessionStore is null)
+            return;
+        var list = _sessionStore.ListSessions();
+        Sessions.Clear();
+        foreach (var item in list)
+            Sessions.Add(item);
+        OnPropertyChanged(nameof(HasSessions));
+        if (_currentSessionId != null)
+            CurrentSession = Sessions.FirstOrDefault(s => string.Equals(s.Id, _currentSessionId, StringComparison.Ordinal));
+    }
+
+    private void RefreshHealthSummary()
+    {
+        if (_metrics is null)
+            return;
+        var health = _metrics.GetHealthSummary();
+        if (health.TotalRequests == 0)
+        {
+            HealthSummaryText = "";
+            return;
+        }
+        HealthSummaryText =
+            $"请求 {health.TotalRequests} 次 · 成功率 {health.SuccessRate:P0} · 本地直答 {health.LocalBypassRate:P0} · 均耗时 {health.AverageElapsedMs:F0}ms · 缓存命中 {health.CacheHits}";
+    }
+
+    private void PersistCurrentSession(string? deviceName)
+    {
+        if (_sessionStore is null || Messages.Count == 0)
+            return;
+        var now = _clock();
+        if (string.IsNullOrEmpty(_currentSessionId))
+        {
+            var firstUser = Messages.FirstOrDefault(m => m.IsUser)?.Text;
+            var created = _sessionStore.CreateSession(firstUser, deviceName, now);
+            _currentSessionId = created.Id;
+        }
+
+        var title = CurrentSession?.Title;
+        if (string.IsNullOrWhiteSpace(title) || title == "新对话")
+            title = Messages.FirstOrDefault(m => m.IsUser)?.Text;
+
+        var turns = Messages.Select(m => new AssistantPersistedTurn(
+            m.IsUser,
+            m.Text,
+            m.Time,
+            m.Question,
+            m.Notice,
+            m.QueryTrace,
+            m.QueriedAt)).ToList();
+        _sessionStore.SaveSessionState(_currentSessionId, title, deviceName, turns, _conversation.ExportTranscript(), now);
+        RefreshSessionsList();
+    }
+
+    /// <summary>重新生成指定助手回答。</summary>
+    [RelayCommand(CanExecute = nameof(CanRegenerate))]
+    private async Task RegenerateAsync(AssistantTurn? turn)
+    {
+        if (IsBusy || turn is null || turn.IsUser || string.IsNullOrWhiteSpace(turn.Question))
+            return;
+        var question = turn.Question;
+        var index = Messages.IndexOf(turn);
+        if (index >= 0)
+            Messages.RemoveAt(index);
+        await ExecuteAskAsync(question).ConfigureAwait(true);
+    }
+
+    private bool CanRegenerate(AssistantTurn? turn)
+        => !IsBusy && turn is { IsUser: false } && !string.IsNullOrWhiteSpace(turn.Question);
+
+    /// <summary>点击推荐追问芯片。</summary>
+    [RelayCommand(CanExecute = nameof(CanAskPreset))]
+    private Task AskFollowUpAsync(string? question)
+        => string.IsNullOrWhiteSpace(question) ? Task.CompletedTask : AskQuestionAsync(question);
 
     /// <summary>复制一条回答到剪贴板（助手气泡 hover 出现的按钮）。</summary>
     [RelayCommand]
@@ -509,6 +689,8 @@ public partial class AssistantViewModel : ObservableObject
         _lastQuestion = question;
         _failedTurn = null;
         _queriedTools.Clear();
+        FollowUpSuggestions.Clear();
+        OnPropertyChanged(nameof(HasFollowUpSuggestions));
         HasError = false;
         RequiresSettings = false;
         var context = _context.Capture();
@@ -629,6 +811,11 @@ public partial class AssistantViewModel : ObservableObject
         {
             if (reply == null || reply.Text.Length == 0)
                 DropEmptyReply(reply);
+            else
+            {
+                reply.Notice = Strings.Assistant_Stopped;
+                reply.Question = question;
+            }
             Status = Strings.Assistant_Stopped;
             _lastQuestion = null;
             Audit(context, toolsUsed, succeeded: false, audit: askAudit, failure: "cancelled", elapsedMs: started.ElapsedMilliseconds);
@@ -660,6 +847,9 @@ public partial class AssistantViewModel : ObservableObject
                 _progress.RemoveGenerating();
                 SyncProgress();
             }
+
+            PersistCurrentSession(context.DeviceName);
+            RefreshHealthSummary();
 
             if (ReferenceEquals(_sendCancellation, cancellation))
                 _sendCancellation = null;
@@ -695,6 +885,10 @@ public partial class AssistantViewModel : ObservableObject
         turn.Actions.Clear();
         foreach (var kind in kinds)
             turn.Actions.Add(new AssistantAnswerAction(kind, AssistantUiVocabulary.ActionLabel(kind), turn));
+        FollowUpSuggestions.Clear();
+        foreach (var suggestion in AssistantFollowUpPlanner.Suggest(question, turn.Text, toolsUsed, deviceName))
+            FollowUpSuggestions.Add(suggestion);
+        OnPropertyChanged(nameof(HasFollowUpSuggestions));
         OnPropertyChanged(nameof(HasProgressSteps));
     }
 
@@ -767,6 +961,7 @@ public partial class AssistantViewModel : ObservableObject
                         Messages.Remove(reply);
                         reply = null;
                         IsReplying = false;
+                        Status = "正在核对数据并重新生成回答…";
                     }
                 }
                 break;

@@ -86,6 +86,46 @@ public sealed class FaultExperienceService
         return Capture(diagnosis, incident, now);
     }
 
+    /// <summary>将已确认的根因诊断结论一键沉淀为正式故障经验案例，供后续同类报警检索引用。</summary>
+    public FaultCaseRecord? SaveFromDiagnosis(
+        DiagnosisReport? report,
+        string? actualCause,
+        string? solution,
+        DateTime now)
+    {
+        if (report?.Incident is not { } incident)
+            return null;
+
+        var existing = _store.FindByIncident(CustomerId, incident.Id);
+        var record = existing ?? Capture(report, incident, now).Case;
+        if (record == null)
+            return null;
+
+        var cause = (actualCause ?? report.Candidates.FirstOrDefault()?.Name ?? "").Trim();
+        var sol = (solution ?? "").Trim();
+        if (cause.Length > MaxCauseLength)
+            cause = cause[..MaxCauseLength];
+        if (sol.Length > MaxSolutionLength)
+            sol = sol[..MaxSolutionLength];
+
+        var updated = record with
+        {
+            ActualCause = cause.Length > 0 ? cause : record.ActualCause,
+            Solution = sol.Length > 0 ? sol : record.Solution,
+            Status = FaultCaseStatus.Confirmed,
+            ConfirmedAt = record.ConfirmedAt ?? now,
+            UpdatedAt = now,
+        };
+        _store.UpdateCase(updated);
+        return updated;
+    }
+
+    /// <summary>检索与当前诊断事件相似的历史故障经验摘要。</summary>
+    public IReadOnlyList<FaultSimilarCase> FindSimilarForDiagnosis(DiagnosisReport? report)
+        => report?.Incident is { } incident
+            ? FindSimilarForIncident(CustomerId, incident)
+            : [];
+
     public IReadOnlyList<FaultCaseRecord> ListCases(string? device, FaultCaseStatus? status, string? periodText, DateTime now)
     {
         DateTime? from = null;

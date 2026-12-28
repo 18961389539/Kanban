@@ -212,6 +212,52 @@ public class AiAssistantSettingsTests
         Assert.DoesNotContain("\"stream\":true", handler.Body, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public async Task CompleteAsync_RetriesOnTransient429And503_AndSucceeds()
+    {
+        var handler = new SequenceHandler(
+            () => new HttpResponseMessage(HttpStatusCode.TooManyRequests),
+            () => new HttpResponseMessage(HttpStatusCode.ServiceUnavailable),
+            () => new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("{\"choices\":[{\"message\":{\"content\":\"重试成功\"}}]}", Encoding.UTF8, "application/json"),
+            });
+        var client = new LocalLlamaChatClient(handler, TimeSpan.FromMilliseconds(1));
+        var endpoint = new LlmEndpoint(new Uri("https://example.com/"), "sk-test", "model");
+
+        var reply = await client.CompleteAsync(endpoint, "sys", "hi");
+
+        Assert.Equal("重试成功", reply);
+        Assert.Equal(3, handler.Attempts);
+    }
+
+    [Fact]
+    public async Task CompleteAsync_DoesNotRetryOn400BadRequest()
+    {
+        var handler = new SequenceHandler(() => new HttpResponseMessage(HttpStatusCode.BadRequest));
+        var client = new LocalLlamaChatClient(handler, TimeSpan.FromMilliseconds(1));
+        var endpoint = new LlmEndpoint(new Uri("https://example.com/"), "sk-test", "model");
+
+        await Assert.ThrowsAsync<AssistantUserException>(() => client.CompleteAsync(endpoint, "sys", "hi"));
+        Assert.Equal(1, handler.Attempts);
+    }
+
+    private sealed class SequenceHandler : HttpMessageHandler
+    {
+        private readonly Func<HttpResponseMessage>[] _responses;
+
+        public SequenceHandler(params Func<HttpResponseMessage>[] responses) => _responses = responses;
+
+        public int Attempts { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var index = Math.Min(Attempts, _responses.Length - 1);
+            Attempts++;
+            return Task.FromResult(_responses[index]());
+        }
+    }
+
     private sealed class RecordingHandler : HttpMessageHandler
     {
         private readonly string _response;

@@ -305,15 +305,26 @@
                                                         FontSize="{DynamicResource FontSizeHint}"
                                                         Foreground="{StaticResource DisabledTextBrush}"
                                                         Text="{Binding Time}" />
-                                                    <Button
+                                                    <StackPanel
                                                         Grid.Column="2"
                                                         Margin="4,0,0,0"
-                                                        Style="{StaticResource BubbleActionButton}"
-                                                        Command="{Binding DataContext.CopyCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                                        CommandParameter="{Binding}"
+                                                        Orientation="Horizontal"
                                                         Visibility="{Binding IsUser, Converter={StaticResource InvertedBooleanToVisibilityConverter}}">
-                                                        <materialIcons:MaterialIcon Width="13" Height="13" Kind="ContentCopy" Foreground="{StaticResource SecondaryTextBrush}" />
-                                                    </Button>
+                                                        <Button
+                                                            Style="{StaticResource BubbleActionButton}"
+                                                            Command="{Binding DataContext.CopyCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                            CommandParameter="{Binding}">
+                                                            <materialIcons:MaterialIcon Width="13" Height="13" Kind="ContentCopy" Foreground="{StaticResource SecondaryTextBrush}" />
+                                                        </Button>
+                                                        <Button
+                                                            Margin="2,0,0,0"
+                                                            Style="{StaticResource BubbleActionButton}"
+                                                            ToolTip="重新生成"
+                                                            Command="{Binding DataContext.RegenerateCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                            CommandParameter="{Binding}">
+                                                            <materialIcons:MaterialIcon Width="13" Height="13" Kind="Refresh" Foreground="{StaticResource SecondaryTextBrush}" />
+                                                        </Button>
+                                                    </StackPanel>
                                                 </Grid>
                                                 <!--  用户提问保持原样纯文本；助手回答按 Markdown 渲染（标题/列表/表格/代码等）  -->
                                                 <TextBlock
@@ -596,6 +607,26 @@
                         Content="{x:Static resources:Strings.Assistant_OrderBehind}"
                         Style="{StaticResource PresetChip}" />
                 </WrapPanel>
+                <!--  基于当前回答的推荐追问芯片  -->
+                <ItemsControl
+                    Margin="0,0,0,4"
+                    ItemsSource="{Binding FollowUpSuggestions}"
+                    Visibility="{Binding HasFollowUpSuggestions, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button
+                                Command="{Binding DataContext.AskFollowUpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                CommandParameter="{Binding}"
+                                Content="{Binding}"
+                                Style="{StaticResource PresetChip}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />

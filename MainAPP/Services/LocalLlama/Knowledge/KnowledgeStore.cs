@@ -65,6 +65,12 @@ public sealed class KnowledgeStore
             body,
             tokenize = 'unicode61 remove_diacritics 2'
         );
+        CREATE TABLE IF NOT EXISTS chunk_embeddings (
+            chunk_id INTEGER PRIMARY KEY,
+            model TEXT NOT NULL,
+            dimensions INTEGER NOT NULL,
+            vector_blob BLOB NOT NULL
+        );
         """;
 
     private const string SearchFrom = """
@@ -359,6 +365,152 @@ public sealed class KnowledgeStore
                 -reader.GetDouble(5)));
         }
         return hits;
+    }
+
+    public IReadOnlyList<(long ChunkId, string Content)> GetChunksForEmbedding(string customerId, string? documentId = null)
+    {
+        if (string.IsNullOrEmpty(customerId))
+            return [];
+
+        using var connection = Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT c.id, c.content
+            FROM chunks c
+            LEFT JOIN chunk_embeddings e ON e.chunk_id = c.id
+            WHERE c.customer_id = @customer
+              AND (@doc = '' OR c.document_id = @doc)
+              AND e.chunk_id IS NULL
+            ORDER BY c.id;
+            """;
+        command.Parameters.AddWithValue("@customer", customerId);
+        command.Parameters.AddWithValue("@doc", (documentId ?? "").Trim());
+        var list = new List<(long, string)>();
+        using var reader = command.ExecuteReader();
+        while (reader.Read())
+            list.Add((reader.GetInt64(0), reader.IsDBNull(1) ? "" : reader.GetString(1)));
+        return list;
+    }
+
+    public void SaveChunkEmbeddings(IReadOnlyList<(long ChunkId, float[] Vector)> items, string model)
+    {
+        if (items.Count == 0)
+            return;
+        var cleanModel = (model ?? "").Trim();
+
+        lock (_writeGate)
+        {
+            using var connection = Open();
+            using var transaction = connection.BeginTransaction();
+            foreach (var (chunkId, vector) in items)
+            {
+                if (vector.Length == 0)
+                    continue;
+                var blob = new byte[vector.Length * sizeof(float)];
+                Buffer.BlockCopy(vector, 0, blob, 0, blob.Length);
+                using var command = connection.CreateCommand();
+                command.Transaction = transaction;
+                command.CommandText = """
+                    INSERT INTO chunk_embeddings (chunk_id, model, dimensions, vector_blob)
+                    VALUES (@id, @model, @dim, @blob)
+                    ON CONFLICT(chunk_id) DO UPDATE SET
+                        model = excluded.model,
+                        dimensions = excluded.dimensions,
+                        vector_blob = excluded.vector_blob;
+                    """;
+                command.Parameters.AddWithValue("@id", chunkId);
+                command.Parameters.AddWithValue("@model", cleanModel);
+                command.Parameters.AddWithValue("@dim", vector.Length);
+                command.Parameters.AddWithValue("@blob", blob);
+                command.ExecuteNonQuery();
+            }
+            transaction.Commit();
+        }
+    }
+
+    public IReadOnlyList<KnowledgeSearchHit> SearchVector(KnowledgeSearchRequest request, float[] queryVector, int topK = 10)
+    {
+        var customer = request.CustomerId ?? "";
+        if (customer.Length == 0 || queryVector.Length == 0)
+            return [];
+
+        var limit = Math.Clamp(topK <= 0 ? 10 : topK, 1, 50);
+        var device = (request.Device ?? "").Trim();
+        var model = (request.Model ?? "").Trim();
+        var version = (request.Version ?? "").Trim();
+        var docType = request.DocType.HasValue && request.DocType.Value != KnowledgeDocType.Other
+            ? request.DocType.Value.ToString()
+            : "";
+
+        using var connection = Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = $"""
+            SELECT c.id, c.chunk_index, c.page_number, c.section, c.content,
+                   e.dimensions, e.vector_blob,
+                   {DocumentColumnsAliased}
+            FROM chunk_embeddings e
+            JOIN chunks c ON c.id = e.chunk_id
+            JOIN documents d ON d.id = c.document_id AND d.customer_id = c.customer_id
+            WHERE c.customer_id = @customer
+              AND (@device = '' OR d.device_name LIKE @deviceLike ESCAPE '\')
+              AND (@model = '' OR d.device_model LIKE @modelLike ESCAPE '\')
+              AND (@version = '' OR d.version LIKE @versionLike ESCAPE '\')
+              AND (@docType = '' OR d.doc_type = @docType)
+            """;
+        command.Parameters.AddWithValue("@customer", customer);
+        command.Parameters.AddWithValue("@device", device);
+        command.Parameters.AddWithValue("@deviceLike", LikePattern(device));
+        command.Parameters.AddWithValue("@model", model);
+        command.Parameters.AddWithValue("@modelLike", LikePattern(model));
+        command.Parameters.AddWithValue("@version", version);
+        command.Parameters.AddWithValue("@versionLike", LikePattern(version));
+        command.Parameters.AddWithValue("@docType", docType);
+
+        var scored = new List<KnowledgeSearchHit>();
+        using var reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            var dims = reader.GetInt32(5);
+            if (dims != queryVector.Length || reader.IsDBNull(6))
+                continue;
+            var blob = (byte[])reader.GetValue(6);
+            if (blob.Length != dims * sizeof(float))
+                continue;
+            var vec = new float[dims];
+            Buffer.BlockCopy(blob, 0, vec, 0, blob.Length);
+            var score = CosineSimilarity(queryVector, vec);
+            if (score <= 0)
+                continue;
+
+            var document = ReadDocument(reader, 7);
+            scored.Add(new KnowledgeSearchHit(
+                document,
+                reader.GetInt64(0),
+                reader.GetInt32(1),
+                reader.IsDBNull(2) ? null : reader.GetInt32(2),
+                reader.IsDBNull(3) ? "" : reader.GetString(3),
+                reader.IsDBNull(4) ? "" : reader.GetString(4),
+                "",
+                score));
+        }
+
+        return scored
+            .OrderByDescending(hit => hit.Score)
+            .Take(limit)
+            .ToList();
+    }
+
+    private static double CosineSimilarity(float[] a, float[] b)
+    {
+        double dot = 0, normA = 0, normB = 0;
+        for (var i = 0; i < a.Length; i++)
+        {
+            dot += a[i] * (double)b[i];
+            normA += a[i] * (double)a[i];
+            normB += b[i] * (double)b[i];
+        }
+        var denom = Math.Sqrt(normA) * Math.Sqrt(normB);
+        return denom <= 1e-12 ? 0 : dot / denom;
     }
 
     public int CountChunks(string customerId)

@@ -39,6 +39,16 @@ public sealed record AssistantExecutionSummary(
     public int TotalTokens => PromptTokens + CompletionTokens;
 }
 
+public sealed record AssistantHealthSummary(
+    int TotalRequests,
+    int SucceededRequests,
+    int ErrorRequests,
+    int CacheHits,
+    double SuccessRate,
+    double LocalBypassRate,
+    double AverageElapsedMs,
+    double AverageTokensPerRequest);
+
 /// <summary>
 /// 进程内的问答执行度量（P1-07）：记录每次请求耗时、模型调用次数、工具调用次数、
 /// 重复调用/缓存命中与估算 Token 用量。内存环形缓冲，供审计与测试读取。
@@ -98,6 +108,32 @@ public sealed class AssistantExecutionMetrics
                 list.Count(item => item.Cancelled),
                 list.Count(item => item.TimedOut),
                 list.Count(item => item.BypassedModel));
+        }
+    }
+
+    public AssistantHealthSummary GetHealthSummary()
+    {
+        lock (_gate)
+        {
+            var list = _records.ToList();
+            if (list.Count == 0)
+                return new AssistantHealthSummary(0, 0, 0, 0, 1.0, 0.0, 0.0, 0.0);
+
+            var errors = list.Count(item => !string.IsNullOrEmpty(item.Error) || item.TimedOut);
+            var succeeded = list.Count - errors - list.Count(item => item.Cancelled);
+            var cacheHits = list.Sum(item => item.CacheHits);
+            var bypassed = list.Count(item => item.BypassedModel);
+            var avgMs = list.Average(item => (double)item.ElapsedMs);
+            var avgTokens = list.Average(item => (double)item.TotalTokens);
+            return new AssistantHealthSummary(
+                list.Count,
+                Math.Max(0, succeeded),
+                errors,
+                cacheHits,
+                (double)Math.Max(0, succeeded) / list.Count,
+                (double)bypassed / list.Count,
+                avgMs,
+                avgTokens);
         }
     }
 

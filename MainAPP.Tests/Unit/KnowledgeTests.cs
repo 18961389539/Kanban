@@ -562,6 +562,39 @@ public sealed class KnowledgeTests
         Assert.Equal(AssistantActionLevel.L2, approvals.Last!.Level);
     }
 
+    [Fact]
+    public async Task HybridSearch_CombinesFtsAndVectorEmbeddings_ViaRrf()
+    {
+        using var fixture = new Fixture();
+        var embedder = new KeywordVectorEmbedder();
+        var hybrid = new KnowledgeBaseService(fixture.Store, "customer-a", embedder);
+
+        var file = fixture.WriteFile("机械维护手册.txt", "第1章 伺服系统\n主轴电机出现异响与异常振动时，应检查轴承润滑与联轴器同轴度。");
+        var import = hybrid.Import(new KnowledgeImportRequest(file, "customer-a", DeviceName: "1号CNC"), Now);
+        Assert.True(import.Success);
+
+        var indexed = await hybrid.IndexEmbeddingsAsync(import.Document!.Id);
+        Assert.True(indexed > 0);
+
+        // 用语义相近但 FTS 未直接命中的问法“主轴嗡嗡响震动大”检索，向量通道应成功召回
+        var result = await hybrid.SearchHybridAsync(new KnowledgeSearchRequest("主轴嗡嗡响震动大", "customer-a", Device: "1号CNC"));
+        Assert.NotEmpty(result.Hits);
+        Assert.Contains("轴承润滑", result.Hits[0].Content);
+    }
+
+    private sealed class KeywordVectorEmbedder : IKnowledgeEmbedder
+    {
+        public string ModelName => "test-embed-v1";
+
+        public Task<float[]?> EmbedAsync(string text, CancellationToken cancellationToken = default)
+        {
+            // 2D 语义向量：[主轴/振动维度, 气压/气源维度]
+            float spindle = text.Contains("主轴") || text.Contains("振动") || text.Contains("震动") || text.Contains("响") ? 1f : 0f;
+            float air = text.Contains("气压") || text.Contains("气源") ? 1f : 0f;
+            return Task.FromResult<float[]?>([spindle, air]);
+        }
+    }
+
     // ──────────── 测试夹具与文件构造 ────────────
 
     private sealed class Fixture : IDisposable

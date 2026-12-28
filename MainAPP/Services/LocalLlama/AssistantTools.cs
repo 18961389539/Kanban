@@ -732,6 +732,8 @@ public sealed class AssistantToolBroker : IAssistantToolBroker, IAssistantEviden
             var limited = Limit(text, maxChars, name);
             if (cacheable)
                 _cache!.Set(name, argumentsJson, selectedDeviceName, now, limited);
+            else if (_cache != null && AssistantActionPolicy.IsBusinessTool(name))
+                _cache.InvalidateAfterAction(name, device ?? selectedDeviceName);
             return limited;
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)

@@ -369,6 +369,67 @@ public sealed class AssistantPerformanceTests
         Assert.Equal("模型回答", vm.Messages[1].Text);
     }
 
+    [Fact]
+    public async Task Conversation_AppliesRoutedReasoningEffort_WhenEndpointIsAutoMax()
+    {
+        var chat = new CapturingEndpointChat();
+        var conversation = new AssistantConversation(chat, tools: null);
+
+        var remoteMax = new LlmEndpoint(
+            new Uri("http://127.0.0.1:9/"),
+            ModelName: "qwen-128k",
+            ContextTokens: 128 * 1024,
+            ReasoningEffort: AiModelConfig.DefaultReasoningEffort);
+
+        await conversation.AskAsync(
+            remoteMax,
+            "昨天和今天产量对比",
+            null,
+            null,
+            _ => { },
+            new List<string>(),
+            CancellationToken.None);
+
+        Assert.Equal("low", chat.LastEndpoint?.ReasoningEffort);
+
+        // 本地端点未设置 ReasoningEffort（null）时保持不发送，不强行覆盖。
+        var localNull = new LlmEndpoint(new Uri("http://127.0.0.1:9/"));
+        await conversation.AskAsync(
+            localNull,
+            "昨天和今天产量对比",
+            null,
+            null,
+            _ => { },
+            new List<string>(),
+            CancellationToken.None);
+
+        Assert.Null(chat.LastEndpoint?.ReasoningEffort);
+    }
+
+    [Fact]
+    public void QueryCache_InvalidatesByDeviceAndAfterAction()
+    {
+        var cache = new AssistantQueryCache();
+        var now = new DateTime(2026, 12, 28, 10, 0, 0);
+
+        cache.Set("list_work_orders", "{}", "1号注塑机", now, "wo-1");
+        cache.Set("query_output", "{\"device\":\"2号冲床\"}", "2号冲床", now, "out-2");
+        cache.Set("read_manual", "{\"topic\":\"安全\"}", null, now, "manual");
+
+        var removedDevice = cache.InvalidateDevice("2号冲床");
+        // 2号冲床 + 全局无设备过滤的 read_manual 会被清理，1号注塑机保留
+        Assert.Equal(2, removedDevice);
+        Assert.True(cache.TryGet("list_work_orders", "{}", "1号注塑机", now.AddSeconds(1), out _));
+        Assert.False(cache.TryGet("query_output", "{\"device\":\"2号冲床\"}", "2号冲床", now.AddSeconds(1), out _));
+
+        cache.Set("read_manual", "{\"topic\":\"保养\"}", "3号机床", now, "manual-3");
+        var removedAction = cache.InvalidateAfterAction("create_maintenance_task", "1号注塑机");
+        Assert.Equal(1, removedAction);
+        Assert.False(cache.TryGet("list_work_orders", "{}", "1号注塑机", now.AddSeconds(1), out _));
+        Assert.True(cache.TryGet("read_manual", "{\"topic\":\"保养\"}", "3号机床", now.AddSeconds(1), out _));
+        Assert.Equal(3, cache.Invalidations);
+    }
+
     private static AppSettings RemoteSettings()
     {
         var settings = new AppSettings();
@@ -380,6 +441,36 @@ public sealed class AssistantPerformanceTests
     }
 
     // ──────────── 测试替身 ────────────
+
+    private sealed class CapturingEndpointChat : ILocalLlamaChatClient
+    {
+        public LlmEndpoint? LastEndpoint { get; private set; }
+
+        public Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
+            => Task.FromResult("已对比。");
+
+        public async IAsyncEnumerable<string> StreamAsync(
+            LlmEndpoint endpoint,
+            string system,
+            string user,
+            [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            yield return "已对比。";
+            await Task.CompletedTask;
+        }
+
+        public async IAsyncEnumerable<AssistantChatDelta> StreamRoundAsync(
+            LlmEndpoint endpoint,
+            IReadOnlyList<AssistantChatMessage> messages,
+            IReadOnlyList<AssistantToolSpec> tools,
+            bool allowTools,
+            [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            LastEndpoint = endpoint;
+            yield return new AssistantChatDelta("已对比。", null);
+            await Task.CompletedTask;
+        }
+    }
 
     private sealed class CountingBroker : IAssistantToolBroker
     {

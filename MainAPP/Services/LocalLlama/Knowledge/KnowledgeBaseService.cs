@@ -7,6 +7,14 @@ using MainAPP.Resources;
 
 namespace MainAPP.Services;
 
+/// <summary>可选的知识库文本向量化接口；未注入时自动退回纯 SQLite FTS5 离线检索。</summary>
+public interface IKnowledgeEmbedder
+{
+    string ModelName { get; }
+
+    Task<float[]?> EmbedAsync(string text, CancellationToken cancellationToken = default);
+}
+
 /// <summary>
 /// 设备专属知识库（RAG）服务：导入资料 → 文本解析 → 按章节/页切分 → SQLite FTS5 全文索引 → 混合过滤检索。
 /// 所有操作都带客户编号；检索完全离线，结果带文件名称与页码/章节出处。
@@ -21,11 +29,13 @@ public sealed class KnowledgeBaseService
     private const int SnippetAfter = 120;
 
     private readonly KnowledgeStore _store;
+    private readonly IKnowledgeEmbedder? _embedder;
     private readonly string _customerId;
 
-    public KnowledgeBaseService(KnowledgeStore store, string? customerId = null)
+    public KnowledgeBaseService(KnowledgeStore store, string? customerId = null, IKnowledgeEmbedder? embedder = null)
     {
         _store = store ?? throw new ArgumentNullException(nameof(store));
+        _embedder = embedder;
         _customerId = NormalizeCustomer(customerId ?? Environment.GetEnvironmentVariable("KANBAN_CUSTOMER_ID"));
     }
 
@@ -255,6 +265,98 @@ public sealed class KnowledgeBaseService
             .Select(hit => hit with { Snippet = BuildSnippet(hit.Content, query) })
             .ToList();
         return new KnowledgeSearchResult(query, customer, enriched, total, true, device, model, version, docType);
+    }
+
+    /// <summary>为尚未生成向量的知识分片建立向量索引（可选能力）。</summary>
+    public async Task<int> IndexEmbeddingsAsync(string? documentId = null, CancellationToken cancellationToken = default)
+    {
+        if (_embedder is null)
+            return 0;
+
+        var pending = _store.GetChunksForEmbedding(_customerId, documentId);
+        if (pending.Count == 0)
+            return 0;
+
+        var batch = new List<(long ChunkId, float[] Vector)>();
+        foreach (var (chunkId, content) in pending)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (string.IsNullOrWhiteSpace(content))
+                continue;
+            var vec = await _embedder.EmbedAsync(content, cancellationToken).ConfigureAwait(false);
+            if (vec is { Length: > 0 })
+                batch.Add((chunkId, vec));
+        }
+
+        _store.SaveChunkEmbeddings(batch, _embedder.ModelName);
+        return batch.Count;
+    }
+
+    /// <summary>
+    /// 混合检索：结合 FTS5 词法匹配与可选向量相似度，采用 RRF（Reciprocal Rank Fusion）融合排序。
+    /// 未配置向量模型时自动退回纯 FTS5 检索。
+    /// </summary>
+    public async Task<KnowledgeSearchResult> SearchHybridAsync(
+        KnowledgeSearchRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        var fts = Search(request);
+        if (_embedder is null || string.IsNullOrWhiteSpace(fts.Query))
+            return fts;
+
+        var queryVec = await _embedder.EmbedAsync(fts.Query, cancellationToken).ConfigureAwait(false);
+        if (queryVec is not { Length: > 0 })
+            return fts;
+
+        var limit = Math.Clamp(request.Limit <= 0 ? DefaultLimit : request.Limit, 1, 20);
+        var normalized = request with
+        {
+            Query = fts.Query,
+            CustomerId = fts.CustomerId,
+            Device = fts.Device,
+            Model = fts.Model,
+            Version = fts.Version,
+            DocType = fts.DocType,
+            Limit = limit,
+        };
+        var vectorHits = _store.SearchVector(normalized, queryVec, limit * 3);
+        if (vectorHits.Count == 0)
+            return fts;
+
+        const double k = 60.0;
+        var fused = new Dictionary<long, (KnowledgeSearchHit Hit, double RrfScore)>();
+        for (var i = 0; i < fts.Hits.Count; i++)
+        {
+            var hit = fts.Hits[i];
+            fused[hit.ChunkId] = (hit, 1.0 / (k + i + 1));
+        }
+
+        for (var i = 0; i < vectorHits.Count; i++)
+        {
+            var hit = vectorHits[i];
+            var rrf = 1.0 / (k + i + 1);
+            if (fused.TryGetValue(hit.ChunkId, out var existing))
+                fused[hit.ChunkId] = (existing.Hit, existing.RrfScore + rrf);
+            else
+                fused[hit.ChunkId] = (hit with { Snippet = BuildSnippet(hit.Content, fts.Query) }, rrf);
+        }
+
+        var merged = fused.Values
+            .OrderByDescending(item => item.RrfScore)
+            .Take(limit)
+            .Select(item => item.Hit with { Score = item.RrfScore })
+            .ToList();
+
+        return new KnowledgeSearchResult(
+            fts.Query,
+            fts.CustomerId,
+            merged,
+            Math.Max(fts.TotalMatches, merged.Count),
+            true,
+            fts.Device,
+            fts.Model,
+            fts.Version,
+            fts.DocType);
     }
 
     public IReadOnlyList<KnowledgeDocumentInfo> List(

@@ -87,6 +87,9 @@ public sealed class AssistantConversation
         var requestId = Guid.NewGuid().ToString("N");
         var now = _clock();
         var route = _router.Plan(question, endpoint, selectedDeviceName, _requestTimeout);
+        var routedEndpoint = string.IsNullOrWhiteSpace(endpoint.ReasoningEffort) || string.IsNullOrWhiteSpace(route.ReasoningEffort)
+            ? endpoint
+            : endpoint with { ReasoningEffort = route.ReasoningEffort };
         var maxInputTokens = route.TokenBudget.MaxInputTokens;
         _maxInputTokens = maxInputTokens;
         // 工具目录有 60+ 个，全量 schema 接近 19K token，超过本地 16K 的输入预算，
@@ -148,7 +151,7 @@ public sealed class AssistantConversation
             promptTokens += AssistantPrompt.Estimate(prompt) + AssistantPrompt.EstimateTools(specs);
             IReadOnlyList<AssistantToolCall>? calls = null;
             var appended = 0;
-            await foreach (var delta in _chat.StreamRoundAsync(endpoint, prompt, specs, allowTools, token)
+            await foreach (var delta in _chat.StreamRoundAsync(routedEndpoint, prompt, specs, allowTools, token)
                 .ConfigureAwait(true))
             {
                 if (delta.ToolCalls is { Count: > 0 })
@@ -495,6 +498,15 @@ public sealed class AssistantConversation
 
     /// <summary>清空对话页时一并清掉多轮上下文，避免下一问仍带上旧历史。</summary>
     public void Clear() => _transcript.Clear();
+
+    public IReadOnlyList<AssistantChatMessage> ExportTranscript() => _transcript.ToList();
+
+    public void RestoreTranscript(IReadOnlyList<AssistantChatMessage>? messages)
+    {
+        _transcript.Clear();
+        if (messages is { Count: > 0 })
+            _transcript.AddRange(messages);
+    }
 
     /// <summary>这一问没有正常结束时，把已经显示出来的问题和回答记进下一问的历史。</summary>
     public void Remember(string question, string? contextLine, string? answer)

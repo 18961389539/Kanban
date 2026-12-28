@@ -23,6 +23,7 @@ public sealed class AssistantQueryCache
     private readonly int _maxEntries;
     private long _hits;
     private long _misses;
+    private long _invalidations;
 
     public AssistantQueryCache(int maxEntries = DefaultMaxEntries)
         => _maxEntries = Math.Max(1, maxEntries);
@@ -39,6 +40,8 @@ public sealed class AssistantQueryCache
     public long Hits => Interlocked.Read(ref _hits);
 
     public long Misses => Interlocked.Read(ref _misses);
+
+    public long Invalidations => Interlocked.Read(ref _invalidations);
 
     public bool TryGet(string tool, string? argumentsJson, DateTime now, out string result)
         => TryGet(tool, argumentsJson, null, now, out result);
@@ -77,20 +80,76 @@ public sealed class AssistantQueryCache
     {
         if (!IsCacheable(tool) || string.IsNullOrWhiteSpace(result))
             return;
+        var normalizedArgs = NormalizeArguments(argumentsJson);
+        var normalizedDevice = (selectedDeviceName ?? "").Trim();
         var key = BuildKey(tool, argumentsJson, selectedDeviceName);
         var lifetime = ttl ?? TtlFor(tool);
         lock (_gate)
         {
             if (_entries.Count >= _maxEntries)
                 PruneLocked(now);
-            _entries[key] = new Entry(result, now + lifetime);
+            _entries[key] = new Entry(tool.Trim(), normalizedArgs, normalizedDevice, result, now + lifetime);
         }
     }
 
     public void Clear()
     {
         lock (_gate)
+        {
+            if (_entries.Count > 0)
+                Interlocked.Add(ref _invalidations, _entries.Count);
             _entries.Clear();
+        }
+    }
+
+    /// <summary>按设备主动失效缓存（匹配设备上下文、参数中的设备名，或无设备过滤的全局查询）。</summary>
+    public int InvalidateDevice(string? deviceName)
+    {
+        var target = (deviceName ?? "").Trim();
+        if (target.Length == 0)
+            return 0;
+
+        lock (_gate)
+        {
+            var keys = _entries
+                .Where(pair =>
+                    string.Equals(pair.Value.SelectedDeviceName, target, StringComparison.OrdinalIgnoreCase)
+                    || pair.Value.SelectedDeviceName.Length == 0
+                    || pair.Value.ArgumentsJson.Contains(target, StringComparison.OrdinalIgnoreCase))
+                .Select(pair => pair.Key)
+                .ToList();
+            foreach (var key in keys)
+                _entries.Remove(key);
+            if (keys.Count > 0)
+                Interlocked.Add(ref _invalidations, keys.Count);
+            return keys.Count;
+        }
+    }
+
+    /// <summary>执行业务写操作后主动失效相关只读缓存，避免后续问答继续读到操作前快照。</summary>
+    public int InvalidateAfterAction(string? actionToolName, string? deviceName = null)
+    {
+        if (string.IsNullOrWhiteSpace(actionToolName))
+            return 0;
+
+        var target = (deviceName ?? "").Trim();
+        lock (_gate)
+        {
+            var keys = _entries
+                .Where(pair =>
+                    pair.Value.Tool is "list_runtime" or "list_work_orders" or "list_alarms"
+                    || pair.Value.Tool.StartsWith("query_", StringComparison.Ordinal)
+                    || (target.Length > 0 && (
+                        string.Equals(pair.Value.SelectedDeviceName, target, StringComparison.OrdinalIgnoreCase)
+                        || pair.Value.ArgumentsJson.Contains(target, StringComparison.OrdinalIgnoreCase))))
+                .Select(pair => pair.Key)
+                .ToList();
+            foreach (var key in keys)
+                _entries.Remove(key);
+            if (keys.Count > 0)
+                Interlocked.Add(ref _invalidations, keys.Count);
+            return keys.Count;
+        }
     }
 
     public static bool IsCacheable(string? tool)
@@ -231,5 +290,5 @@ public sealed class AssistantQueryCache
         _entries.Remove(oldest);
     }
 
-    private sealed record Entry(string Result, DateTime ExpiresAt);
+    private sealed record Entry(string Tool, string ArgumentsJson, string SelectedDeviceName, string Result, DateTime ExpiresAt);
 }

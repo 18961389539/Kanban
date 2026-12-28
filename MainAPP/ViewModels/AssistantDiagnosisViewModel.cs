@@ -44,6 +44,7 @@ public partial class AssistantDiagnosisViewModel : ObservableObject
 {
     private readonly RootCauseAnalyzer? _analyzer;
     private readonly DeviceRepository? _devices;
+    private readonly FaultExperienceService? _faultExperience;
     private readonly Func<DateTime> _clock;
     private readonly Func<DateTime, string?, string?, DiagnosisReport>? _analyzeOverride;
     private readonly string? _exportDirectory;
@@ -54,10 +55,12 @@ public partial class AssistantDiagnosisViewModel : ObservableObject
         DeviceRepository? devices = null,
         Func<DateTime>? clock = null,
         Func<DateTime, string?, string?, DiagnosisReport>? analyzeOverride = null,
-        string? exportDirectory = null)
+        string? exportDirectory = null,
+        FaultExperienceService? faultExperience = null)
     {
         _analyzer = analyzer;
         _devices = devices;
+        _faultExperience = faultExperience;
         _clock = clock ?? (() => DateTime.Now);
         _analyzeOverride = analyzeOverride;
         _exportDirectory = exportDirectory;
@@ -80,6 +83,8 @@ public partial class AssistantDiagnosisViewModel : ObservableObject
     public ObservableCollection<AssistantDiagnosisTimelineView> Timeline { get; } = [];
 
     public ObservableCollection<AssistantDiagnosisCauseView> Causes { get; } = [];
+
+    public ObservableCollection<string> RelatedFaultCases { get; } = [];
 
     [ObservableProperty]
     private string _selectedDeviceOption = "";
@@ -208,6 +213,17 @@ public partial class AssistantDiagnosisViewModel : ObservableObject
             }
 
             Apply(report);
+            RelatedFaultCases.Clear();
+            if (_faultExperience != null && report.Incident != null)
+            {
+                foreach (var match in _faultExperience.FindSimilarForDiagnosis(report).Take(5))
+                {
+                    var cause = string.IsNullOrWhiteSpace(match.Case.ActualCause)
+                        ? match.Case.AiSuggestedCause
+                        : match.Case.ActualCause;
+                    RelatedFaultCases.Add($"{match.Case.CaseId}（相似度 {match.Similarity:P0}）：{cause}");
+                }
+            }
             StatusText = "";
         }
         catch (Exception ex)
@@ -240,6 +256,23 @@ public partial class AssistantDiagnosisViewModel : ObservableObject
 
         NotifyState();
     }
+
+    [RelayCommand(CanExecute = nameof(CanSaveFaultCase))]
+    private void SaveAsFaultCase(AssistantDiagnosisCauseView? cause)
+    {
+        if (_report == null || _faultExperience == null)
+            return;
+        var saved = _faultExperience.SaveFromDiagnosis(
+            _report,
+            cause?.Name ?? _report.Candidates.FirstOrDefault()?.Name,
+            cause is { Checks.Count: > 0 } ? string.Join("；", cause.Checks) : null,
+            _clock());
+        if (saved != null)
+            StatusText = $"已沉淀为故障经验案例：{saved.CaseId}";
+    }
+
+    private bool CanSaveFaultCase(AssistantDiagnosisCauseView? _)
+        => !IsBusy && _report?.Incident != null && _faultExperience != null;
 
     private void Apply(DiagnosisReport report)
     {
@@ -320,6 +353,7 @@ public partial class AssistantDiagnosisViewModel : ObservableObject
         OnPropertyChanged(nameof(HasError));
         OnPropertyChanged(nameof(CanRun));
         RunCommand.NotifyCanExecuteChanged();
+        SaveAsFaultCaseCommand.NotifyCanExecuteChanged();
         ExportCommand.NotifyCanExecuteChanged();
     }
 

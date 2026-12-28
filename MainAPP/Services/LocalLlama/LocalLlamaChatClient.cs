@@ -27,22 +27,37 @@ public interface ILocalLlamaChatClient
 /// <summary>OpenAI 兼容接口客户端。这一页由用户等待回答，所以时限按一次生成来定，不套卡片洞察的两三秒。</summary>
 public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
 {
-    private readonly HttpMessageHandler? _handler;
+    private const int MaxTransientRetries = 2;
 
-    public LocalLlamaChatClient(HttpMessageHandler? handler = null) => _handler = handler;
+    private static readonly HttpClient SharedClient = new(new SocketsHttpHandler
+    {
+        PooledConnectionLifetime = TimeSpan.FromMinutes(2),
+    })
+    {
+        Timeout = TimeSpan.FromSeconds(180),
+    };
+
+    private readonly HttpClient _client;
+    private readonly TimeSpan _retryBaseDelay;
+
+    public LocalLlamaChatClient(HttpMessageHandler? handler = null, TimeSpan? retryBaseDelay = null)
+    {
+        _client = handler == null
+            ? SharedClient
+            : new HttpClient(handler, disposeHandler: false) { Timeout = TimeSpan.FromSeconds(180) };
+        _retryBaseDelay = retryBaseDelay ?? TimeSpan.FromMilliseconds(300);
+    }
 
     public async Task<string> CompleteAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken = default)
     {
         if (endpoint.Protocol == AssistantApiProtocol.Responses)
             return await CompleteResponsesAsync(endpoint, system, user, cancellationToken).ConfigureAwait(false);
 
-        using var client = CreateClient();
-        using var httpRequest = CreateRequestMessage(endpoint, CreateRequest(system, user, endpoint.ModelName, stream: false, endpoint.ReasoningEffort));
-        using var response = await client
-            .SendAsync(httpRequest, cancellationToken)
-            .ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode)
-            throw new AssistantUserException(string.Format(Strings.Assistant_Error_HttpStatus, (int)response.StatusCode));
+        var requestBody = CreateRequest(system, user, endpoint.ModelName, stream: false, endpoint.ReasoningEffort);
+        using var response = await SendWithRetryAsync(
+            () => CreateRequestMessage(endpoint, requestBody),
+            HttpCompletionOption.ResponseContentRead,
+            cancellationToken).ConfigureAwait(false);
 
         var body = await response.Content.ReadFromJsonAsync<ChatResponse>(cancellationToken).ConfigureAwait(false);
         var text = body?.Choices?.FirstOrDefault()?.Message?.Content?.Trim();
@@ -64,13 +79,11 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
             yield break;
         }
 
-        using var client = CreateClient();
-        using var httpRequest = CreateRequestMessage(endpoint, CreateRequest(system, user, endpoint.ModelName, stream: true, endpoint.ReasoningEffort));
-        using var response = await client
-            .SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
-            .ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode)
-            throw new AssistantUserException(string.Format(Strings.Assistant_Error_HttpStatus, (int)response.StatusCode));
+        var requestBody = CreateRequest(system, user, endpoint.ModelName, stream: true, endpoint.ReasoningEffort);
+        using var response = await SendWithRetryAsync(
+            () => CreateRequestMessage(endpoint, requestBody),
+            HttpCompletionOption.ResponseHeadersRead,
+            cancellationToken).ConfigureAwait(false);
 
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
         using var reader = new StreamReader(stream, Encoding.UTF8);
@@ -104,20 +117,16 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
             yield break;
         }
 
-        using var client = CreateClient();
-        using var httpRequest = new HttpRequestMessage(HttpMethod.Post, new Uri(endpoint.BaseUrl, "v1/chat/completions"))
+        var roundBody = CreateRoundRequest(messages, tools, allowTools, endpoint.ModelName, endpoint.ReasoningEffort);
+        using var response = await SendWithRetryAsync(() =>
         {
-            Content = new StringContent(
-                CreateRoundRequest(messages, tools, allowTools, endpoint.ModelName, endpoint.ReasoningEffort),
-                Encoding.UTF8,
-                "application/json"),
-        };
-        ApplyAuth(httpRequest, endpoint);
-        using var response = await client
-            .SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
-            .ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode)
-            throw new AssistantUserException(string.Format(Strings.Assistant_Error_HttpStatus, (int)response.StatusCode));
+            var httpRequest = new HttpRequestMessage(HttpMethod.Post, new Uri(endpoint.BaseUrl, "v1/chat/completions"))
+            {
+                Content = new StringContent(roundBody, Encoding.UTF8, "application/json"),
+            };
+            ApplyAuth(httpRequest, endpoint);
+            return httpRequest;
+        }, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
 
         var held = new StringBuilder();
         var raw = new StringBuilder();
@@ -170,7 +179,6 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
 
     private async Task<string> CompleteResponsesAsync(LlmEndpoint endpoint, string system, string user, CancellationToken cancellationToken)
     {
-        using var client = CreateClient();
         var body = CreateResponsesRequest(
             [new AssistantChatMessage("user", user)],
             [],
@@ -179,12 +187,10 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
             endpoint.ModelName,
             endpoint.ReasoningEffort,
             system);
-        using var httpRequest = CreateResponsesRequestMessage(endpoint, body);
-        using var response = await client
-            .SendAsync(httpRequest, cancellationToken)
-            .ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode)
-            throw new AssistantUserException(string.Format(Strings.Assistant_Error_HttpStatus, (int)response.StatusCode));
+        using var response = await SendWithRetryAsync(
+            () => CreateResponsesRequestMessage(endpoint, body),
+            HttpCompletionOption.ResponseContentRead,
+            cancellationToken).ConfigureAwait(false);
 
         var raw = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
         var text = ParseResponsesResponse(raw).Trim();
@@ -199,7 +205,6 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
         string user,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        using var client = CreateClient();
         var body = CreateResponsesRequest(
             [new AssistantChatMessage("user", user)],
             [],
@@ -208,12 +213,10 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
             endpoint.ModelName,
             endpoint.ReasoningEffort,
             system);
-        using var httpRequest = CreateResponsesRequestMessage(endpoint, body);
-        using var response = await client
-            .SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
-            .ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode)
-            throw new AssistantUserException(string.Format(Strings.Assistant_Error_HttpStatus, (int)response.StatusCode));
+        using var response = await SendWithRetryAsync(
+            () => CreateResponsesRequestMessage(endpoint, body),
+            HttpCompletionOption.ResponseHeadersRead,
+            cancellationToken).ConfigureAwait(false);
 
         var ignored = new Dictionary<int, MutableToolCall>();
         var emitted = false;
@@ -253,7 +256,6 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
         bool allowTools,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        using var client = CreateClient();
         var body = CreateResponsesRequest(
             messages,
             tools,
@@ -261,12 +263,10 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
             stream: true,
             endpoint.ModelName,
             endpoint.ReasoningEffort);
-        using var httpRequest = CreateResponsesRequestMessage(endpoint, body);
-        using var response = await client
-            .SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
-            .ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode)
-            throw new AssistantUserException(string.Format(Strings.Assistant_Error_HttpStatus, (int)response.StatusCode));
+        using var response = await SendWithRetryAsync(
+            () => CreateResponsesRequestMessage(endpoint, body),
+            HttpCompletionOption.ResponseHeadersRead,
+            cancellationToken).ConfigureAwait(false);
 
         var calls = new Dictionary<int, MutableToolCall>();
         var emitted = false;
@@ -579,13 +579,51 @@ public sealed class LocalLlamaChatClient : ILocalLlamaChatClient
             ? parsed
             : -1;
 
-    private HttpClient CreateClient()
+    private async Task<HttpResponseMessage> SendWithRetryAsync(
+        Func<HttpRequestMessage> requestFactory,
+        HttpCompletionOption completionOption,
+        CancellationToken cancellationToken)
     {
-        var client = _handler == null
-            ? new HttpClient()
-            : new HttpClient(_handler, disposeHandler: false);
-        client.Timeout = TimeSpan.FromSeconds(180);
-        return client;
+        for (var attempt = 0; ; attempt++)
+        {
+            HttpResponseMessage? response = null;
+            try
+            {
+                using var httpRequest = requestFactory();
+                response = await _client
+                    .SendAsync(httpRequest, completionOption, cancellationToken)
+                    .ConfigureAwait(false);
+                if (response.IsSuccessStatusCode)
+                    return response;
+
+                var status = (int)response.StatusCode;
+                if (attempt < MaxTransientRetries && IsTransientStatus(status))
+                {
+                    var delay = RetryDelay(attempt, response);
+                    response.Dispose();
+                    await Task.Delay(delay, cancellationToken).ConfigureAwait(false);
+                    continue;
+                }
+
+                response.Dispose();
+                throw new AssistantUserException(string.Format(Strings.Assistant_Error_HttpStatus, status));
+            }
+            catch (HttpRequestException) when (attempt < MaxTransientRetries && !cancellationToken.IsCancellationRequested)
+            {
+                response?.Dispose();
+                await Task.Delay(RetryDelay(attempt, null), cancellationToken).ConfigureAwait(false);
+            }
+        }
+    }
+
+    private static bool IsTransientStatus(int statusCode)
+        => statusCode is 408 or 429 or 502 or 503 or 504;
+
+    private TimeSpan RetryDelay(int attempt, HttpResponseMessage? response)
+    {
+        if (response?.Headers.RetryAfter?.Delta is { } delta && delta > TimeSpan.Zero && delta <= TimeSpan.FromSeconds(5))
+            return delta;
+        return TimeSpan.FromMilliseconds(_retryBaseDelay.TotalMilliseconds * (1 << attempt));
     }
 
     private static string CreateRoundRequest(

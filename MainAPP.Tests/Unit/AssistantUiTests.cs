@@ -360,6 +360,72 @@ public sealed class AssistantUiTests
         }
     }
 
+    [Fact]
+    public async Task SessionStore_PersistsAndRestoresMultiSessionConversations()
+    {
+        var tempDir = Path.Combine(Path.GetTempPath(), "kanban_session_test_" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(tempDir);
+        try
+        {
+            var dbPath = Path.Combine(tempDir, "sessions.db");
+            var store = new AssistantSessionStore(dbPath);
+            var chat = new TextOnlyChat("好的");
+            var context = new AssistantContextStore(() => "1号注塑机");
+            var engine = new StubQueryEngine("今天产量 120 件。");
+
+            var tick = Now;
+            var vm1 = new AssistantViewModel(chat, context, localQuery: engine, clock: () => tick, sessionStore: store);
+            await vm1.AskQuestionAsync("今天产量多少");
+            Assert.Single(vm1.Sessions);
+            Assert.Equal(2, vm1.Messages.Count);
+
+            tick = tick.AddMinutes(1);
+            vm1.NewSessionCommand.Execute(null);
+            Assert.Empty(vm1.Messages);
+            await vm1.AskQuestionAsync("当前设备状态");
+            Assert.Equal(2, vm1.Sessions.Count);
+
+            // 模拟重启应用：用同一个 store 重新构造 ViewModel，应自动恢复最近会话并能切换历史会话
+            var vm2 = new AssistantViewModel(chat, context, localQuery: engine, clock: () => tick, sessionStore: store);
+            Assert.Equal(2, vm2.Sessions.Count);
+            Assert.Equal(2, vm2.Messages.Count);
+            Assert.Equal("当前设备状态", vm2.Messages[0].Text);
+
+            var older = vm2.Sessions.First(s => s.Title.Contains("今天产量", StringComparison.Ordinal));
+            vm2.SelectSessionCommand.Execute(older);
+            Assert.Equal("今天产量多少", vm2.Messages[0].Text);
+
+            vm2.DeleteSessionCommand.Execute(older);
+            Assert.Single(vm2.Sessions);
+            Assert.Empty(vm2.Messages);
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir)) Directory.Delete(tempDir, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task FollowUpSuggestions_And_Regenerate_WorkEndToEnd()
+    {
+        var chat = new TextOnlyChat("好的");
+        var context = new AssistantContextStore(() => "1号注塑机");
+        var engine = new StubQueryEngine("今天产量 120 件。");
+        var vm = new AssistantViewModel(chat, context, localQuery: engine, clock: () => Now);
+
+        await vm.AskQuestionAsync("今天产量多少");
+
+        Assert.True(vm.HasFollowUpSuggestions);
+        Assert.NotEmpty(vm.FollowUpSuggestions);
+
+        var answer = Assert.Single(vm.Messages, turn => !turn.IsUser);
+        Assert.True(vm.RegenerateCommand.CanExecute(answer));
+        await vm.RegenerateCommand.ExecuteAsync(answer);
+
+        Assert.Equal(2, vm.Messages.Count);
+        Assert.Single(vm.Messages, turn => !turn.IsUser);
+    }
+
     private sealed class StubQueryEngine(string answer) : IAssistantQueryEngine
     {
         public string Answer(DateTime now, string question, string? selectedDeviceName, CancellationToken cancellationToken)

@@ -169,6 +169,7 @@ public static class MainAppServiceCollectionExtensions
         // P1-08：AI 助手界面（主动发现 / 故障诊断 / 分析报告 / 设备知识库 / 回答反馈）。
         services.AddSingleton<AssistantReportService>();
         services.AddSingleton(sp => new AssistantFeedbackStore(sp.GetRequiredService<AppSettings>()));
+        services.AddSingleton(sp => new AssistantSessionStore(sp.GetRequiredService<AppSettings>()));
         // P1-03：生产损失及经济价值分析（四类损失拆解 + 改善机会自动排名 + 收益估算与估算前提）。
         services.AddSingleton<ProductionLossAnalyzer>(sp => new ProductionLossAnalyzer(
             sp.GetRequiredService<IProductionHistoryReader>(),
