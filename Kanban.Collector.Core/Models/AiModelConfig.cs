@@ -134,12 +134,14 @@ public partial class AiModelConfig : ObservableObject
         var text = question ?? "";
         if (ContainsAny(text, "根因", "原因", "诊断", "排查", "方案", "评估", "为什么会", "为什么", "怎么解决", "分析一下",
                 "root cause", "why", "diagnos", "investigat", "troubleshoot", "cause", "reason", "how to fix", "analyze", "analysis",
-                "causa", "por que", "porque", "diagnóstico", "investigar", "analisar", "análise", "solução")
+                "causa", "por que", "porque", "diagnóstico", "investigar", "analisar", "análise", "solução",
+                "根本原因", "診断", "トラブルシューティング", "調査", "なぜ", "どうして", "対策", "解決方法", "分析")
             || distinctToolKinds >= 4)
             return "high";
         if (ContainsAny(text, "对比", "比较", "环比", "同比", "趋势", "跨月", "全年", "排名", "最低", "最差", "统计", "联网", "标准", "规范", "资料",
                 "compare", "comparison", "trend", "versus", "vs ", "rank", "lowest", "worst", "statistic", "standard", "web search", "search online",
-                "comparar", "comparação", "tendência", "ranking", "pior", "estatística", "padrão", "pesquisar", "pesquisa"))
+                "comparar", "comparação", "tendência", "ranking", "pior", "estatística", "padrão", "pesquisar", "pesquisa",
+                "比較", "対比", "前日比", "トレンド", "推移", "傾向", "ランキング", "順位", "最低", "最悪", "統計", "基準", "標準", "検索"))
             return "medium";
         return "low";
     }

@@ -4,45 +4,45 @@ using MainAPP.Services;
 
 namespace MainAPP.Resources;
 
-/// <summary>AI 设备知识库（RAG）相关文案：工具说明、资料类型、检索结果与出处格式。</summary>
+/// <summary>AI 设备知识库（RAG）相关文案：工具说明、资料类型、检索结果与出处格式。文案统一维护在 Localization.csv（AssistantKnow_*）。</summary>
 public static class AssistantKnowledgeVocabulary
 {
     // ── 工具说明 ──
-    public const string ToolTitleSearch = "知识库检索";
-    public const string ToolDescSearch = "检索本机设备知识库（已导入的 PDF、DOCX、XLSX、TXT、MD 技术资料）：按关键词查找相关片段，返回文件名称、页码或章节等出处。用户问到设备手册、PLC 报警代码、电气/气动原理图说明、维修记录、SOP、FMEA、点检表、备件清单、验收文件、工艺参数等资料内容时调用；可带设备、型号、版本缩小范围。回答必须注明资料出处（文件名称和页码或章节），资料里没有的内容不要编造。";
-    public const string ToolTitleList = "知识库目录";
-    public const string ToolDescList = "列出本机设备知识库已导入的资料：标题、文件名称、资料类型、适用设备、设备型号、资料版本和索引片段数；可按设备、型号、版本、资料类型筛选。只读。";
-    public const string ToolTitleImport = "导入知识库资料";
-    public const string ToolDescImport = "把本机的一份技术资料导入设备知识库（支持 PDF、DOCX、XLSX、TXT、MD），解析后按章节和设备切分并建立全文索引。需要提供文件路径，建议同时给出设备、型号、版本和资料类型，便于后续按设备检索。";
-    public const string ToolTitleDelete = "删除知识库资料";
-    public const string ToolDescDelete = "按文档 ID 或文件名称删除设备知识库里的一份资料，同时清除它的全部索引片段；需要人工确认。";
+    public static string ToolTitleSearch => Strings.AssistantKnow_ToolTitleSearch;
+    public static string ToolDescSearch => Strings.AssistantKnow_ToolDescSearch;
+    public static string ToolTitleList => Strings.AssistantKnow_ToolTitleList;
+    public static string ToolDescList => Strings.AssistantKnow_ToolDescList;
+    public static string ToolTitleImport => Strings.AssistantKnow_ToolTitleImport;
+    public static string ToolDescImport => Strings.AssistantKnow_ToolDescImport;
+    public static string ToolTitleDelete => Strings.AssistantKnow_ToolTitleDelete;
+    public static string ToolDescDelete => Strings.AssistantKnow_ToolDescDelete;
 
     // ── 参数说明 ──
-    public const string ParamQueryDesc = "检索关键词，尽量简短具体，例如“气压低报警”“夹具超时 E-1023”。";
-    public const string ParamDeviceDesc = "适用设备名，可留空；这台表示当前选中的设备。";
-    public const string ParamModelDesc = "设备型号，例如 IRB 6700，可留空。";
-    public const string ParamVersionDesc = "资料版本，例如 V2.1，可留空。";
-    public const string ParamDocTypeDesc = "资料类型，例如 PLC 报警代码表、ABB 机器人手册、电气原理图、机械使用手册、气动原理图、维修记录、SOP、FMEA、点检表、备件清单、设备验收文件、工艺参数说明；可留空。";
-    public const string ParamPathDesc = "要导入的本机文件完整路径，支持 PDF、DOCX、XLSX、TXT、MD。";
-    public const string ParamTitleDesc = "资料标题，可留空，默认用文件名。";
-    public const string ParamIdDesc = "文档 ID，或文件名称 / 标题。";
+    public static string ParamQueryDesc => Strings.AssistantKnow_ParamQueryDesc;
+    public static string ParamDeviceDesc => Strings.AssistantKnow_ParamDeviceDesc;
+    public static string ParamModelDesc => Strings.AssistantKnow_ParamModelDesc;
+    public static string ParamVersionDesc => Strings.AssistantKnow_ParamVersionDesc;
+    public static string ParamDocTypeDesc => Strings.AssistantKnow_ParamDocTypeDesc;
+    public static string ParamPathDesc => Strings.AssistantKnow_ParamPathDesc;
+    public static string ParamTitleDesc => Strings.AssistantKnow_ParamTitleDesc;
+    public static string ParamIdDesc => Strings.AssistantKnow_ParamIdDesc;
 
     // ── 资料类型名称 ──
-    public const string DocTypeOther = "其他资料";
-    public const string DocTypePlcAlarmTable = "PLC 报警代码表";
-    public const string DocTypeRobotManual = "ABB 机器人手册";
-    public const string DocTypeElectricalSchematic = "电气原理图";
-    public const string DocTypeMechanicalManual = "机械使用手册";
-    public const string DocTypePneumaticSchematic = "气动原理图";
-    public const string DocTypeMaintenanceRecord = "维修记录";
+    public static string DocTypeOther => Strings.AssistantKnow_DocTypeOther;
+    public static string DocTypePlcAlarmTable => Strings.AssistantKnow_DocTypePlcAlarmTable;
+    public static string DocTypeRobotManual => Strings.AssistantKnow_DocTypeRobotManual;
+    public static string DocTypeElectricalSchematic => Strings.AssistantKnow_DocTypeElectricalSchematic;
+    public static string DocTypeMechanicalManual => Strings.AssistantKnow_DocTypeMechanicalManual;
+    public static string DocTypePneumaticSchematic => Strings.AssistantKnow_DocTypePneumaticSchematic;
+    public static string DocTypeMaintenanceRecord => Strings.AssistantKnow_DocTypeMaintenanceRecord;
     public const string DocTypeSop = "SOP";
     public const string DocTypeFmea = "FMEA";
-    public const string DocTypeInspectionChecklist = "点检表";
-    public const string DocTypeSparePartsList = "备件清单";
-    public const string DocTypeAcceptanceDocument = "设备验收文件";
-    public const string DocTypeProcessParameter = "工艺参数说明";
+    public static string DocTypeInspectionChecklist => Strings.AssistantKnow_DocTypeInspectionChecklist;
+    public static string DocTypeSparePartsList => Strings.AssistantKnow_DocTypeSparePartsList;
+    public static string DocTypeAcceptanceDocument => Strings.AssistantKnow_DocTypeAcceptanceDocument;
+    public static string DocTypeProcessParameter => Strings.AssistantKnow_DocTypeProcessParameter;
 
-    private static readonly (KnowledgeDocType Type, string Name, string[] Aliases)[] DocTypes =
+    private static (KnowledgeDocType Type, string Name, string[] Aliases)[] DocTypes =>
     [
         (KnowledgeDocType.PlcAlarmTable, DocTypePlcAlarmTable, ["PLC报警代码表", "PLC报警代码", "报警代码表", "报警代码", "plc报警"]),
         (KnowledgeDocType.RobotManual, DocTypeRobotManual, ["ABB机器人手册", "机器人手册", "ABB手册", "abb机器人"]),
@@ -69,7 +69,7 @@ public static class AssistantKnowledgeVocabulary
     }
 
     public static string SupportedDocTypes
-        => string.Join("、", DocTypes.Select(entry => entry.Name));
+        => string.Join(Strings.AssistantKnow_DocListSep, DocTypes.Select(entry => entry.Name));
 
     public static bool TryParseDocType(string? text, out KnowledgeDocType type)
     {
@@ -105,72 +105,72 @@ public static class AssistantKnowledgeVocabulary
     };
 
     // ── 通用提示 ──
-    public const string NotConfigured = "设备知识库没有配置。";
+    public static string NotConfigured => Strings.AssistantKnow_NotConfigured;
 
     // ── 导入 ──
-    public const string ImportPathRequired = "需要提供要导入的文件路径。";
-    public const string ImportFileNotFound = "没有找到要导入的文件，请确认路径是否正确。";
-    public const string ImportUnsupportedFormat = "只支持 PDF、DOCX、XLSX、TXT、MD 文件，不支持 {0}。";
-    public const string ImportEmptyText = "文件里没有可提取的文字内容（可能是扫描件或空文件），未导入。";
-    public const string ImportDuplicate = "这份文件已经导入过（文档 ID：{0}，标题：{1}），未重复导入。";
-    public const string ImportReadFailed = "读取资料失败：{0}";
-    public const string ImportStoreFailed = "写入知识库失败：{0}";
-    public const string ImportSuccess = "已导入《{0}》（{1}，{2} 个索引片段）。";
-    public const string ImportSuccessWithPages = "已导入《{0}》（{1}，共 {2} 页/表，{3} 个索引片段）。";
-    public const string ImportTitleTooLong = "资料标题不能超过 {0} 个字符。";
-    public const string ImportTitle = "导入知识库资料";
-    public const string ImportSummary = "导入《{0}》到设备知识库（类型：{1}；设备：{2}；型号：{3}；版本：{4}）。";
-    public const string ImportPathMissing = "文件不存在：{0}";
+    public static string ImportPathRequired => Strings.AssistantKnow_ImportPathRequired;
+    public static string ImportFileNotFound => Strings.AssistantKnow_ImportFileNotFound;
+    public static string ImportUnsupportedFormat => Strings.AssistantKnow_ImportUnsupportedFormat;
+    public static string ImportEmptyText => Strings.AssistantKnow_ImportEmptyText;
+    public static string ImportDuplicate => Strings.AssistantKnow_ImportDuplicate;
+    public static string ImportReadFailed => Strings.AssistantKnow_ImportReadFailed;
+    public static string ImportStoreFailed => Strings.AssistantKnow_ImportStoreFailed;
+    public static string ImportSuccess => Strings.AssistantKnow_ImportSuccess;
+    public static string ImportSuccessWithPages => Strings.AssistantKnow_ImportSuccessWithPages;
+    public static string ImportTitleTooLong => Strings.AssistantKnow_ImportTitleTooLong;
+    public static string ImportTitle => Strings.AssistantKnow_ImportTitle;
+    public static string ImportSummary => Strings.AssistantKnow_ImportSummary;
+    public static string ImportPathMissing => Strings.AssistantKnow_ImportPathMissing;
 
     // ── 删除 ──
-    public const string DeleteIdRequired = "需要提供要删除的文档 ID 或文件名称。";
-    public const string DeleteNotFound = "知识库里没有找到资料 {0}。";
-    public const string DeleteAmbiguous = "有多份资料匹配 {0}：{1}。请用文档 ID 指定。";
-    public const string DeleteSuccess = "已删除《{0}》（{1}）及其 {2} 个索引片段。";
-    public const string DeleteFailed = "删除知识库资料失败。";
-    public const string DeleteTitle = "删除知识库资料";
-    public const string DeleteSummary = "将删除《{0}》（文件：{1}）及其 {2} 个索引片段，删除后不可恢复。";
-    public const string FieldDocumentId = "文档 ID";
-    public const string FieldTitle = "资料标题";
-    public const string FieldFileName = "文件名称";
-    public const string FieldDocType = "资料类型";
-    public const string FieldDevice = "适用设备";
-    public const string FieldModel = "设备型号";
-    public const string FieldVersion = "资料版本";
-    public const string FieldChunks = "索引片段";
-    public const string FieldNone = "无";
+    public static string DeleteIdRequired => Strings.AssistantKnow_DeleteIdRequired;
+    public static string DeleteNotFound => Strings.AssistantKnow_DeleteNotFound;
+    public static string DeleteAmbiguous => Strings.AssistantKnow_DeleteAmbiguous;
+    public static string DeleteSuccess => Strings.AssistantKnow_DeleteSuccess;
+    public static string DeleteFailed => Strings.AssistantKnow_DeleteFailed;
+    public static string DeleteTitle => Strings.AssistantKnow_DeleteTitle;
+    public static string DeleteSummary => Strings.AssistantKnow_DeleteSummary;
+    public static string FieldDocumentId => Strings.AssistantKnow_FieldDocumentId;
+    public static string FieldTitle => Strings.AssistantKnow_FieldTitle;
+    public static string FieldFileName => Strings.AssistantKnow_FieldFileName;
+    public static string FieldDocType => Strings.AssistantKnow_FieldDocType;
+    public static string FieldDevice => Strings.AssistantKnow_FieldDevice;
+    public static string FieldModel => Strings.AssistantKnow_FieldModel;
+    public static string FieldVersion => Strings.AssistantKnow_FieldVersion;
+    public static string FieldChunks => Strings.AssistantKnow_FieldChunks;
+    public static string FieldNone => Strings.AssistantKnow_FieldNone;
     public const string Dash = "-";
 
     // ── 检索 ──
-    public const string SearchNoQuery = "需要提供检索关键词。";
-    public const string SearchNoHit = "设备知识库里没有找到与「{0}」相关的资料{1}。可以先查看知识库目录，确认资料是否已导入以及设备、型号、版本筛选是否正确。";
-    public const string SearchHeader = "知识库检索「{0}」：命中 {1} 段{2}。";
-    public const string SearchMore = "，只显示前 {0} 段";
-    public const string SearchHitLine = "{0}. 《{1}》 {2}（文件：{3}）";
-    public const string SearchHitMeta = "   资料：{0}";
-    public const string SearchHitContent = "   内容：{0}";
-    public const string SearchFootnote = "（以上内容来自设备知识库；回答时请注明文件名称和页码或章节，资料未提及的内容不要编造。）";
+    public static string SearchNoQuery => Strings.AssistantKnow_SearchNoQuery;
+    public static string SearchNoHit => Strings.AssistantKnow_SearchNoHit;
+    public static string SearchHeader => Strings.AssistantKnow_SearchHeader;
+    public static string SearchMore => Strings.AssistantKnow_SearchMore;
+    public static string SearchHitLine => Strings.AssistantKnow_SearchHitLine;
+    public static string SearchHitMeta => Strings.AssistantKnow_SearchHitMeta;
+    public static string SearchHitContent => Strings.AssistantKnow_SearchHitContent;
+    public static string SearchFootnote => Strings.AssistantKnow_SearchFootnote;
     public const string MetaSeparator = "｜";
-    public const string MetaDevice = "设备：{0}";
-    public const string MetaModel = "型号：{0}";
-    public const string MetaVersion = "版本：{0}";
-    public const string MetaType = "类型：{0}";
-    public const string FilterDevice = "设备={0}";
-    public const string FilterModel = "型号={0}";
-    public const string FilterVersion = "版本={0}";
-    public const string FilterType = "类型={0}";
-    public const string FilterJoiner = "，";
-    public const string CitationPage = "第 {0} 页";
-    public const string CitationSection = "章节：{0}";
-    public const string CitationSheet = "工作表：{0}";
-    public const string CitationParagraph = "第 {0} 段";
-    public const string DocTypeInvalid = "不支持的资料类型「{0}」，可选：{1}。";
+    public static string MetaDevice => Strings.AssistantKnow_MetaDevice;
+    public static string MetaModel => Strings.AssistantKnow_MetaModel;
+    public static string MetaVersion => Strings.AssistantKnow_MetaVersion;
+    public static string MetaType => Strings.AssistantKnow_MetaType;
+    public static string FilterDevice => Strings.AssistantKnow_FilterDevice;
+    public static string FilterModel => Strings.AssistantKnow_FilterModel;
+    public static string FilterVersion => Strings.AssistantKnow_FilterVersion;
+    public static string FilterType => Strings.AssistantKnow_FilterType;
+    public static string FilterJoiner => Strings.AssistantKnow_FilterJoiner;
+    public static string CitationPage => Strings.AssistantKnow_CitationPage;
+    public static string CitationSection => Strings.AssistantKnow_CitationSection;
+    public static string CitationSheet => Strings.AssistantKnow_CitationSheet;
+    public static string CitationParagraph => Strings.AssistantKnow_CitationParagraph;
+    public static string DocTypeInvalid => Strings.AssistantKnow_DocTypeInvalid;
 
     // ── 目录 ──
-    public const string ListEmpty = "知识库里还没有导入资料{0}。";
-    public const string ListHeader = "知识库目录（客户：{0}，共 {1} 份资料）{2}：";
-    public const string ListItem = "{0}. {1}｜《{2}》 文件：{3}｜类型：{4}｜设备：{5}｜型号：{6}｜版本：{7}｜{8} 个片段｜导入于 {9}";
-    public const string ListFilterSuffix = "（{0}）";
+    public static string ListEmpty => Strings.AssistantKnow_ListEmpty;
+    public static string ListHeader => Strings.AssistantKnow_ListHeader;
+    public static string ListItem => Strings.AssistantKnow_ListItem;
+    public static string ListFilterSuffix => Strings.AssistantKnow_ListFilterSuffix;
 
     public static string FormatImportSuccess(KnowledgeDocumentInfo document)
         => document.PageCount > 0

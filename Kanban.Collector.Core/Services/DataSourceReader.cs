@@ -546,11 +546,11 @@ public sealed class PlcDataSourceReader : IDataSourceReader
         if (!parsed.IsValid || parsed.Type != expectedType)
         {
             return DataSourceReaderResult.Fail(
-                $"地址格式无效（需要{expectedType}）: {address}",
+                ServerText.Format("DataSource_InvalidAddressFormat", "地址格式无效（需要{0}）: {1}", expectedType, address),
                 DataSourceReaderErrorKind.InvalidAddress);
         }
         if (!adapter.AddressCodec.CanRead(parsed))
-            return DataSourceReaderResult.Fail($"地址不可读: {address}", DataSourceReaderErrorKind.AccessDenied);
+            return DataSourceReaderResult.Fail(ServerText.Format("DataSource_AddressNotReadable", "地址不可读: {0}", address), DataSourceReaderErrorKind.AccessDenied);
         return DataSourceReaderResult.Success();
     }
 
@@ -580,7 +580,7 @@ public sealed class PlcDataSourceReader : IDataSourceReader
             ? DataSourceReaderResult<DataSourceRuntimeValue>.Success(runtime)
             : DataSourceReaderResult<DataSourceRuntimeValue>.Fail(
                 runtime,
-                "读取值无效。",
+                ServerText.Get("DataSource_InvalidReadValue", "读取值无效。"),
                 DataSourceReaderErrorKind.ProtocolError,
                 result.ErrorCode);
     }

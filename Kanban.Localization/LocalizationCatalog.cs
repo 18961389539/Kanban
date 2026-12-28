@@ -14453,6 +14453,2306 @@ public static class LocalizationCatalog
         {
             ["zh-CN"] = "签发私钥无法加载：{0}。", ["en-US"] = "Failed to load the signing private key: {0}.", ["ja-JP"] = "署名用秘密鍵を読み込めません：{0}。", ["pt-BR"] = "Falha ao carregar a chave privada de assinatura: {0}."
         },
+        ["Wpf|AssistantLoss_ToolTitleCapacity"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "产能损失分析", ["en-US"] = "Capacity loss analysis", ["ja-JP"] = "生産能力損失分析", ["pt-BR"] = "Análise de perda de capacidade"
+        },
+        ["Wpf|AssistantLoss_ToolDescCapacity"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "按时间窗计算理论产能与实际合格产量的差额（总产能损失），并按空闲、速度、质量三类损失拆解，给出各设备明细。理论产能 = 目标产能 × 计划生产小时；属理论折算，不等于已确认的实际损失。", ["en-US"] = "Calculate the gap between theoretical capacity and actual good output (total capacity loss) over a time window, broken down into idle, speed, and quality losses per device. Theoretical capacity = target capacity × planned hours; this is a theoretical conversion, not confirmed actual loss.", ["ja-JP"] = "指定期間の理論生産能力と実際の良品出来高の差（総能力損失）を算出し、アイドル・速度・品質の3分類と設備別明細を出力します。理論生産能力＝目標能力×計画稼働時間であり、理論換算値であって確定した実損失ではありません。", ["pt-BR"] = "Calcula a diferença entre a capacidade teórica e a produção boa real (perda total de capacidade) na janela de tempo, detalhando perdas por ociosidade, velocidade e qualidade por equipamento. Capacidade teórica = capacidade-alvo × horas planejadas; é uma conversão teórica, não perda real confirmada."
+        },
+        ["Wpf|AssistantLoss_ToolTitleQuality"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "质量损失分析", ["en-US"] = "Quality loss analysis", ["ja-JP"] = "品質損失分析", ["pt-BR"] = "Análise de perda de qualidade"
+        },
+        ["Wpf|AssistantLoss_ToolDescQuality"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "按时间窗统计不良件数与不良率，折算质量损失（可挽回的合格品上限），给出各设备明细。只读。", ["en-US"] = "Summarize NG count and defect rate over a time window, convert to quality loss (upper bound of recoverable good units), and list per-device details. Read-only.", ["ja-JP"] = "指定期間の不良数と不良率を集計し、品質損失（回復可能な良品上限）へ換算して設備別明細を出力します。読み取り専用。", ["pt-BR"] = "Resume a quantidade e taxa de NG na janela de tempo, converte em perda de qualidade (limite superior de peças boas recuperáveis) e lista os detalhes por equipamento. Somente leitura."
+        },
+        ["Wpf|AssistantLoss_ToolTitleSpeed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "速度损失分析", ["en-US"] = "Speed loss analysis", ["ja-JP"] = "速度損失分析", ["pt-BR"] = "Análise de perda de velocidade"
+        },
+        ["Wpf|AssistantLoss_ToolDescSpeed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "按时间窗比较运行小时内的理论产量与实际总产量，折算速度/节拍损失与性能率，给出各设备明细。只读。", ["en-US"] = "Compare theoretical output during running hours with actual total output over a time window, convert to speed/cycle loss and performance rate, and list per-device details. Read-only.", ["ja-JP"] = "指定期間の稼働時間内の理論出来高と実際の総出来高を比較し、速度/サイクル損失と性能率を設備別に出力します。読み取り専用。", ["pt-BR"] = "Compara a produção teórica nas horas em operação com a produção total real na janela de tempo, convertendo em perda de velocidade/ciclo e taxa de desempenho por equipamento. Somente leitura."
+        },
+        ["Wpf|AssistantLoss_ToolTitleIdle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "空闲损失分析", ["en-US"] = "Idle loss analysis", ["ja-JP"] = "アイドル損失分析", ["pt-BR"] = "Análise de perda por ociosidade"
+        },
+        ["Wpf|AssistantLoss_ToolDescIdle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "按时间窗把报警停机与待机空闲时长折算为产量损失（空闲损失），给出各设备明细与报警/待机拆分。只读。", ["en-US"] = "Convert alarm downtime and standby idle duration into output loss (idle loss) over a time window, with per-device details and alarm/standby breakdown. Read-only.", ["ja-JP"] = "指定期間のアラーム停止時間と待機時間を出来高損失（アイドル損失）へ換算し、設備別明細とアラーム/待機の内訳を出力します。読み取り専用。", ["pt-BR"] = "Converte o tempo de parada por alarme e ociosidade em espera em perda de produção (perda por ociosidade) na janela de tempo, com detalhes por equipamento e divisão alarme/espera. Somente leitura."
+        },
+        ["Wpf|AssistantLoss_ToolTitleRank"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "改善机会排名", ["en-US"] = "Improvement opportunity ranking", ["ja-JP"] = "改善機会ランキング", ["pt-BR"] = "Ranking de oportunidades de melhoria"
+        },
+        ["Wpf|AssistantLoss_ToolDescRank"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "基于产能损失拆解自动生成改善机会并按每日可恢复产量降序排名：每条给出每日理论损失、预计可恢复比例（估算假设）和每日可恢复产量。提供 unit_profit 时一并估算理论月度收益。只读。", ["en-US"] = "Generate improvement opportunities from the capacity loss breakdown and rank by daily recoverable output descending: each item shows daily theoretical loss, assumed recovery ratio, and daily recoverable output. Estimates theoretical monthly benefit when unit_profit is provided. Read-only.", ["ja-JP"] = "能力損失の内訳から改善機会を自動生成し、1日あたり回復可能出来高の降順で並べ替えます。各項目に1日あたり理論損失・想定回復率（仮定）・1日あたり回復可能出来高を示し、unit_profit 指定時は理論月間効果も試算します。読み取り専用。", ["pt-BR"] = "Gera oportunidades de melhoria a partir da decomposição de perda de capacidade e ordena por produção recuperável diária decrescente: mostra perda teórica diária, taxa de recuperação assumida e produção recuperável diária. Estima benefício mensal teórico quando unit_profit é informado. Somente leitura."
+        },
+        ["Wpf|AssistantLoss_ToolTitleBenefit"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "改善收益估算", ["en-US"] = "Improvement benefit estimate", ["ja-JP"] = "改善効果試算", ["pt-BR"] = "Estimativa de benefício de melhoria"
+        },
+        ["Wpf|AssistantLoss_ToolDescBenefit"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "按改善机会排名估算经济收益：每日可恢复产量 × 单件贡献利润 × 每月生产天数。需客户提供单件贡献利润（unit_profit）；未给出时只算可恢复产量。结果附估算前提，理论产能不等同于实际利润。只读。", ["en-US"] = "Estimate economic benefit from improvement rankings: daily recoverable output × unit contribution profit × production days per month. Requires unit_profit; otherwise calculates recoverable output only. Includes estimation premises; theoretical capacity does not equal actual profit. Read-only.", ["ja-JP"] = "改善機会ランキングに基づき経済効果（1日あたり回復可能出来高×単位貢献利益×月間稼働日数）を試算します。unit_profit が未指定の場合は回復可能出来高のみ算出します。前提条件を付記し、理論能力は実利益と同等ではありません。読み取り専用。", ["pt-BR"] = "Estima o benefício econômico pelo ranking de melhorias: produção recuperável diária × lucro de contribuição unitário × dias de produção por mês. Requer unit_profit; caso contrário calcula apenas a produção recuperável. Inclui premissas; capacidade teórica não equivale a lucro real. Somente leitura."
+        },
+        ["Wpf|AssistantLoss_ParamPeriodDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "问句里的时间，例如昨天、当前班次、近7天；留空看今天。", ["en-US"] = "Time range from the question, e.g. yesterday, current shift, last 7 days; leave empty for today.", ["ja-JP"] = "質問内の期間（例：昨日、現在シフト、直近7日）。空欄の場合は今日を対象にします。", ["pt-BR"] = "Período da pergunta, ex.: ontem, turno atual, últimos 7 dias; deixe vazio para hoje."
+        },
+        ["Wpf|AssistantLoss_ParamDeviceDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备名，这台表示当前选中的设备；留空看全部设备。", ["en-US"] = "Device name; 'this device' refers to the currently selected device; leave empty for all devices.", ["ja-JP"] = "設備名。「この設備」は現在選択中の設備を指します。空欄の場合は全設備を対象にします。", ["pt-BR"] = "Nome do equipamento; 'este equipamento' refere-se ao equipamento selecionado; deixe vazio para todos."
+        },
+        ["Wpf|AssistantLoss_ParamUnitProfitDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "单件贡献利润（元/件），由客户提供，用于估算经济收益；留空则只算可恢复产量，不估算金额。", ["en-US"] = "Unit contribution profit (currency/unit) provided by the customer for benefit estimation; leave empty to calculate recoverable output only.", ["ja-JP"] = "単位貢献利益（通貨/個）。顧客から提示された場合に経済効果を試算します。空欄の場合は回復可能出来高のみ算出します。", ["pt-BR"] = "Lucro de contribuição unitário (valor/peça) informado pelo cliente para estimar benefício; deixe vazio para calcular apenas a produção recuperável."
+        },
+        ["Wpf|AssistantLoss_ParamMonthDaysDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "每月生产天数，默认 26 天；必须是 1 到 31 的整数。", ["en-US"] = "Production days per month, default 26; must be an integer from 1 to 31.", ["ja-JP"] = "月間稼働日数（既定 26 日）。1〜31 の整数を指定してください。", ["pt-BR"] = "Dias de produção por mês, padrão 26; deve ser um inteiro de 1 a 31."
+        },
+        ["Wpf|AssistantLoss_NoDevices"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "没有可分析的设备。", ["en-US"] = "No devices available for analysis.", ["ja-JP"] = "分析対象の設備がありません。", ["pt-BR"] = "Não há equipamentos disponíveis para análise."
+        },
+        ["Wpf|AssistantLoss_NoTargetCapacity"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "所选设备未设置目标产能，无法按理论产能折算损失。请先维护设备目标产能（件/小时）。", ["en-US"] = "Selected devices have no target capacity configured, so theoretical capacity loss cannot be calculated. Please configure target capacity (units/hour) first.", ["ja-JP"] = "選択された設備に目標生産能力が設定されていないため、理論能力による損失換算ができません。先に目標生産能力（個/時間）を設定してください。", ["pt-BR"] = "Os equipamentos selecionados não têm capacidade-alvo configurada, não sendo possível calcular a perda teórica. Configure a capacidade-alvo (peças/hora) primeiro."
+        },
+        ["Wpf|AssistantLoss_InvalidTime"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "无法识别时间条件，请改用今天、昨天或 yyyy-MM-dd 等明确时间。", ["en-US"] = "Unable to recognize the time condition; please use an explicit time such as today, yesterday, or yyyy-MM-dd.", ["ja-JP"] = "時間条件を認識できません。今日・昨日・yyyy-MM-dd などの明確な表現を指定してください。", ["pt-BR"] = "Não foi possível reconhecer o período; use uma expressão explícita como hoje, ontem ou yyyy-MM-dd."
+        },
+        ["Wpf|AssistantLoss_InvalidUnitProfit"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "单件贡献利润无效，请提供大于 0 的数字（元/件）。", ["en-US"] = "Invalid unit contribution profit; please provide a number greater than 0.", ["ja-JP"] = "単位貢献利益が無効です。0 より大きい数値を指定してください。", ["pt-BR"] = "Lucro de contribuição unitário inválido; informe um número maior que 0."
+        },
+        ["Wpf|AssistantLoss_InvalidMonthDays"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "每月生产天数无效，请使用 1 到 31 的整数。", ["en-US"] = "Invalid production days per month; please use an integer from 1 to 31.", ["ja-JP"] = "月間稼働日数が無効です。1〜31 の整数を指定してください。", ["pt-BR"] = "Dias de produção por mês inválidos; use um inteiro de 1 a 31."
+        },
+        ["Wpf|AssistantLoss_UnitPiece"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "件", ["en-US"] = "pcs", ["ja-JP"] = "個", ["pt-BR"] = "pçs"
+        },
+        ["Wpf|AssistantLoss_UnitYuan"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "元", ["en-US"] = "CNY", ["ja-JP"] = "元", ["pt-BR"] = "CNY"
+        },
+        ["Wpf|AssistantLoss_PremiseHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "估算前提：", ["en-US"] = "Estimation premises:", ["ja-JP"] = "試算の前提：", ["pt-BR"] = "Premissas da estimativa:"
+        },
+        ["Wpf|AssistantLoss_PremiseTheoretical"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "1. 每日理论损失由目标产能与状态/产量数据折算，是理论上限，不等于实际已发生的损失或实际可增产数量。", ["en-US"] = "1. Daily theoretical loss is converted from target capacity and status/output data; it is a theoretical upper bound and does not equal actual incurred loss or guaranteed output gain.", ["ja-JP"] = "1. 1日あたり理論損失は目標生産能力と状態・出来高データから換算した理論上限であり、実際に発生した損失や確実に増産できる数量ではありません。", ["pt-BR"] = "1. A perda teórica diária é convertida da capacidade-alvo e dos dados de status/produção; é um limite teórico superior e não equivale à perda real nem ao ganho garantido."
+        },
+        ["Wpf|AssistantLoss_PremiseRatio"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "2. 预计可恢复比例为经验假设（可按现场改善验证后调整），不是承诺值；实际恢复量取决于故障根因、维修与管理落地。", ["en-US"] = "2. Assumed recovery ratios are empirical assumptions (adjustable after on-site validation), not commitments; actual recovery depends on root causes, maintenance, and execution.", ["ja-JP"] = "2. 想定回復率は経験的な仮定値（現場改善の検証に応じて調整可能）であり保証値ではありません。実際の回復量は故障の根本原因や保全・管理の実施状況に依存します。", ["pt-BR"] = "2. As taxas de recuperação previstas são premissas empíricas (ajustáveis após validação em campo), não compromissos; a recuperação real depende da causa raiz, manutenção e execução."
+        },
+        ["Wpf|AssistantLoss_PremiseProfit"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "3. 单件贡献利润由客户提供，指扣除变动成本后的边际贡献，非销售额；未扣除改善实施、维护、能耗、良率波动及订单/库存约束。", ["en-US"] = "3. Unit contribution profit is provided by the customer (marginal contribution after variable costs, not revenue); implementation, maintenance, energy, yield fluctuation, and order/inventory constraints are not deducted.", ["ja-JP"] = "3. 単位貢献利益は顧客提示の変動費控除後の限界利益（売上高ではない）であり、改善実施・保全・エネルギー・歩留まり変動および受注/在庫制約は控除していません。", ["pt-BR"] = "3. O lucro de contribuição unitário é informado pelo cliente (margem após custos variáveis, não receita); custos de implantação, manutenção, energia, oscilação de rendimento e restrições de pedido/estoque não foram deduzidos."
+        },
+        ["Wpf|AssistantLoss_PremiseNoProfit"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "3. 未提供单件贡献利润，仅估算可恢复产量，不估算经济收益。", ["en-US"] = "3. Unit contribution profit was not provided; only recoverable output is estimated without economic benefit.", ["ja-JP"] = "3. 単位貢献利益が未指定のため、回復可能出来高のみを試算し、経済効果は試算していません。", ["pt-BR"] = "3. O lucro de contribuição unitário não foi informado; apenas a produção recuperável foi estimada, sem benefício econômico."
+        },
+        ["Wpf|AssistantLoss_PremiseNotProfit"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "4. 理论产能不等于实际利润：理论月度收益 = 每日可恢复产量 × 单件贡献利润 × 每月生产天数，仅为估算，实际收益须以财务核算与订单消化能力为准。", ["en-US"] = "4. Theoretical capacity does not equal actual profit: theoretical monthly benefit = daily recoverable output × unit contribution profit × production days/month; actual benefit depends on financial accounting and order absorption.", ["ja-JP"] = "4. 理論生産能力は実利益と同等ではありません。理論月間効果＝1日あたり回復可能出来高×単位貢献利益×月間稼働日数は試算値であり、実利益は財務会計と受注消化能力に準じます。", ["pt-BR"] = "4. Capacidade teórica não equivale a lucro real: benefício mensal teórico = produção recuperável diária × lucro unitário × dias/mês; o benefício real depende da contabilidade financeira e da absorção de pedidos."
+        },
+        ["Wpf|AssistantLoss_PremiseNoProfitTail"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "4. 理论产能不等于实际利润，实际收益须以财务核算与订单消化能力为准。", ["en-US"] = "4. Theoretical capacity does not equal actual profit; actual benefit depends on financial accounting and order absorption.", ["ja-JP"] = "4. 理論生産能力は実利益と同等ではありません。実利益は財務会計と受注消化能力に準じます。", ["pt-BR"] = "4. Capacidade teórica não equivale a lucro real; o benefício real depende da contabilidade financeira e da absorção de pedidos."
+        },
+        ["Wpf|AssistantLoss_PremiseAllocation"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "5. 命名改善项目的理论损失按报警触发次数分摊报警停机时长后折算，用于排列优先级，非逐条报警的实测损失。", ["en-US"] = "5. Theoretical loss for named improvement items is allocated from alarm downtime by alarm trigger count for prioritization, rather than measured per-alarm loss.", ["ja-JP"] = "5. 個別改善項目の理論損失はアラーム発生回数に応じてアラーム停止時間を按分換算した優先順位付け用の値であり、各アラームの実測損失ではありません。", ["pt-BR"] = "5. A perda teórica dos itens de melhoria nomeados é rateada pelo número de disparos de alarme sobre o tempo de parada para priorização, não sendo perda medida por alarme."
+        },
+        ["Wpf|AssistantLoss_PremiseNoProfitHint"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "提示：提供 unit_profit（单件贡献利润，元/件）后可估算理论月度收益。", ["en-US"] = "Tip: provide unit_profit (unit contribution profit) to estimate theoretical monthly benefit.", ["ja-JP"] = "ヒント：unit_profit（単位貢献利益）を指定すると理論月間効果を試算できます。", ["pt-BR"] = "Dica: informe unit_profit (lucro de contribuição unitário) para estimar o benefício mensal teórico."
+        },
+        ["Wpf|AssistantLoss_WindowRange"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:yyyy-MM-dd HH:mm} 至 {1:yyyy-MM-dd HH:mm}", ["en-US"] = "{0:yyyy-MM-dd HH:mm} to {1:yyyy-MM-dd HH:mm}", ["ja-JP"] = "{0:yyyy-MM-dd HH:mm} 〜 {1:yyyy-MM-dd HH:mm}", ["pt-BR"] = "{0:yyyy-MM-dd HH:mm} até {1:yyyy-MM-dd HH:mm}"
+        },
+        ["Wpf|AssistantLoss_CapHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} 产能损失分析（设备 {1} 台，计划生产 {2:0.##} 小时）：", ["en-US"] = "{0} capacity loss analysis ({1} device(s), {2:0.##} planned hours):", ["ja-JP"] = "{0} 生産能力損失分析（設備 {1} 台、計画稼働 {2:0.##} 時間）：", ["pt-BR"] = "{0} análise de perda de capacidade ({1} equipamento(s), {2:0.##} horas planejadas):"
+        },
+        ["Wpf|AssistantLoss_CapSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "理论产能 {0} 件，实际合格 {1} 件，总产能损失 {2} 件（按 {3:0.##} 天折算，每日约 {4} 件）。", ["en-US"] = "Theoretical capacity {0} pcs, actual OK {1} pcs, total capacity loss {2} pcs ({3:0.##} day(s), ~{4} pcs/day).", ["ja-JP"] = "理論生産能力 {0} 個、実際良品 {1} 個、総能力損失 {2} 個（{3:0.##} 日換算、1日あたり約 {4} 個）。", ["pt-BR"] = "Capacidade teórica {0} pçs, OK real {1} pçs, perda total {2} pçs ({3:0.##} dia(s), ~{4} pçs/dia)."
+        },
+        ["Wpf|AssistantLoss_CapBreakdown"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "损失拆解：空闲 {0} 件（报警 {1} + 待机 {2}），速度 {3} 件，质量 {4} 件。", ["en-US"] = "Loss breakdown: idle {0} pcs (alarm {1} + standby {2}), speed {3} pcs, quality {4} pcs.", ["ja-JP"] = "損失内訳：アイドル {0} 個（アラーム {1} + 待機 {2}）、速度 {3} 個、品質 {4} 個。", ["pt-BR"] = "Detalhamento da perda: ociosidade {0} pçs (alarme {1} + espera {2}), velocidade {3} pçs, qualidade {4} pçs."
+        },
+        ["Wpf|AssistantLoss_CapDeviceLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "- {0}：理论 {1} 件 / 实际合格 {2} 件，产能损失 {3} 件（空闲 {4}、速度 {5}、质量 {6}；目标产能 {7} 件/小时）。", ["en-US"] = "- {0}: theoretical {1} pcs / actual OK {2} pcs, capacity loss {3} pcs (idle {4}, speed {5}, quality {6}; target {7} pcs/h).", ["ja-JP"] = "- {0}：理論 {1} 個 / 実際良品 {2} 個、能力損失 {3} 個（アイドル {4}、速度 {5}、品質 {6}；目標能力 {7} 個/時）。", ["pt-BR"] = "- {0}: teórico {1} pçs / OK real {2} pçs, perda {3} pçs (ociosidade {4}, velocidade {5}, qualidade {6}; meta {7} pçs/h)."
+        },
+        ["Wpf|AssistantLoss_CapFormula"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "口径：理论产能 = 目标产能 × 计划生产小时（运行 + 报警 + 待机，不含离线）；总产能损失 = 理论产能 − 实际合格；空闲 + 速度 + 质量约等于总产能损失。", ["en-US"] = "Definition: theoretical capacity = target capacity × planned hours (running + alarm + standby, excluding offline); total capacity loss = theoretical − actual OK; idle + speed + quality ≈ total capacity loss.", ["ja-JP"] = "定義：理論生産能力＝目標能力×計画稼働時間（稼働＋アラーム＋待機、オフライン除外）。総能力損失＝理論能力−実際良品。アイドル＋速度＋品質≒総能力損失。", ["pt-BR"] = "Definição: capacidade teórica = capacidade-alvo × horas planejadas (operação + alarme + espera, excluindo offline); perda total = teórica − OK real; ociosidade + velocidade + qualidade ≈ perda total."
+        },
+        ["Wpf|AssistantLoss_QualHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} 质量损失分析（设备 {1} 台）：", ["en-US"] = "{0} quality loss analysis ({1} device(s)):", ["ja-JP"] = "{0} 品質損失分析（設備 {1} 台）：", ["pt-BR"] = "{0} análise de perda de qualidade ({1} equipamento(s)):"
+        },
+        ["Wpf|AssistantLoss_QualSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "合格 {0} 件，不良 {1} 件，不良率 {2}；质量损失（可挽回合格品上限）{3} 件，每日约 {4} 件。", ["en-US"] = "OK {0} pcs, NG {1} pcs, defect rate {2}; quality loss (recoverable good unit upper bound) {3} pcs, ~{4} pcs/day.", ["ja-JP"] = "良品 {0} 個、不良 {1} 個、不良率 {2}。品質損失（回復可能な良品上限）{3} 個、1日あたり約 {4} 個。", ["pt-BR"] = "OK {0} pçs, NG {1} pçs, taxa de defeito {2}; perda de qualidade (limite recuperável) {3} pçs, ~{4} pçs/dia."
+        },
+        ["Wpf|AssistantLoss_QualDeviceLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "- {0}：合格 {1} 件，不良 {2} 件（不良率 {3}），质量损失 {4} 件。", ["en-US"] = "- {0}: OK {1} pcs, NG {2} pcs (defect rate {3}), quality loss {4} pcs.", ["ja-JP"] = "- {0}：良品 {1} 個、不良 {2} 個（不良率 {3}）、品質損失 {4} 個。", ["pt-BR"] = "- {0}: OK {1} pçs, NG {2} pçs (taxa {3}), perda de qualidade {4} pçs."
+        },
+        ["Wpf|AssistantLoss_QualFormula"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "口径：质量损失 = 不良件数；按件数折算，未区分返工与报废的实际可挽回率。", ["en-US"] = "Definition: quality loss = NG count; converted by unit count without distinguishing rework vs. scrap recovery rates.", ["ja-JP"] = "定義：品質損失＝不良数。個数換算であり、手直しと廃棄の実回復率は区別していません。", ["pt-BR"] = "Definição: perda de qualidade = quantidade NG; convertida por peças sem distinguir taxas reais de retrabalho e sucata."
+        },
+        ["Wpf|AssistantLoss_SpdHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} 速度损失分析（设备 {1} 台，运行 {2:0.##} 小时）：", ["en-US"] = "{0} speed loss analysis ({1} device(s), {2:0.##} running hours):", ["ja-JP"] = "{0} 速度損失分析（設備 {1} 台、稼働 {2:0.##} 時間）：", ["pt-BR"] = "{0} análise de perda de velocidade ({1} equipamento(s), {2:0.##} horas em operação):"
+        },
+        ["Wpf|AssistantLoss_SpdSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "运行期理论产量 {0} 件，实际总产量 {1} 件，性能率 {2}；速度损失 {3} 件，每日约 {4} 件。", ["en-US"] = "Running theoretical output {0} pcs, actual total {1} pcs, performance rate {2}; speed loss {3} pcs, ~{4} pcs/day.", ["ja-JP"] = "稼働時理論出来高 {0} 個、実際総出来高 {1} 個、性能率 {2}。速度損失 {3} 個、1日あたり約 {4} 個。", ["pt-BR"] = "Produção teórica em operação {0} pçs, total real {1} pçs, desempenho {2}; perda de velocidade {3} pçs, ~{4} pçs/dia."
+        },
+        ["Wpf|AssistantLoss_SpdDeviceLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "- {0}：运行 {1:0.##} 小时，理论 {2} 件 / 实际 {3} 件（性能率 {4}），速度损失 {5} 件。", ["en-US"] = "- {0}: running {1:0.##} h, theoretical {2} pcs / actual {3} pcs (performance {4}), speed loss {5} pcs.", ["ja-JP"] = "- {0}：稼働 {1:0.##} 時間、理論 {2} 個 / 実際 {3} 個（性能率 {4}）、速度損失 {5} 個。", ["pt-BR"] = "- {0}: operação {1:0.##} h, teórico {2} pçs / real {3} pçs (desempenho {4}), perda de velocidade {5} pçs."
+        },
+        ["Wpf|AssistantLoss_SpdFormula"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "口径：速度损失 = max(0, 目标产能 × 运行小时 − 实际总产量)；反映运行期节拍偏慢与短停，不含报警与待机。", ["en-US"] = "Definition: speed loss = max(0, target capacity × running hours − actual total output); reflects slow cycles and minor stops during running, excluding alarms and standby.", ["ja-JP"] = "定義：速度損失＝max(0, 目標能力×稼働時間−実際総出来高)。稼働中のサイクル低下とチョコ停を反映し、アラームと待機は含みません。", ["pt-BR"] = "Definição: perda de velocidade = max(0, capacidade-alvo × horas em operação − produção total real); reflete ciclo lento e pequenas paradas, excluindo alarmes e espera."
+        },
+        ["Wpf|AssistantLoss_IdleHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} 空闲损失分析（设备 {1} 台）：", ["en-US"] = "{0} idle loss analysis ({1} device(s)):", ["ja-JP"] = "{0} アイドル損失分析（設備 {1} 台）：", ["pt-BR"] = "{0} análise de perda por ociosidade ({1} equipamento(s)):"
+        },
+        ["Wpf|AssistantLoss_IdleSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警 {0:0.##} 小时、待机 {1:0.##} 小时；空闲损失 {2} 件（报警 {3} + 待机 {4}），每日约 {5} 件。", ["en-US"] = "Alarm {0:0.##} h, standby {1:0.##} h; idle loss {2} pcs (alarm {3} + standby {4}), ~{5} pcs/day.", ["ja-JP"] = "アラーム {0:0.##} 時間、待機 {1:0.##} 時間。アイドル損失 {2} 個（アラーム {3} + 待機 {4}）、1日あたり約 {5} 個。", ["pt-BR"] = "Alarme {0:0.##} h, espera {1:0.##} h; perda por ociosidade {2} pçs (alarme {3} + espera {4}), ~{5} pçs/dia."
+        },
+        ["Wpf|AssistantLoss_IdleDeviceLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "- {0}：报警 {1:0.##} 小时 / 待机 {2:0.##} 小时，空闲损失 {3} 件（报警 {4} + 待机 {5}）。", ["en-US"] = "- {0}: alarm {1:0.##} h / standby {2:0.##} h, idle loss {3} pcs (alarm {4} + standby {5}).", ["ja-JP"] = "- {0}：アラーム {1:0.##} 時間 / 待機 {2:0.##} 時間、アイドル損失 {3} 個（アラーム {4} + 待機 {5}）。", ["pt-BR"] = "- {0}: alarme {1:0.##} h / espera {2:0.##} h, ociosidade {3} pçs (alarme {4} + espera {5})."
+        },
+        ["Wpf|AssistantLoss_IdleFormula"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "口径：空闲损失 = 目标产能 ×（报警小时 + 待机小时），不含离线；按状态时长折算，未逐条核实停机原因。", ["en-US"] = "Definition: idle loss = target capacity × (alarm hours + standby hours), excluding offline; converted from state duration without verifying each stop cause.", ["ja-JP"] = "定義：アイドル損失＝目標能力×（アラーム時間＋待機時間）、オフライン除外。状態時間からの換算であり個別の停止原因は検証していません。", ["pt-BR"] = "Definição: perda por ociosidade = capacidade-alvo × (horas de alarme + horas de espera), excluindo offline; convertida pela duração dos estados."
+        },
+        ["Wpf|AssistantLoss_RankHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} 改善机会排名（每日理论损失 × 预计可恢复比例 = 每日可恢复产量）：", ["en-US"] = "{0} improvement opportunity ranking (daily theoretical loss × assumed recovery ratio = daily recoverable output):", ["ja-JP"] = "{0} 改善機会ランキング（1日あたり理論損失 × 想定回復率 ＝ 1日あたり回復可能出来高）：", ["pt-BR"] = "{0} ranking de oportunidades de melhoria (perda teórica diária × taxa de recuperação = produção recuperável diária):"
+        },
+        ["Wpf|AssistantLoss_RankEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "本次没有可排名的改善机会（当日各损失折算为 0）。", ["en-US"] = "No improvement opportunities to rank (all converted losses are 0).", ["ja-JP"] = "順位付け可能な改善機会はありません（各損失換算が 0）。", ["pt-BR"] = "Nenhuma oportunidade de melhoria para ranquear (todas as perdas convertidas são 0)."
+        },
+        ["Wpf|AssistantLoss_RankTableHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "| 优先级 | 改善项目 | 每日理论损失(件) | 预计可恢复比例 | 每日可恢复产量(件) |", ["en-US"] = "| Priority | Opportunity | Daily Theoretical Loss (pcs) | Assumed Recovery | Daily Recoverable (pcs) |", ["ja-JP"] = "| 優先度 | 改善項目 | 1日あたり理論損失(個) | 想定回復率 | 1日あたり回復可能(個) |", ["pt-BR"] = "| Prioridade | Oportunidade | Perda Teórica Diária (pçs) | Recuperação Prevista | Recuperável Diário (pçs) |"
+        },
+        ["Wpf|AssistantLoss_RankTotal"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "合计：每日理论损失 {0} 件，预计每日可恢复 {1} 件。", ["en-US"] = "Total: daily theoretical loss {0} pcs, estimated daily recoverable {1} pcs.", ["ja-JP"] = "合計：1日あたり理論損失 {0} 個、1日あたり回復可能見込み {1} 個。", ["pt-BR"] = "Total: perda teórica diária {0} pçs, recuperável diário estimado {1} pçs."
+        },
+        ["Wpf|AssistantLoss_RankProfitLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "按单件贡献利润 {0} 元、每月 {1} 天：理论月度收益 = {2} × {0} × {1} = {3} 元。", ["en-US"] = "At {0} unit profit and {1} days/month: theoretical monthly benefit = {2} × {0} × {1} = {3}.", ["ja-JP"] = "単位貢献利益 {0}、月間 {1} 日として：理論月間効果 = {2} × {0} × {1} = {3}。", ["pt-BR"] = "Com lucro unitário {0} e {1} dias/mês: benefício mensal teórico = {2} × {0} × {1} = {3}."
+        },
+        ["Wpf|AssistantLoss_BenefitHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} 改善收益估算（按 {1:0.##} 天折算的日均损失）：", ["en-US"] = "{0} improvement benefit estimate (daily average over {1:0.##} day(s)):", ["ja-JP"] = "{0} 改善効果試算（{1:0.##} 日換算の日平均損失）：", ["pt-BR"] = "{0} estimativa de benefício de melhoria (média diária em {1:0.##} dia(s)):"
+        },
+        ["Wpf|AssistantLoss_BenefitSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "改善机会每日理论损失合计 {0} 件，预计每日可恢复产量合计 {1} 件。", ["en-US"] = "Total daily theoretical loss across opportunities: {0} pcs; estimated daily recoverable output: {1} pcs.", ["ja-JP"] = "改善機会の1日あたり理論損失合計 {0} 個、1日あたり回復可能出来高合計 {1} 個。", ["pt-BR"] = "Perda teórica diária total das oportunidades: {0} pçs; produção recuperável diária estimada: {1} pçs."
+        },
+        ["Wpf|AssistantLoss_BenefitTopPrefix"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "主要改善机会：", ["en-US"] = "Top improvement opportunities: ", ["ja-JP"] = "主な改善機会：", ["pt-BR"] = "Principais oportunidades de melhoria: "
+        },
+        ["Wpf|AssistantLoss_BenefitTopItem"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}.{1}（可恢复 {2} 件/日，{3}）", ["en-US"] = "{0}. {1} ({2} pcs/day recoverable, {3})", ["ja-JP"] = "{0}.{1}（回復可能 {2} 個/日、{3}）", ["pt-BR"] = "{0}. {1} ({2} pçs/dia recuperáveis, {3})"
+        },
+        ["Wpf|AssistantLoss_BenefitListSep"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "、", ["en-US"] = ", ", ["ja-JP"] = "・", ["pt-BR"] = ", "
+        },
+        ["Wpf|AssistantLoss_BenefitSentenceEnd"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "。", ["en-US"] = ".", ["ja-JP"] = "。", ["pt-BR"] = "."
+        },
+        ["Wpf|AssistantLoss_BenefitMonthlyLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "理论月度收益 = {0} 件/日 × {1} 元/件 × {2} 天/月 = {3} 元/月（理论估算，非实际利润）。", ["en-US"] = "Theoretical monthly benefit = {0} pcs/day × {1}/pc × {2} days/month = {3}/month (theoretical estimate, not actual profit).", ["ja-JP"] = "理論月間効果 = {0} 個/日 × {1}/個 × {2} 日/月 = {3}/月（理論試算であり実利益ではありません）。", ["pt-BR"] = "Benefício mensal teórico = {0} pçs/dia × {1}/pç × {2} dias/mês = {3}/mês (estimativa teórica, não lucro real)."
+        },
+        ["Wpf|AssistantLoss_BenefitNoProfitLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "未提供单件贡献利润，未估算经济收益；如需估算，请由客户提供单件贡献利润（元/件）。", ["en-US"] = "Unit contribution profit not provided, so economic benefit was not estimated; please provide unit contribution profit to calculate.", ["ja-JP"] = "単位貢献利益が未指定のため経済効果は試算していません。試算するには単位貢献利益を指定してください。", ["pt-BR"] = "Lucro de contribuição unitário não informado, benefício econômico não estimado; informe o lucro unitário para calcular."
+        },
+        ["Wpf|AssistantLoss_OpportunityPaused"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "待机等待", ["en-US"] = "Standby waiting", ["ja-JP"] = "待機待ち", ["pt-BR"] = "Espera em ociosidade"
+        },
+        ["Wpf|AssistantLoss_OpportunityQuality"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "质量不良", ["en-US"] = "Quality defects", ["ja-JP"] = "品質不良", ["pt-BR"] = "Defeitos de qualidade"
+        },
+        ["Wpf|AssistantLoss_OpportunitySpeed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "节拍偏慢", ["en-US"] = "Slow cycle time", ["ja-JP"] = "サイクル遅延", ["pt-BR"] = "Ciclo lento"
+        },
+        ["Wpf|AssistantDiag_ToolTitleDiagnosis"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警根因", ["en-US"] = "Alarm root cause", ["ja-JP"] = "アラーム根本原因", ["pt-BR"] = "Causa raiz do alarme"
+        },
+        ["Wpf|AssistantDiag_ToolDescDiagnosis"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分析报警事件的根因：把同一故障产生的连续报警归组，识别首发报警，输出事件时间轴，并结合历史共现、条件概率、相似序列、设备关联和维修反馈给出带证据的候选原因，区分已确认原因和推测原因；证据不足时明确返回无法确定。", ["en-US"] = "Analyze alarm incident root causes: group consecutive alarms from the same fault, identify the first-out alarm, output the event timeline, and combine historical co-occurrence, conditional probability, similar sequences, device topology, and maintenance feedback to provide evidence-backed candidate causes (distinguishing confirmed vs. suspected); clearly report undetermined when evidence is insufficient.", ["ja-JP"] = "アラーム事象の根本原因を分析します。同一故障による連続アラームをグループ化して初発アラームを特定し、事象タイムラインを出力した上で、過去の共起・条件付き確率・類似シーケンス・設備関連・保全フィードバックを組み合わせて根拠付き候補原因（確定/推定）を提示します。根拠不足時は特定不可と明示します。", ["pt-BR"] = "Analisa a causa raiz de incidentes de alarme: agrupa alarmes consecutivos da mesma falha, identifica o primeiro alarme, gera a linha do tempo e combina coocorrência histórica, probabilidade condicional, sequências similares, topologia de equipamentos e feedback de manutenção para listar causas candidatas com evidências (confirmadas vs. suspeitas); informa claramente quando a evidência é insuficiente."
+        },
+        ["Wpf|AssistantDiag_ToolTitleFeedback"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "提交根因反馈", ["en-US"] = "Submit root cause feedback", ["ja-JP"] = "根本原因フィードバック送信", ["pt-BR"] = "Enviar feedback de causa raiz"
+        },
+        ["Wpf|AssistantDiag_ToolDescFeedback"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修人员确认真实故障原因后调用，记录到根因反馈库；后续相似报警事件的诊断会把该原因作为已确认原因引用。", ["en-US"] = "Called after maintenance confirms the actual fault cause to record it in the root cause feedback base; subsequent diagnoses of similar alarm incidents will cite it as a confirmed cause.", ["ja-JP"] = "保全担当者が実際の故障原因を確認した後に呼び出し、根本原因フィードバックDBへ記録します。以降の類似アラーム事象の診断で確定原因として参照されます。", ["pt-BR"] = "Chamado após a manutenção confirmar a causa real da falha para registrá-la na base de feedback; diagnósticos futuros de incidentes similares a citarão como causa confirmada."
+        },
+        ["Wpf|AssistantDiag_ParamPeriodDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "时间范围，例如今天、昨天、当前班次、近7天；留空看最近 24 小时内的报警事件。", ["en-US"] = "Time range, e.g. today, yesterday, current shift, last 7 days; leave empty for alarm incidents in the last 24 hours.", ["ja-JP"] = "期間（例：今日、昨日、現在シフト、直近7日）。空欄の場合は直近24時間のアラーム事象を対象にします。", ["pt-BR"] = "Período, ex.: hoje, ontem, turno atual, últimos 7 dias; deixe vazio para incidentes das últimas 24 horas."
+        },
+        ["Wpf|AssistantDiag_ParamDeviceDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备名；这台表示当前选中的设备。", ["en-US"] = "Device name; 'this device' refers to the currently selected device.", ["ja-JP"] = "設備名。「この設備」は現在選択中の設備を指します。", ["pt-BR"] = "Nome do equipamento; 'este equipamento' refere-se ao equipamento selecionado."
+        },
+        ["Wpf|AssistantDiag_ParamCauseDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修人员确认的真实故障原因。", ["en-US"] = "Actual fault cause confirmed by maintenance.", ["ja-JP"] = "保全担当者が確認した実際の故障原因。", ["pt-BR"] = "Causa real da falha confirmada pela manutenção."
+        },
+        ["Wpf|AssistantDiag_ParamIncidentDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警事件编号（来自报警根因分析结果），可留空。", ["en-US"] = "Alarm incident ID (from root cause analysis results), optional.", ["ja-JP"] = "アラーム事象ID（根本原因分析結果から取得）、省略可。", ["pt-BR"] = "ID do incidente de alarme (dos resultados da análise), opcional."
+        },
+        ["Wpf|AssistantDiag_ParamNotesDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "补充说明，可留空。", ["en-US"] = "Additional notes, optional.", ["ja-JP"] = "補足説明、省略可。", ["pt-BR"] = "Observações adicionais, opcional."
+        },
+        ["Wpf|AssistantDiag_FeedbackCauseRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请填写真实故障原因。", ["en-US"] = "Please enter the actual fault cause.", ["ja-JP"] = "実際の故障原因を入力してください。", ["pt-BR"] = "Informe a causa real da falha."
+        },
+        ["Wpf|AssistantDiag_FeedbackCauseTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障原因不能超过 {0} 个字符。", ["en-US"] = "Fault cause cannot exceed {0} characters.", ["ja-JP"] = "故障原因は {0} 文字以内で入力してください。", ["pt-BR"] = "A causa da falha não pode exceder {0} caracteres."
+        },
+        ["Wpf|AssistantDiag_FeedbackNotesTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "补充说明不能超过 {0} 个字符。", ["en-US"] = "Additional notes cannot exceed {0} characters.", ["ja-JP"] = "補足説明は {0} 文字以内で入力してください。", ["pt-BR"] = "As observações não podem exceder {0} caracteres."
+        },
+        ["Wpf|AssistantDiag_FeedbackNotConfigured"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "根因反馈库没有配置。", ["en-US"] = "Root cause feedback store is not configured.", ["ja-JP"] = "根本原因フィードバックストアが設定されていません。", ["pt-BR"] = "O repositório de feedback de causa raiz não está configurado."
+        },
+        ["Wpf|AssistantDiag_FeedbackSaved"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已记录根因反馈 {0}：设备 {1}，真实原因：{2}。", ["en-US"] = "Recorded root cause feedback {0}: device {1}, actual cause: {2}.", ["ja-JP"] = "根本原因フィードバック {0} を記録しました：設備 {1}、実際の原因：{2}。", ["pt-BR"] = "Feedback de causa raiz {0} registrado: equipamento {1}, causa real: {2}."
+        },
+        ["Wpf|AssistantDiag_FeedbackDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "这条根因反馈已经记录过（{0}），未重复保存。", ["en-US"] = "This root cause feedback was already recorded ({0}) and was not duplicated.", ["ja-JP"] = "この根本原因フィードバックは既に記録済み（{0}）のため重複保存しませんでした。", ["pt-BR"] = "Este feedback de causa raiz já foi registrado ({0}) e não foi duplicado."
+        },
+        ["Wpf|AssistantDiag_FeedbackSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "记录设备 {0} 的真实故障原因：{1}", ["en-US"] = "Record actual fault cause for device {0}: {1}", ["ja-JP"] = "設備 {0} の実際の故障原因を記録：{1}", ["pt-BR"] = "Registrar causa real da falha para o equipamento {0}: {1}"
+        },
+        ["Wpf|AssistantDiag_FieldFeedbackId"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "反馈编号", ["en-US"] = "Feedback ID", ["ja-JP"] = "フィードバックID", ["pt-BR"] = "ID do feedback"
+        },
+        ["Wpf|AssistantDiag_FieldDevice"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备", ["en-US"] = "Device", ["ja-JP"] = "設備", ["pt-BR"] = "Equipamento"
+        },
+        ["Wpf|AssistantDiag_FieldIncident"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警事件", ["en-US"] = "Alarm incident", ["ja-JP"] = "アラーム事象", ["pt-BR"] = "Incidente de alarme"
+        },
+        ["Wpf|AssistantDiag_FieldConfirmedCause"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "真实原因", ["en-US"] = "Actual cause", ["ja-JP"] = "実際の原因", ["pt-BR"] = "Causa real"
+        },
+        ["Wpf|AssistantDiag_FieldNotes"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "补充说明", ["en-US"] = "Notes", ["ja-JP"] = "補足", ["pt-BR"] = "Observações"
+        },
+        ["Wpf|AssistantDiag_FieldSignature"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警序列", ["en-US"] = "Alarm sequence", ["ja-JP"] = "アラームシーケンス", ["pt-BR"] = "Sequência de alarmes"
+        },
+        ["Wpf|AssistantDiag_FieldNone"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "无", ["en-US"] = "None", ["ja-JP"] = "なし", ["pt-BR"] = "Nenhum"
+        },
+        ["Wpf|AssistantDiag_FeedbackTargetMissing"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "没有找到对应的报警事件。", ["en-US"] = "No matching alarm incident was found.", ["ja-JP"] = "該当するアラーム事象が見つかりませんでした。", ["pt-BR"] = "Nenhum incidente de alarme correspondente foi encontrado."
+        },
+        ["Wpf|AssistantDiag_ConclusionNoIncident"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "所选时间范围内没有报警事件。", ["en-US"] = "No alarm incidents in the selected time range.", ["ja-JP"] = "選択された期間内にアラーム事象はありません。", ["pt-BR"] = "Não há incidentes de alarme no período selecionado."
+        },
+        ["Wpf|AssistantDiag_ConclusionInsufficient"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "证据不足，无法确定根本原因。", ["en-US"] = "Insufficient evidence to determine the root cause.", ["ja-JP"] = "根拠不足のため根本原因を特定できません。", ["pt-BR"] = "Evidências insuficientes para determinar a causa raiz."
+        },
+        ["Wpf|AssistantDiag_ConclusionInsufficientDetail"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "证据不足，无法确定根本原因（共 {0} 条报警，历史相似事件 {1} 次，维修反馈 {2} 条）。", ["en-US"] = "Insufficient evidence to determine the root cause ({0} alarms, {1} similar historical incidents, {2} maintenance feedback records).", ["ja-JP"] = "根拠不足のため根本原因を特定できません（計 {0} 件のアラーム、過去類似事象 {1} 件、保全フィードバック {2} 件）。", ["pt-BR"] = "Evidências insuficientes para determinar a causa raiz ({0} alarmes, {1} incidentes históricos similares, {2} feedbacks de manutenção)."
+        },
+        ["Wpf|AssistantDiag_ConclusionSuspected"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前证据支持优先排查{0}；实际原因仍需现场确认。", ["en-US"] = "Current evidence supports investigating {0} first; actual cause still requires on-site verification.", ["ja-JP"] = "現在の根拠から {0} の優先調査を推奨します。実際の原因は現場での確認が必要です。", ["pt-BR"] = "As evidências atuais sugerem investigar {0} primeiro; a causa real ainda requer verificação em campo."
+        },
+        ["Wpf|AssistantDiag_ConclusionConfirmed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修反馈已确认根本原因为{0}。", ["en-US"] = "Maintenance feedback confirmed the root cause as {0}.", ["ja-JP"] = "保全フィードバックにより根本原因は {0} と確定しています。", ["pt-BR"] = "O feedback de manutenção confirmou a causa raiz como {0}."
+        },
+        ["Wpf|AssistantDiag_DeviceNotFound"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "没有名为 {0} 的设备。", ["en-US"] = "No device named {0} was found.", ["ja-JP"] = "{0} という名前の設備が見つかりません。", ["pt-BR"] = "Nenhum equipamento chamado {0} foi encontrado."
+        },
+        ["Wpf|AssistantDiag_EvidenceKindFirstOut"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "首发报警", ["en-US"] = "First-out alarm", ["ja-JP"] = "初発アラーム", ["pt-BR"] = "Primeiro alarme"
+        },
+        ["Wpf|AssistantDiag_EvidenceKindTimeOrder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "时间顺序", ["en-US"] = "Time order", ["ja-JP"] = "時系列順", ["pt-BR"] = "Ordem temporal"
+        },
+        ["Wpf|AssistantDiag_EvidenceKindCoOccurrence"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史共现", ["en-US"] = "Historical co-occurrence", ["ja-JP"] = "過去共起", ["pt-BR"] = "Coocorrência histórica"
+        },
+        ["Wpf|AssistantDiag_EvidenceKindConditional"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "条件概率", ["en-US"] = "Conditional probability", ["ja-JP"] = "条件付き確率", ["pt-BR"] = "Probabilidade condicional"
+        },
+        ["Wpf|AssistantDiag_EvidenceKindSequence"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "相似序列", ["en-US"] = "Similar sequence", ["ja-JP"] = "類似シーケンス", ["pt-BR"] = "Sequência similar"
+        },
+        ["Wpf|AssistantDiag_EvidenceKindFeedback"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修反馈", ["en-US"] = "Maintenance feedback", ["ja-JP"] = "保全フィードバック", ["pt-BR"] = "Feedback de manutenção"
+        },
+        ["Wpf|AssistantDiag_EvidenceKindTopology"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备关联", ["en-US"] = "Device topology", ["ja-JP"] = "設備関連", ["pt-BR"] = "Topologia de equipamentos"
+        },
+        ["Wpf|AssistantDiag_EvidenceFirstOut"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "首发报警「{0}」最早发生（{1:HH:mm:ss}）{2}。", ["en-US"] = "First-out alarm '{0}' occurred earliest ({1:HH:mm:ss}){2}.", ["ja-JP"] = "初発アラーム「{0}」が最初に発生（{1:HH:mm:ss}）{2}。", ["pt-BR"] = "O primeiro alarme '{0}' ocorreu primeiro ({1:HH:mm:ss}){2}."
+        },
+        ["Wpf|AssistantDiag_EvidenceFirstOutTailSubsequent"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "，比后续报警早 {0:0.#} 秒", ["en-US"] = ", {0:0.#}s earlier than subsequent alarms", ["ja-JP"] = "（後続アラームより {0:0.#} 秒先行）", ["pt-BR"] = ", {0:0.#}s antes dos alarmes seguintes"
+        },
+        ["Wpf|AssistantDiag_EvidenceFirstOutTailSingle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "，无后续报警", ["en-US"] = ", with no subsequent alarms", ["ja-JP"] = "（後続アラームなし）", ["pt-BR"] = ", sem alarmes seguintes"
+        },
+        ["Wpf|AssistantDiag_EvidenceTimeOrder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "「{0}」在首发报警后 {1:0.#} 秒发生（{2:HH:mm:ss}）。", ["en-US"] = "'{0}' occurred {1:0.#}s after the first-out alarm ({2:HH:mm:ss}).", ["ja-JP"] = "「{0}」は初発アラームの {1:0.#} 秒後に発生しました（{2:HH:mm:ss}）。", ["pt-BR"] = "'{0}' ocorreu {1:0.#}s após o primeiro alarme ({2:HH:mm:ss})."
+        },
+        ["Wpf|AssistantDiag_EvidenceCoOccurrence"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史共现：「{0}」与「{1}」在 {2} 次事件中同时出现（共 {3} 次含「{0}」）。", ["en-US"] = "Co-occurrence: '{0}' and '{1}' appeared together in {2} incidents (out of {3} containing '{0}').", ["ja-JP"] = "過去共起：「{0}」と「{1}」は {2} 件の事象で同時に発生（うち「{0}」を含む事象 {3} 件）。", ["pt-BR"] = "Coocorrência: '{0}' e '{1}' ocorreram juntos em {2} incidentes (de {3} contendo '{0}')."
+        },
+        ["Wpf|AssistantDiag_EvidenceConditional"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "条件概率：历史上 {0} 次含「{1}」的事件中，{2} 次随后出现「{3}」（P={4:0%}，提升度 {5:0.0}）。", ["en-US"] = "Conditional probability: in {0} historical incidents with '{1}', {2} were followed by '{3}' (P={4:0%}, lift {5:0.0}).", ["ja-JP"] = "条件付き確率：「{1}」を含む過去 {0} 件の事象のうち {2} 件で後続に「{3}」が発生（P={4:0%}、リフト {5:0.0}）。", ["pt-BR"] = "Probabilidade condicional: em {0} incidentes históricos com '{1}', {2} foram seguidos por '{3}' (P={4:0%}, lift {5:0.0})."
+        },
+        ["Wpf|AssistantDiag_EvidenceSequence"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史相似报警序列 {0} 次，最高相似度 {1:0%}（最近一次 {2:yyyy-MM-dd HH:mm}）。", ["en-US"] = "{0} similar historical alarm sequences, max similarity {1:0%} (latest {2:yyyy-MM-dd HH:mm}).", ["ja-JP"] = "過去の類似アラームシーケンス {0} 件、最大類似度 {1:0%}（直近 {2:yyyy-MM-dd HH:mm}）。", ["pt-BR"] = "{0} sequências históricas similares, similaridade máx. {1:0%} (última em {2:yyyy-MM-dd HH:mm})."
+        },
+        ["Wpf|AssistantDiag_EvidenceFeedback"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修反馈：{0} 于 {1:yyyy-MM-dd HH:mm} 确认真实原因为「{2}」{3}。", ["en-US"] = "Maintenance feedback: {0} confirmed actual cause as '{2}' at {1:yyyy-MM-dd HH:mm}{3}.", ["ja-JP"] = "保全フィードバック：{0} が {1:yyyy-MM-dd HH:mm} に実際の原因を「{2}」と確定{3}。", ["pt-BR"] = "Feedback de manutenção: {0} confirmou a causa real como '{2}' em {1:yyyy-MM-dd HH:mm}{3}."
+        },
+        ["Wpf|AssistantDiag_EvidenceFeedbackNotes"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "（备注：{0}）", ["en-US"] = " (Notes: {0})", ["ja-JP"] = "（備考：{0}）", ["pt-BR"] = " (Obs.: {0})"
+        },
+        ["Wpf|AssistantDiag_EvidenceFeedbackRelated"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史反馈：同一首发报警「{0}」曾于 {1:yyyy-MM-dd} 由 {2} 确认真实原因为「{3}」。", ["en-US"] = "Historical feedback: the same first-out alarm '{0}' was confirmed by {2} on {1:yyyy-MM-dd} as '{3}'.", ["ja-JP"] = "過去フィードバック：同一初発アラーム「{0}」は {1:yyyy-MM-dd} に {2} により実際の原因が「{3}」と確定されています。", ["pt-BR"] = "Feedback histórico: o mesmo primeiro alarme '{0}' foi confirmado por {2} em {1:yyyy-MM-dd} como '{3}'."
+        },
+        ["Wpf|AssistantDiag_EvidenceTopology"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备关联：同时间窗内设备 {0} 更早出现报警「{1}」（早 {2:0.#} 秒），可能存在上下游影响。", ["en-US"] = "Device topology: device {0} raised alarm '{1}' {2:0.#}s earlier in the same window, indicating possible upstream/downstream impact.", ["ja-JP"] = "設備関連：同一時間帯に設備 {0} でアラーム「{1}」が {2:0.#} 秒早く発生しており、上流/下流影響の可能性があります。", ["pt-BR"] = "Topologia: o equipamento {0} gerou o alarme '{1}' {2:0.#}s antes na mesma janela, indicando possível impacto a montante/jusante."
+        },
+        ["Wpf|AssistantDiag_CausePressureLow"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "气压不足（气源或气路异常）", ["en-US"] = "Low air pressure (air supply or pneumatic line issue)", ["ja-JP"] = "空気圧不足（エア供給または空圧配管異常）", ["pt-BR"] = "Baixa pressão de ar (suprimento ou linha pneumática)"
+        },
+        ["Wpf|AssistantDiag_CheckPressure1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "优先检查气源压力与供气管路是否正常", ["en-US"] = "Check air supply pressure and supply lines first", ["ja-JP"] = "まずエア元圧と供給配管が正常か確認する", ["pt-BR"] = "Verificar primeiro a pressão da fonte e a linha de ar"
+        },
+        ["Wpf|AssistantDiag_CheckPressure2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查减压阀、压力开关设定和过滤杯", ["en-US"] = "Check regulator, pressure switch settings, and filter bowl", ["ja-JP"] = "レギュレータ・圧力スイッチ設定・フィルタボウルを確認する", ["pt-BR"] = "Verificar regulador, pressostato e copo do filtro"
+        },
+        ["Wpf|AssistantDiag_CheckPressure3"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查气缸、接头和气管是否漏气", ["en-US"] = "Check cylinders, fittings, and tubing for air leaks", ["ja-JP"] = "シリンダ・継手・チューブのエア漏れを確認する", ["pt-BR"] = "Verificar vazamentos em cilindros, conexões e mangueiras"
+        },
+        ["Wpf|AssistantDiag_CauseFixture"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "夹具动作异常（气路或机械卡滞）", ["en-US"] = "Fixture malfunction (pneumatic or mechanical jam)", ["ja-JP"] = "クランプ動作異常（空圧または機械的引っかかり）", ["pt-BR"] = "Falha no dispositivo de fixação (pneumática ou travamento mecânico)"
+        },
+        ["Wpf|AssistantDiag_CheckFixture1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查夹具气路压力与电磁阀动作", ["en-US"] = "Check fixture pneumatic pressure and solenoid valve operation", ["ja-JP"] = "クランプ空圧と電磁弁の動作を確認する", ["pt-BR"] = "Verificar pressão pneumática da garra e válvula solenoide"
+        },
+        ["Wpf|AssistantDiag_CheckFixture2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查夹具机械导向、限位和到位反馈", ["en-US"] = "Check fixture mechanical guides, stops, and position feedback", ["ja-JP"] = "クランプのガイド・ストッパ・端確認信号を確認する", ["pt-BR"] = "Verificar guias mecânicas, batentes e sensores de posição"
+        },
+        ["Wpf|AssistantDiag_CauseSensor"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工件定位或检测传感器异常", ["en-US"] = "Workpiece positioning or detection sensor issue", ["ja-JP"] = "ワーク位置決めまたは検出センサ異常", ["pt-BR"] = "Falha no sensor de posicionamento ou detecção da peça"
+        },
+        ["Wpf|AssistantDiag_CheckSensor1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查到位传感器与检测开关信号", ["en-US"] = "Check in-position sensor and switch signals", ["ja-JP"] = "端確認センサと検出スイッチの信号を確認する", ["pt-BR"] = "Verificar sinais dos sensores de posição e chaves de detecção"
+        },
+        ["Wpf|AssistantDiag_CheckSensor2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查工件定位工装是否偏移或有异物", ["en-US"] = "Check whether positioning tooling is shifted or obstructed", ["ja-JP"] = "位置決め治具のズレや異物噛み込みを確認する", ["pt-BR"] = "Verificar se o gabarito está deslocado ou obstruído"
+        },
+        ["Wpf|AssistantDiag_CauseTimeout"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "动作超时（机械卡滞或联锁条件未满足）", ["en-US"] = "Action timeout (mechanical jam or unmet interlock)", ["ja-JP"] = "動作タイムアウト（機械的引っかかりまたはインターロック未成立）", ["pt-BR"] = "Tempo limite excedido (travamento mecânico ou intertravamento pendente)"
+        },
+        ["Wpf|AssistantDiag_CheckTimeout1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查动作机构是否卡滞或负载过大", ["en-US"] = "Check whether actuator is jammed or overloaded", ["ja-JP"] = "駆動機構の引っかかりや過負荷を確認する", ["pt-BR"] = "Verificar se o atuador está travado ou sobrecarregado"
+        },
+        ["Wpf|AssistantDiag_CheckTimeout2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查动作允许的联锁条件是否满足", ["en-US"] = "Check whether interlock conditions for the action are met", ["ja-JP"] = "動作許可のインターロック条件が成立しているか確認する", ["pt-BR"] = "Verificar se as condições de intertravamento estão satisfeitas"
+        },
+        ["Wpf|AssistantDiag_CauseSafety"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "安全回路或急停被触发", ["en-US"] = "Safety circuit or emergency stop triggered", ["ja-JP"] = "安全回路または非常停止が作動", ["pt-BR"] = "Circuito de segurança ou parada de emergência acionado"
+        },
+        ["Wpf|AssistantDiag_CheckSafety1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查急停按钮、安全门和安全光栅状态", ["en-US"] = "Check E-stop buttons, safety doors, and light curtains", ["ja-JP"] = "非常停止ボタン・安全扉・ライトカーテンの状態を確認する", ["pt-BR"] = "Verificar botões de emergência, portas de segurança e cortina de luz"
+        },
+        ["Wpf|AssistantDiag_CheckSafety2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查安全继电器回路与复位条件", ["en-US"] = "Check safety relay circuit and reset conditions", ["ja-JP"] = "セーフティリレー回路とリセット条件を確認する", ["pt-BR"] = "Verificar circuito do relé de segurança e condições de reset"
+        },
+        ["Wpf|AssistantDiag_CauseTemperature"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "温度异常（加热或冷却回路）", ["en-US"] = "Temperature abnormality (heating or cooling loop)", ["ja-JP"] = "温度異常（加熱または冷却回路）", ["pt-BR"] = "Anomalia de temperatura (circuito de aquecimento ou resfriamento)"
+        },
+        ["Wpf|AssistantDiag_CheckTemperature1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查温控表设定与温度传感器读数", ["en-US"] = "Check temperature controller setpoint and sensor reading", ["ja-JP"] = "温調器の設定値と温度センサの指示値を確認する", ["pt-BR"] = "Verificar setpoint do controlador e leitura do sensor"
+        },
+        ["Wpf|AssistantDiag_CheckTemperature2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查加热/冷却回路与冷却水流量", ["en-US"] = "Check heating/cooling loop and cooling water flow", ["ja-JP"] = "加熱/冷却回路と冷却水流量を確認する", ["pt-BR"] = "Verificar circuito de aquecimento/resfriamento e fluxo de água"
+        },
+        ["Wpf|AssistantDiag_CauseMaterial"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "物料供应不足", ["en-US"] = "Insufficient material supply", ["ja-JP"] = "ワーク・材料供給不足", ["pt-BR"] = "Suprimento de material insuficiente"
+        },
+        ["Wpf|AssistantDiag_CheckMaterial1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查料仓料位与上料机构", ["en-US"] = "Check hopper/magazine level and feeding mechanism", ["ja-JP"] = "マガジン・ホッパー残量と供給機構を確認する", ["pt-BR"] = "Verificar nível do alimentador e mecanismo de carga"
+        },
+        ["Wpf|AssistantDiag_CheckMaterial2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查送料路径是否堵塞", ["en-US"] = "Check whether the feed path is blocked", ["ja-JP"] = "搬送・供給経路の詰まりを確認する", ["pt-BR"] = "Verificar se a via de alimentação está obstruída"
+        },
+        ["Wpf|AssistantDiag_CauseCommunication"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "通信链路异常", ["en-US"] = "Communication link abnormality", ["ja-JP"] = "通信リンク異常", ["pt-BR"] = "Anomalia no link de comunicação"
+        },
+        ["Wpf|AssistantDiag_CheckCommunication1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查设备网络与通信线缆连接", ["en-US"] = "Check device network and communication cable connections", ["ja-JP"] = "設備ネットワークと通信ケーブル接続を確認する", ["pt-BR"] = "Verificar rede do equipamento e cabos de comunicação"
+        },
+        ["Wpf|AssistantDiag_CheckCommunication2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查 PLC 通信参数和远程 IO 状态", ["en-US"] = "Check PLC communication parameters and remote I/O status", ["ja-JP"] = "PLC 通信設定とリモート I/O 状態を確認する", ["pt-BR"] = "Verificar parâmetros de comunicação do PLC e status de I/O remoto"
+        },
+        ["Wpf|AssistantDiag_CauseOverload"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "驱动或电机过载", ["en-US"] = "Drive or motor overload", ["ja-JP"] = "ドライバまたはモータ過負荷", ["pt-BR"] = "Sobrecarga no inversor ou motor"
+        },
+        ["Wpf|AssistantDiag_CheckOverload1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查电机/伺服驱动器报警代码与负载", ["en-US"] = "Check motor/servo drive alarm code and load", ["ja-JP"] = "モータ/サーボドライバのアラームコードと負荷を確認する", ["pt-BR"] = "Verificar código de alarme e carga do motor/servo"
+        },
+        ["Wpf|AssistantDiag_CheckOverload2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查传动机构是否卡滞或阻力异常", ["en-US"] = "Check transmission mechanism for jamming or abnormal resistance", ["ja-JP"] = "伝達機構の引っかかりや異常負荷を確認する", ["pt-BR"] = "Verificar travamento ou resistência anormal na transmissão"
+        },
+        ["Wpf|AssistantDiag_CauseVacuum"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "真空吸附不足", ["en-US"] = "Insufficient vacuum suction", ["ja-JP"] = "真空吸着不足", ["pt-BR"] = "Vácuo de sucção insuficiente"
+        },
+        ["Wpf|AssistantDiag_CheckVacuum1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查真空发生器与吸盘是否漏气", ["en-US"] = "Check vacuum generator and suction cups for leaks", ["ja-JP"] = "真空発生器と吸着パッドのエア漏れを確認する", ["pt-BR"] = "Verificar vazamentos no gerador de vácuo e ventosas"
+        },
+        ["Wpf|AssistantDiag_CheckVacuum2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查真空压力开关设定与过滤芯", ["en-US"] = "Check vacuum pressure switch setting and filter element", ["ja-JP"] = "真空圧力スイッチ設定とフィルタエレメントを確認する", ["pt-BR"] = "Verificar ajuste do vacuostato e elemento filtrante"
+        },
+        ["Wpf|AssistantDiag_CauseLubrication"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "润滑或液压系统异常", ["en-US"] = "Lubrication or hydraulic system abnormality", ["ja-JP"] = "潤滑または油圧系統異常", ["pt-BR"] = "Anomalia no sistema de lubrificação ou hidráulico"
+        },
+        ["Wpf|AssistantDiag_CheckLubrication1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查油位、油压与润滑泵工作状态", ["en-US"] = "Check oil level, oil pressure, and lubrication pump operation", ["ja-JP"] = "油面・油圧・潤滑ポンプの動作状態を確認する", ["pt-BR"] = "Verificar nível, pressão de óleo e bomba de lubrificação"
+        },
+        ["Wpf|AssistantDiag_CheckLubrication2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查液压管路是否泄漏", ["en-US"] = "Check hydraulic lines for leaks", ["ja-JP"] = "油圧配管の漏れを確認する", ["pt-BR"] = "Verificar vazamentos nas linhas hidráulicas"
+        },
+        ["Wpf|AssistantDiag_CauseVision"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "扫码或视觉识别异常", ["en-US"] = "Barcode scan or vision recognition issue", ["ja-JP"] = "バーコード読取または画像認識異常", ["pt-BR"] = "Falha na leitura de código ou visão computacional"
+        },
+        ["Wpf|AssistantDiag_CheckVision1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查镜头清洁度、光源和焦距", ["en-US"] = "Check lens cleanliness, lighting, and focus", ["ja-JP"] = "レンズの汚れ・照明・ピントを確認する", ["pt-BR"] = "Verificar limpeza da lente, iluminação e foco"
+        },
+        ["Wpf|AssistantDiag_CheckVision2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查条码/工件位置与识别参数", ["en-US"] = "Check barcode/workpiece position and recognition parameters", ["ja-JP"] = "バーコード/ワーク位置と認識パラメータを確認する", ["pt-BR"] = "Verificar posição do código/peça e parâmetros de leitura"
+        },
+        ["Wpf|AssistantDiag_CausePlc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "PLC 或控制系统异常", ["en-US"] = "PLC or control system abnormality", ["ja-JP"] = "PLC または制御システム異常", ["pt-BR"] = "Anomalia no PLC ou sistema de controle"
+        },
+        ["Wpf|AssistantDiag_CheckPlc1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查 PLC 运行状态与故障代码", ["en-US"] = "Check PLC run status and fault codes", ["ja-JP"] = "PLC の運転状態と故障コードを確認する", ["pt-BR"] = "Verificar status de execução e códigos de falha do PLC"
+        },
+        ["Wpf|AssistantDiag_CheckPlc2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查控制柜供电与后备电池", ["en-US"] = "Check control cabinet power supply and backup battery", ["ja-JP"] = "制御盤電源とバックアップ電池を確認する", ["pt-BR"] = "Verificar alimentação do painel e bateria de backup"
+        },
+        ["Wpf|AssistantDiag_CauseCycleStop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "自动循环停止（联锁条件未满足）", ["en-US"] = "Auto cycle stopped (interlock conditions unmet)", ["ja-JP"] = "自動サイクル停止（インターロック未成立）", ["pt-BR"] = "Ciclo automático parado (intertravamento pendente)"
+        },
+        ["Wpf|AssistantDiag_CheckCycleStop1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查循环启动条件与联锁信号", ["en-US"] = "Check cycle start conditions and interlock signals", ["ja-JP"] = "サイクル起動条件とインターロック信号を確認する", ["pt-BR"] = "Verificar condições de partida do ciclo e intertravamentos"
+        },
+        ["Wpf|AssistantDiag_CheckCycleStop2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查启动按钮与复位回路", ["en-US"] = "Check start button and reset circuit", ["ja-JP"] = "起動ボタンとリセット回路を確認する", ["pt-BR"] = "Verificar botão de partida e circuito de reset"
+        },
+        ["Wpf|AssistantDiag_FallbackCause"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "「{0}」所指向的故障（需现场确认）", ["en-US"] = "Fault indicated by '{0}' (requires on-site verification)", ["ja-JP"] = "「{0}」が示す故障（現場確認が必要）", ["pt-BR"] = "Falha indicada por '{0}' (requer verificação em campo)"
+        },
+        ["Wpf|AssistantDiag_DefaultCheck1"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "查看报警前后的设备状态与动作顺序", ["en-US"] = "Review device state and action sequence before and after the alarm", ["ja-JP"] = "アラーム前後の設備状態と動作順序を確認する", ["pt-BR"] = "Verificar estado do equipamento e sequência antes e após o alarme"
+        },
+        ["Wpf|AssistantDiag_DefaultCheck2"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检查相关传感器、执行机构与联锁条件", ["en-US"] = "Check related sensors, actuators, and interlocks", ["ja-JP"] = "関連センサ・アクチュエータ・インターロック条件を確認する", ["pt-BR"] = "Verificar sensores, atuadores e intertravamentos relacionados"
+        },
+        ["Wpf|AssistantDiag_DefaultCheck3"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "查看历史相似报警的处理记录", ["en-US"] = "Review handling records of similar historical alarms", ["ja-JP"] = "過去の類似アラームの対応履歴を確認する", ["pt-BR"] = "Consultar histórico de tratamento de alarmes similares"
+        },
+        ["Wpf|AssistantDiag_HeaderLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警事件：{0}，{1:yyyy-MM-dd HH:mm:ss} 至 {2:HH:mm:ss}，共 {3} 条报警，事件编号 {4}。", ["en-US"] = "Alarm incident: {0}, {1:yyyy-MM-dd HH:mm:ss} to {2:HH:mm:ss}, {3} alarm(s), incident ID {4}.", ["ja-JP"] = "アラーム事象：{0}、{1:yyyy-MM-dd HH:mm:ss} 〜 {2:HH:mm:ss}、計 {3} 件、事象ID {4}。", ["pt-BR"] = "Incidente de alarme: {0}, {1:yyyy-MM-dd HH:mm:ss} até {2:HH:mm:ss}, {3} alarme(s), ID {4}."
+        },
+        ["Wpf|AssistantDiag_FirstOutLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "首发报警：{0:HH:mm:ss} {1}（最早发生，后续报警 {2} 条）。", ["en-US"] = "First-out alarm: {0:HH:mm:ss} {1} (earliest, {2} subsequent alarm(s)).", ["ja-JP"] = "初発アラーム：{0:HH:mm:ss} {1}（最先発生、後続アラーム {2} 件）。", ["pt-BR"] = "Primeiro alarme: {0:HH:mm:ss} {1} (mais antigo, {2} alarme(s) seguinte(s))."
+        },
+        ["Wpf|AssistantDiag_TimelineHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "事件时间轴：", ["en-US"] = "Incident timeline:", ["ja-JP"] = "事象タイムライン：", ["pt-BR"] = "Linha do tempo do incidente:"
+        },
+        ["Wpf|AssistantDiag_CandidatesHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "候选原因：", ["en-US"] = "Candidate causes:", ["ja-JP"] = "候補原因：", ["pt-BR"] = "Causas candidatas:"
+        },
+        ["Wpf|AssistantDiag_EvidencePrefix"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "  证据：", ["en-US"] = "  Evidence: ", ["ja-JP"] = "  根拠：", ["pt-BR"] = "  Evidência: "
+        },
+        ["Wpf|AssistantDiag_ChecksPrefix"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "  建议排查：", ["en-US"] = "  Recommended checks: ", ["ja-JP"] = "  推奨確認項目：", ["pt-BR"] = "  Verificações recomendadas: "
+        },
+        ["Wpf|AssistantDiag_ConclusionPrefix"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "结论：", ["en-US"] = "Conclusion: ", ["ja-JP"] = "結論：", ["pt-BR"] = "Conclusão: "
+        },
+        ["Wpf|AssistantDiag_TimelineAlarmFirst"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:HH:mm:ss} 报警 {1}（首发）", ["en-US"] = "{0:HH:mm:ss} Alarm {1} (first-out)", ["ja-JP"] = "{0:HH:mm:ss} アラーム {1}（初発）", ["pt-BR"] = "{0:HH:mm:ss} Alarme {1} (primeiro)"
+        },
+        ["Wpf|AssistantDiag_TimelineAlarm"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:HH:mm:ss} 报警 {1}（+{2:0.#}秒）", ["en-US"] = "{0:HH:mm:ss} Alarm {1} (+{2:0.#}s)", ["ja-JP"] = "{0:HH:mm:ss} アラーム {1}（+{2:0.#}秒）", ["pt-BR"] = "{0:HH:mm:ss} Alarme {1} (+{2:0.#}s)"
+        },
+        ["Wpf|AssistantDiag_TimelineRecovery"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:HH:mm:ss} 恢复 {1}", ["en-US"] = "{0:HH:mm:ss} Recovered {1}", ["ja-JP"] = "{0:HH:mm:ss} 復旧 {1}", ["pt-BR"] = "{0:HH:mm:ss} Recuperado {1}"
+        },
+        ["Wpf|AssistantDiag_TimelineStatus"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:HH:mm:ss} 状态 {1}", ["en-US"] = "{0:HH:mm:ss} Status {1}", ["ja-JP"] = "{0:HH:mm:ss} 状態 {1}", ["pt-BR"] = "{0:HH:mm:ss} Status {1}"
+        },
+        ["Wpf|AssistantDiag_CandidateLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}. {1}｜{2}｜置信度 {3:0%}", ["en-US"] = "{0}. {1} | {2} | Confidence {3:0%}", ["ja-JP"] = "{0}. {1}｜{2}｜信頼度 {3:0%}", ["pt-BR"] = "{0}. {1} | {2} | Confiança {3:0%}"
+        },
+        ["Wpf|AssistantDiag_TimelineMore"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "…… 还有 {0} 条时间轴记录。", ["en-US"] = "... {0} more timeline entries.", ["ja-JP"] = "…… 他に {0} 件のタイムライン記録があります。", ["pt-BR"] = "... mais {0} registros na linha do tempo."
+        },
+        ["Wpf|AssistantDiag_CandidatesMore"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "…… 还有 {0} 个候选原因未列出。", ["en-US"] = "... {0} more candidate causes not listed.", ["ja-JP"] = "…… 他に {0} 件の候補原因があります。", ["pt-BR"] = "... mais {0} causas candidatas não listadas."
+        },
+        ["Wpf|AssistantDiag_StateUnknown"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "未知", ["en-US"] = "Unknown", ["ja-JP"] = "不明", ["pt-BR"] = "Desconhecido"
+        },
+        ["Wpf|AssistantDiag_CheckSep"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "；", ["en-US"] = "; ", ["ja-JP"] = "；", ["pt-BR"] = "; "
+        },
+        ["Wpf|AssistantFault_ToolTitleQuery"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障维修经验", ["en-US"] = "Fault repair experience", ["ja-JP"] = "故障保全経験", ["pt-BR"] = "Experiência de reparo de falhas"
+        },
+        ["Wpf|AssistantFault_ToolDescQuery"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分析当前设备故障并检索历史维修经验：自动收集报警和生产数据，给出过去3个月内相似故障次数、已确认的历史原因分布、上次同类故障时间与维修耗时、排查建议、相关维修记录和相关手册出处。设备发生报警或故障时调用；当前案例由 AI 自动生成，状态为待确认。", ["en-US"] = "Analyze the current device fault and search historical repair experience: automatically gather alarm and production data, provide similar fault counts in the past 3 months, confirmed cause distribution, last occurrence time and repair duration, troubleshooting suggestions, related repair records, and manual citations. Call when a device raises an alarm or fault; the current case is AI-generated as pending.", ["ja-JP"] = "現在の設備故障を分析し過去の保全経験を検索します。アラームと生産データを自動収集し、過去3か月の類似故障回数・確定原因分布・前回発生日時と修理所要時間・調査手順・関連修理記録・マニュアル出典を提示します。アラームや故障発生時に呼び出し、現在のケースはAI自動生成（未確認）となります。", ["pt-BR"] = "Analisa a falha atual do equipamento e busca experiências históricas de reparo: coleta dados de alarme e produção, informa ocorrências similares nos últimos 3 meses, distribuição de causas confirmadas, última ocorrência e duração do reparo, sugestões, registros e citações de manuais. Chame ao ocorrer alarme/falha; o caso atual é gerado por IA como pendente."
+        },
+        ["Wpf|AssistantFault_ToolTitleList"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障案例列表", ["en-US"] = "Fault case list", ["ja-JP"] = "故障ケース一覧", ["pt-BR"] = "Lista de casos de falha"
+        },
+        ["Wpf|AssistantFault_ToolDescList"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "列出故障案例（维修经验库）：案例编号、设备、首发报警、状态（待确认/已确认/已排除）、实际原因、维修耗时；可按设备、状态和时间筛选。只读。", ["en-US"] = "List fault cases (repair experience base): case ID, device, first-out alarm, status (pending/confirmed/rejected), actual cause, repair duration; filterable by device, status, and time. Read-only.", ["ja-JP"] = "故障ケース（保全経験DB）を一覧表示します：ケースID、設備、初発アラーム、状態（未確認/確定/除外）、実際の原因、修理所要時間。設備・状態・期間で絞り込み可能。読み取り専用。", ["pt-BR"] = "Lista casos de falha (base de experiência): ID do caso, equipamento, primeiro alarme, status (pendente/confirmado/descartado), causa real, duração; filtrável por equipamento, status e período. Somente leitura."
+        },
+        ["Wpf|AssistantFault_ToolTitleAction"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "记录维修措施", ["en-US"] = "Record repair action", ["ja-JP"] = "修理処置を記録", ["pt-BR"] = "Registrar ação de reparo"
+        },
+        ["Wpf|AssistantFault_ToolDescAction"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "为故障案例记录维修人员采取的维修措施（步骤、耗时）。需要提供案例编号，或提供设备名取该设备最新待确认案例。", ["en-US"] = "Record repair actions (steps, duration) taken by maintenance for a fault case. Provide a case ID, or provide a device name to target its latest pending case.", ["ja-JP"] = "故障ケースに対して保全担当者が実施した修理処置（手順・所要時間）を記録します。ケースIDを指定するか、設備名を指定して最新の未確認ケースを対象にします。", ["pt-BR"] = "Registra ações de reparo (etapas, duração) realizadas pela manutenção para um caso de falha. Informe o ID do caso ou o nome do equipamento para usar o caso pendente mais recente."
+        },
+        ["Wpf|AssistantFault_ToolTitleResult"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "记录维修结果", ["en-US"] = "Record repair result", ["ja-JP"] = "修理結果を記録", ["pt-BR"] = "Registrar resultado do reparo"
+        },
+        ["Wpf|AssistantFault_ToolDescResult"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "为故障案例记录实际故障原因、解决方法和设备恢复验证结果。设备已验证恢复的案例转为已确认的正式维修经验；未恢复的保持待确认。", ["en-US"] = "Record the actual fault cause, solution, and recovery verification for a fault case. Verified recovered cases become confirmed repair experience; unrecovered cases stay pending.", ["ja-JP"] = "故障ケースの実際の原因・対処方法・復旧確認結果を記録します。復旧が確認されたケースは確定済みの正式な保全経験となり、未復旧の場合は未確認のままとなります。", ["pt-BR"] = "Registra a causa real, solução e verificação de recuperação de um caso de falha. Casos verificados tornam-se experiência confirmada; não recuperados permanecem pendentes."
+        },
+        ["Wpf|AssistantFault_ToolTitleFeedback"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障案例反馈", ["en-US"] = "Fault case feedback", ["ja-JP"] = "故障ケースフィードバック", ["pt-BR"] = "Feedback de caso de falha"
+        },
+        ["Wpf|AssistantFault_ToolDescFeedback"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "对故障案例或 AI 排查建议提交反馈（有帮助、没帮助、原因不对），用于改进后续诊断。", ["en-US"] = "Submit feedback (helpful, not helpful, wrong cause) on a fault case or AI troubleshooting suggestion to improve future diagnoses.", ["ja-JP"] = "故障ケースやAIの調査提案に対するフィードバック（役に立った、役に立たない、原因が違う）を送信し、今後の診断精度を向上させます。", ["pt-BR"] = "Envia feedback (útil, não útil, causa incorreta) sobre um caso de falha ou sugestão da IA para melhorar diagnósticos futuros."
+        },
+        ["Wpf|AssistantFault_ParamCaseIdDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障案例编号，例如 FC-20261223-102301-dev-robot；留空时按设备取最新待确认案例。", ["en-US"] = "Fault case ID, e.g. FC-20261223-102301-dev-robot; leave empty to use the latest pending case for the device.", ["ja-JP"] = "故障ケースID（例：FC-20261223-102301-dev-robot）。空欄の場合は設備の最新未確認ケースを使用します。", ["pt-BR"] = "ID do caso de falha, ex.: FC-20261223-102301-dev-robot; deixe vazio para usar o caso pendente mais recente do equipamento."
+        },
+        ["Wpf|AssistantFault_ParamDeviceDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备名，这台表示当前选中的设备。", ["en-US"] = "Device name; 'this device' refers to the currently selected device.", ["ja-JP"] = "設備名。「この設備」は現在選択中の設備を指します。", ["pt-BR"] = "Nome do equipamento; 'este equipamento' refere-se ao equipamento selecionado."
+        },
+        ["Wpf|AssistantFault_ParamActionDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修措施，例如 更换夹具磁性开关并调整位置。", ["en-US"] = "Repair action, e.g. replaced fixture magnetic switch and adjusted position.", ["ja-JP"] = "修理処置（例：クランプの磁気スイッチを交換し位置を再調整）。", ["pt-BR"] = "Ação de reparo, ex.: substituição do sensor magnético da garra e ajuste de posição."
+        },
+        ["Wpf|AssistantFault_ParamTechnicianDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修人员姓名，可留空。", ["en-US"] = "Technician name, optional.", ["ja-JP"] = "保全担当者名、省略可。", ["pt-BR"] = "Nome do técnico, opcional."
+        },
+        ["Wpf|AssistantFault_ParamDurationDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修耗时（分钟），可留空。", ["en-US"] = "Repair duration (minutes), optional.", ["ja-JP"] = "修理所要時間（分）、省略可。", ["pt-BR"] = "Duração do reparo (minutos), opcional."
+        },
+        ["Wpf|AssistantFault_ParamCauseDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "实际故障原因，例如 磁性开关位置异常。", ["en-US"] = "Actual fault cause, e.g. magnetic switch misaligned.", ["ja-JP"] = "実際の故障原因（例：磁気スイッチの位置ズレ）。", ["pt-BR"] = "Causa real da falha, ex.: sensor magnético desalinhado."
+        },
+        ["Wpf|AssistantFault_ParamSolutionDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "解决方法，例如 更换磁性开关并重新调整感应位置。", ["en-US"] = "Solution, e.g. replaced magnetic switch and recalibrated sensing position.", ["ja-JP"] = "対処方法（例：磁気スイッチを交換し検出位置を再調整）。", ["pt-BR"] = "Solução, ex.: substituição do sensor magnético e recalibração da posição."
+        },
+        ["Wpf|AssistantFault_ParamRecoveredDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备是否已验证恢复：true 或 false，默认 true。", ["en-US"] = "Whether device recovery is verified: true or false, default true.", ["ja-JP"] = "設備の復旧が確認されたか：true または false（既定 true）。", ["pt-BR"] = "Se a recuperação do equipamento foi verificada: true ou false, padrão true."
+        },
+        ["Wpf|AssistantFault_ParamVerdictDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "反馈结论：有帮助、没帮助、原因不对。", ["en-US"] = "Feedback verdict: helpful, not helpful, or wrong cause.", ["ja-JP"] = "フィードバック評価：役に立った、役に立たない、原因が違う。", ["pt-BR"] = "Avaliação do feedback: útil, não útil ou causa incorreta."
+        },
+        ["Wpf|AssistantFault_ParamCommentDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "反馈说明，可留空。", ["en-US"] = "Feedback comment, optional.", ["ja-JP"] = "フィードバックコメント、省略可。", ["pt-BR"] = "Comentário do feedback, opcional."
+        },
+        ["Wpf|AssistantFault_ParamStatusDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "案例状态：待确认、已确认、已排除；留空看全部。", ["en-US"] = "Case status: pending, confirmed, or rejected; leave empty for all.", ["ja-JP"] = "ケース状態：未確認、確定、除外。空欄で全件表示。", ["pt-BR"] = "Status do caso: pendente, confirmado ou descartado; deixe vazio para todos."
+        },
+        ["Wpf|AssistantFault_ParamNotesDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "备注，可留空。", ["en-US"] = "Notes, optional.", ["ja-JP"] = "備考、省略可。", ["pt-BR"] = "Observações, opcional."
+        },
+        ["Wpf|AssistantFault_StatusPending"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "待确认", ["en-US"] = "Pending", ["ja-JP"] = "未確認", ["pt-BR"] = "Pendente"
+        },
+        ["Wpf|AssistantFault_StatusConfirmed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已确认", ["en-US"] = "Confirmed", ["ja-JP"] = "確定", ["pt-BR"] = "Confirmado"
+        },
+        ["Wpf|AssistantFault_StatusRejected"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已排除", ["en-US"] = "Rejected", ["ja-JP"] = "除外", ["pt-BR"] = "Descartado"
+        },
+        ["Wpf|AssistantFault_VerdictHelpful"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "有帮助", ["en-US"] = "Helpful", ["ja-JP"] = "役に立った", ["pt-BR"] = "Útil"
+        },
+        ["Wpf|AssistantFault_VerdictNotHelpful"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "没帮助", ["en-US"] = "Not helpful", ["ja-JP"] = "役に立たない", ["pt-BR"] = "Não útil"
+        },
+        ["Wpf|AssistantFault_VerdictWrongCause"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "原因不对", ["en-US"] = "Wrong cause", ["ja-JP"] = "原因が違う", ["pt-BR"] = "Causa incorreta"
+        },
+        ["Wpf|AssistantFault_EvAlarm"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警", ["en-US"] = "Alarm", ["ja-JP"] = "アラーム", ["pt-BR"] = "Alarme"
+        },
+        ["Wpf|AssistantFault_EvStatus"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "状态", ["en-US"] = "Status", ["ja-JP"] = "状態", ["pt-BR"] = "Status"
+        },
+        ["Wpf|AssistantFault_EvProduction"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "产量", ["en-US"] = "Output", ["ja-JP"] = "出来高", ["pt-BR"] = "Produção"
+        },
+        ["Wpf|AssistantFault_EvDiagnosis"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "诊断", ["en-US"] = "Diagnosis", ["ja-JP"] = "診断", ["pt-BR"] = "Diagnóstico"
+        },
+        ["Wpf|AssistantFault_EvSimilarCase"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "相似案例", ["en-US"] = "Similar case", ["ja-JP"] = "類似ケース", ["pt-BR"] = "Caso similar"
+        },
+        ["Wpf|AssistantFault_EvManual"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "资料", ["en-US"] = "Manual", ["ja-JP"] = "資料", ["pt-BR"] = "Manual"
+        },
+        ["Wpf|AssistantFault_NotConfigured"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修经验库没有配置。", ["en-US"] = "Repair experience store is not configured.", ["ja-JP"] = "保全経験ストアが設定されていません。", ["pt-BR"] = "O repositório de experiência de reparo não está configurado."
+        },
+        ["Wpf|AssistantFault_NoIncident"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "所选时间范围内没有报警事件，无法生成故障案例。", ["en-US"] = "No alarm incidents in the selected time range to generate a fault case.", ["ja-JP"] = "選択された期間内にアラーム事象がないため故障ケースを生成できません。", ["pt-BR"] = "Não há incidentes de alarme no período selecionado para gerar um caso de falha."
+        },
+        ["Wpf|AssistantFault_CaseNotFound"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "没有找到故障案例 {0}。", ["en-US"] = "Fault case {0} was not found.", ["ja-JP"] = "故障ケース {0} が見つかりません。", ["pt-BR"] = "Caso de falha {0} não encontrado."
+        },
+        ["Wpf|AssistantFault_NoPendingCase"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备 {0} 当前没有待处理的故障案例。", ["en-US"] = "Device {0} currently has no pending fault cases.", ["ja-JP"] = "設備 {0} には現在未処理の故障ケースがありません。", ["pt-BR"] = "O equipamento {0} não possui casos de falha pendentes no momento."
+        },
+        ["Wpf|AssistantFault_CaseIdRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "需要提供案例编号，或提供设备名取最新待确认案例。", ["en-US"] = "Provide a case ID, or provide a device name to use its latest pending case.", ["ja-JP"] = "ケースIDを指定するか、設備名を指定して最新の未確認ケースを取得してください。", ["pt-BR"] = "Informe o ID do caso ou o nome do equipamento para usar o caso pendente mais recente."
+        },
+        ["Wpf|AssistantFault_StatusInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "案例状态「{0}」无效，可选：待确认、已确认、已排除。", ["en-US"] = "Invalid case status '{0}'; valid options: pending, confirmed, rejected.", ["ja-JP"] = "ケース状態「{0}」は無効です（選択可能：未確認、確定、除外）。", ["pt-BR"] = "Status de caso inválido '{0}'; opções: pendente, confirmado, descartado."
+        },
+        ["Wpf|AssistantFault_FieldNone"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "无", ["en-US"] = "None", ["ja-JP"] = "なし", ["pt-BR"] = "Nenhum"
+        },
+        ["Wpf|AssistantFault_ActionRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "需要填写维修措施。", ["en-US"] = "Repair action is required.", ["ja-JP"] = "修理処置を入力してください。", ["pt-BR"] = "A ação de reparo é obrigatória."
+        },
+        ["Wpf|AssistantFault_ActionTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修措施不能超过 {0} 个字符。", ["en-US"] = "Repair action cannot exceed {0} characters.", ["ja-JP"] = "修理処置は {0} 文字以内で入力してください。", ["pt-BR"] = "A ação de reparo não pode exceder {0} caracteres."
+        },
+        ["Wpf|AssistantFault_ActionSaved"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已为案例 {0} 记录维修措施：{1}。", ["en-US"] = "Recorded repair action for case {0}: {1}.", ["ja-JP"] = "ケース {0} に修理処置を記録しました：{1}。", ["pt-BR"] = "Ação de reparo registrada para o caso {0}: {1}."
+        },
+        ["Wpf|AssistantFault_CauseRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "需要填写实际故障原因。", ["en-US"] = "Actual fault cause is required.", ["ja-JP"] = "実際の故障原因を入力してください。", ["pt-BR"] = "A causa real da falha é obrigatória."
+        },
+        ["Wpf|AssistantFault_CauseTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障原因不能超过 {0} 个字符。", ["en-US"] = "Fault cause cannot exceed {0} characters.", ["ja-JP"] = "故障原因は {0} 文字以内で入力してください。", ["pt-BR"] = "A causa da falha não pode exceder {0} caracteres."
+        },
+        ["Wpf|AssistantFault_SolutionRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "需要填写解决方法。", ["en-US"] = "Solution is required.", ["ja-JP"] = "対処方法を入力してください。", ["pt-BR"] = "A solução é obrigatória."
+        },
+        ["Wpf|AssistantFault_SolutionTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "解决方法不能超过 {0} 个字符。", ["en-US"] = "Solution cannot exceed {0} characters.", ["ja-JP"] = "対処方法は {0} 文字以内で入力してください。", ["pt-BR"] = "A solução não pode exceder {0} caracteres."
+        },
+        ["Wpf|AssistantFault_NotesTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "备注不能超过 {0} 个字符。", ["en-US"] = "Notes cannot exceed {0} characters.", ["ja-JP"] = "備考は {0} 文字以内で入力してください。", ["pt-BR"] = "As observações não podem exceder {0} caracteres."
+        },
+        ["Wpf|AssistantFault_TechnicianTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "姓名不能超过 {0} 个字符。", ["en-US"] = "Name cannot exceed {0} characters.", ["ja-JP"] = "担当者名は {0} 文字以内で入力してください。", ["pt-BR"] = "O nome não pode exceder {0} caracteres."
+        },
+        ["Wpf|AssistantFault_DurationInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修耗时必须是不小于 0 的整数分钟。", ["en-US"] = "Repair duration must be a non-negative integer in minutes.", ["ja-JP"] = "修理所要時間は 0 以上の整数（分）で指定してください。", ["pt-BR"] = "A duração do reparo deve ser um inteiro não negativo em minutos."
+        },
+        ["Wpf|AssistantFault_RecoveredInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "恢复验证只能是 true 或 false。", ["en-US"] = "Recovery verification must be true or false.", ["ja-JP"] = "復旧確認は true または false で指定してください。", ["pt-BR"] = "A verificação de recuperação deve ser true ou false."
+        },
+        ["Wpf|AssistantFault_ResultSavedConfirmed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已为案例 {0} 记录维修结果：实际原因「{1}」，设备已验证恢复，案例转为正式维修经验（知识版本 {2}）。", ["en-US"] = "Recorded repair result for case {0}: actual cause '{1}', recovery verified, case promoted to confirmed repair experience (knowledge version {2}).", ["ja-JP"] = "ケース {0} に修理結果を記録しました：実際の原因「{1}」、復旧確認済みのため正式な保全経験へ昇格しました（知識バージョン {2}）。", ["pt-BR"] = "Resultado registrado para o caso {0}: causa real '{1}', recuperação verificada, caso promovido a experiência confirmada (versão {2})."
+        },
+        ["Wpf|AssistantFault_ResultSavedPending"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已为案例 {0} 记录维修结果：实际原因「{1}」，设备尚未恢复，案例保持待确认。", ["en-US"] = "Recorded repair result for case {0}: actual cause '{1}', device not yet recovered, case remains pending.", ["ja-JP"] = "ケース {0} に修理結果を記録しました：実際の原因「{1}」、設備未復旧のためケースは未確認のままです。", ["pt-BR"] = "Resultado registrado para o caso {0}: causa real '{1}', equipamento ainda não recuperado, caso permanece pendente."
+        },
+        ["Wpf|AssistantFault_FeedbackVerdictInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "反馈结论「{0}」无效，可选：有帮助、没帮助、原因不对。", ["en-US"] = "Invalid feedback verdict '{0}'; valid options: helpful, not helpful, wrong cause.", ["ja-JP"] = "フィードバック評価「{0}」は無効です（選択可能：役に立った、役に立たない、原因が違う）。", ["pt-BR"] = "Avaliação inválida '{0}'; opções: útil, não útil, causa incorreta."
+        },
+        ["Wpf|AssistantFault_FeedbackCommentTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "反馈说明不能超过 {0} 个字符。", ["en-US"] = "Feedback comment cannot exceed {0} characters.", ["ja-JP"] = "フィードバックコメントは {0} 文字以内で入力してください。", ["pt-BR"] = "O comentário do feedback não pode exceder {0} caracteres."
+        },
+        ["Wpf|AssistantFault_FeedbackSaved"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已记录对案例 {0} 的反馈：{1}。", ["en-US"] = "Recorded feedback for case {0}: {1}.", ["ja-JP"] = "ケース {0} へのフィードバックを記録しました：{1}。", ["pt-BR"] = "Feedback registrado para o caso {0}: {1}."
+        },
+        ["Wpf|AssistantFault_FieldCaseId"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "案例编号", ["en-US"] = "Case ID", ["ja-JP"] = "ケースID", ["pt-BR"] = "ID do caso"
+        },
+        ["Wpf|AssistantFault_FieldDevice"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备", ["en-US"] = "Device", ["ja-JP"] = "設備", ["pt-BR"] = "Equipamento"
+        },
+        ["Wpf|AssistantFault_FieldAction"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修措施", ["en-US"] = "Repair action", ["ja-JP"] = "修理処置", ["pt-BR"] = "Ação de reparo"
+        },
+        ["Wpf|AssistantFault_FieldTechnician"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修人员", ["en-US"] = "Technician", ["ja-JP"] = "保全担当者", ["pt-BR"] = "Técnico"
+        },
+        ["Wpf|AssistantFault_FieldCause"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "实际原因", ["en-US"] = "Actual cause", ["ja-JP"] = "実際の原因", ["pt-BR"] = "Causa real"
+        },
+        ["Wpf|AssistantFault_FieldSolution"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "解决方法", ["en-US"] = "Solution", ["ja-JP"] = "対処方法", ["pt-BR"] = "Solução"
+        },
+        ["Wpf|AssistantFault_FieldRecovered"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "恢复验证", ["en-US"] = "Recovery verified", ["ja-JP"] = "復旧確認", ["pt-BR"] = "Recuperação verificada"
+        },
+        ["Wpf|AssistantFault_FieldDuration"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修耗时", ["en-US"] = "Repair duration", ["ja-JP"] = "修理所要時間", ["pt-BR"] = "Duração do reparo"
+        },
+        ["Wpf|AssistantFault_FieldVerdict"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "反馈结论", ["en-US"] = "Feedback verdict", ["ja-JP"] = "フィードバック評価", ["pt-BR"] = "Avaliação"
+        },
+        ["Wpf|AssistantFault_FieldComment"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "反馈说明", ["en-US"] = "Feedback comment", ["ja-JP"] = "フィードバックコメント", ["pt-BR"] = "Comentário"
+        },
+        ["Wpf|AssistantFault_FieldStatus"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "案例状态", ["en-US"] = "Case status", ["ja-JP"] = "ケース状態", ["pt-BR"] = "Status do caso"
+        },
+        ["Wpf|AssistantFault_FieldKnowledgeVersion"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "知识版本", ["en-US"] = "Knowledge version", ["ja-JP"] = "知識バージョン", ["pt-BR"] = "Versão do conhecimento"
+        },
+        ["Wpf|AssistantFault_RecoveredYes"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已验证恢复", ["en-US"] = "Verified recovered", ["ja-JP"] = "復旧確認済み", ["pt-BR"] = "Recuperação verificada"
+        },
+        ["Wpf|AssistantFault_RecoveredNo"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "未恢复", ["en-US"] = "Not recovered", ["ja-JP"] = "未復旧", ["pt-BR"] = "Não recuperado"
+        },
+        ["Wpf|AssistantFault_DurationMinutes"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} 分钟", ["en-US"] = "{0} min", ["ja-JP"] = "{0} 分", ["pt-BR"] = "{0} min"
+        },
+        ["Wpf|AssistantFault_ActionPreviewTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "记录维修措施", ["en-US"] = "Record repair action", ["ja-JP"] = "修理処置を記録", ["pt-BR"] = "Registrar ação de reparo"
+        },
+        ["Wpf|AssistantFault_ActionPreviewSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "为案例 {0}（{1}）记录维修措施：{2}", ["en-US"] = "Record repair action for case {0} ({1}): {2}", ["ja-JP"] = "ケース {0}（{1}）に修理処置を記録：{2}", ["pt-BR"] = "Registrar ação de reparo para o caso {0} ({1}): {2}"
+        },
+        ["Wpf|AssistantFault_ResultPreviewTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "记录维修结果", ["en-US"] = "Record repair result", ["ja-JP"] = "修理結果を記録", ["pt-BR"] = "Registrar resultado do reparo"
+        },
+        ["Wpf|AssistantFault_ResultPreviewSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "为案例 {0}（{1}）记录维修结果：实际原因「{2}」，{3}", ["en-US"] = "Record repair result for case {0} ({1}): actual cause '{2}', {3}", ["ja-JP"] = "ケース {0}（{1}）に修理結果を記録：実際の原因「{2}」、{3}", ["pt-BR"] = "Registrar resultado para o caso {0} ({1}): causa real '{2}', {3}"
+        },
+        ["Wpf|AssistantFault_FeedbackPreviewTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "提交故障案例反馈", ["en-US"] = "Submit fault case feedback", ["ja-JP"] = "故障ケースフィードバック送信", ["pt-BR"] = "Enviar feedback de caso de falha"
+        },
+        ["Wpf|AssistantFault_FeedbackPreviewSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "对案例 {0} 提交反馈：{1}", ["en-US"] = "Submit feedback for case {0}: {1}", ["ja-JP"] = "ケース {0} にフィードバックを送信：{1}", ["pt-BR"] = "Enviar feedback para o caso {0}: {1}"
+        },
+        ["Wpf|AssistantFault_ReasonDeviceFirstOut"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "同设备且首发报警相同", ["en-US"] = "Same device and same first-out alarm", ["ja-JP"] = "同一設備かつ初発アラームが一致", ["pt-BR"] = "Mesmo equipamento e mesmo primeiro alarme"
+        },
+        ["Wpf|AssistantFault_ReasonDeviceSequence"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "同设备，报警序列相似度 {0:0%}", ["en-US"] = "Same device, alarm sequence similarity {0:0%}", ["ja-JP"] = "同一設備、アラームシーケンス類似度 {0:0%}", ["pt-BR"] = "Mesmo equipamento, similaridade de sequência {0:0%}"
+        },
+        ["Wpf|AssistantFault_ReasonFirstOut"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "首发报警相同，报警序列相似度 {0:0%}", ["en-US"] = "Same first-out alarm, sequence similarity {0:0%}", ["ja-JP"] = "初発アラーム一致、シーケンス類似度 {0:0%}", ["pt-BR"] = "Mesmo primeiro alarme, similaridade {0:0%}"
+        },
+        ["Wpf|AssistantFault_ReasonSequence"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警序列相似度 {0:0%}", ["en-US"] = "Alarm sequence similarity {0:0%}", ["ja-JP"] = "アラームシーケンス類似度 {0:0%}", ["pt-BR"] = "Similaridade da sequência de alarmes {0:0%}"
+        },
+        ["Wpf|AssistantFault_ReasonSequenceExactSuffix"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "，报警序列完全一致", ["en-US"] = ", exact alarm sequence match", ["ja-JP"] = "（アラームシーケンス完全一致）", ["pt-BR"] = ", correspondência exata da sequência"
+        },
+        ["Wpf|AssistantFault_ReasonSequenceSuffix"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "，报警序列相似度 {0:0%}", ["en-US"] = ", alarm sequence similarity {0:0%}", ["ja-JP"] = "（アラームシーケンス類似度 {0:0%}）", ["pt-BR"] = ", similaridade de sequência {0:0%}"
+        },
+        ["Wpf|AssistantFault_EvidenceIncidentSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警事件 {0}：共 {1} 条报警，首发「{2}」，持续 {3} 分钟", ["en-US"] = "Alarm incident {0}: {1} alarm(s), first-out '{2}', duration {3} min", ["ja-JP"] = "アラーム事象 {0}：計 {1} 件、初発「{2}」、継続 {3} 分", ["pt-BR"] = "Incidente {0}: {1} alarme(s), primeiro '{2}', duração {3} min"
+        },
+        ["Wpf|AssistantFault_EvidenceAlarm"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:HH:mm:ss} 触发报警「{1}」", ["en-US"] = "{0:HH:mm:ss} Alarm '{1}' triggered", ["ja-JP"] = "{0:HH:mm:ss} アラーム「{1}」発生", ["pt-BR"] = "{0:HH:mm:ss} Alarme '{1}' acionado"
+        },
+        ["Wpf|AssistantFault_EvidenceStatus"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:HH:mm:ss} 设备状态：{1}", ["en-US"] = "{0:HH:mm:ss} Device status: {1}", ["ja-JP"] = "{0:HH:mm:ss} 設備状態：{1}", ["pt-BR"] = "{0:HH:mm:ss} Status do equipamento: {1}"
+        },
+        ["Wpf|AssistantFault_EvidenceProductionSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障时段（{0:HH:mm}–{1:HH:mm}）产量 {2} 件，上一同等时段 {3} 件", ["en-US"] = "Output during fault ({0:HH:mm}–{1:HH:mm}): {2} pcs vs. previous period {3} pcs", ["ja-JP"] = "故障時間帯（{0:HH:mm}–{1:HH:mm}）の出来高 {2} 個（前同時間帯 {3} 個）", ["pt-BR"] = "Produção na falha ({0:HH:mm}–{1:HH:mm}): {2} pçs vs. período anterior {3} pçs"
+        },
+        ["Wpf|AssistantFault_EvidenceProductionDrop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障期间产量较上一时段下降 {0:0}%（{1}/{2} 件）", ["en-US"] = "Output during fault dropped {0:0}% vs. previous period ({1}/{2} pcs)", ["ja-JP"] = "故障期間中の出来高は前時間帯比 {0:0}% 減（{1}/{2} 個）", ["pt-BR"] = "A produção na falha caiu {0:0}% em relação ao período anterior ({1}/{2} pçs)"
+        },
+        ["Wpf|AssistantFault_EvidenceNoProduction"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障时段没有产量记录", ["en-US"] = "No output records during fault period", ["ja-JP"] = "故障時間帯の出来高記録はありません", ["pt-BR"] = "Sem registros de produção durante a falha"
+        },
+        ["Wpf|AssistantFault_EvidenceManual"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "相关知识库资料：{0}", ["en-US"] = "Related knowledge base manuals: {0}", ["ja-JP"] = "関連ナレッジ資料：{0}", ["pt-BR"] = "Manuais da base de conhecimento: {0}"
+        },
+        ["Wpf|AssistantFault_EvidenceManualLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "《{0}》 {1}（文件：{2}）", ["en-US"] = "\"{0}\" {1} (file: {2})", ["ja-JP"] = "『{0}』 {1}（ファイル：{2}）", ["pt-BR"] = "\"{0}\" {1} (arquivo: {2})"
+        },
+        ["Wpf|AssistantFault_EvidenceSimilarSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史相似故障 {0} 次（过去 {1} 天）", ["en-US"] = "{0} similar historical fault(s) (past {1} days)", ["ja-JP"] = "過去の類似故障 {0} 件（過去 {1} 日間）", ["pt-BR"] = "{0} falha(s) histórica(s) similar(es) (últimos {1} dias)"
+        },
+        ["Wpf|AssistantFault_EvidenceSourceAlarm"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警记录", ["en-US"] = "Alarm records", ["ja-JP"] = "アラーム記録", ["pt-BR"] = "Registros de alarme"
+        },
+        ["Wpf|AssistantFault_EvidenceSourceStatus"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "状态记录", ["en-US"] = "Status records", ["ja-JP"] = "状態記録", ["pt-BR"] = "Registros de status"
+        },
+        ["Wpf|AssistantFault_EvidenceSourceProduction"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生产记录", ["en-US"] = "Production records", ["ja-JP"] = "生産記録", ["pt-BR"] = "Registros de produção"
+        },
+        ["Wpf|AssistantFault_EvidenceSourceDiagnosis"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "根因分析", ["en-US"] = "Root cause analysis", ["ja-JP"] = "根本原因分析", ["pt-BR"] = "Análise de causa raiz"
+        },
+        ["Wpf|AssistantFault_EvidenceSourceKnowledge"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备知识库", ["en-US"] = "Device knowledge base", ["ja-JP"] = "設備ナレッジベース", ["pt-BR"] = "Base de conhecimento"
+        },
+        ["Wpf|AssistantFault_SuggestionHistoricalTop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史同类故障中「{0}」最常见（已确认 {1} 次），优先按此方向排查。", ["en-US"] = "In similar historical faults, '{0}' is most common ({1} confirmed); investigate this first.", ["ja-JP"] = "過去の類似故障では「{0}」が最多です（確定 {1} 件）。この方向から優先調査してください。", ["pt-BR"] = "Em falhas históricas similares, '{0}' é a mais comum ({1} confirmada(s)); investigue primeiro."
+        },
+        ["Wpf|AssistantFault_SuggestionDiagnosis"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "AI 初步判断：{0}（待确认）。", ["en-US"] = "AI preliminary assessment: {0} (pending confirmation).", ["ja-JP"] = "AI 初期推定：{0}（未確認）。", ["pt-BR"] = "Avaliação preliminar da IA: {0} (pendente)."
+        },
+        ["Wpf|AssistantFault_SuggestionNoHistory"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "暂无足够的历史维修记录，建议先按设备手册排查并记录本次维修结果。", ["en-US"] = "Insufficient historical repair records; troubleshoot per the device manual and record this repair result.", ["ja-JP"] = "十分な過去の修理記録がありません。設備マニュアルに沿って調査し結果を記録してください。", ["pt-BR"] = "Registros históricos insuficientes; consulte o manual do equipamento e registre o resultado deste reparo."
+        },
+        ["Wpf|AssistantFault_ReportCurrentFault"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前故障：{0}「{1}」（报警事件 {2}，开始于 {3}）", ["en-US"] = "Current fault: {0} '{1}' (incident {2}, started {3})", ["ja-JP"] = "現在の故障：{0}「{1}」（事象 {2}、開始 {3}）", ["pt-BR"] = "Falha atual: {0} '{1}' (incidente {2}, início {3})"
+        },
+        ["Wpf|AssistantFault_ReportCaseLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "案例：{0}（状态：{1}）", ["en-US"] = "Case: {0} (status: {1})", ["ja-JP"] = "ケース：{0}（状態：{1}）", ["pt-BR"] = "Caso: {0} (status: {1})"
+        },
+        ["Wpf|AssistantFault_ReportCaseConfirmed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已确认维修结果：实际原因「{0}」，解决方法「{1}」", ["en-US"] = "Confirmed repair result: actual cause '{0}', solution '{1}'", ["ja-JP"] = "確定済み修理結果：実際の原因「{0}」、対処方法「{1}」", ["pt-BR"] = "Resultado confirmado: causa real '{0}', solução '{1}'"
+        },
+        ["Wpf|AssistantFault_ReportAiSuggestion"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "AI 初步判断：{0}（置信度 {1:0%}，待确认）", ["en-US"] = "AI preliminary assessment: {0} (confidence {1:0%}, pending)", ["ja-JP"] = "AI 初期推定：{0}（信頼度 {1:0%}、未確認）", ["pt-BR"] = "Avaliação preliminar da IA: {0} (confiança {1:0%}, pendente)"
+        },
+        ["Wpf|AssistantFault_ReportAiInsufficient"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "AI 初步判断：证据不足，暂未确定原因（待确认）", ["en-US"] = "AI preliminary assessment: insufficient evidence, cause undetermined (pending)", ["ja-JP"] = "AI 初期推定：根拠不足のため原因未特定（未確認）", ["pt-BR"] = "Avaliação preliminar da IA: evidências insuficientes, causa indeterminada (pendente)"
+        },
+        ["Wpf|AssistantFault_ReportSimilarWithCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前故障与过去{0}个月内的{1}次「{2}」相似。", ["en-US"] = "Current fault is similar to {1} occurrence(s) of '{2}' in the past {0} month(s).", ["ja-JP"] = "現在の故障は過去 {0} か月間の「{2}」{1} 件と類似しています。", ["pt-BR"] = "A falha atual é similar a {1} ocorrência(s) de '{2}' nos últimos {0} mes(es)."
+        },
+        ["Wpf|AssistantFault_ReportSimilarNone"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "过去{0}个月内没有找到与「{1}」相似的历史故障。", ["en-US"] = "No historical faults similar to '{1}' found in the past {0} month(s).", ["ja-JP"] = "過去 {0} か月間に「{1}」と類似する過去の故障は見つかりませんでした。", ["pt-BR"] = "Nenhuma falha histórica similar a '{1}' encontrada nos últimos {0} mes(es)."
+        },
+        ["Wpf|AssistantFault_ReportConfirmedHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已确认的历史维修记录中：", ["en-US"] = "In confirmed historical repair records:", ["ja-JP"] = "確定済みの過去修理記録：", ["pt-BR"] = "Nos registros históricos confirmados:"
+        },
+        ["Wpf|AssistantFault_ReportConfirmedNone"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已确认的历史维修记录中暂无同类原因。", ["en-US"] = "No matching causes in confirmed historical repair records yet.", ["ja-JP"] = "確定済みの過去修理記録に同種の原因はまだありません。", ["pt-BR"] = "Ainda não há causas correspondentes nos registros confirmados."
+        },
+        ["Wpf|AssistantFault_ReportCauseLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "- {0}次为{1}", ["en-US"] = "- {0}× {1}", ["ja-JP"] = "- {0}件：{1}", ["pt-BR"] = "- {0}× {1}"
+        },
+        ["Wpf|AssistantFault_ReportLastWithDuration"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "上次同类故障发生在{0}，维修耗时{1}分钟。", ["en-US"] = "Last similar fault occurred on {0}, repair took {1} min.", ["ja-JP"] = "前回の同種故障は {0} に発生し、修理時間は {1} 分でした。", ["pt-BR"] = "A última falha similar ocorreu em {0}, reparo de {1} min."
+        },
+        ["Wpf|AssistantFault_ReportLastOnly"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "上次同类故障发生在{0}。", ["en-US"] = "Last similar fault occurred on {0}.", ["ja-JP"] = "前回の同種故障は {0} に発生しました。", ["pt-BR"] = "A última falha similar ocorreu em {0}."
+        },
+        ["Wpf|AssistantFault_ReportAverageDuration"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已确认历史案例 {0} 条，平均维修耗时 {1:0.#} 分钟。", ["en-US"] = "{0} confirmed historical case(s), average repair duration {1:0.#} min.", ["ja-JP"] = "確定済み過去ケース {0} 件、平均修理時間 {1:0.#} 分。", ["pt-BR"] = "{0} caso(s) histórico(s) confirmado(s), duração média {1:0.#} min."
+        },
+        ["Wpf|AssistantFault_ReportSimilarHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史相似案例：", ["en-US"] = "Similar historical cases:", ["ja-JP"] = "過去の類似ケース：", ["pt-BR"] = "Casos históricos similares:"
+        },
+        ["Wpf|AssistantFault_ReportSimilarConfirmed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "- {0} {1}（耗时{2}分钟，案例 {3}，相似度 {4:0%}）", ["en-US"] = "- {0} {1} ({2} min, case {3}, similarity {4:0%})", ["ja-JP"] = "- {0} {1}（所要 {2} 分、ケース {3}、類似度 {4:0%}）", ["pt-BR"] = "- {0} {1} ({2} min, caso {3}, similaridade {4:0%})"
+        },
+        ["Wpf|AssistantFault_ReportSimilarPending"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "- {0} {1}（{2}，案例 {3}，相似度 {4:0%}）", ["en-US"] = "- {0} {1} ({2}, case {3}, similarity {4:0%})", ["ja-JP"] = "- {0} {1}（{2}、ケース {3}、類似度 {4:0%}）", ["pt-BR"] = "- {0} {1} ({2}, caso {3}, similaridade {4:0%})"
+        },
+        ["Wpf|AssistantFault_ReportSimilarMore"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "（只显示最近 {0} 条）", ["en-US"] = "(Showing latest {0} only)", ["ja-JP"] = "（直近 {0} 件のみ表示）", ["pt-BR"] = "(Exibindo apenas os {0} mais recentes)"
+        },
+        ["Wpf|AssistantFault_ReportSuggestionsHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "排查建议：", ["en-US"] = "Troubleshooting suggestions:", ["ja-JP"] = "調査手順の提案：", ["pt-BR"] = "Sugestões de diagnóstico:"
+        },
+        ["Wpf|AssistantFault_ReportEvidenceHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障证据：", ["en-US"] = "Fault evidence:", ["ja-JP"] = "故障根拠：", ["pt-BR"] = "Evidências da falha:"
+        },
+        ["Wpf|AssistantFault_ReportManualsHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "相关手册：", ["en-US"] = "Related manuals:", ["ja-JP"] = "関連マニュアル：", ["pt-BR"] = "Manuais relacionados:"
+        },
+        ["Wpf|AssistantFault_ReportManualLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "- 《{0}》 {1}（文件：{2}）", ["en-US"] = "- \"{0}\" {1} (file: {2})", ["ja-JP"] = "- 『{0}』 {1}（ファイル：{2}）", ["pt-BR"] = "- \"{0}\" {1} (arquivo: {2})"
+        },
+        ["Wpf|AssistantFault_ReportFooter"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "（以上结论由 AI 根据历史维修记录自动生成，当前状态为待确认；维修完成后请记录实际原因与解决方法，经确认后才会转为正式维修经验。）", ["en-US"] = "(Generated by AI from historical repair records; status is pending. Please record the actual cause and solution after repair so it becomes confirmed experience.)", ["ja-JP"] = "（上記は過去の修理記録に基づきAIが自動生成した未確認の結論です。修理完了後に実際の原因と対処方法を記録し、確認後に正式な保全経験となります。）", ["pt-BR"] = "(Gerado por IA a partir do histórico; status pendente. Registre a causa real e a solução após o reparo para confirmação.)"
+        },
+        ["Wpf|AssistantFault_ReportRecordHint"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "记录维修结果：record_repair_result（case_id={0}）。", ["en-US"] = "Record repair result: record_repair_result (case_id={0}).", ["ja-JP"] = "修理結果の記録：record_repair_result（case_id={0}）。", ["pt-BR"] = "Registrar resultado: record_repair_result (case_id={0})."
+        },
+        ["Wpf|AssistantFault_ListEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修经验库里还没有故障案例{0}。", ["en-US"] = "No fault cases in the repair experience store{0}.", ["ja-JP"] = "保全経験ストアに故障ケースはまだありません{0}。", ["pt-BR"] = "Nenhum caso de falha na base de experiência{0}."
+        },
+        ["Wpf|AssistantFault_ListHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "故障案例（客户：{0}，共 {1} 条）{2}：", ["en-US"] = "Fault cases (customer: {0}, total {1}){2}:", ["ja-JP"] = "故障ケース（顧客：{0}、計 {1} 件）{2}：", ["pt-BR"] = "Casos de falha (cliente: {0}, total {1}){2}:"
+        },
+        ["Wpf|AssistantFault_ListFilterSuffix"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "（{0}）", ["en-US"] = " ({0})", ["ja-JP"] = "（{0}）", ["pt-BR"] = " ({0})"
+        },
+        ["Wpf|AssistantFault_ListFilterDevice"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备={0}", ["en-US"] = "device={0}", ["ja-JP"] = "設備={0}", ["pt-BR"] = "equipamento={0}"
+        },
+        ["Wpf|AssistantFault_ListFilterStatus"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "状态={0}", ["en-US"] = "status={0}", ["ja-JP"] = "状態={0}", ["pt-BR"] = "status={0}"
+        },
+        ["Wpf|AssistantFault_ListFilterJoiner"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "，", ["en-US"] = ", ", ["ja-JP"] = "、", ["pt-BR"] = ", "
+        },
+        ["Wpf|AssistantFault_ListItem"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}. {1}｜{2}｜{3}｜{4}｜首发：{5}｜实际原因：{6}｜耗时：{7}", ["en-US"] = "{0}. {1} | {2} | {3} | {4} | First-out: {5} | Cause: {6} | Duration: {7}", ["ja-JP"] = "{0}. {1}｜{2}｜{3}｜{4}｜初発：{5}｜原因：{6}｜所要：{7}", ["pt-BR"] = "{0}. {1} | {2} | {3} | {4} | Primeiro: {5} | Causa: {6} | Duração: {7}"
+        },
+        ["Wpf|AssistantFault_ListDurationSuffix"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}分钟", ["en-US"] = "{0} min", ["ja-JP"] = "{0}分", ["pt-BR"] = "{0} min"
+        },
+        ["Wpf|AssistantFault_VersionInitialKind"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "初始化", ["en-US"] = "Initialize", ["ja-JP"] = "初期化", ["pt-BR"] = "Inicialização"
+        },
+        ["Wpf|AssistantFault_VersionInitialSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "初始化维修经验库", ["en-US"] = "Initialize repair experience store", ["ja-JP"] = "保全経験ストアを初期化", ["pt-BR"] = "Inicializar base de experiência de reparo"
+        },
+        ["Wpf|AssistantFault_VersionConfirmKind"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "案例确认", ["en-US"] = "Case confirmed", ["ja-JP"] = "ケース確定", ["pt-BR"] = "Caso confirmado"
+        },
+        ["Wpf|AssistantFault_VersionConfirmSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "确认故障案例 {0}：{1}（{2}）", ["en-US"] = "Confirmed fault case {0}: {1} ({2})", ["ja-JP"] = "故障ケース {0} を確定：{1}（{2}）", ["pt-BR"] = "Caso de falha {0} confirmado: {1} ({2})"
+        },
+        ["Wpf|AssistantFault_MonthDaySameYear"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}月{1}日", ["en-US"] = "{0:D2}-{1:D2}", ["ja-JP"] = "{0}月{1}日", ["pt-BR"] = "{1:D2}/{0:D2}"
+        },
+        ["Wpf|AssistantFault_MonthDayWithYear"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}年{1}月{2}日", ["en-US"] = "{0}-{1:D2}-{2:D2}", ["ja-JP"] = "{0}年{1}月{2}日", ["pt-BR"] = "{2:D2}/{1:D2}/{0}"
+        },
+        ["Wpf|AssistantFault_ShortTimeFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "M月d日 HH:mm", ["en-US"] = "MM-dd HH:mm", ["ja-JP"] = "M月d日 HH:mm", ["pt-BR"] = "dd/MM HH:mm"
+        },
+        ["Wpf|AssistantAct_None"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "无", ["en-US"] = "None", ["ja-JP"] = "なし", ["pt-BR"] = "Nenhum"
+        },
+        ["Wpf|AssistantAct_Separator"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "；", ["en-US"] = "; ", ["ja-JP"] = "；", ["pt-BR"] = "; "
+        },
+        ["Wpf|AssistantAct_LevelRead"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "只读查询", ["en-US"] = "Read-only query", ["ja-JP"] = "読み取り専用照会", ["pt-BR"] = "Consulta somente leitura"
+        },
+        ["Wpf|AssistantAct_LevelRecord"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "自动执行并记录", ["en-US"] = "Auto-execute & log", ["ja-JP"] = "自動実行・記録", ["pt-BR"] = "Execução automática com registro"
+        },
+        ["Wpf|AssistantAct_LevelApprove"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "需要人工确认", ["en-US"] = "Requires manual approval", ["ja-JP"] = "手動承認が必要", ["pt-BR"] = "Requer aprovação manual"
+        },
+        ["Wpf|AssistantAct_LevelForbidden"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "禁止 AI 直接执行", ["en-US"] = "Forbidden for direct AI execution", ["ja-JP"] = "AIによる直接実行禁止", ["pt-BR"] = "Proibido para execução direta da IA"
+        },
+        ["Wpf|AssistantAct_KeywordAlarm"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警", ["en-US"] = "Alarm", ["ja-JP"] = "アラーム", ["pt-BR"] = "Alarme"
+        },
+        ["Wpf|AssistantAct_DbProductionLogs"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生产记录", ["en-US"] = "Production logs", ["ja-JP"] = "生産記録", ["pt-BR"] = "Registros de produção"
+        },
+        ["Wpf|AssistantAct_DbAlarmEvents"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警记录", ["en-US"] = "Alarm records", ["ja-JP"] = "アラーム記録", ["pt-BR"] = "Registros de alarme"
+        },
+        ["Wpf|AssistantAct_DbStatusTransitions"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "状态记录", ["en-US"] = "Status transitions", ["ja-JP"] = "状態遷移記録", ["pt-BR"] = "Registros de status"
+        },
+        ["Wpf|AssistantAct_DbWorkOrders"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单", ["en-US"] = "Work orders", ["ja-JP"] = "製造指図", ["pt-BR"] = "Ordens de produção"
+        },
+        ["Wpf|AssistantAct_DbDefectHistory"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺陷记录", ["en-US"] = "Defect records", ["ja-JP"] = "不良記録", ["pt-BR"] = "Registros de defeitos"
+        },
+        ["Wpf|AssistantAct_DbAuditLogs"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "审计记录", ["en-US"] = "Audit logs", ["ja-JP"] = "監査ログ", ["pt-BR"] = "Logs de auditoria"
+        },
+        ["Wpf|AssistantAct_DbDatasourceSnapshots"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据快照", ["en-US"] = "Data snapshots", ["ja-JP"] = "データスナップショット", ["pt-BR"] = "Snapshots de dados"
+        },
+        ["Wpf|AssistantAct_DbSnEvents"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "产品追溯", ["en-US"] = "Product traceability", ["ja-JP"] = "製品トレーサビリティ", ["pt-BR"] = "Rastreabilidade de produto"
+        },
+        ["Wpf|AssistantAct_DbQuality"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "质量数据", ["en-US"] = "Quality data", ["ja-JP"] = "品質データ", ["pt-BR"] = "Dados de qualidade"
+        },
+        ["Wpf|AssistantAct_ReasonProductionHistory"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生产历史数据默认禁止修改。", ["en-US"] = "Production history data is read-only by default.", ["ja-JP"] = "生産履歴データの変更は既定で禁止されています。", ["pt-BR"] = "Dados históricos de produção são somente leitura por padrão."
+        },
+        ["Wpf|AssistantAct_ReasonAlarmHistory"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警历史数据默认禁止修改。", ["en-US"] = "Alarm history data is read-only by default.", ["ja-JP"] = "アラーム履歴データの変更は既定で禁止されています。", ["pt-BR"] = "Dados históricos de alarme são somente leitura por padrão."
+        },
+        ["Wpf|AssistantAct_ReasonStatusHistory"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "状态历史数据默认禁止修改。", ["en-US"] = "Status history data is read-only by default.", ["ja-JP"] = "状態履歴データの変更は既定で禁止されています。", ["pt-BR"] = "Dados históricos de status são somente leitura por padrão."
+        },
+        ["Wpf|AssistantAct_ReasonDefectHistory"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "质量记录禁止修改。", ["en-US"] = "Quality records cannot be modified.", ["ja-JP"] = "品質記録の変更は禁止されています。", ["pt-BR"] = "Registros de qualidade não podem ser modificados."
+        },
+        ["Wpf|AssistantAct_ReasonAuditLogs"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "审计记录任何角色都不可通过 AI 修改。", ["en-US"] = "Audit logs cannot be modified via AI by any role.", ["ja-JP"] = "監査ログはどの権限でもAI経由で変更できません。", ["pt-BR"] = "Logs de auditoria não podem ser modificados via IA por nenhuma função."
+        },
+        ["Wpf|AssistantAct_ReasonSnapshots"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据快照默认禁止修改。", ["en-US"] = "Data snapshots are read-only by default.", ["ja-JP"] = "データスナップショットの変更は既定で禁止されています。", ["pt-BR"] = "Snapshots de dados são somente leitura por padrão."
+        },
+        ["Wpf|AssistantAct_ReasonSnEvents"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "产品追溯记录默认禁止修改。", ["en-US"] = "Product traceability records are read-only by default.", ["ja-JP"] = "製品トレーサビリティ記録の変更は既定で禁止されています。", ["pt-BR"] = "Registros de rastreabilidade são somente leitura por padrão."
+        },
+        ["Wpf|AssistantAct_ReasonQuality"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "质量记录禁止修改。", ["en-US"] = "Quality records cannot be modified.", ["ja-JP"] = "品質記録の変更は禁止されています。", ["pt-BR"] = "Registros de qualidade não podem ser modificados."
+        },
+        ["Wpf|AssistantAct_ReasonWorkOrders"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单需通过专用业务工具并按权限确认。", ["en-US"] = "Work orders must be updated through dedicated business tools with permission confirmation.", ["ja-JP"] = "製造指図は専用業務ツールから権限確認の上で操作してください。", ["pt-BR"] = "Ordens de produção devem ser alteradas por ferramentas dedicadas com confirmação de permissão."
+        },
+        ["Wpf|AssistantAct_ReasonDefaultReadOnly"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "AI 默认只读，通用 SQL 写入已停用。", ["en-US"] = "AI is read-only by default; generic SQL writes are disabled.", ["ja-JP"] = "AIは既定で読み取り専用のため、汎用SQL書き込みは無効です。", ["pt-BR"] = "A IA é somente leitura por padrão; gravações SQL genéricas estão desativadas."
+        },
+        ["Wpf|AssistantAct_ReasonUnknownDatabase"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不在可写入数据库白名单内。", ["en-US"] = "Not in the writable database allowlist.", ["ja-JP"] = "書き込み許可データベースのホワイトリストに含まれていません。", ["pt-BR"] = "Não está na lista de permissões de gravação."
+        },
+        ["Wpf|AssistantAct_ReasonApprovalRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "需要人工确认。", ["en-US"] = "Manual approval is required.", ["ja-JP"] = "手動承認が必要です。", ["pt-BR"] = "Aprovação manual obrigatória."
+        },
+        ["Wpf|AssistantAct_ReasonToolForbidden"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "该操作属于禁止等级。", ["en-US"] = "This action is in the forbidden tier.", ["ja-JP"] = "この操作は禁止レベルに該当します。", ["pt-BR"] = "Esta ação pertence ao nível proibido."
+        },
+        ["Wpf|AssistantAct_ApprovalUnavailable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "需要人工确认，但当前没有可用的确认界面，操作未执行。", ["en-US"] = "Manual approval is required, but no approval UI is available; action not executed.", ["ja-JP"] = "手動承認が必要ですが承認画面が利用できないため実行されませんでした。", ["pt-BR"] = "Aprovação manual necessária, mas nenhuma interface de aprovação está disponível; ação não executada."
+        },
+        ["Wpf|AssistantAct_ToolTitleMaintenanceOrder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修工单", ["en-US"] = "Maintenance order", ["ja-JP"] = "保全指示", ["pt-BR"] = "Ordem de manutenção"
+        },
+        ["Wpf|AssistantAct_ToolTitleMaintenanceNote"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修备注", ["en-US"] = "Maintenance note", ["ja-JP"] = "保全メモ", ["pt-BR"] = "Nota de manutenção"
+        },
+        ["Wpf|AssistantAct_ToolTitleQualityInvestigation"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "质量调查", ["en-US"] = "Quality investigation", ["ja-JP"] = "品質調査", ["pt-BR"] = "Investigação de qualidade"
+        },
+        ["Wpf|AssistantAct_ToolTitleAnalysisReport"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分析报告", ["en-US"] = "Analysis report", ["ja-JP"] = "分析レポート", ["pt-BR"] = "Relatório de análise"
+        },
+        ["Wpf|AssistantAct_ToolTitleFollowupTask"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "跟进任务", ["en-US"] = "Follow-up task", ["ja-JP"] = "フォローアップタスク", ["pt-BR"] = "Tarefa de acompanhamento"
+        },
+        ["Wpf|AssistantAct_ToolDescMaintenanceOrder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "为设备创建维修工单（工程师及以上可用）。属于需要审批的操作：执行前会弹出修改前后差异，用户确认后才写入。", ["en-US"] = "Create a maintenance order for a device (Engineer+ only). Requires approval: shows a before/after diff and writes only after confirmation.", ["ja-JP"] = "設備の保全指示を作成します（エンジニア以上）。承認が必要な操作であり、実行前に変更前後の差分を表示し確認後に書き込みます。", ["pt-BR"] = "Cria uma ordem de manutenção para um equipamento (Engenheiro+). Requer aprovação: exibe diferenças antes/depois e grava após confirmação."
+        },
+        ["Wpf|AssistantAct_ToolDescMaintenanceNote"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "给已有维修工单或设备追加一条备注（工程师及以上可用）。需要审批，执行前显示修改前后差异。", ["en-US"] = "Append a note to an existing maintenance order or device (Engineer+ only). Requires approval with before/after diff.", ["ja-JP"] = "既存の保全指示または設備にメモを追記します（エンジニア以上）。承認が必要で、実行前に差分を表示します。", ["pt-BR"] = "Adiciona uma nota a uma ordem de manutenção ou equipamento (Engenheiro+). Requer aprovação com visualização antes/depois."
+        },
+        ["Wpf|AssistantAct_ToolDescQualityInvestigation"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "为设备创建质量调查单（工程师及以上可用）。需要审批，执行前显示修改前后差异；同一设备同类待处理调查不会重复创建。", ["en-US"] = "Create a quality investigation for a device (Engineer+ only). Requires approval with before/after diff; avoids duplicate open investigations of the same type.", ["ja-JP"] = "設備の品質調査票を作成します（エンジニア以上）。承認が必要で、同一設備の同種未処理調査は重複作成しません。", ["pt-BR"] = "Cria uma investigação de qualidade para um equipamento (Engenheiro+). Requer aprovação; evita duplicatas abertas do mesmo tipo."
+        },
+        ["Wpf|AssistantAct_ToolDescAnalysisReport"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "保存一段分析结论为报告（自动执行并记录审计）。标题和内容必填。", ["en-US"] = "Save an analysis conclusion as a report (auto-executed and audited). Title and content are required.", ["ja-JP"] = "分析結論をレポートとして保存します（自動実行・監査記録）。タイトルと内容は必須です。", ["pt-BR"] = "Salva uma conclusão de análise como relatório (executado e auditado automaticamente). Título e conteúdo são obrigatórios."
+        },
+        ["Wpf|AssistantAct_ToolDescFollowupTask"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "创建一条跟进任务（工程师及以上可用）。需要审批，执行前显示修改前后差异。", ["en-US"] = "Create a follow-up task (Engineer+ only). Requires approval with before/after diff.", ["ja-JP"] = "フォローアップタスクを作成します（エンジニア以上）。承認が必要で、実行前に差分を表示します。", ["pt-BR"] = "Cria uma tarefa de acompanhamento (Engenheiro+). Requer aprovação com visualização antes/depois."
+        },
+        ["Wpf|AssistantAct_ParamDeviceDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备名或设备 Id。这台表示当前选中的设备。", ["en-US"] = "Device name or ID. 'this device' refers to the currently selected device.", ["ja-JP"] = "設備名または設備ID。「この設備」は選択中の設備を指します。", ["pt-BR"] = "Nome ou ID do equipamento. 'este equipamento' refere-se ao equipamento selecionado."
+        },
+        ["Wpf|AssistantAct_ParamTitleDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "标题，必填，例如 主轴异响。", ["en-US"] = "Title (required), e.g. Spindle abnormal noise.", ["ja-JP"] = "タイトル（必須）、例：主軸異音。", ["pt-BR"] = "Título (obrigatório), ex.: Ruído anormal no eixo."
+        },
+        ["Wpf|AssistantAct_ParamDescriptionDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "补充说明，可留空。", ["en-US"] = "Additional description, optional.", ["ja-JP"] = "補足説明、省略可。", ["pt-BR"] = "Descrição adicional, opcional."
+        },
+        ["Wpf|AssistantAct_ParamPriorityDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "优先级：低、普通、高、紧急；留空按普通。", ["en-US"] = "Priority: low, normal, high, urgent; defaults to normal.", ["ja-JP"] = "優先度：低・通常・高・緊急（省略時は通常）。", ["pt-BR"] = "Prioridade: baixa, normal, alta, urgente; padrão normal."
+        },
+        ["Wpf|AssistantAct_ParamOrderIdDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修工单号，例如 MO-20261222-001；与 device 二选一。", ["en-US"] = "Maintenance order ID, e.g. MO-20261222-001; provide either this or device.", ["ja-JP"] = "保全指示番号（例：MO-20261222-001）。device とどちらか一方を指定。", ["pt-BR"] = "ID da ordem de manutenção, ex.: MO-20261222-001; informe este ou device."
+        },
+        ["Wpf|AssistantAct_ParamNoteDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "备注内容，必填。", ["en-US"] = "Note content (required).", ["ja-JP"] = "メモ内容（必須）。", ["pt-BR"] = "Conteúdo da nota (obrigatório)."
+        },
+        ["Wpf|AssistantAct_ParamIssueDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "质量问题描述，必填。", ["en-US"] = "Quality issue description (required).", ["ja-JP"] = "品質問題の説明（必須）。", ["pt-BR"] = "Descrição do problema de qualidade (obrigatório)."
+        },
+        ["Wpf|AssistantAct_ParamSeverityDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "严重度：低、中、高；留空按中。", ["en-US"] = "Severity: low, medium, high; defaults to medium.", ["ja-JP"] = "重大度：低・中・高（省略時は中）。", ["pt-BR"] = "Severidade: baixa, média, alta; padrão média."
+        },
+        ["Wpf|AssistantAct_ParamReportContentDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报告正文或分析结论，必填。", ["en-US"] = "Report body or analysis conclusion (required).", ["ja-JP"] = "レポート本文または分析結論（必須）。", ["pt-BR"] = "Corpo do relatório ou conclusão da análise (obrigatório)."
+        },
+        ["Wpf|AssistantAct_ParamPeriodDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分析覆盖的时间范围，例如 今天、昨天、近7天；可留空。", ["en-US"] = "Time range covered by the analysis, e.g. today, yesterday, last 7 days; optional.", ["ja-JP"] = "分析対象期間（例：今日、昨日、直近7日）、省略可。", ["pt-BR"] = "Período coberto pela análise, ex.: hoje, ontem, últimos 7 dias; opcional."
+        },
+        ["Wpf|AssistantAct_ParamDueDateDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "截止日期，yyyy-MM-dd；可留空。", ["en-US"] = "Due date (yyyy-MM-dd), optional.", ["ja-JP"] = "期限（yyyy-MM-dd）、省略可。", ["pt-BR"] = "Data de vencimento (yyyy-MM-dd), opcional."
+        },
+        ["Wpf|AssistantAct_ParamAssigneeDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "负责人；可留空。", ["en-US"] = "Assignee, optional.", ["ja-JP"] = "担当者、省略可。", ["pt-BR"] = "Responsável, opcional."
+        },
+        ["Wpf|AssistantAct_TitleCreateMaintenanceOrder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "创建维修工单", ["en-US"] = "Create maintenance order", ["ja-JP"] = "保全指示を作成", ["pt-BR"] = "Criar ordem de manutenção"
+        },
+        ["Wpf|AssistantAct_TitleAddMaintenanceNote"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "添加维修备注", ["en-US"] = "Add maintenance note", ["ja-JP"] = "保全メモを追加", ["pt-BR"] = "Adicionar nota de manutenção"
+        },
+        ["Wpf|AssistantAct_TitleCreateQualityInvestigation"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "创建质量调查", ["en-US"] = "Create quality investigation", ["ja-JP"] = "品質調査を作成", ["pt-BR"] = "Criar investigação de qualidade"
+        },
+        ["Wpf|AssistantAct_TitleSaveAnalysisReport"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "保存分析报告", ["en-US"] = "Save analysis report", ["ja-JP"] = "分析レポートを保存", ["pt-BR"] = "Salvar relatório de análise"
+        },
+        ["Wpf|AssistantAct_TitleCreateFollowupTask"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "创建跟进任务", ["en-US"] = "Create follow-up task", ["ja-JP"] = "フォローアップタスクを作成", ["pt-BR"] = "Criar tarefa de acompanhamento"
+        },
+        ["Wpf|AssistantAct_TitleSqlWrite"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "执行 SQL 写入", ["en-US"] = "Execute SQL write", ["ja-JP"] = "SQL書き込みを実行", ["pt-BR"] = "Executar gravação SQL"
+        },
+        ["Wpf|AssistantAct_FieldOrderId"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单号", ["en-US"] = "Order ID", ["ja-JP"] = "指示番号", ["pt-BR"] = "ID da ordem"
+        },
+        ["Wpf|AssistantAct_FieldDevice"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备", ["en-US"] = "Device", ["ja-JP"] = "設備", ["pt-BR"] = "Equipamento"
+        },
+        ["Wpf|AssistantAct_FieldTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "标题", ["en-US"] = "Title", ["ja-JP"] = "タイトル", ["pt-BR"] = "Título"
+        },
+        ["Wpf|AssistantAct_FieldDescription"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "描述", ["en-US"] = "Description", ["ja-JP"] = "説明", ["pt-BR"] = "Descrição"
+        },
+        ["Wpf|AssistantAct_FieldPriority"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "优先级", ["en-US"] = "Priority", ["ja-JP"] = "優先度", ["pt-BR"] = "Prioridade"
+        },
+        ["Wpf|AssistantAct_FieldStatus"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "状态", ["en-US"] = "Status", ["ja-JP"] = "状態", ["pt-BR"] = "Status"
+        },
+        ["Wpf|AssistantAct_FieldNote"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "备注", ["en-US"] = "Note", ["ja-JP"] = "メモ", ["pt-BR"] = "Nota"
+        },
+        ["Wpf|AssistantAct_FieldInvestigationId"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "调查单号", ["en-US"] = "Investigation ID", ["ja-JP"] = "調査番号", ["pt-BR"] = "ID da investigação"
+        },
+        ["Wpf|AssistantAct_FieldIssue"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "问题", ["en-US"] = "Issue", ["ja-JP"] = "問題", ["pt-BR"] = "Problema"
+        },
+        ["Wpf|AssistantAct_FieldSeverity"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "严重度", ["en-US"] = "Severity", ["ja-JP"] = "重大度", ["pt-BR"] = "Severidade"
+        },
+        ["Wpf|AssistantAct_FieldReportId"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报告编号", ["en-US"] = "Report ID", ["ja-JP"] = "レポートID", ["pt-BR"] = "ID do relatório"
+        },
+        ["Wpf|AssistantAct_FieldReportTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报告标题", ["en-US"] = "Report title", ["ja-JP"] = "レポートタイトル", ["pt-BR"] = "Título do relatório"
+        },
+        ["Wpf|AssistantAct_FieldPeriod"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "时间范围", ["en-US"] = "Period", ["ja-JP"] = "期間", ["pt-BR"] = "Período"
+        },
+        ["Wpf|AssistantAct_FieldContent"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "内容", ["en-US"] = "Content", ["ja-JP"] = "内容", ["pt-BR"] = "Conteúdo"
+        },
+        ["Wpf|AssistantAct_FieldTaskId"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "任务号", ["en-US"] = "Task ID", ["ja-JP"] = "タスクID", ["pt-BR"] = "ID da tarefa"
+        },
+        ["Wpf|AssistantAct_FieldDueDate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "截止日期", ["en-US"] = "Due date", ["ja-JP"] = "期限", ["pt-BR"] = "Prazo"
+        },
+        ["Wpf|AssistantAct_FieldAssignee"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "负责人", ["en-US"] = "Assignee", ["ja-JP"] = "担当者", ["pt-BR"] = "Responsável"
+        },
+        ["Wpf|AssistantAct_StatusOpenMaintenance"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "待处理", ["en-US"] = "Pending", ["ja-JP"] = "未処理", ["pt-BR"] = "Pendente"
+        },
+        ["Wpf|AssistantAct_StatusOpenQuality"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "待调查", ["en-US"] = "Open", ["ja-JP"] = "調査待ち", ["pt-BR"] = "Em investigação"
+        },
+        ["Wpf|AssistantAct_StatusSaved"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已保存", ["en-US"] = "Saved", ["ja-JP"] = "保存済み", ["pt-BR"] = "Salvo"
+        },
+        ["Wpf|AssistantAct_SqlBefore"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "未执行", ["en-US"] = "Not executed", ["ja-JP"] = "未実行", ["pt-BR"] = "Não executado"
+        },
+        ["Wpf|AssistantAct_PriorityLow"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "低", ["en-US"] = "Low", ["ja-JP"] = "低", ["pt-BR"] = "Baixa"
+        },
+        ["Wpf|AssistantAct_PriorityNormal"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "普通", ["en-US"] = "Normal", ["ja-JP"] = "通常", ["pt-BR"] = "Normal"
+        },
+        ["Wpf|AssistantAct_PriorityHigh"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "高", ["en-US"] = "High", ["ja-JP"] = "高", ["pt-BR"] = "Alta"
+        },
+        ["Wpf|AssistantAct_PriorityUrgent"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "紧急", ["en-US"] = "Urgent", ["ja-JP"] = "緊急", ["pt-BR"] = "Urgente"
+        },
+        ["Wpf|AssistantAct_SeverityMedium"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "中", ["en-US"] = "Medium", ["ja-JP"] = "中", ["pt-BR"] = "Média"
+        },
+        ["Wpf|AssistantAct_ApprovalDialogTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "确认 AI 操作", ["en-US"] = "Confirm AI Action", ["ja-JP"] = "AI操作の確認", ["pt-BR"] = "Confirmar ação da IA"
+        },
+        ["Wpf|AssistantAct_PreviewHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "【{0}】需要人工确认", ["en-US"] = "[{0}] Requires Manual Approval", ["ja-JP"] = "【{0}】手動承認が必要です", ["pt-BR"] = "[{0}] Requer aprovação manual"
+        },
+        ["Wpf|AssistantAct_PreviewTarget"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "操作对象：{0}", ["en-US"] = "Target: {0}", ["ja-JP"] = "対象：{0}", ["pt-BR"] = "Alvo: {0}"
+        },
+        ["Wpf|AssistantAct_PreviewSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "说明：{0}", ["en-US"] = "Summary: {0}", ["ja-JP"] = "概要：{0}", ["pt-BR"] = "Resumo: {0}"
+        },
+        ["Wpf|AssistantAct_PreviewChangesHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "修改前 → 修改后：", ["en-US"] = "Before → After:", ["ja-JP"] = "変更前 → 変更後：", ["pt-BR"] = "Antes → Depois:"
+        },
+        ["Wpf|AssistantAct_PreviewConfirm"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "确认执行吗？点取消则不改动任何数据。", ["en-US"] = "Confirm execution? Click Cancel to make no changes.", ["ja-JP"] = "実行してよろしいですか？キャンセルするとデータは変更されません。", ["pt-BR"] = "Confirmar execução? Clique em Cancelar para não alterar nenhum dado."
+        },
+        ["Wpf|AssistantAct_PreviewNoChanges"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "（无字段变化）", ["en-US"] = "(No field changes)", ["ja-JP"] = "（項目変更なし）", ["pt-BR"] = "(Sem alterações)"
+        },
+        ["Wpf|AssistantAct_SummaryMaintenanceOrder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "为设备 {0} 创建维修工单：{1}", ["en-US"] = "Create maintenance order for {0}: {1}", ["ja-JP"] = "設備 {0} の保全指示を作成：{1}", ["pt-BR"] = "Criar ordem de manutenção para {0}: {1}"
+        },
+        ["Wpf|AssistantAct_SummaryMaintenanceNoteOrder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "为维修工单 {0} 追加备注", ["en-US"] = "Append note to maintenance order {0}", ["ja-JP"] = "保全指示 {0} にメモを追記", ["pt-BR"] = "Adicionar nota à ordem {0}"
+        },
+        ["Wpf|AssistantAct_SummaryMaintenanceNoteDevice"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "为设备 {0} 追加备注", ["en-US"] = "Append note to device {0}", ["ja-JP"] = "設備 {0} にメモを追記", ["pt-BR"] = "Adicionar nota ao equipamento {0}"
+        },
+        ["Wpf|AssistantAct_SummaryQualityInvestigation"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "为设备 {0} 创建质量调查：{1}", ["en-US"] = "Create quality investigation for {0}: {1}", ["ja-JP"] = "設備 {0} の品質調査を作成：{1}", ["pt-BR"] = "Criar investigação de qualidade para {0}: {1}"
+        },
+        ["Wpf|AssistantAct_SummaryAnalysisReport"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "保存分析报告：{0}", ["en-US"] = "Save analysis report: {0}", ["ja-JP"] = "分析レポートを保存：{0}", ["pt-BR"] = "Salvar relatório de análise: {0}"
+        },
+        ["Wpf|AssistantAct_SummaryFollowupTask"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "创建跟进任务：{0}", ["en-US"] = "Create follow-up task: {0}", ["ja-JP"] = "フォローアップタスクを作成：{0}", ["pt-BR"] = "Criar tarefa de acompanhamento: {0}"
+        },
+        ["Wpf|AssistantAct_MaintenanceOrderCreated"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已创建维修工单 {0}（设备：{1}，事项：{2}），状态：{3}。", ["en-US"] = "Created maintenance order {0} (device: {1}, item: {2}), status: {3}.", ["ja-JP"] = "保全指示 {0} を作成しました（設備：{1}、内容：{2}）、状態：{3}。", ["pt-BR"] = "Ordem de manutenção {0} criada (equipamento: {1}, item: {2}), status: {3}."
+        },
+        ["Wpf|AssistantAct_MaintenanceOrderDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修工单 {0} 已存在，未重复创建。", ["en-US"] = "Maintenance order {0} already exists; not duplicated.", ["ja-JP"] = "保全指示 {0} は既に存在するため重複作成しませんでした。", ["pt-BR"] = "Ordem de manutenção {0} já existe; não duplicada."
+        },
+        ["Wpf|AssistantAct_MaintenanceNoteAddedToOrder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已为维修工单 {0} 添加备注。", ["en-US"] = "Added note to maintenance order {0}.", ["ja-JP"] = "保全指示 {0} にメモを追加しました。", ["pt-BR"] = "Nota adicionada à ordem de manutenção {0}."
+        },
+        ["Wpf|AssistantAct_MaintenanceNoteAddedToDevice"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已为设备 {0} 添加备注。", ["en-US"] = "Added note to device {0}.", ["ja-JP"] = "設備 {0} にメモを追加しました。", ["pt-BR"] = "Nota adicionada ao equipamento {0}."
+        },
+        ["Wpf|AssistantAct_MaintenanceNoteDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "备注 {0} 已存在，未重复添加。", ["en-US"] = "Note {0} already exists; not duplicated.", ["ja-JP"] = "メモ {0} は既に存在するため重複追加しませんでした。", ["pt-BR"] = "Nota {0} já existe; não duplicada."
+        },
+        ["Wpf|AssistantAct_QualityInvestigationCreated"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已创建质量调查 {0}（设备：{1}，问题：{2}），状态：{3}。", ["en-US"] = "Created quality investigation {0} (device: {1}, issue: {2}), status: {3}.", ["ja-JP"] = "品質調査 {0} を作成しました（設備：{1}、問題：{2}）、状態：{3}。", ["pt-BR"] = "Investigação de qualidade {0} criada (equipamento: {1}, problema: {2}), status: {3}."
+        },
+        ["Wpf|AssistantAct_QualityInvestigationExists"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "该设备已有同类待处理质量调查 {0}，未重复创建。", ["en-US"] = "Device already has an open quality investigation of the same type ({0}); not duplicated.", ["ja-JP"] = "この設備には同種の未処理品質調査 {0} が既に存在します。", ["pt-BR"] = "O equipamento já possui investigação aberta do mesmo tipo ({0}); não duplicada."
+        },
+        ["Wpf|AssistantAct_QualityInvestigationDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "质量调查 {0} 已存在，未重复创建。", ["en-US"] = "Quality investigation {0} already exists; not duplicated.", ["ja-JP"] = "品質調査 {0} は既に存在します。", ["pt-BR"] = "Investigação {0} já existe; não duplicada."
+        },
+        ["Wpf|AssistantAct_AnalysisReportSaved"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已保存分析报告 {0}：{1}。", ["en-US"] = "Saved analysis report {0}: {1}.", ["ja-JP"] = "分析レポート {0} を保存しました：{1}。", ["pt-BR"] = "Relatório de análise {0} salvo: {1}."
+        },
+        ["Wpf|AssistantAct_AnalysisReportDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分析报告 {0} 已保存过，未重复保存。", ["en-US"] = "Analysis report {0} was already saved; not duplicated.", ["ja-JP"] = "分析レポート {0} は既に保存済みです。", ["pt-BR"] = "Relatório {0} já foi salvo; não duplicado."
+        },
+        ["Wpf|AssistantAct_FollowupTaskCreated"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已创建跟进任务 {0}：{1}。", ["en-US"] = "Created follow-up task {0}: {1}.", ["ja-JP"] = "フォローアップタスク {0} を作成しました：{1}。", ["pt-BR"] = "Tarefa de acompanhamento {0} criada: {1}."
+        },
+        ["Wpf|AssistantAct_FollowupTaskDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "跟进任务 {0} 已存在，未重复创建。", ["en-US"] = "Follow-up task {0} already exists; not duplicated.", ["ja-JP"] = "フォローアップタスク {0} は既に存在します。", ["pt-BR"] = "Tarefa {0} já existe; não duplicada."
+        },
+        ["Wpf|AssistantAct_DuplicateNotExecuted"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "重复操作未执行：{0}", ["en-US"] = "Duplicate action not executed: {0}", ["ja-JP"] = "重複操作は実行されませんでした：{0}", ["pt-BR"] = "Ação duplicada não executada: {0}"
+        },
+        ["Wpf|AssistantAct_ActionCancelled"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "用户已取消「{0}」，数据库没有改动。", ["en-US"] = "User cancelled '{0}'; database unchanged.", ["ja-JP"] = "ユーザーが「{0}」をキャンセルしました。データベースは変更されていません。", ["pt-BR"] = "Usuário cancelou '{0}'; banco de dados inalterado."
+        },
+        ["Wpf|AssistantAct_ActionForbidden"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "这项操作禁止 AI 直接执行：{0}。", ["en-US"] = "This action is forbidden for direct AI execution: {0}.", ["ja-JP"] = "この操作はAIによる直接実行が禁止されています：{0}。", ["pt-BR"] = "Esta ação é proibida para execução direta da IA: {0}."
+        },
+        ["Wpf|AssistantAct_ToolForbidden"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "这项操作禁止 AI 直接执行：{0}（{1}）", ["en-US"] = "This action is forbidden for direct AI execution: {0} ({1})", ["ja-JP"] = "この操作はAIによる直接実行が禁止されています：{0}（{1}）", ["pt-BR"] = "Ação proibida para execução direta da IA: {0} ({1})"
+        },
+        ["Wpf|AssistantAct_ActionNoPermission"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前账号没有权限执行这项写入。", ["en-US"] = "Current account does not have permission to perform this write.", ["ja-JP"] = "現在のアカウントにはこの書き込みを実行する権限がありません。", ["pt-BR"] = "A conta atual não tem permissão para executar esta gravação."
+        },
+        ["Wpf|AssistantAct_ActionNotConfigured"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "这项操作没有配置。", ["en-US"] = "This action is not configured.", ["ja-JP"] = "この操作は設定されていません。", ["pt-BR"] = "Esta ação não está configurada."
+        },
+        ["Wpf|AssistantAct_ActionFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "操作执行失败，数据没有写入。", ["en-US"] = "Action execution failed; no data was written.", ["ja-JP"] = "操作の実行に失敗し、データは書き込まれませんでした。", ["pt-BR"] = "Falha na execução da ação; nenhum dado gravado."
+        },
+        ["Wpf|AssistantAct_SqlWriteForbidden"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "AI 默认只读，不能直接写入数据库 {0}。{1}", ["en-US"] = "AI is read-only by default and cannot write directly to database {0}. {1}", ["ja-JP"] = "AIは既定で読み取り専用のため、データベース {0} へ直接書き込めません。{1}", ["pt-BR"] = "A IA é somente leitura por padrão e não pode gravar diretamente no banco {0}. {1}"
+        },
+        ["Wpf|AssistantAct_DeviceRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺少设备名称。", ["en-US"] = "Device name is required.", ["ja-JP"] = "設備名が必要です。", ["pt-BR"] = "Nome do equipamento obrigatório."
+        },
+        ["Wpf|AssistantAct_DeviceNotFound"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "找不到设备：{0}。", ["en-US"] = "Device not found: {0}.", ["ja-JP"] = "設備が見つかりません：{0}。", ["pt-BR"] = "Equipamento não encontrado: {0}."
+        },
+        ["Wpf|AssistantAct_TitleRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺少标题。", ["en-US"] = "Title is required.", ["ja-JP"] = "タイトルが必要です。", ["pt-BR"] = "Título obrigatório."
+        },
+        ["Wpf|AssistantAct_TitleTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "标题太长（最多 {0} 个字符）。", ["en-US"] = "Title is too long (max {0} characters).", ["ja-JP"] = "タイトルが長すぎます（最大 {0} 文字）。", ["pt-BR"] = "Título muito longo (máx. {0} caracteres)."
+        },
+        ["Wpf|AssistantAct_DescriptionTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "说明太长（最多 {0} 个字符）。", ["en-US"] = "Description is too long (max {0} characters).", ["ja-JP"] = "説明が長すぎます（最大 {0} 文字）。", ["pt-BR"] = "Descrição muito longa (máx. {0} caracteres)."
+        },
+        ["Wpf|AssistantAct_NoteRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺少备注内容。", ["en-US"] = "Note content is required.", ["ja-JP"] = "メモ内容が必要です。", ["pt-BR"] = "Conteúdo da nota obrigatório."
+        },
+        ["Wpf|AssistantAct_NoteTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "备注太长（最多 {0} 个字符）。", ["en-US"] = "Note is too long (max {0} characters).", ["ja-JP"] = "メモが長すぎます（最大 {0} 文字）。", ["pt-BR"] = "Nota muito longa (máx. {0} caracteres)."
+        },
+        ["Wpf|AssistantAct_NoteTargetRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请提供维修工单号（order_id）或设备（device）。", ["en-US"] = "Please provide a maintenance order ID (order_id) or device.", ["ja-JP"] = "保全指示番号（order_id）または設備（device）を指定してください。", ["pt-BR"] = "Informe o ID da ordem (order_id) ou o equipamento (device)."
+        },
+        ["Wpf|AssistantAct_MaintenanceOrderNotFound"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "找不到维修工单：{0}。", ["en-US"] = "Maintenance order not found: {0}.", ["ja-JP"] = "保全指示が見つかりません：{0}。", ["pt-BR"] = "Ordem de manutenção não encontrada: {0}."
+        },
+        ["Wpf|AssistantAct_MaintenanceOrderClosed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修工单 {0} 已关闭，不能追加备注。", ["en-US"] = "Maintenance order {0} is closed and cannot accept notes.", ["ja-JP"] = "保全指示 {0} はクローズ済みのためメモを追記できません。", ["pt-BR"] = "A ordem {0} está fechada e não aceita notas."
+        },
+        ["Wpf|AssistantAct_PriorityInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "优先级只能是 低 / 普通 / 高 / 紧急。", ["en-US"] = "Priority must be low / normal / high / urgent.", ["ja-JP"] = "優先度は 低 / 通常 / 高 / 緊急 のいずれかを指定してください。", ["pt-BR"] = "A prioridade deve ser baixa / normal / alta / urgente."
+        },
+        ["Wpf|AssistantAct_IssueRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺少质量问题描述。", ["en-US"] = "Quality issue description is required.", ["ja-JP"] = "品質問題の説明が必要です。", ["pt-BR"] = "Descrição do problema obrigatória."
+        },
+        ["Wpf|AssistantAct_IssueTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "质量问题描述太长（最多 {0} 个字符）。", ["en-US"] = "Quality issue description is too long (max {0} characters).", ["ja-JP"] = "品質問題の説明が長すぎます（最大 {0} 文字）。", ["pt-BR"] = "Descrição do problema muito longa (máx. {0} caracteres)."
+        },
+        ["Wpf|AssistantAct_SeverityInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "严重度只能是 低 / 中 / 高。", ["en-US"] = "Severity must be low / medium / high.", ["ja-JP"] = "重大度は 低 / 中 / 高 のいずれかを指定してください。", ["pt-BR"] = "A severidade deve ser baixa / média / alta."
+        },
+        ["Wpf|AssistantAct_ReportTitleRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺少报告标题。", ["en-US"] = "Report title is required.", ["ja-JP"] = "レポートタイトルが必要です。", ["pt-BR"] = "Título do relatório obrigatório."
+        },
+        ["Wpf|AssistantAct_ReportContentRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺少报告内容。", ["en-US"] = "Report content is required.", ["ja-JP"] = "レポート内容が必要です。", ["pt-BR"] = "Conteúdo do relatório obrigatório."
+        },
+        ["Wpf|AssistantAct_ReportTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报告太长（最多 {0} 个字符）。", ["en-US"] = "Report is too long (max {0} characters).", ["ja-JP"] = "レポートが長すぎます（最大 {0} 文字）。", ["pt-BR"] = "Relatório muito longo (máx. {0} caracteres)."
+        },
+        ["Wpf|AssistantAct_TaskTitleRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺少任务标题。", ["en-US"] = "Task title is required.", ["ja-JP"] = "タスクタイトルが必要です。", ["pt-BR"] = "Título da tarefa obrigatório."
+        },
+        ["Wpf|AssistantAct_DueDateInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "截止日期格式不对，请用 yyyy-MM-dd。", ["en-US"] = "Invalid due date format; please use yyyy-MM-dd.", ["ja-JP"] = "期限の形式が不正です。yyyy-MM-dd 形式で指定してください。", ["pt-BR"] = "Formato de prazo inválido; use yyyy-MM-dd."
+        },
+        ["Wpf|AssistantAct_AssigneeTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "负责人太长（最多 {0} 个字符）。", ["en-US"] = "Assignee is too long (max {0} characters).", ["ja-JP"] = "担当者名が長すぎます（最大 {0} 文字）。", ["pt-BR"] = "Nome do responsável muito longo (máx. {0} caracteres)."
+        },
+        ["Wpf|AssistantEv_Output"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "产量", ["en-US"] = "Output", ["ja-JP"] = "出来高", ["pt-BR"] = "Produção"
+        },
+        ["Wpf|AssistantEv_OkCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "合格数", ["en-US"] = "OK count", ["ja-JP"] = "良品数", ["pt-BR"] = "Qtd OK"
+        },
+        ["Wpf|AssistantEv_NgCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不良数", ["en-US"] = "NG count", ["ja-JP"] = "不良数", ["pt-BR"] = "Qtd NG"
+        },
+        ["Wpf|AssistantEv_QualityRate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "良品率", ["en-US"] = "Quality rate", ["ja-JP"] = "良品率", ["pt-BR"] = "Taxa de qualidade"
+        },
+        ["Wpf|AssistantEv_PerformanceRate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "性能率", ["en-US"] = "Performance rate", ["ja-JP"] = "性能率", ["pt-BR"] = "Taxa de desempenho"
+        },
+        ["Wpf|AssistantEv_AvailabilityRate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "开动率", ["en-US"] = "Availability rate", ["ja-JP"] = "稼働率", ["pt-BR"] = "Taxa de disponibilidade"
+        },
+        ["Wpf|AssistantEv_Oee"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "综合 OEE", ["en-US"] = "Overall OEE", ["ja-JP"] = "総合 OEE", ["pt-BR"] = "OEE Geral"
+        },
+        ["Wpf|AssistantEv_RunTime"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "运行时间", ["en-US"] = "Run time", ["ja-JP"] = "稼働時間", ["pt-BR"] = "Tempo de operação"
+        },
+        ["Wpf|AssistantEv_AlarmTime"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警时长", ["en-US"] = "Alarm duration", ["ja-JP"] = "アラーム時間", ["pt-BR"] = "Duração de alarme"
+        },
+        ["Wpf|AssistantEv_PausedTime"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "待机时长", ["en-US"] = "Standby duration", ["ja-JP"] = "待機時間", ["pt-BR"] = "Duração em espera"
+        },
+        ["Wpf|AssistantEv_OfflineTime"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "离线时长", ["en-US"] = "Offline duration", ["ja-JP"] = "オフライン時間", ["pt-BR"] = "Duração offline"
+        },
+        ["Wpf|AssistantEv_Downtime"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "停机时长", ["en-US"] = "Downtime", ["ja-JP"] = "停止時間", ["pt-BR"] = "Tempo de parada"
+        },
+        ["Wpf|AssistantEv_AlarmCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警次数", ["en-US"] = "Alarm count", ["ja-JP"] = "アラーム回数", ["pt-BR"] = "Contagem de alarmes"
+        },
+        ["Wpf|AssistantEv_DefectCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "缺陷数", ["en-US"] = "Defect count", ["ja-JP"] = "不良数", ["pt-BR"] = "Contagem de defeitos"
+        },
+        ["Wpf|AssistantEv_TargetCycle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "目标产能", ["en-US"] = "Target capacity", ["ja-JP"] = "目標能力", ["pt-BR"] = "Capacidade-alvo"
+        },
+        ["Wpf|AssistantEv_PeriodOverPeriod"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "环比", ["en-US"] = "Period-over-period", ["ja-JP"] = "前期間比", ["pt-BR"] = "Período a período"
+        },
+        ["Wpf|AssistantEv_YearOverYear"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "同比", ["en-US"] = "Year-over-year", ["ja-JP"] = "前年同期比", ["pt-BR"] = "Ano a ano"
+        },
+        ["Wpf|AssistantEv_PercentChange"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "百分比变化", ["en-US"] = "Percent change", ["ja-JP"] = "変化率(%)", ["pt-BR"] = "Variação percentual"
+        },
+        ["Wpf|AssistantEv_PercentagePointChange"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "百分点变化", ["en-US"] = "Percentage point change", ["ja-JP"] = "ポイント差", ["pt-BR"] = "Variação em p.p."
+        },
+        ["Wpf|AssistantEv_OeeLoss"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "OEE 损失", ["en-US"] = "OEE loss", ["ja-JP"] = "OEE 損失", ["pt-BR"] = "Perda de OEE"
+        },
+        ["Wpf|AssistantEv_CapacityLoss"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "产能损失", ["en-US"] = "Capacity loss", ["ja-JP"] = "能力損失", ["pt-BR"] = "Perda de capacidade"
+        },
+        ["Wpf|AssistantEv_Mtbf"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "平均故障时间", ["en-US"] = "MTBF", ["ja-JP"] = "MTBF", ["pt-BR"] = "MTBF"
+        },
+        ["Wpf|AssistantEv_Mttr"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "平均修复时间", ["en-US"] = "MTTR", ["ja-JP"] = "MTTR", ["pt-BR"] = "MTTR"
+        },
+        ["Wpf|AssistantEv_Rank"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "排名", ["en-US"] = "Rank", ["ja-JP"] = "順位", ["pt-BR"] = "Ranking"
+        },
+        ["Wpf|AssistantEv_Trend"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "趋势变化", ["en-US"] = "Trend", ["ja-JP"] = "トレンド", ["pt-BR"] = "Tendência"
+        },
+        ["Wpf|AssistantEv_ShiftComparison"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次对比", ["en-US"] = "Shift comparison", ["ja-JP"] = "シフト比較", ["pt-BR"] = "Comparação de turnos"
+        },
+        ["Wpf|AssistantEv_UnitPiece"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "件", ["en-US"] = "pcs", ["ja-JP"] = "個", ["pt-BR"] = "pçs"
+        },
+        ["Wpf|AssistantEv_UnitPercentagePoint"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "个百分点", ["en-US"] = "pp", ["ja-JP"] = "pt", ["pt-BR"] = "p.p."
+        },
+        ["Wpf|AssistantEv_UnitHour"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "小时", ["en-US"] = "h", ["ja-JP"] = "時間", ["pt-BR"] = "h"
+        },
+        ["Wpf|AssistantEv_UnitMinute"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分钟", ["en-US"] = "min", ["ja-JP"] = "分", ["pt-BR"] = "min"
+        },
+        ["Wpf|AssistantEv_UnitCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "次", ["en-US"] = "times", ["ja-JP"] = "回", ["pt-BR"] = "vezes"
+        },
+        ["Wpf|AssistantEv_UnitRank"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "名", ["en-US"] = "#", ["ja-JP"] = "位", ["pt-BR"] = "º"
+        },
+        ["Wpf|AssistantEv_UnitPiecesPerHour"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "件/小时", ["en-US"] = "pcs/h", ["ja-JP"] = "個/時", ["pt-BR"] = "pçs/h"
+        },
+        ["Wpf|AssistantKnow_ToolTitleSearch"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "知识库检索", ["en-US"] = "Knowledge search", ["ja-JP"] = "ナレッジ検索", ["pt-BR"] = "Busca na base de conhecimento"
+        },
+        ["Wpf|AssistantKnow_ToolDescSearch"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检索本机设备知识库（已导入的 PDF、DOCX、XLSX、TXT、MD 技术资料）：按关键词查找相关片段，返回文件名称、页码或章节等出处。用户问到设备手册、PLC 报警代码、电气/气动原理图说明、维修记录、SOP、FMEA、点检表、备件清单、验收文件、工艺参数等资料内容时调用；可带设备、型号、版本缩小范围。回答必须注明资料出处（文件名称和页码或章节），资料里没有的内容不要编造。", ["en-US"] = "Search the local device knowledge base (imported PDF, DOCX, XLSX, TXT, MD technical manuals): find matching excerpts by keywords with file name, page, or section citations. Call when asked about device manuals, PLC alarm codes, electrical/pneumatic schematics, repair records, SOP, FMEA, inspection checklists, spare parts, acceptance docs, or process parameters; filter by device, model, or version. Always cite sources and do not fabricate content not in the manuals.", ["ja-JP"] = "ローカル設備ナレッジベース（PDF/DOCX/XLSX/TXT/MD）を検索し、キーワードに一致する箇所とファイル名・ページ・章の出典を返します。設備マニュアル、PLCアラームコード、電気/空圧図、修理記録、SOP、FMEA、点検表、予備品リスト、検収書、工程パラメータの質問時に呼び出してください。必ず出典を明記し、資料にない内容は推測しないでください。", ["pt-BR"] = "Pesquisa na base de conhecimento local (PDF, DOCX, XLSX, TXT, MD): encontra trechos por palavras-chave com citação de arquivo, página ou seção. Use para manuais, códigos de alarme PLC, esquemas, registros de reparo, SOP, FMEA, checklists, peças, aceitação ou parâmetros. Sempre cite a fonte e não invente conteúdo."
+        },
+        ["Wpf|AssistantKnow_ToolTitleList"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "知识库目录", ["en-US"] = "Knowledge catalog", ["ja-JP"] = "ナレッジ一覧", ["pt-BR"] = "Catálogo de conhecimento"
+        },
+        ["Wpf|AssistantKnow_ToolDescList"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "列出本机设备知识库已导入的资料：标题、文件名称、资料类型、适用设备、设备型号、资料版本和索引片段数；可按设备、型号、版本、资料类型筛选。只读。", ["en-US"] = "List imported documents in the local device knowledge base: title, file name, doc type, device, model, version, and chunk count; filterable by device, model, version, and doc type. Read-only.", ["ja-JP"] = "ローカル設備ナレッジベースに登録済みの資料一覧（タイトル・ファイル名・資料種別・対象設備・型式・バージョン・チャンク数）を表示します。絞り込み可能。読み取り専用。", ["pt-BR"] = "Lista documentos importados na base de conhecimento: título, arquivo, tipo, equipamento, modelo, versão e trechos; filtrável. Somente leitura."
+        },
+        ["Wpf|AssistantKnow_ToolTitleImport"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导入知识库资料", ["en-US"] = "Import knowledge manual", ["ja-JP"] = "ナレッジ資料取込", ["pt-BR"] = "Importar documento"
+        },
+        ["Wpf|AssistantKnow_ToolDescImport"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "把本机的一份技术资料导入设备知识库（支持 PDF、DOCX、XLSX、TXT、MD），解析后按章节和设备切分并建立全文索引。需要提供文件路径，建议同时给出设备、型号、版本和资料类型，便于后续按设备检索。", ["en-US"] = "Import a local technical document (PDF, DOCX, XLSX, TXT, MD) into the device knowledge base, split by section/device and index for full-text search. Provide file path, and optionally device, model, version, and doc type.", ["ja-JP"] = "ローカルの技術資料（PDF/DOCX/XLSX/TXT/MD）を設備ナレッジベースに取り込み、章・設備単位で分割して全文索引を作成します。", ["pt-BR"] = "Importa um documento técnico local (PDF, DOCX, XLSX, TXT, MD) para a base de conhecimento, indexando por seção e equipamento."
+        },
+        ["Wpf|AssistantKnow_ToolTitleDelete"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "删除知识库资料", ["en-US"] = "Delete knowledge manual", ["ja-JP"] = "ナレッジ資料削除", ["pt-BR"] = "Excluir documento"
+        },
+        ["Wpf|AssistantKnow_ToolDescDelete"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "按文档 ID 或文件名称删除设备知识库里的一份资料，同时清除它的全部索引片段；需要人工确认。", ["en-US"] = "Delete a document from the device knowledge base by ID or file name along with all its indexed chunks; requires manual approval.", ["ja-JP"] = "ドキュメントIDまたはファイル名を指定してナレッジ資料と全索引チャンクを削除します。手動承認が必要です。", ["pt-BR"] = "Exclui um documento da base de conhecimento por ID ou nome de arquivo e todos os seus trechos; requer aprovação manual."
+        },
+        ["Wpf|AssistantKnow_ParamQueryDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检索关键词，尽量简短具体，例如“气压低报警”“夹具超时 E-1023”。", ["en-US"] = "Search keywords, keep short and specific, e.g. 'low air pressure alarm' or 'fixture timeout E-1023'.", ["ja-JP"] = "検索キーワード（例：「空気圧低下」「クランプタイムアウト E-1023」）。", ["pt-BR"] = "Palavras-chave de busca, curtas e específicas, ex.: 'alarme baixa pressão'."
+        },
+        ["Wpf|AssistantKnow_ParamDeviceDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "适用设备名，可留空；这台表示当前选中的设备。", ["en-US"] = "Applicable device name, optional; 'this device' refers to the currently selected device.", ["ja-JP"] = "対象設備名（省略可）。「この設備」は選択中の設備を指します。", ["pt-BR"] = "Nome do equipamento aplicável, opcional; 'este equipamento' refere-se ao selecionado."
+        },
+        ["Wpf|AssistantKnow_ParamModelDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备型号，例如 IRB 6700，可留空。", ["en-US"] = "Device model, e.g. IRB 6700, optional.", ["ja-JP"] = "設備型式（例：IRB 6700）、省略可。", ["pt-BR"] = "Modelo do equipamento, ex.: IRB 6700, opcional."
+        },
+        ["Wpf|AssistantKnow_ParamVersionDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "资料版本，例如 V2.1，可留空。", ["en-US"] = "Document version, e.g. V2.1, optional.", ["ja-JP"] = "資料バージョン（例：V2.1）、省略可。", ["pt-BR"] = "Versão do documento, ex.: V2.1, opcional."
+        },
+        ["Wpf|AssistantKnow_ParamDocTypeDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "资料类型，例如 PLC 报警代码表、ABB 机器人手册、电气原理图、机械使用手册、气动原理图、维修记录、SOP、FMEA、点检表、备件清单、设备验收文件、工艺参数说明；可留空。", ["en-US"] = "Document type, e.g. PLC alarm table, ABB robot manual, electrical schematic, mechanical manual, pneumatic schematic, maintenance record, SOP, FMEA, inspection checklist, spare parts list, acceptance doc, process parameters; optional.", ["ja-JP"] = "資料種別（例：PLCアラーム表、ロボットマニュアル、電気図、機械マニュアル、空圧図、修理記録、SOP、FMEA、点検表、予備品表、検収書、工程パラメータ）、省略可。", ["pt-BR"] = "Tipo de documento, ex.: tabela de alarmes PLC, manual de robô, esquema elétrico, manual mecânico, pneumático, histórico, SOP, FMEA, checklist, peças, aceitação, parâmetros; opcional."
+        },
+        ["Wpf|AssistantKnow_ParamPathDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "要导入的本机文件完整路径，支持 PDF、DOCX、XLSX、TXT、MD。", ["en-US"] = "Full local file path to import (PDF, DOCX, XLSX, TXT, MD).", ["ja-JP"] = "取り込むローカルファイルのフルパス（PDF/DOCX/XLSX/TXT/MD）。", ["pt-BR"] = "Caminho completo do arquivo local a importar (PDF, DOCX, XLSX, TXT, MD)."
+        },
+        ["Wpf|AssistantKnow_ParamTitleDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "资料标题，可留空，默认用文件名。", ["en-US"] = "Document title, optional; defaults to file name.", ["ja-JP"] = "資料タイトル（省略時はファイル名）。", ["pt-BR"] = "Título do documento, opcional; padrão é o nome do arquivo."
+        },
+        ["Wpf|AssistantKnow_ParamIdDesc"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "文档 ID，或文件名称 / 标题。", ["en-US"] = "Document ID, file name, or title.", ["ja-JP"] = "ドキュメントID、ファイル名、またはタイトル。", ["pt-BR"] = "ID do documento, nome do arquivo ou título."
+        },
+        ["Wpf|AssistantKnow_DocTypeOther"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "其他资料", ["en-US"] = "Other manual", ["ja-JP"] = "その他資料", ["pt-BR"] = "Outro documento"
+        },
+        ["Wpf|AssistantKnow_DocTypePlcAlarmTable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "PLC 报警代码表", ["en-US"] = "PLC alarm code table", ["ja-JP"] = "PLCアラームコード表", ["pt-BR"] = "Tabela de códigos de alarme PLC"
+        },
+        ["Wpf|AssistantKnow_DocTypeRobotManual"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "ABB 机器人手册", ["en-US"] = "ABB robot manual", ["ja-JP"] = "ABBロボットマニュアル", ["pt-BR"] = "Manual de robô ABB"
+        },
+        ["Wpf|AssistantKnow_DocTypeElectricalSchematic"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "电气原理图", ["en-US"] = "Electrical schematic", ["ja-JP"] = "電気回路図", ["pt-BR"] = "Esquema elétrico"
+        },
+        ["Wpf|AssistantKnow_DocTypeMechanicalManual"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "机械使用手册", ["en-US"] = "Mechanical manual", ["ja-JP"] = "機械取扱説明書", ["pt-BR"] = "Manual mecânico"
+        },
+        ["Wpf|AssistantKnow_DocTypePneumaticSchematic"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "气动原理图", ["en-US"] = "Pneumatic schematic", ["ja-JP"] = "空圧回路図", ["pt-BR"] = "Esquema pneumático"
+        },
+        ["Wpf|AssistantKnow_DocTypeMaintenanceRecord"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "维修记录", ["en-US"] = "Maintenance record", ["ja-JP"] = "保全記録", ["pt-BR"] = "Registro de manutenção"
+        },
+        ["Wpf|AssistantKnow_DocTypeAcceptanceDocument"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备验收文件", ["en-US"] = "Acceptance document", ["ja-JP"] = "設備検収書", ["pt-BR"] = "Documento de aceitação"
+        },
+        ["Wpf|AssistantKnow_DocTypeInspectionChecklist"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "点检表", ["en-US"] = "Inspection checklist", ["ja-JP"] = "点検表", ["pt-BR"] = "Checklist de inspeção"
+        },
+        ["Wpf|AssistantKnow_DocTypeSparePartsList"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "备件清单", ["en-US"] = "Spare parts list", ["ja-JP"] = "予備品リスト", ["pt-BR"] = "Lista de peças de reposição"
+        },
+        ["Wpf|AssistantKnow_DocTypeProcessParameter"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工艺参数说明", ["en-US"] = "Process parameter spec", ["ja-JP"] = "工程パラメータ仕様", ["pt-BR"] = "Especificação de parâmetros"
+        },
+        ["Wpf|AssistantKnow_DocListSep"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "、", ["en-US"] = ", ", ["ja-JP"] = "、", ["pt-BR"] = ", "
+        },
+        ["Wpf|AssistantKnow_NotConfigured"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备知识库没有配置。", ["en-US"] = "Device knowledge base is not configured.", ["ja-JP"] = "設備ナレッジベースが設定されていません。", ["pt-BR"] = "A base de conhecimento não está configurada."
+        },
+        ["Wpf|AssistantKnow_ImportPathRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "需要提供要导入的文件路径。", ["en-US"] = "File path to import is required.", ["ja-JP"] = "取り込むファイルパスが必要です。", ["pt-BR"] = "O caminho do arquivo para importar é obrigatório."
+        },
+        ["Wpf|AssistantKnow_ImportFileNotFound"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "没有找到要导入的文件，请确认路径是否正确。", ["en-US"] = "File to import was not found; please verify the path.", ["ja-JP"] = "ファイルが見つかりません。パスを確認してください。", ["pt-BR"] = "Arquivo não encontrado; verifique o caminho."
+        },
+        ["Wpf|AssistantKnow_ImportUnsupportedFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "只支持 PDF、DOCX、XLSX、TXT、MD 文件，不支持 {0}。", ["en-US"] = "Only PDF, DOCX, XLSX, TXT, MD files are supported; {0} is not supported.", ["ja-JP"] = "PDF・DOCX・XLSX・TXT・MD のみ対応しています（{0} は非対応）。", ["pt-BR"] = "Apenas arquivos PDF, DOCX, XLSX, TXT, MD são suportados; {0} não é suportado."
+        },
+        ["Wpf|AssistantKnow_ImportEmptyText"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "文件里没有可提取的文字内容（可能是扫描件或空文件），未导入。", ["en-US"] = "No extractable text in file (possibly scanned or empty); not imported.", ["ja-JP"] = "抽出可能なテキストがありません（スキャンPDFまたは空ファイル）。取り込みませんでした。", ["pt-BR"] = "Sem texto extraível no arquivo (possivelmente digitalizado ou vazio); não importado."
+        },
+        ["Wpf|AssistantKnow_ImportDuplicate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "这份文件已经导入过（文档 ID：{0}，标题：{1}），未重复导入。", ["en-US"] = "This file has already been imported (ID: {0}, title: {1}); not duplicated.", ["ja-JP"] = "このファイルは既に取り込み済みです（ID：{0}、タイトル：{1}）。", ["pt-BR"] = "Este arquivo já foi importado (ID: {0}, título: {1}); não duplicado."
+        },
+        ["Wpf|AssistantKnow_ImportReadFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "读取资料失败：{0}", ["en-US"] = "Failed to read document: {0}", ["ja-JP"] = "資料の読み込みに失敗しました：{0}", ["pt-BR"] = "Falha ao ler documento: {0}"
+        },
+        ["Wpf|AssistantKnow_ImportStoreFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "写入知识库失败：{0}", ["en-US"] = "Failed to write to knowledge base: {0}", ["ja-JP"] = "ナレッジベースへの書き込みに失敗しました：{0}", ["pt-BR"] = "Falha ao gravar na base de conhecimento: {0}"
+        },
+        ["Wpf|AssistantKnow_ImportSuccess"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已导入《{0}》（{1}，{2} 个索引片段）。", ["en-US"] = "Imported \"{0}\" ({1}, {2} indexed chunks).", ["ja-JP"] = "『{0}』を取り込みました（{1}、{2} チャンク）。", ["pt-BR"] = "Importado \"{0}\" ({1}, {2} trechos indexados)."
+        },
+        ["Wpf|AssistantKnow_ImportSuccessWithPages"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已导入《{0}》（{1}，共 {2} 页/表，{3} 个索引片段）。", ["en-US"] = "Imported \"{0}\" ({1}, {2} pages/sheets, {3} indexed chunks).", ["ja-JP"] = "『{0}』を取り込みました（{1}、全 {2} ページ/シート、{3} チャンク）。", ["pt-BR"] = "Importado \"{0}\" ({1}, {2} páginas/planilhas, {3} trechos)."
+        },
+        ["Wpf|AssistantKnow_ImportTitleTooLong"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "资料标题不能超过 {0} 个字符。", ["en-US"] = "Document title cannot exceed {0} characters.", ["ja-JP"] = "資料タイトルは {0} 文字以内で入力してください。", ["pt-BR"] = "O título não pode exceder {0} caracteres."
+        },
+        ["Wpf|AssistantKnow_ImportTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导入知识库资料", ["en-US"] = "Import knowledge manual", ["ja-JP"] = "ナレッジ資料取込", ["pt-BR"] = "Importar documento"
+        },
+        ["Wpf|AssistantKnow_ImportSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导入《{0}》到设备知识库（类型：{1}；设备：{2}；型号：{3}；版本：{4}）。", ["en-US"] = "Import \"{0}\" to device knowledge base (type: {1}; device: {2}; model: {3}; version: {4}).", ["ja-JP"] = "『{0}』をナレッジベースへ取込（種別：{1}、設備：{2}、型式：{3}、バージョン：{4}）。", ["pt-BR"] = "Importar \"{0}\" para a base (tipo: {1}; equip.: {2}; modelo: {3}; versão: {4})."
+        },
+        ["Wpf|AssistantKnow_ImportPathMissing"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "文件不存在：{0}", ["en-US"] = "File does not exist: {0}", ["ja-JP"] = "ファイルが存在しません：{0}", ["pt-BR"] = "Arquivo inexistente: {0}"
+        },
+        ["Wpf|AssistantKnow_DeleteIdRequired"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "需要提供要删除的文档 ID 或文件名称。", ["en-US"] = "Document ID or file name to delete is required.", ["ja-JP"] = "削除するドキュメントIDまたはファイル名が必要です。", ["pt-BR"] = "Informe o ID ou nome do arquivo para excluir."
+        },
+        ["Wpf|AssistantKnow_DeleteNotFound"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "知识库里没有找到资料 {0}。", ["en-US"] = "Document {0} was not found in the knowledge base.", ["ja-JP"] = "ナレッジベースに資料 {0} が見つかりません。", ["pt-BR"] = "Documento {0} não encontrado na base de conhecimento."
+        },
+        ["Wpf|AssistantKnow_DeleteAmbiguous"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "有多份资料匹配 {0}：{1}。请用文档 ID 指定。", ["en-US"] = "Multiple documents match {0}: {1}. Please specify by document ID.", ["ja-JP"] = "{0} に複数の資料が一致しました：{1}。ドキュメントIDを指定してください。", ["pt-BR"] = "Vários documentos correspondem a {0}: {1}. Especifique pelo ID."
+        },
+        ["Wpf|AssistantKnow_DeleteSuccess"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已删除《{0}》（{1}）及其 {2} 个索引片段。", ["en-US"] = "Deleted \"{0}\" ({1}) and its {2} indexed chunks.", ["ja-JP"] = "『{0}』（{1}）と {2} チャンクを削除しました。", ["pt-BR"] = "Excluído \"{0}\" ({1}) e seus {2} trechos."
+        },
+        ["Wpf|AssistantKnow_DeleteFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "删除知识库资料失败。", ["en-US"] = "Failed to delete knowledge document.", ["ja-JP"] = "ナレッジ資料の削除に失敗しました。", ["pt-BR"] = "Falha ao excluir documento da base de conhecimento."
+        },
+        ["Wpf|AssistantKnow_DeleteTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "删除知识库资料", ["en-US"] = "Delete knowledge manual", ["ja-JP"] = "ナレッジ資料削除", ["pt-BR"] = "Excluir documento"
+        },
+        ["Wpf|AssistantKnow_DeleteSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "将删除《{0}》（文件：{1}）及其 {2} 个索引片段，删除后不可恢复。", ["en-US"] = "Will delete \"{0}\" (file: {1}) and its {2} indexed chunks; this cannot be undone.", ["ja-JP"] = "『{0}』（ファイル：{1}）と {2} チャンクを削除します。元に戻せません。", ["pt-BR"] = "Excluirá \"{0}\" (arquivo: {1}) e seus {2} trechos; ação irreversível."
+        },
+        ["Wpf|AssistantKnow_FieldDocumentId"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "文档 ID", ["en-US"] = "Document ID", ["ja-JP"] = "ドキュメントID", ["pt-BR"] = "ID do documento"
+        },
+        ["Wpf|AssistantKnow_FieldTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "资料标题", ["en-US"] = "Title", ["ja-JP"] = "タイトル", ["pt-BR"] = "Título"
+        },
+        ["Wpf|AssistantKnow_FieldFileName"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "文件名称", ["en-US"] = "File name", ["ja-JP"] = "ファイル名", ["pt-BR"] = "Nome do arquivo"
+        },
+        ["Wpf|AssistantKnow_FieldDocType"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "资料类型", ["en-US"] = "Document type", ["ja-JP"] = "資料種別", ["pt-BR"] = "Tipo de documento"
+        },
+        ["Wpf|AssistantKnow_FieldDevice"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "适用设备", ["en-US"] = "Device", ["ja-JP"] = "対象設備", ["pt-BR"] = "Equipamento"
+        },
+        ["Wpf|AssistantKnow_FieldModel"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备型号", ["en-US"] = "Model", ["ja-JP"] = "型式", ["pt-BR"] = "Modelo"
+        },
+        ["Wpf|AssistantKnow_FieldVersion"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "资料版本", ["en-US"] = "Version", ["ja-JP"] = "バージョン", ["pt-BR"] = "Versão"
+        },
+        ["Wpf|AssistantKnow_FieldChunks"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "索引片段", ["en-US"] = "Chunks", ["ja-JP"] = "チャンク数", ["pt-BR"] = "Trechos"
+        },
+        ["Wpf|AssistantKnow_FieldNone"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "无", ["en-US"] = "None", ["ja-JP"] = "なし", ["pt-BR"] = "Nenhum"
+        },
+        ["Wpf|AssistantKnow_SearchNoQuery"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "需要提供检索关键词。", ["en-US"] = "Search query is required.", ["ja-JP"] = "検索キーワードが必要です。", ["pt-BR"] = "Consulta de busca obrigatória."
+        },
+        ["Wpf|AssistantKnow_SearchNoHit"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备知识库里没有找到与「{0}」相关的资料{1}。可以先查看知识库目录，确认资料是否已导入以及设备、型号、版本筛选是否正确。", ["en-US"] = "No manuals matching '{0}' found in the knowledge base{1}. Check the catalog to verify import and device/model/version filters.", ["ja-JP"] = "「{0}」に一致する資料は見つかりませんでした{1}。資料一覧で取込状況や絞り込み条件を確認してください。", ["pt-BR"] = "Nenhum documento encontrado para '{0}'{1}. Verifique o catálogo e os filtros."
+        },
+        ["Wpf|AssistantKnow_SearchHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "知识库检索「{0}」：命中 {1} 段{2}。", ["en-US"] = "Knowledge search '{0}': {1} hit(s){2}.", ["ja-JP"] = "ナレッジ検索「{0}」：{1} 件ヒット{2}。", ["pt-BR"] = "Busca '{0}': {1} resultado(s){2}."
+        },
+        ["Wpf|AssistantKnow_SearchMore"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "，只显示前 {0} 段", ["en-US"] = ", showing top {0}", ["ja-JP"] = "（上位 {0} 件のみ表示）", ["pt-BR"] = ", exibindo os primeiros {0}"
+        },
+        ["Wpf|AssistantKnow_SearchHitLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}. 《{1}》 {2}（文件：{3}）", ["en-US"] = "{0}. \"{1}\" {2} (file: {3})", ["ja-JP"] = "{0}. 『{1}』 {2}（ファイル：{3}）", ["pt-BR"] = "{0}. \"{1}\" {2} (arquivo: {3})"
+        },
+        ["Wpf|AssistantKnow_SearchHitMeta"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "   资料：{0}", ["en-US"] = "   Meta: {0}", ["ja-JP"] = "   資料：{0}", ["pt-BR"] = "   Dados: {0}"
+        },
+        ["Wpf|AssistantKnow_SearchHitContent"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "   内容：{0}", ["en-US"] = "   Content: {0}", ["ja-JP"] = "   内容：{0}", ["pt-BR"] = "   Conteúdo: {0}"
+        },
+        ["Wpf|AssistantKnow_SearchFootnote"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "（以上内容来自设备知识库；回答时请注明文件名称和页码或章节，资料未提及的内容不要编造。）", ["en-US"] = "(From the device knowledge base; cite file name and page/section in your answer, and do not fabricate unmentioned details.)", ["ja-JP"] = "（以上は設備ナレッジベースからの引用です。回答時はファイル名とページ/章を明記してください。）", ["pt-BR"] = "(Da base de conhecimento; cite o arquivo e página/seção na resposta.)"
+        },
+        ["Wpf|AssistantKnow_MetaDevice"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备：{0}", ["en-US"] = "Device: {0}", ["ja-JP"] = "設備：{0}", ["pt-BR"] = "Equip.: {0}"
+        },
+        ["Wpf|AssistantKnow_MetaModel"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "型号：{0}", ["en-US"] = "Model: {0}", ["ja-JP"] = "型式：{0}", ["pt-BR"] = "Modelo: {0}"
+        },
+        ["Wpf|AssistantKnow_MetaVersion"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "版本：{0}", ["en-US"] = "Version: {0}", ["ja-JP"] = "バージョン：{0}", ["pt-BR"] = "Versão: {0}"
+        },
+        ["Wpf|AssistantKnow_MetaType"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "类型：{0}", ["en-US"] = "Type: {0}", ["ja-JP"] = "種別：{0}", ["pt-BR"] = "Tipo: {0}"
+        },
+        ["Wpf|AssistantKnow_FilterDevice"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备={0}", ["en-US"] = "device={0}", ["ja-JP"] = "設備={0}", ["pt-BR"] = "equip.={0}"
+        },
+        ["Wpf|AssistantKnow_FilterModel"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "型号={0}", ["en-US"] = "model={0}", ["ja-JP"] = "型式={0}", ["pt-BR"] = "modelo={0}"
+        },
+        ["Wpf|AssistantKnow_FilterVersion"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "版本={0}", ["en-US"] = "version={0}", ["ja-JP"] = "バージョン={0}", ["pt-BR"] = "versão={0}"
+        },
+        ["Wpf|AssistantKnow_FilterType"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "类型={0}", ["en-US"] = "type={0}", ["ja-JP"] = "種別={0}", ["pt-BR"] = "tipo={0}"
+        },
+        ["Wpf|AssistantKnow_FilterJoiner"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "，", ["en-US"] = ", ", ["ja-JP"] = "、", ["pt-BR"] = ", "
+        },
+        ["Wpf|AssistantKnow_CitationPage"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "第 {0} 页", ["en-US"] = "Page {0}", ["ja-JP"] = "{0} ページ", ["pt-BR"] = "Página {0}"
+        },
+        ["Wpf|AssistantKnow_CitationSection"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "章节：{0}", ["en-US"] = "Section: {0}", ["ja-JP"] = "章：{0}", ["pt-BR"] = "Seção: {0}"
+        },
+        ["Wpf|AssistantKnow_CitationSheet"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工作表：{0}", ["en-US"] = "Sheet: {0}", ["ja-JP"] = "シート：{0}", ["pt-BR"] = "Planilha: {0}"
+        },
+        ["Wpf|AssistantKnow_CitationParagraph"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "第 {0} 段", ["en-US"] = "Paragraph {0}", ["ja-JP"] = "第 {0} 段落", ["pt-BR"] = "Parágrafo {0}"
+        },
+        ["Wpf|AssistantKnow_DocTypeInvalid"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不支持的资料类型「{0}」，可选：{1}。", ["en-US"] = "Unsupported document type '{0}'; valid options: {1}.", ["ja-JP"] = "未対応の資料種別「{0}」です（選択可能：{1}）。", ["pt-BR"] = "Tipo de documento não suportado '{0}'; opções: {1}."
+        },
+        ["Wpf|AssistantKnow_ListEmpty"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "知识库里还没有导入资料{0}。", ["en-US"] = "No documents imported in the knowledge base{0}.", ["ja-JP"] = "ナレッジベースに資料はまだありません{0}。", ["pt-BR"] = "Nenhum documento importado na base{0}."
+        },
+        ["Wpf|AssistantKnow_ListHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "知识库目录（客户：{0}，共 {1} 份资料）{2}：", ["en-US"] = "Knowledge catalog (customer: {0}, {1} document(s)){2}:", ["ja-JP"] = "ナレッジ一覧（顧客：{0}、計 {1} 件）{2}：", ["pt-BR"] = "Catálogo (cliente: {0}, {1} documento(s)){2}:"
+        },
+        ["Wpf|AssistantKnow_ListItem"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}. {1}｜《{2}》 文件：{3}｜类型：{4}｜设备：{5}｜型号：{6}｜版本：{7}｜{8} 个片段｜导入于 {9}", ["en-US"] = "{0}. {1} | \"{2}\" file: {3} | type: {4} | device: {5} | model: {6} | version: {7} | {8} chunks | imported {9}", ["ja-JP"] = "{0}. {1}｜『{2}』 ファイル：{3}｜種別：{4}｜設備：{5}｜型式：{6}｜バージョン：{7}｜{8} チャンク｜取込 {9}", ["pt-BR"] = "{0}. {1} | \"{2}\" arq.: {3} | tipo: {4} | equip.: {5} | mod.: {6} | ver.: {7} | {8} trechos | imp. {9}"
+        },
+        ["Wpf|AssistantKnow_ListFilterSuffix"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "（{0}）", ["en-US"] = " ({0})", ["ja-JP"] = "（{0}）", ["pt-BR"] = " ({0})"
+        },
+        ["Core|Validation_OmronReadSplitsOutOfRange"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "Omron ReadSplits {0} 不在合法范围 (1-999)", ["en-US"] = "Omron ReadSplits {0} is out of valid range (1-999)", ["ja-JP"] = "Omron ReadSplits {0} は有効範囲 (1-999) 外です", ["pt-BR"] = "Omron ReadSplits {0} está fora do intervalo válido (1-999)"
+        },
+        ["Core|Validation_ConnectionProfilePrefix"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "连接档案 '{0}'：{1}", ["en-US"] = "Connection profile '{0}': {1}", ["ja-JP"] = "接続プロファイル '{0}'：{1}", ["pt-BR"] = "Perfil de conexão '{0}': {1}"
+        },
+        ["Core|DataSource_InvalidAddressFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "地址格式无效（需要{0}）: {1}", ["en-US"] = "Invalid address format (expected {0}): {1}", ["ja-JP"] = "アドレス形式が無効です（{0} が必要）: {1}", ["pt-BR"] = "Formato de endereço inválido (esperado {0}): {1}"
+        },
+        ["Core|DataSource_AddressNotReadable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "地址不可读: {0}", ["en-US"] = "Address is not readable: {0}", ["ja-JP"] = "アドレスを読み取れません: {0}", ["pt-BR"] = "Endereço não legível: {0}"
+        },
+        ["Core|DataSource_InvalidReadValue"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "读取值无效。", ["en-US"] = "Read value is invalid.", ["ja-JP"] = "読み取り値が無効です。", ["pt-BR"] = "Valor lido inválido."
+        },
         };
 
     private static readonly Dictionary<string, Dictionary<string, string>> LanguageNames =
@@ -14551,7 +16851,7 @@ namespace MainAPP.Resources
 /// 多语言资源强类型访问。译文在 <see cref="Kanban.Localization.LocalizationCatalog"/>，
 /// 本类只保留当前文化和启动覆盖回调。
 /// WARNING: AUTO-GENERATED by ci/generate_localization.py. DO NOT EDIT MANUALLY.
-/// All 3335 Wpf keys come from MainAPP/Resources/Localization.csv.
+/// All 3905 Wpf keys come from MainAPP/Resources/Localization.csv.
 /// </summary>
 public static class Strings
 {
@@ -14586,8 +16886,578 @@ public static class Strings
     public static string Alarm_NameEn => S("Alarm_NameEn", "Alarm_NameEn");
     public static string Alarm_NameJa => S("Alarm_NameJa", "Alarm_NameJa");
     public static string Alarm_NamePt => S("Alarm_NamePt", "Alarm_NamePt");
+    public static string AssistantAct_ActionCancelled => S("AssistantAct_ActionCancelled", "AssistantAct_ActionCancelled");
+    public static string AssistantAct_ActionFailed => S("AssistantAct_ActionFailed", "AssistantAct_ActionFailed");
+    public static string AssistantAct_ActionForbidden => S("AssistantAct_ActionForbidden", "AssistantAct_ActionForbidden");
+    public static string AssistantAct_ActionNoPermission => S("AssistantAct_ActionNoPermission", "AssistantAct_ActionNoPermission");
+    public static string AssistantAct_ActionNotConfigured => S("AssistantAct_ActionNotConfigured", "AssistantAct_ActionNotConfigured");
+    public static string AssistantAct_AnalysisReportDuplicate => S("AssistantAct_AnalysisReportDuplicate", "AssistantAct_AnalysisReportDuplicate");
+    public static string AssistantAct_AnalysisReportSaved => S("AssistantAct_AnalysisReportSaved", "AssistantAct_AnalysisReportSaved");
+    public static string AssistantAct_ApprovalDialogTitle => S("AssistantAct_ApprovalDialogTitle", "AssistantAct_ApprovalDialogTitle");
+    public static string AssistantAct_ApprovalUnavailable => S("AssistantAct_ApprovalUnavailable", "AssistantAct_ApprovalUnavailable");
+    public static string AssistantAct_AssigneeTooLong => S("AssistantAct_AssigneeTooLong", "AssistantAct_AssigneeTooLong");
+    public static string AssistantAct_DbAlarmEvents => S("AssistantAct_DbAlarmEvents", "AssistantAct_DbAlarmEvents");
+    public static string AssistantAct_DbAuditLogs => S("AssistantAct_DbAuditLogs", "AssistantAct_DbAuditLogs");
+    public static string AssistantAct_DbDatasourceSnapshots => S("AssistantAct_DbDatasourceSnapshots", "AssistantAct_DbDatasourceSnapshots");
+    public static string AssistantAct_DbDefectHistory => S("AssistantAct_DbDefectHistory", "AssistantAct_DbDefectHistory");
+    public static string AssistantAct_DbProductionLogs => S("AssistantAct_DbProductionLogs", "AssistantAct_DbProductionLogs");
+    public static string AssistantAct_DbQuality => S("AssistantAct_DbQuality", "AssistantAct_DbQuality");
+    public static string AssistantAct_DbSnEvents => S("AssistantAct_DbSnEvents", "AssistantAct_DbSnEvents");
+    public static string AssistantAct_DbStatusTransitions => S("AssistantAct_DbStatusTransitions", "AssistantAct_DbStatusTransitions");
+    public static string AssistantAct_DbWorkOrders => S("AssistantAct_DbWorkOrders", "AssistantAct_DbWorkOrders");
+    public static string AssistantAct_DescriptionTooLong => S("AssistantAct_DescriptionTooLong", "AssistantAct_DescriptionTooLong");
+    public static string AssistantAct_DeviceNotFound => S("AssistantAct_DeviceNotFound", "AssistantAct_DeviceNotFound");
+    public static string AssistantAct_DeviceRequired => S("AssistantAct_DeviceRequired", "AssistantAct_DeviceRequired");
+    public static string AssistantAct_DueDateInvalid => S("AssistantAct_DueDateInvalid", "AssistantAct_DueDateInvalid");
+    public static string AssistantAct_DuplicateNotExecuted => S("AssistantAct_DuplicateNotExecuted", "AssistantAct_DuplicateNotExecuted");
+    public static string AssistantAct_FieldAssignee => S("AssistantAct_FieldAssignee", "AssistantAct_FieldAssignee");
+    public static string AssistantAct_FieldContent => S("AssistantAct_FieldContent", "AssistantAct_FieldContent");
+    public static string AssistantAct_FieldDescription => S("AssistantAct_FieldDescription", "AssistantAct_FieldDescription");
+    public static string AssistantAct_FieldDevice => S("AssistantAct_FieldDevice", "AssistantAct_FieldDevice");
+    public static string AssistantAct_FieldDueDate => S("AssistantAct_FieldDueDate", "AssistantAct_FieldDueDate");
+    public static string AssistantAct_FieldInvestigationId => S("AssistantAct_FieldInvestigationId", "AssistantAct_FieldInvestigationId");
+    public static string AssistantAct_FieldIssue => S("AssistantAct_FieldIssue", "AssistantAct_FieldIssue");
+    public static string AssistantAct_FieldNote => S("AssistantAct_FieldNote", "AssistantAct_FieldNote");
+    public static string AssistantAct_FieldOrderId => S("AssistantAct_FieldOrderId", "AssistantAct_FieldOrderId");
+    public static string AssistantAct_FieldPeriod => S("AssistantAct_FieldPeriod", "AssistantAct_FieldPeriod");
+    public static string AssistantAct_FieldPriority => S("AssistantAct_FieldPriority", "AssistantAct_FieldPriority");
+    public static string AssistantAct_FieldReportId => S("AssistantAct_FieldReportId", "AssistantAct_FieldReportId");
+    public static string AssistantAct_FieldReportTitle => S("AssistantAct_FieldReportTitle", "AssistantAct_FieldReportTitle");
+    public static string AssistantAct_FieldSeverity => S("AssistantAct_FieldSeverity", "AssistantAct_FieldSeverity");
+    public static string AssistantAct_FieldStatus => S("AssistantAct_FieldStatus", "AssistantAct_FieldStatus");
+    public static string AssistantAct_FieldTaskId => S("AssistantAct_FieldTaskId", "AssistantAct_FieldTaskId");
+    public static string AssistantAct_FieldTitle => S("AssistantAct_FieldTitle", "AssistantAct_FieldTitle");
+    public static string AssistantAct_FollowupTaskCreated => S("AssistantAct_FollowupTaskCreated", "AssistantAct_FollowupTaskCreated");
+    public static string AssistantAct_FollowupTaskDuplicate => S("AssistantAct_FollowupTaskDuplicate", "AssistantAct_FollowupTaskDuplicate");
+    public static string AssistantAct_IssueRequired => S("AssistantAct_IssueRequired", "AssistantAct_IssueRequired");
+    public static string AssistantAct_IssueTooLong => S("AssistantAct_IssueTooLong", "AssistantAct_IssueTooLong");
+    public static string AssistantAct_KeywordAlarm => S("AssistantAct_KeywordAlarm", "AssistantAct_KeywordAlarm");
+    public static string AssistantAct_LevelApprove => S("AssistantAct_LevelApprove", "AssistantAct_LevelApprove");
+    public static string AssistantAct_LevelForbidden => S("AssistantAct_LevelForbidden", "AssistantAct_LevelForbidden");
+    public static string AssistantAct_LevelRead => S("AssistantAct_LevelRead", "AssistantAct_LevelRead");
+    public static string AssistantAct_LevelRecord => S("AssistantAct_LevelRecord", "AssistantAct_LevelRecord");
+    public static string AssistantAct_MaintenanceNoteAddedToDevice => S("AssistantAct_MaintenanceNoteAddedToDevice", "AssistantAct_MaintenanceNoteAddedToDevice");
+    public static string AssistantAct_MaintenanceNoteAddedToOrder => S("AssistantAct_MaintenanceNoteAddedToOrder", "AssistantAct_MaintenanceNoteAddedToOrder");
+    public static string AssistantAct_MaintenanceNoteDuplicate => S("AssistantAct_MaintenanceNoteDuplicate", "AssistantAct_MaintenanceNoteDuplicate");
+    public static string AssistantAct_MaintenanceOrderClosed => S("AssistantAct_MaintenanceOrderClosed", "AssistantAct_MaintenanceOrderClosed");
+    public static string AssistantAct_MaintenanceOrderCreated => S("AssistantAct_MaintenanceOrderCreated", "AssistantAct_MaintenanceOrderCreated");
+    public static string AssistantAct_MaintenanceOrderDuplicate => S("AssistantAct_MaintenanceOrderDuplicate", "AssistantAct_MaintenanceOrderDuplicate");
+    public static string AssistantAct_MaintenanceOrderNotFound => S("AssistantAct_MaintenanceOrderNotFound", "AssistantAct_MaintenanceOrderNotFound");
+    public static string AssistantAct_None => S("AssistantAct_None", "AssistantAct_None");
+    public static string AssistantAct_NoteRequired => S("AssistantAct_NoteRequired", "AssistantAct_NoteRequired");
+    public static string AssistantAct_NoteTargetRequired => S("AssistantAct_NoteTargetRequired", "AssistantAct_NoteTargetRequired");
+    public static string AssistantAct_NoteTooLong => S("AssistantAct_NoteTooLong", "AssistantAct_NoteTooLong");
+    public static string AssistantAct_ParamAssigneeDesc => S("AssistantAct_ParamAssigneeDesc", "AssistantAct_ParamAssigneeDesc");
+    public static string AssistantAct_ParamDescriptionDesc => S("AssistantAct_ParamDescriptionDesc", "AssistantAct_ParamDescriptionDesc");
+    public static string AssistantAct_ParamDeviceDesc => S("AssistantAct_ParamDeviceDesc", "AssistantAct_ParamDeviceDesc");
+    public static string AssistantAct_ParamDueDateDesc => S("AssistantAct_ParamDueDateDesc", "AssistantAct_ParamDueDateDesc");
+    public static string AssistantAct_ParamIssueDesc => S("AssistantAct_ParamIssueDesc", "AssistantAct_ParamIssueDesc");
+    public static string AssistantAct_ParamNoteDesc => S("AssistantAct_ParamNoteDesc", "AssistantAct_ParamNoteDesc");
+    public static string AssistantAct_ParamOrderIdDesc => S("AssistantAct_ParamOrderIdDesc", "AssistantAct_ParamOrderIdDesc");
+    public static string AssistantAct_ParamPeriodDesc => S("AssistantAct_ParamPeriodDesc", "AssistantAct_ParamPeriodDesc");
+    public static string AssistantAct_ParamPriorityDesc => S("AssistantAct_ParamPriorityDesc", "AssistantAct_ParamPriorityDesc");
+    public static string AssistantAct_ParamReportContentDesc => S("AssistantAct_ParamReportContentDesc", "AssistantAct_ParamReportContentDesc");
+    public static string AssistantAct_ParamSeverityDesc => S("AssistantAct_ParamSeverityDesc", "AssistantAct_ParamSeverityDesc");
+    public static string AssistantAct_ParamTitleDesc => S("AssistantAct_ParamTitleDesc", "AssistantAct_ParamTitleDesc");
+    public static string AssistantAct_PreviewChangesHeader => S("AssistantAct_PreviewChangesHeader", "AssistantAct_PreviewChangesHeader");
+    public static string AssistantAct_PreviewConfirm => S("AssistantAct_PreviewConfirm", "AssistantAct_PreviewConfirm");
+    public static string AssistantAct_PreviewHeader => S("AssistantAct_PreviewHeader", "AssistantAct_PreviewHeader");
+    public static string AssistantAct_PreviewNoChanges => S("AssistantAct_PreviewNoChanges", "AssistantAct_PreviewNoChanges");
+    public static string AssistantAct_PreviewSummary => S("AssistantAct_PreviewSummary", "AssistantAct_PreviewSummary");
+    public static string AssistantAct_PreviewTarget => S("AssistantAct_PreviewTarget", "AssistantAct_PreviewTarget");
+    public static string AssistantAct_PriorityHigh => S("AssistantAct_PriorityHigh", "AssistantAct_PriorityHigh");
+    public static string AssistantAct_PriorityInvalid => S("AssistantAct_PriorityInvalid", "AssistantAct_PriorityInvalid");
+    public static string AssistantAct_PriorityLow => S("AssistantAct_PriorityLow", "AssistantAct_PriorityLow");
+    public static string AssistantAct_PriorityNormal => S("AssistantAct_PriorityNormal", "AssistantAct_PriorityNormal");
+    public static string AssistantAct_PriorityUrgent => S("AssistantAct_PriorityUrgent", "AssistantAct_PriorityUrgent");
+    public static string AssistantAct_QualityInvestigationCreated => S("AssistantAct_QualityInvestigationCreated", "AssistantAct_QualityInvestigationCreated");
+    public static string AssistantAct_QualityInvestigationDuplicate => S("AssistantAct_QualityInvestigationDuplicate", "AssistantAct_QualityInvestigationDuplicate");
+    public static string AssistantAct_QualityInvestigationExists => S("AssistantAct_QualityInvestigationExists", "AssistantAct_QualityInvestigationExists");
+    public static string AssistantAct_ReasonAlarmHistory => S("AssistantAct_ReasonAlarmHistory", "AssistantAct_ReasonAlarmHistory");
+    public static string AssistantAct_ReasonApprovalRequired => S("AssistantAct_ReasonApprovalRequired", "AssistantAct_ReasonApprovalRequired");
+    public static string AssistantAct_ReasonAuditLogs => S("AssistantAct_ReasonAuditLogs", "AssistantAct_ReasonAuditLogs");
+    public static string AssistantAct_ReasonDefaultReadOnly => S("AssistantAct_ReasonDefaultReadOnly", "AssistantAct_ReasonDefaultReadOnly");
+    public static string AssistantAct_ReasonDefectHistory => S("AssistantAct_ReasonDefectHistory", "AssistantAct_ReasonDefectHistory");
+    public static string AssistantAct_ReasonProductionHistory => S("AssistantAct_ReasonProductionHistory", "AssistantAct_ReasonProductionHistory");
+    public static string AssistantAct_ReasonQuality => S("AssistantAct_ReasonQuality", "AssistantAct_ReasonQuality");
+    public static string AssistantAct_ReasonSnEvents => S("AssistantAct_ReasonSnEvents", "AssistantAct_ReasonSnEvents");
+    public static string AssistantAct_ReasonSnapshots => S("AssistantAct_ReasonSnapshots", "AssistantAct_ReasonSnapshots");
+    public static string AssistantAct_ReasonStatusHistory => S("AssistantAct_ReasonStatusHistory", "AssistantAct_ReasonStatusHistory");
+    public static string AssistantAct_ReasonToolForbidden => S("AssistantAct_ReasonToolForbidden", "AssistantAct_ReasonToolForbidden");
+    public static string AssistantAct_ReasonUnknownDatabase => S("AssistantAct_ReasonUnknownDatabase", "AssistantAct_ReasonUnknownDatabase");
+    public static string AssistantAct_ReasonWorkOrders => S("AssistantAct_ReasonWorkOrders", "AssistantAct_ReasonWorkOrders");
+    public static string AssistantAct_ReportContentRequired => S("AssistantAct_ReportContentRequired", "AssistantAct_ReportContentRequired");
+    public static string AssistantAct_ReportTitleRequired => S("AssistantAct_ReportTitleRequired", "AssistantAct_ReportTitleRequired");
+    public static string AssistantAct_ReportTooLong => S("AssistantAct_ReportTooLong", "AssistantAct_ReportTooLong");
+    public static string AssistantAct_Separator => S("AssistantAct_Separator", "AssistantAct_Separator");
+    public static string AssistantAct_SeverityInvalid => S("AssistantAct_SeverityInvalid", "AssistantAct_SeverityInvalid");
+    public static string AssistantAct_SeverityMedium => S("AssistantAct_SeverityMedium", "AssistantAct_SeverityMedium");
+    public static string AssistantAct_SqlBefore => S("AssistantAct_SqlBefore", "AssistantAct_SqlBefore");
+    public static string AssistantAct_SqlWriteForbidden => S("AssistantAct_SqlWriteForbidden", "AssistantAct_SqlWriteForbidden");
+    public static string AssistantAct_StatusOpenMaintenance => S("AssistantAct_StatusOpenMaintenance", "AssistantAct_StatusOpenMaintenance");
+    public static string AssistantAct_StatusOpenQuality => S("AssistantAct_StatusOpenQuality", "AssistantAct_StatusOpenQuality");
+    public static string AssistantAct_StatusSaved => S("AssistantAct_StatusSaved", "AssistantAct_StatusSaved");
+    public static string AssistantAct_SummaryAnalysisReport => S("AssistantAct_SummaryAnalysisReport", "AssistantAct_SummaryAnalysisReport");
+    public static string AssistantAct_SummaryFollowupTask => S("AssistantAct_SummaryFollowupTask", "AssistantAct_SummaryFollowupTask");
+    public static string AssistantAct_SummaryMaintenanceNoteDevice => S("AssistantAct_SummaryMaintenanceNoteDevice", "AssistantAct_SummaryMaintenanceNoteDevice");
+    public static string AssistantAct_SummaryMaintenanceNoteOrder => S("AssistantAct_SummaryMaintenanceNoteOrder", "AssistantAct_SummaryMaintenanceNoteOrder");
+    public static string AssistantAct_SummaryMaintenanceOrder => S("AssistantAct_SummaryMaintenanceOrder", "AssistantAct_SummaryMaintenanceOrder");
+    public static string AssistantAct_SummaryQualityInvestigation => S("AssistantAct_SummaryQualityInvestigation", "AssistantAct_SummaryQualityInvestigation");
+    public static string AssistantAct_TaskTitleRequired => S("AssistantAct_TaskTitleRequired", "AssistantAct_TaskTitleRequired");
+    public static string AssistantAct_TitleAddMaintenanceNote => S("AssistantAct_TitleAddMaintenanceNote", "AssistantAct_TitleAddMaintenanceNote");
+    public static string AssistantAct_TitleCreateFollowupTask => S("AssistantAct_TitleCreateFollowupTask", "AssistantAct_TitleCreateFollowupTask");
+    public static string AssistantAct_TitleCreateMaintenanceOrder => S("AssistantAct_TitleCreateMaintenanceOrder", "AssistantAct_TitleCreateMaintenanceOrder");
+    public static string AssistantAct_TitleCreateQualityInvestigation => S("AssistantAct_TitleCreateQualityInvestigation", "AssistantAct_TitleCreateQualityInvestigation");
+    public static string AssistantAct_TitleRequired => S("AssistantAct_TitleRequired", "AssistantAct_TitleRequired");
+    public static string AssistantAct_TitleSaveAnalysisReport => S("AssistantAct_TitleSaveAnalysisReport", "AssistantAct_TitleSaveAnalysisReport");
+    public static string AssistantAct_TitleSqlWrite => S("AssistantAct_TitleSqlWrite", "AssistantAct_TitleSqlWrite");
+    public static string AssistantAct_TitleTooLong => S("AssistantAct_TitleTooLong", "AssistantAct_TitleTooLong");
+    public static string AssistantAct_ToolDescAnalysisReport => S("AssistantAct_ToolDescAnalysisReport", "AssistantAct_ToolDescAnalysisReport");
+    public static string AssistantAct_ToolDescFollowupTask => S("AssistantAct_ToolDescFollowupTask", "AssistantAct_ToolDescFollowupTask");
+    public static string AssistantAct_ToolDescMaintenanceNote => S("AssistantAct_ToolDescMaintenanceNote", "AssistantAct_ToolDescMaintenanceNote");
+    public static string AssistantAct_ToolDescMaintenanceOrder => S("AssistantAct_ToolDescMaintenanceOrder", "AssistantAct_ToolDescMaintenanceOrder");
+    public static string AssistantAct_ToolDescQualityInvestigation => S("AssistantAct_ToolDescQualityInvestigation", "AssistantAct_ToolDescQualityInvestigation");
+    public static string AssistantAct_ToolForbidden => S("AssistantAct_ToolForbidden", "AssistantAct_ToolForbidden");
+    public static string AssistantAct_ToolTitleAnalysisReport => S("AssistantAct_ToolTitleAnalysisReport", "AssistantAct_ToolTitleAnalysisReport");
+    public static string AssistantAct_ToolTitleFollowupTask => S("AssistantAct_ToolTitleFollowupTask", "AssistantAct_ToolTitleFollowupTask");
+    public static string AssistantAct_ToolTitleMaintenanceNote => S("AssistantAct_ToolTitleMaintenanceNote", "AssistantAct_ToolTitleMaintenanceNote");
+    public static string AssistantAct_ToolTitleMaintenanceOrder => S("AssistantAct_ToolTitleMaintenanceOrder", "AssistantAct_ToolTitleMaintenanceOrder");
+    public static string AssistantAct_ToolTitleQualityInvestigation => S("AssistantAct_ToolTitleQualityInvestigation", "AssistantAct_ToolTitleQualityInvestigation");
+    public static string AssistantDiag_CandidateLine => S("AssistantDiag_CandidateLine", "AssistantDiag_CandidateLine");
+    public static string AssistantDiag_CandidatesHeader => S("AssistantDiag_CandidatesHeader", "AssistantDiag_CandidatesHeader");
+    public static string AssistantDiag_CandidatesMore => S("AssistantDiag_CandidatesMore", "AssistantDiag_CandidatesMore");
+    public static string AssistantDiag_CauseCommunication => S("AssistantDiag_CauseCommunication", "AssistantDiag_CauseCommunication");
     public static string AssistantDiag_CauseConfirmed => S("AssistantDiag_CauseConfirmed", "AssistantDiag_CauseConfirmed");
+    public static string AssistantDiag_CauseCycleStop => S("AssistantDiag_CauseCycleStop", "AssistantDiag_CauseCycleStop");
+    public static string AssistantDiag_CauseFixture => S("AssistantDiag_CauseFixture", "AssistantDiag_CauseFixture");
+    public static string AssistantDiag_CauseLubrication => S("AssistantDiag_CauseLubrication", "AssistantDiag_CauseLubrication");
+    public static string AssistantDiag_CauseMaterial => S("AssistantDiag_CauseMaterial", "AssistantDiag_CauseMaterial");
+    public static string AssistantDiag_CauseOverload => S("AssistantDiag_CauseOverload", "AssistantDiag_CauseOverload");
+    public static string AssistantDiag_CausePlc => S("AssistantDiag_CausePlc", "AssistantDiag_CausePlc");
+    public static string AssistantDiag_CausePressureLow => S("AssistantDiag_CausePressureLow", "AssistantDiag_CausePressureLow");
+    public static string AssistantDiag_CauseSafety => S("AssistantDiag_CauseSafety", "AssistantDiag_CauseSafety");
+    public static string AssistantDiag_CauseSensor => S("AssistantDiag_CauseSensor", "AssistantDiag_CauseSensor");
     public static string AssistantDiag_CauseSuspected => S("AssistantDiag_CauseSuspected", "AssistantDiag_CauseSuspected");
+    public static string AssistantDiag_CauseTemperature => S("AssistantDiag_CauseTemperature", "AssistantDiag_CauseTemperature");
+    public static string AssistantDiag_CauseTimeout => S("AssistantDiag_CauseTimeout", "AssistantDiag_CauseTimeout");
+    public static string AssistantDiag_CauseVacuum => S("AssistantDiag_CauseVacuum", "AssistantDiag_CauseVacuum");
+    public static string AssistantDiag_CauseVision => S("AssistantDiag_CauseVision", "AssistantDiag_CauseVision");
+    public static string AssistantDiag_CheckCommunication1 => S("AssistantDiag_CheckCommunication1", "AssistantDiag_CheckCommunication1");
+    public static string AssistantDiag_CheckCommunication2 => S("AssistantDiag_CheckCommunication2", "AssistantDiag_CheckCommunication2");
+    public static string AssistantDiag_CheckCycleStop1 => S("AssistantDiag_CheckCycleStop1", "AssistantDiag_CheckCycleStop1");
+    public static string AssistantDiag_CheckCycleStop2 => S("AssistantDiag_CheckCycleStop2", "AssistantDiag_CheckCycleStop2");
+    public static string AssistantDiag_CheckFixture1 => S("AssistantDiag_CheckFixture1", "AssistantDiag_CheckFixture1");
+    public static string AssistantDiag_CheckFixture2 => S("AssistantDiag_CheckFixture2", "AssistantDiag_CheckFixture2");
+    public static string AssistantDiag_CheckLubrication1 => S("AssistantDiag_CheckLubrication1", "AssistantDiag_CheckLubrication1");
+    public static string AssistantDiag_CheckLubrication2 => S("AssistantDiag_CheckLubrication2", "AssistantDiag_CheckLubrication2");
+    public static string AssistantDiag_CheckMaterial1 => S("AssistantDiag_CheckMaterial1", "AssistantDiag_CheckMaterial1");
+    public static string AssistantDiag_CheckMaterial2 => S("AssistantDiag_CheckMaterial2", "AssistantDiag_CheckMaterial2");
+    public static string AssistantDiag_CheckOverload1 => S("AssistantDiag_CheckOverload1", "AssistantDiag_CheckOverload1");
+    public static string AssistantDiag_CheckOverload2 => S("AssistantDiag_CheckOverload2", "AssistantDiag_CheckOverload2");
+    public static string AssistantDiag_CheckPlc1 => S("AssistantDiag_CheckPlc1", "AssistantDiag_CheckPlc1");
+    public static string AssistantDiag_CheckPlc2 => S("AssistantDiag_CheckPlc2", "AssistantDiag_CheckPlc2");
+    public static string AssistantDiag_CheckPressure1 => S("AssistantDiag_CheckPressure1", "AssistantDiag_CheckPressure1");
+    public static string AssistantDiag_CheckPressure2 => S("AssistantDiag_CheckPressure2", "AssistantDiag_CheckPressure2");
+    public static string AssistantDiag_CheckPressure3 => S("AssistantDiag_CheckPressure3", "AssistantDiag_CheckPressure3");
+    public static string AssistantDiag_CheckSafety1 => S("AssistantDiag_CheckSafety1", "AssistantDiag_CheckSafety1");
+    public static string AssistantDiag_CheckSafety2 => S("AssistantDiag_CheckSafety2", "AssistantDiag_CheckSafety2");
+    public static string AssistantDiag_CheckSensor1 => S("AssistantDiag_CheckSensor1", "AssistantDiag_CheckSensor1");
+    public static string AssistantDiag_CheckSensor2 => S("AssistantDiag_CheckSensor2", "AssistantDiag_CheckSensor2");
+    public static string AssistantDiag_CheckSep => S("AssistantDiag_CheckSep", "AssistantDiag_CheckSep");
+    public static string AssistantDiag_CheckTemperature1 => S("AssistantDiag_CheckTemperature1", "AssistantDiag_CheckTemperature1");
+    public static string AssistantDiag_CheckTemperature2 => S("AssistantDiag_CheckTemperature2", "AssistantDiag_CheckTemperature2");
+    public static string AssistantDiag_CheckTimeout1 => S("AssistantDiag_CheckTimeout1", "AssistantDiag_CheckTimeout1");
+    public static string AssistantDiag_CheckTimeout2 => S("AssistantDiag_CheckTimeout2", "AssistantDiag_CheckTimeout2");
+    public static string AssistantDiag_CheckVacuum1 => S("AssistantDiag_CheckVacuum1", "AssistantDiag_CheckVacuum1");
+    public static string AssistantDiag_CheckVacuum2 => S("AssistantDiag_CheckVacuum2", "AssistantDiag_CheckVacuum2");
+    public static string AssistantDiag_CheckVision1 => S("AssistantDiag_CheckVision1", "AssistantDiag_CheckVision1");
+    public static string AssistantDiag_CheckVision2 => S("AssistantDiag_CheckVision2", "AssistantDiag_CheckVision2");
+    public static string AssistantDiag_ChecksPrefix => S("AssistantDiag_ChecksPrefix", "AssistantDiag_ChecksPrefix");
+    public static string AssistantDiag_ConclusionConfirmed => S("AssistantDiag_ConclusionConfirmed", "AssistantDiag_ConclusionConfirmed");
+    public static string AssistantDiag_ConclusionInsufficient => S("AssistantDiag_ConclusionInsufficient", "AssistantDiag_ConclusionInsufficient");
+    public static string AssistantDiag_ConclusionInsufficientDetail => S("AssistantDiag_ConclusionInsufficientDetail", "AssistantDiag_ConclusionInsufficientDetail");
+    public static string AssistantDiag_ConclusionNoIncident => S("AssistantDiag_ConclusionNoIncident", "AssistantDiag_ConclusionNoIncident");
+    public static string AssistantDiag_ConclusionPrefix => S("AssistantDiag_ConclusionPrefix", "AssistantDiag_ConclusionPrefix");
+    public static string AssistantDiag_ConclusionSuspected => S("AssistantDiag_ConclusionSuspected", "AssistantDiag_ConclusionSuspected");
+    public static string AssistantDiag_DefaultCheck1 => S("AssistantDiag_DefaultCheck1", "AssistantDiag_DefaultCheck1");
+    public static string AssistantDiag_DefaultCheck2 => S("AssistantDiag_DefaultCheck2", "AssistantDiag_DefaultCheck2");
+    public static string AssistantDiag_DefaultCheck3 => S("AssistantDiag_DefaultCheck3", "AssistantDiag_DefaultCheck3");
+    public static string AssistantDiag_DeviceNotFound => S("AssistantDiag_DeviceNotFound", "AssistantDiag_DeviceNotFound");
+    public static string AssistantDiag_EvidenceCoOccurrence => S("AssistantDiag_EvidenceCoOccurrence", "AssistantDiag_EvidenceCoOccurrence");
+    public static string AssistantDiag_EvidenceConditional => S("AssistantDiag_EvidenceConditional", "AssistantDiag_EvidenceConditional");
+    public static string AssistantDiag_EvidenceFeedback => S("AssistantDiag_EvidenceFeedback", "AssistantDiag_EvidenceFeedback");
+    public static string AssistantDiag_EvidenceFeedbackNotes => S("AssistantDiag_EvidenceFeedbackNotes", "AssistantDiag_EvidenceFeedbackNotes");
+    public static string AssistantDiag_EvidenceFeedbackRelated => S("AssistantDiag_EvidenceFeedbackRelated", "AssistantDiag_EvidenceFeedbackRelated");
+    public static string AssistantDiag_EvidenceFirstOut => S("AssistantDiag_EvidenceFirstOut", "AssistantDiag_EvidenceFirstOut");
+    public static string AssistantDiag_EvidenceFirstOutTailSingle => S("AssistantDiag_EvidenceFirstOutTailSingle", "AssistantDiag_EvidenceFirstOutTailSingle");
+    public static string AssistantDiag_EvidenceFirstOutTailSubsequent => S("AssistantDiag_EvidenceFirstOutTailSubsequent", "AssistantDiag_EvidenceFirstOutTailSubsequent");
+    public static string AssistantDiag_EvidenceKindCoOccurrence => S("AssistantDiag_EvidenceKindCoOccurrence", "AssistantDiag_EvidenceKindCoOccurrence");
+    public static string AssistantDiag_EvidenceKindConditional => S("AssistantDiag_EvidenceKindConditional", "AssistantDiag_EvidenceKindConditional");
+    public static string AssistantDiag_EvidenceKindFeedback => S("AssistantDiag_EvidenceKindFeedback", "AssistantDiag_EvidenceKindFeedback");
+    public static string AssistantDiag_EvidenceKindFirstOut => S("AssistantDiag_EvidenceKindFirstOut", "AssistantDiag_EvidenceKindFirstOut");
+    public static string AssistantDiag_EvidenceKindSequence => S("AssistantDiag_EvidenceKindSequence", "AssistantDiag_EvidenceKindSequence");
+    public static string AssistantDiag_EvidenceKindTimeOrder => S("AssistantDiag_EvidenceKindTimeOrder", "AssistantDiag_EvidenceKindTimeOrder");
+    public static string AssistantDiag_EvidenceKindTopology => S("AssistantDiag_EvidenceKindTopology", "AssistantDiag_EvidenceKindTopology");
+    public static string AssistantDiag_EvidencePrefix => S("AssistantDiag_EvidencePrefix", "AssistantDiag_EvidencePrefix");
+    public static string AssistantDiag_EvidenceSequence => S("AssistantDiag_EvidenceSequence", "AssistantDiag_EvidenceSequence");
+    public static string AssistantDiag_EvidenceTimeOrder => S("AssistantDiag_EvidenceTimeOrder", "AssistantDiag_EvidenceTimeOrder");
+    public static string AssistantDiag_EvidenceTopology => S("AssistantDiag_EvidenceTopology", "AssistantDiag_EvidenceTopology");
+    public static string AssistantDiag_FallbackCause => S("AssistantDiag_FallbackCause", "AssistantDiag_FallbackCause");
+    public static string AssistantDiag_FeedbackCauseRequired => S("AssistantDiag_FeedbackCauseRequired", "AssistantDiag_FeedbackCauseRequired");
+    public static string AssistantDiag_FeedbackCauseTooLong => S("AssistantDiag_FeedbackCauseTooLong", "AssistantDiag_FeedbackCauseTooLong");
+    public static string AssistantDiag_FeedbackDuplicate => S("AssistantDiag_FeedbackDuplicate", "AssistantDiag_FeedbackDuplicate");
+    public static string AssistantDiag_FeedbackNotConfigured => S("AssistantDiag_FeedbackNotConfigured", "AssistantDiag_FeedbackNotConfigured");
+    public static string AssistantDiag_FeedbackNotesTooLong => S("AssistantDiag_FeedbackNotesTooLong", "AssistantDiag_FeedbackNotesTooLong");
+    public static string AssistantDiag_FeedbackSaved => S("AssistantDiag_FeedbackSaved", "AssistantDiag_FeedbackSaved");
+    public static string AssistantDiag_FeedbackSummary => S("AssistantDiag_FeedbackSummary", "AssistantDiag_FeedbackSummary");
+    public static string AssistantDiag_FeedbackTargetMissing => S("AssistantDiag_FeedbackTargetMissing", "AssistantDiag_FeedbackTargetMissing");
+    public static string AssistantDiag_FieldConfirmedCause => S("AssistantDiag_FieldConfirmedCause", "AssistantDiag_FieldConfirmedCause");
+    public static string AssistantDiag_FieldDevice => S("AssistantDiag_FieldDevice", "AssistantDiag_FieldDevice");
+    public static string AssistantDiag_FieldFeedbackId => S("AssistantDiag_FieldFeedbackId", "AssistantDiag_FieldFeedbackId");
+    public static string AssistantDiag_FieldIncident => S("AssistantDiag_FieldIncident", "AssistantDiag_FieldIncident");
+    public static string AssistantDiag_FieldNone => S("AssistantDiag_FieldNone", "AssistantDiag_FieldNone");
+    public static string AssistantDiag_FieldNotes => S("AssistantDiag_FieldNotes", "AssistantDiag_FieldNotes");
+    public static string AssistantDiag_FieldSignature => S("AssistantDiag_FieldSignature", "AssistantDiag_FieldSignature");
+    public static string AssistantDiag_FirstOutLine => S("AssistantDiag_FirstOutLine", "AssistantDiag_FirstOutLine");
+    public static string AssistantDiag_HeaderLine => S("AssistantDiag_HeaderLine", "AssistantDiag_HeaderLine");
+    public static string AssistantDiag_ParamCauseDesc => S("AssistantDiag_ParamCauseDesc", "AssistantDiag_ParamCauseDesc");
+    public static string AssistantDiag_ParamDeviceDesc => S("AssistantDiag_ParamDeviceDesc", "AssistantDiag_ParamDeviceDesc");
+    public static string AssistantDiag_ParamIncidentDesc => S("AssistantDiag_ParamIncidentDesc", "AssistantDiag_ParamIncidentDesc");
+    public static string AssistantDiag_ParamNotesDesc => S("AssistantDiag_ParamNotesDesc", "AssistantDiag_ParamNotesDesc");
+    public static string AssistantDiag_ParamPeriodDesc => S("AssistantDiag_ParamPeriodDesc", "AssistantDiag_ParamPeriodDesc");
+    public static string AssistantDiag_StateUnknown => S("AssistantDiag_StateUnknown", "AssistantDiag_StateUnknown");
+    public static string AssistantDiag_TimelineAlarm => S("AssistantDiag_TimelineAlarm", "AssistantDiag_TimelineAlarm");
+    public static string AssistantDiag_TimelineAlarmFirst => S("AssistantDiag_TimelineAlarmFirst", "AssistantDiag_TimelineAlarmFirst");
+    public static string AssistantDiag_TimelineHeader => S("AssistantDiag_TimelineHeader", "AssistantDiag_TimelineHeader");
+    public static string AssistantDiag_TimelineMore => S("AssistantDiag_TimelineMore", "AssistantDiag_TimelineMore");
+    public static string AssistantDiag_TimelineRecovery => S("AssistantDiag_TimelineRecovery", "AssistantDiag_TimelineRecovery");
+    public static string AssistantDiag_TimelineStatus => S("AssistantDiag_TimelineStatus", "AssistantDiag_TimelineStatus");
+    public static string AssistantDiag_ToolDescDiagnosis => S("AssistantDiag_ToolDescDiagnosis", "AssistantDiag_ToolDescDiagnosis");
+    public static string AssistantDiag_ToolDescFeedback => S("AssistantDiag_ToolDescFeedback", "AssistantDiag_ToolDescFeedback");
+    public static string AssistantDiag_ToolTitleDiagnosis => S("AssistantDiag_ToolTitleDiagnosis", "AssistantDiag_ToolTitleDiagnosis");
+    public static string AssistantDiag_ToolTitleFeedback => S("AssistantDiag_ToolTitleFeedback", "AssistantDiag_ToolTitleFeedback");
+    public static string AssistantEv_AlarmCount => S("AssistantEv_AlarmCount", "AssistantEv_AlarmCount");
+    public static string AssistantEv_AlarmTime => S("AssistantEv_AlarmTime", "AssistantEv_AlarmTime");
+    public static string AssistantEv_AvailabilityRate => S("AssistantEv_AvailabilityRate", "AssistantEv_AvailabilityRate");
+    public static string AssistantEv_CapacityLoss => S("AssistantEv_CapacityLoss", "AssistantEv_CapacityLoss");
+    public static string AssistantEv_DefectCount => S("AssistantEv_DefectCount", "AssistantEv_DefectCount");
+    public static string AssistantEv_Downtime => S("AssistantEv_Downtime", "AssistantEv_Downtime");
+    public static string AssistantEv_Mtbf => S("AssistantEv_Mtbf", "AssistantEv_Mtbf");
+    public static string AssistantEv_Mttr => S("AssistantEv_Mttr", "AssistantEv_Mttr");
+    public static string AssistantEv_NgCount => S("AssistantEv_NgCount", "AssistantEv_NgCount");
+    public static string AssistantEv_Oee => S("AssistantEv_Oee", "AssistantEv_Oee");
+    public static string AssistantEv_OeeLoss => S("AssistantEv_OeeLoss", "AssistantEv_OeeLoss");
+    public static string AssistantEv_OfflineTime => S("AssistantEv_OfflineTime", "AssistantEv_OfflineTime");
+    public static string AssistantEv_OkCount => S("AssistantEv_OkCount", "AssistantEv_OkCount");
+    public static string AssistantEv_Output => S("AssistantEv_Output", "AssistantEv_Output");
+    public static string AssistantEv_PausedTime => S("AssistantEv_PausedTime", "AssistantEv_PausedTime");
+    public static string AssistantEv_PercentChange => S("AssistantEv_PercentChange", "AssistantEv_PercentChange");
+    public static string AssistantEv_PercentagePointChange => S("AssistantEv_PercentagePointChange", "AssistantEv_PercentagePointChange");
+    public static string AssistantEv_PerformanceRate => S("AssistantEv_PerformanceRate", "AssistantEv_PerformanceRate");
+    public static string AssistantEv_PeriodOverPeriod => S("AssistantEv_PeriodOverPeriod", "AssistantEv_PeriodOverPeriod");
+    public static string AssistantEv_QualityRate => S("AssistantEv_QualityRate", "AssistantEv_QualityRate");
+    public static string AssistantEv_Rank => S("AssistantEv_Rank", "AssistantEv_Rank");
+    public static string AssistantEv_RunTime => S("AssistantEv_RunTime", "AssistantEv_RunTime");
+    public static string AssistantEv_ShiftComparison => S("AssistantEv_ShiftComparison", "AssistantEv_ShiftComparison");
+    public static string AssistantEv_TargetCycle => S("AssistantEv_TargetCycle", "AssistantEv_TargetCycle");
+    public static string AssistantEv_Trend => S("AssistantEv_Trend", "AssistantEv_Trend");
+    public static string AssistantEv_UnitCount => S("AssistantEv_UnitCount", "AssistantEv_UnitCount");
+    public static string AssistantEv_UnitHour => S("AssistantEv_UnitHour", "AssistantEv_UnitHour");
+    public static string AssistantEv_UnitMinute => S("AssistantEv_UnitMinute", "AssistantEv_UnitMinute");
+    public static string AssistantEv_UnitPercentagePoint => S("AssistantEv_UnitPercentagePoint", "AssistantEv_UnitPercentagePoint");
+    public static string AssistantEv_UnitPiece => S("AssistantEv_UnitPiece", "AssistantEv_UnitPiece");
+    public static string AssistantEv_UnitPiecesPerHour => S("AssistantEv_UnitPiecesPerHour", "AssistantEv_UnitPiecesPerHour");
+    public static string AssistantEv_UnitRank => S("AssistantEv_UnitRank", "AssistantEv_UnitRank");
+    public static string AssistantEv_YearOverYear => S("AssistantEv_YearOverYear", "AssistantEv_YearOverYear");
+    public static string AssistantFault_ActionPreviewSummary => S("AssistantFault_ActionPreviewSummary", "AssistantFault_ActionPreviewSummary");
+    public static string AssistantFault_ActionPreviewTitle => S("AssistantFault_ActionPreviewTitle", "AssistantFault_ActionPreviewTitle");
+    public static string AssistantFault_ActionRequired => S("AssistantFault_ActionRequired", "AssistantFault_ActionRequired");
+    public static string AssistantFault_ActionSaved => S("AssistantFault_ActionSaved", "AssistantFault_ActionSaved");
+    public static string AssistantFault_ActionTooLong => S("AssistantFault_ActionTooLong", "AssistantFault_ActionTooLong");
+    public static string AssistantFault_CaseIdRequired => S("AssistantFault_CaseIdRequired", "AssistantFault_CaseIdRequired");
+    public static string AssistantFault_CaseNotFound => S("AssistantFault_CaseNotFound", "AssistantFault_CaseNotFound");
+    public static string AssistantFault_CauseRequired => S("AssistantFault_CauseRequired", "AssistantFault_CauseRequired");
+    public static string AssistantFault_CauseTooLong => S("AssistantFault_CauseTooLong", "AssistantFault_CauseTooLong");
+    public static string AssistantFault_DurationInvalid => S("AssistantFault_DurationInvalid", "AssistantFault_DurationInvalid");
+    public static string AssistantFault_DurationMinutes => S("AssistantFault_DurationMinutes", "AssistantFault_DurationMinutes");
+    public static string AssistantFault_EvAlarm => S("AssistantFault_EvAlarm", "AssistantFault_EvAlarm");
+    public static string AssistantFault_EvDiagnosis => S("AssistantFault_EvDiagnosis", "AssistantFault_EvDiagnosis");
+    public static string AssistantFault_EvManual => S("AssistantFault_EvManual", "AssistantFault_EvManual");
+    public static string AssistantFault_EvProduction => S("AssistantFault_EvProduction", "AssistantFault_EvProduction");
+    public static string AssistantFault_EvSimilarCase => S("AssistantFault_EvSimilarCase", "AssistantFault_EvSimilarCase");
+    public static string AssistantFault_EvStatus => S("AssistantFault_EvStatus", "AssistantFault_EvStatus");
+    public static string AssistantFault_EvidenceAlarm => S("AssistantFault_EvidenceAlarm", "AssistantFault_EvidenceAlarm");
+    public static string AssistantFault_EvidenceIncidentSummary => S("AssistantFault_EvidenceIncidentSummary", "AssistantFault_EvidenceIncidentSummary");
+    public static string AssistantFault_EvidenceManual => S("AssistantFault_EvidenceManual", "AssistantFault_EvidenceManual");
+    public static string AssistantFault_EvidenceManualLine => S("AssistantFault_EvidenceManualLine", "AssistantFault_EvidenceManualLine");
+    public static string AssistantFault_EvidenceNoProduction => S("AssistantFault_EvidenceNoProduction", "AssistantFault_EvidenceNoProduction");
+    public static string AssistantFault_EvidenceProductionDrop => S("AssistantFault_EvidenceProductionDrop", "AssistantFault_EvidenceProductionDrop");
+    public static string AssistantFault_EvidenceProductionSummary => S("AssistantFault_EvidenceProductionSummary", "AssistantFault_EvidenceProductionSummary");
+    public static string AssistantFault_EvidenceSimilarSummary => S("AssistantFault_EvidenceSimilarSummary", "AssistantFault_EvidenceSimilarSummary");
+    public static string AssistantFault_EvidenceSourceAlarm => S("AssistantFault_EvidenceSourceAlarm", "AssistantFault_EvidenceSourceAlarm");
+    public static string AssistantFault_EvidenceSourceDiagnosis => S("AssistantFault_EvidenceSourceDiagnosis", "AssistantFault_EvidenceSourceDiagnosis");
+    public static string AssistantFault_EvidenceSourceKnowledge => S("AssistantFault_EvidenceSourceKnowledge", "AssistantFault_EvidenceSourceKnowledge");
+    public static string AssistantFault_EvidenceSourceProduction => S("AssistantFault_EvidenceSourceProduction", "AssistantFault_EvidenceSourceProduction");
+    public static string AssistantFault_EvidenceSourceStatus => S("AssistantFault_EvidenceSourceStatus", "AssistantFault_EvidenceSourceStatus");
+    public static string AssistantFault_EvidenceStatus => S("AssistantFault_EvidenceStatus", "AssistantFault_EvidenceStatus");
+    public static string AssistantFault_FeedbackCommentTooLong => S("AssistantFault_FeedbackCommentTooLong", "AssistantFault_FeedbackCommentTooLong");
+    public static string AssistantFault_FeedbackPreviewSummary => S("AssistantFault_FeedbackPreviewSummary", "AssistantFault_FeedbackPreviewSummary");
+    public static string AssistantFault_FeedbackPreviewTitle => S("AssistantFault_FeedbackPreviewTitle", "AssistantFault_FeedbackPreviewTitle");
+    public static string AssistantFault_FeedbackSaved => S("AssistantFault_FeedbackSaved", "AssistantFault_FeedbackSaved");
+    public static string AssistantFault_FeedbackVerdictInvalid => S("AssistantFault_FeedbackVerdictInvalid", "AssistantFault_FeedbackVerdictInvalid");
+    public static string AssistantFault_FieldAction => S("AssistantFault_FieldAction", "AssistantFault_FieldAction");
+    public static string AssistantFault_FieldCaseId => S("AssistantFault_FieldCaseId", "AssistantFault_FieldCaseId");
+    public static string AssistantFault_FieldCause => S("AssistantFault_FieldCause", "AssistantFault_FieldCause");
+    public static string AssistantFault_FieldComment => S("AssistantFault_FieldComment", "AssistantFault_FieldComment");
+    public static string AssistantFault_FieldDevice => S("AssistantFault_FieldDevice", "AssistantFault_FieldDevice");
+    public static string AssistantFault_FieldDuration => S("AssistantFault_FieldDuration", "AssistantFault_FieldDuration");
+    public static string AssistantFault_FieldKnowledgeVersion => S("AssistantFault_FieldKnowledgeVersion", "AssistantFault_FieldKnowledgeVersion");
+    public static string AssistantFault_FieldNone => S("AssistantFault_FieldNone", "AssistantFault_FieldNone");
+    public static string AssistantFault_FieldRecovered => S("AssistantFault_FieldRecovered", "AssistantFault_FieldRecovered");
+    public static string AssistantFault_FieldSolution => S("AssistantFault_FieldSolution", "AssistantFault_FieldSolution");
+    public static string AssistantFault_FieldStatus => S("AssistantFault_FieldStatus", "AssistantFault_FieldStatus");
+    public static string AssistantFault_FieldTechnician => S("AssistantFault_FieldTechnician", "AssistantFault_FieldTechnician");
+    public static string AssistantFault_FieldVerdict => S("AssistantFault_FieldVerdict", "AssistantFault_FieldVerdict");
+    public static string AssistantFault_ListDurationSuffix => S("AssistantFault_ListDurationSuffix", "AssistantFault_ListDurationSuffix");
+    public static string AssistantFault_ListEmpty => S("AssistantFault_ListEmpty", "AssistantFault_ListEmpty");
+    public static string AssistantFault_ListFilterDevice => S("AssistantFault_ListFilterDevice", "AssistantFault_ListFilterDevice");
+    public static string AssistantFault_ListFilterJoiner => S("AssistantFault_ListFilterJoiner", "AssistantFault_ListFilterJoiner");
+    public static string AssistantFault_ListFilterStatus => S("AssistantFault_ListFilterStatus", "AssistantFault_ListFilterStatus");
+    public static string AssistantFault_ListFilterSuffix => S("AssistantFault_ListFilterSuffix", "AssistantFault_ListFilterSuffix");
+    public static string AssistantFault_ListHeader => S("AssistantFault_ListHeader", "AssistantFault_ListHeader");
+    public static string AssistantFault_ListItem => S("AssistantFault_ListItem", "AssistantFault_ListItem");
+    public static string AssistantFault_MonthDaySameYear => S("AssistantFault_MonthDaySameYear", "AssistantFault_MonthDaySameYear");
+    public static string AssistantFault_MonthDayWithYear => S("AssistantFault_MonthDayWithYear", "AssistantFault_MonthDayWithYear");
+    public static string AssistantFault_NoIncident => S("AssistantFault_NoIncident", "AssistantFault_NoIncident");
+    public static string AssistantFault_NoPendingCase => S("AssistantFault_NoPendingCase", "AssistantFault_NoPendingCase");
+    public static string AssistantFault_NotConfigured => S("AssistantFault_NotConfigured", "AssistantFault_NotConfigured");
+    public static string AssistantFault_NotesTooLong => S("AssistantFault_NotesTooLong", "AssistantFault_NotesTooLong");
+    public static string AssistantFault_ParamActionDesc => S("AssistantFault_ParamActionDesc", "AssistantFault_ParamActionDesc");
+    public static string AssistantFault_ParamCaseIdDesc => S("AssistantFault_ParamCaseIdDesc", "AssistantFault_ParamCaseIdDesc");
+    public static string AssistantFault_ParamCauseDesc => S("AssistantFault_ParamCauseDesc", "AssistantFault_ParamCauseDesc");
+    public static string AssistantFault_ParamCommentDesc => S("AssistantFault_ParamCommentDesc", "AssistantFault_ParamCommentDesc");
+    public static string AssistantFault_ParamDeviceDesc => S("AssistantFault_ParamDeviceDesc", "AssistantFault_ParamDeviceDesc");
+    public static string AssistantFault_ParamDurationDesc => S("AssistantFault_ParamDurationDesc", "AssistantFault_ParamDurationDesc");
+    public static string AssistantFault_ParamNotesDesc => S("AssistantFault_ParamNotesDesc", "AssistantFault_ParamNotesDesc");
+    public static string AssistantFault_ParamRecoveredDesc => S("AssistantFault_ParamRecoveredDesc", "AssistantFault_ParamRecoveredDesc");
+    public static string AssistantFault_ParamSolutionDesc => S("AssistantFault_ParamSolutionDesc", "AssistantFault_ParamSolutionDesc");
+    public static string AssistantFault_ParamStatusDesc => S("AssistantFault_ParamStatusDesc", "AssistantFault_ParamStatusDesc");
+    public static string AssistantFault_ParamTechnicianDesc => S("AssistantFault_ParamTechnicianDesc", "AssistantFault_ParamTechnicianDesc");
+    public static string AssistantFault_ParamVerdictDesc => S("AssistantFault_ParamVerdictDesc", "AssistantFault_ParamVerdictDesc");
+    public static string AssistantFault_ReasonDeviceFirstOut => S("AssistantFault_ReasonDeviceFirstOut", "AssistantFault_ReasonDeviceFirstOut");
+    public static string AssistantFault_ReasonDeviceSequence => S("AssistantFault_ReasonDeviceSequence", "AssistantFault_ReasonDeviceSequence");
+    public static string AssistantFault_ReasonFirstOut => S("AssistantFault_ReasonFirstOut", "AssistantFault_ReasonFirstOut");
+    public static string AssistantFault_ReasonSequence => S("AssistantFault_ReasonSequence", "AssistantFault_ReasonSequence");
+    public static string AssistantFault_ReasonSequenceExactSuffix => S("AssistantFault_ReasonSequenceExactSuffix", "AssistantFault_ReasonSequenceExactSuffix");
+    public static string AssistantFault_ReasonSequenceSuffix => S("AssistantFault_ReasonSequenceSuffix", "AssistantFault_ReasonSequenceSuffix");
+    public static string AssistantFault_RecoveredInvalid => S("AssistantFault_RecoveredInvalid", "AssistantFault_RecoveredInvalid");
+    public static string AssistantFault_RecoveredNo => S("AssistantFault_RecoveredNo", "AssistantFault_RecoveredNo");
+    public static string AssistantFault_RecoveredYes => S("AssistantFault_RecoveredYes", "AssistantFault_RecoveredYes");
+    public static string AssistantFault_ReportAiInsufficient => S("AssistantFault_ReportAiInsufficient", "AssistantFault_ReportAiInsufficient");
+    public static string AssistantFault_ReportAiSuggestion => S("AssistantFault_ReportAiSuggestion", "AssistantFault_ReportAiSuggestion");
+    public static string AssistantFault_ReportAverageDuration => S("AssistantFault_ReportAverageDuration", "AssistantFault_ReportAverageDuration");
+    public static string AssistantFault_ReportCaseConfirmed => S("AssistantFault_ReportCaseConfirmed", "AssistantFault_ReportCaseConfirmed");
+    public static string AssistantFault_ReportCaseLine => S("AssistantFault_ReportCaseLine", "AssistantFault_ReportCaseLine");
+    public static string AssistantFault_ReportCauseLine => S("AssistantFault_ReportCauseLine", "AssistantFault_ReportCauseLine");
+    public static string AssistantFault_ReportConfirmedHeader => S("AssistantFault_ReportConfirmedHeader", "AssistantFault_ReportConfirmedHeader");
+    public static string AssistantFault_ReportConfirmedNone => S("AssistantFault_ReportConfirmedNone", "AssistantFault_ReportConfirmedNone");
+    public static string AssistantFault_ReportCurrentFault => S("AssistantFault_ReportCurrentFault", "AssistantFault_ReportCurrentFault");
+    public static string AssistantFault_ReportEvidenceHeader => S("AssistantFault_ReportEvidenceHeader", "AssistantFault_ReportEvidenceHeader");
+    public static string AssistantFault_ReportFooter => S("AssistantFault_ReportFooter", "AssistantFault_ReportFooter");
+    public static string AssistantFault_ReportLastOnly => S("AssistantFault_ReportLastOnly", "AssistantFault_ReportLastOnly");
+    public static string AssistantFault_ReportLastWithDuration => S("AssistantFault_ReportLastWithDuration", "AssistantFault_ReportLastWithDuration");
+    public static string AssistantFault_ReportManualLine => S("AssistantFault_ReportManualLine", "AssistantFault_ReportManualLine");
+    public static string AssistantFault_ReportManualsHeader => S("AssistantFault_ReportManualsHeader", "AssistantFault_ReportManualsHeader");
+    public static string AssistantFault_ReportRecordHint => S("AssistantFault_ReportRecordHint", "AssistantFault_ReportRecordHint");
+    public static string AssistantFault_ReportSimilarConfirmed => S("AssistantFault_ReportSimilarConfirmed", "AssistantFault_ReportSimilarConfirmed");
+    public static string AssistantFault_ReportSimilarHeader => S("AssistantFault_ReportSimilarHeader", "AssistantFault_ReportSimilarHeader");
+    public static string AssistantFault_ReportSimilarMore => S("AssistantFault_ReportSimilarMore", "AssistantFault_ReportSimilarMore");
+    public static string AssistantFault_ReportSimilarNone => S("AssistantFault_ReportSimilarNone", "AssistantFault_ReportSimilarNone");
+    public static string AssistantFault_ReportSimilarPending => S("AssistantFault_ReportSimilarPending", "AssistantFault_ReportSimilarPending");
+    public static string AssistantFault_ReportSimilarWithCount => S("AssistantFault_ReportSimilarWithCount", "AssistantFault_ReportSimilarWithCount");
+    public static string AssistantFault_ReportSuggestionsHeader => S("AssistantFault_ReportSuggestionsHeader", "AssistantFault_ReportSuggestionsHeader");
+    public static string AssistantFault_ResultPreviewSummary => S("AssistantFault_ResultPreviewSummary", "AssistantFault_ResultPreviewSummary");
+    public static string AssistantFault_ResultPreviewTitle => S("AssistantFault_ResultPreviewTitle", "AssistantFault_ResultPreviewTitle");
+    public static string AssistantFault_ResultSavedConfirmed => S("AssistantFault_ResultSavedConfirmed", "AssistantFault_ResultSavedConfirmed");
+    public static string AssistantFault_ResultSavedPending => S("AssistantFault_ResultSavedPending", "AssistantFault_ResultSavedPending");
+    public static string AssistantFault_ShortTimeFormat => S("AssistantFault_ShortTimeFormat", "AssistantFault_ShortTimeFormat");
+    public static string AssistantFault_SolutionRequired => S("AssistantFault_SolutionRequired", "AssistantFault_SolutionRequired");
+    public static string AssistantFault_SolutionTooLong => S("AssistantFault_SolutionTooLong", "AssistantFault_SolutionTooLong");
+    public static string AssistantFault_StatusConfirmed => S("AssistantFault_StatusConfirmed", "AssistantFault_StatusConfirmed");
+    public static string AssistantFault_StatusInvalid => S("AssistantFault_StatusInvalid", "AssistantFault_StatusInvalid");
+    public static string AssistantFault_StatusPending => S("AssistantFault_StatusPending", "AssistantFault_StatusPending");
+    public static string AssistantFault_StatusRejected => S("AssistantFault_StatusRejected", "AssistantFault_StatusRejected");
+    public static string AssistantFault_SuggestionDiagnosis => S("AssistantFault_SuggestionDiagnosis", "AssistantFault_SuggestionDiagnosis");
+    public static string AssistantFault_SuggestionHistoricalTop => S("AssistantFault_SuggestionHistoricalTop", "AssistantFault_SuggestionHistoricalTop");
+    public static string AssistantFault_SuggestionNoHistory => S("AssistantFault_SuggestionNoHistory", "AssistantFault_SuggestionNoHistory");
+    public static string AssistantFault_TechnicianTooLong => S("AssistantFault_TechnicianTooLong", "AssistantFault_TechnicianTooLong");
+    public static string AssistantFault_ToolDescAction => S("AssistantFault_ToolDescAction", "AssistantFault_ToolDescAction");
+    public static string AssistantFault_ToolDescFeedback => S("AssistantFault_ToolDescFeedback", "AssistantFault_ToolDescFeedback");
+    public static string AssistantFault_ToolDescList => S("AssistantFault_ToolDescList", "AssistantFault_ToolDescList");
+    public static string AssistantFault_ToolDescQuery => S("AssistantFault_ToolDescQuery", "AssistantFault_ToolDescQuery");
+    public static string AssistantFault_ToolDescResult => S("AssistantFault_ToolDescResult", "AssistantFault_ToolDescResult");
+    public static string AssistantFault_ToolTitleAction => S("AssistantFault_ToolTitleAction", "AssistantFault_ToolTitleAction");
+    public static string AssistantFault_ToolTitleFeedback => S("AssistantFault_ToolTitleFeedback", "AssistantFault_ToolTitleFeedback");
+    public static string AssistantFault_ToolTitleList => S("AssistantFault_ToolTitleList", "AssistantFault_ToolTitleList");
+    public static string AssistantFault_ToolTitleQuery => S("AssistantFault_ToolTitleQuery", "AssistantFault_ToolTitleQuery");
+    public static string AssistantFault_ToolTitleResult => S("AssistantFault_ToolTitleResult", "AssistantFault_ToolTitleResult");
+    public static string AssistantFault_VerdictHelpful => S("AssistantFault_VerdictHelpful", "AssistantFault_VerdictHelpful");
+    public static string AssistantFault_VerdictNotHelpful => S("AssistantFault_VerdictNotHelpful", "AssistantFault_VerdictNotHelpful");
+    public static string AssistantFault_VerdictWrongCause => S("AssistantFault_VerdictWrongCause", "AssistantFault_VerdictWrongCause");
+    public static string AssistantFault_VersionConfirmKind => S("AssistantFault_VersionConfirmKind", "AssistantFault_VersionConfirmKind");
+    public static string AssistantFault_VersionConfirmSummary => S("AssistantFault_VersionConfirmSummary", "AssistantFault_VersionConfirmSummary");
+    public static string AssistantFault_VersionInitialKind => S("AssistantFault_VersionInitialKind", "AssistantFault_VersionInitialKind");
+    public static string AssistantFault_VersionInitialSummary => S("AssistantFault_VersionInitialSummary", "AssistantFault_VersionInitialSummary");
+    public static string AssistantKnow_CitationPage => S("AssistantKnow_CitationPage", "AssistantKnow_CitationPage");
+    public static string AssistantKnow_CitationParagraph => S("AssistantKnow_CitationParagraph", "AssistantKnow_CitationParagraph");
+    public static string AssistantKnow_CitationSection => S("AssistantKnow_CitationSection", "AssistantKnow_CitationSection");
+    public static string AssistantKnow_CitationSheet => S("AssistantKnow_CitationSheet", "AssistantKnow_CitationSheet");
+    public static string AssistantKnow_DeleteAmbiguous => S("AssistantKnow_DeleteAmbiguous", "AssistantKnow_DeleteAmbiguous");
+    public static string AssistantKnow_DeleteFailed => S("AssistantKnow_DeleteFailed", "AssistantKnow_DeleteFailed");
+    public static string AssistantKnow_DeleteIdRequired => S("AssistantKnow_DeleteIdRequired", "AssistantKnow_DeleteIdRequired");
+    public static string AssistantKnow_DeleteNotFound => S("AssistantKnow_DeleteNotFound", "AssistantKnow_DeleteNotFound");
+    public static string AssistantKnow_DeleteSuccess => S("AssistantKnow_DeleteSuccess", "AssistantKnow_DeleteSuccess");
+    public static string AssistantKnow_DeleteSummary => S("AssistantKnow_DeleteSummary", "AssistantKnow_DeleteSummary");
+    public static string AssistantKnow_DeleteTitle => S("AssistantKnow_DeleteTitle", "AssistantKnow_DeleteTitle");
+    public static string AssistantKnow_DocListSep => S("AssistantKnow_DocListSep", "AssistantKnow_DocListSep");
+    public static string AssistantKnow_DocTypeAcceptanceDocument => S("AssistantKnow_DocTypeAcceptanceDocument", "AssistantKnow_DocTypeAcceptanceDocument");
+    public static string AssistantKnow_DocTypeElectricalSchematic => S("AssistantKnow_DocTypeElectricalSchematic", "AssistantKnow_DocTypeElectricalSchematic");
+    public static string AssistantKnow_DocTypeInspectionChecklist => S("AssistantKnow_DocTypeInspectionChecklist", "AssistantKnow_DocTypeInspectionChecklist");
+    public static string AssistantKnow_DocTypeInvalid => S("AssistantKnow_DocTypeInvalid", "AssistantKnow_DocTypeInvalid");
+    public static string AssistantKnow_DocTypeMaintenanceRecord => S("AssistantKnow_DocTypeMaintenanceRecord", "AssistantKnow_DocTypeMaintenanceRecord");
+    public static string AssistantKnow_DocTypeMechanicalManual => S("AssistantKnow_DocTypeMechanicalManual", "AssistantKnow_DocTypeMechanicalManual");
+    public static string AssistantKnow_DocTypeOther => S("AssistantKnow_DocTypeOther", "AssistantKnow_DocTypeOther");
+    public static string AssistantKnow_DocTypePlcAlarmTable => S("AssistantKnow_DocTypePlcAlarmTable", "AssistantKnow_DocTypePlcAlarmTable");
+    public static string AssistantKnow_DocTypePneumaticSchematic => S("AssistantKnow_DocTypePneumaticSchematic", "AssistantKnow_DocTypePneumaticSchematic");
+    public static string AssistantKnow_DocTypeProcessParameter => S("AssistantKnow_DocTypeProcessParameter", "AssistantKnow_DocTypeProcessParameter");
+    public static string AssistantKnow_DocTypeRobotManual => S("AssistantKnow_DocTypeRobotManual", "AssistantKnow_DocTypeRobotManual");
+    public static string AssistantKnow_DocTypeSparePartsList => S("AssistantKnow_DocTypeSparePartsList", "AssistantKnow_DocTypeSparePartsList");
+    public static string AssistantKnow_FieldChunks => S("AssistantKnow_FieldChunks", "AssistantKnow_FieldChunks");
+    public static string AssistantKnow_FieldDevice => S("AssistantKnow_FieldDevice", "AssistantKnow_FieldDevice");
+    public static string AssistantKnow_FieldDocType => S("AssistantKnow_FieldDocType", "AssistantKnow_FieldDocType");
+    public static string AssistantKnow_FieldDocumentId => S("AssistantKnow_FieldDocumentId", "AssistantKnow_FieldDocumentId");
+    public static string AssistantKnow_FieldFileName => S("AssistantKnow_FieldFileName", "AssistantKnow_FieldFileName");
+    public static string AssistantKnow_FieldModel => S("AssistantKnow_FieldModel", "AssistantKnow_FieldModel");
+    public static string AssistantKnow_FieldNone => S("AssistantKnow_FieldNone", "AssistantKnow_FieldNone");
+    public static string AssistantKnow_FieldTitle => S("AssistantKnow_FieldTitle", "AssistantKnow_FieldTitle");
+    public static string AssistantKnow_FieldVersion => S("AssistantKnow_FieldVersion", "AssistantKnow_FieldVersion");
+    public static string AssistantKnow_FilterDevice => S("AssistantKnow_FilterDevice", "AssistantKnow_FilterDevice");
+    public static string AssistantKnow_FilterJoiner => S("AssistantKnow_FilterJoiner", "AssistantKnow_FilterJoiner");
+    public static string AssistantKnow_FilterModel => S("AssistantKnow_FilterModel", "AssistantKnow_FilterModel");
+    public static string AssistantKnow_FilterType => S("AssistantKnow_FilterType", "AssistantKnow_FilterType");
+    public static string AssistantKnow_FilterVersion => S("AssistantKnow_FilterVersion", "AssistantKnow_FilterVersion");
+    public static string AssistantKnow_ImportDuplicate => S("AssistantKnow_ImportDuplicate", "AssistantKnow_ImportDuplicate");
+    public static string AssistantKnow_ImportEmptyText => S("AssistantKnow_ImportEmptyText", "AssistantKnow_ImportEmptyText");
+    public static string AssistantKnow_ImportFileNotFound => S("AssistantKnow_ImportFileNotFound", "AssistantKnow_ImportFileNotFound");
+    public static string AssistantKnow_ImportPathMissing => S("AssistantKnow_ImportPathMissing", "AssistantKnow_ImportPathMissing");
+    public static string AssistantKnow_ImportPathRequired => S("AssistantKnow_ImportPathRequired", "AssistantKnow_ImportPathRequired");
+    public static string AssistantKnow_ImportReadFailed => S("AssistantKnow_ImportReadFailed", "AssistantKnow_ImportReadFailed");
+    public static string AssistantKnow_ImportStoreFailed => S("AssistantKnow_ImportStoreFailed", "AssistantKnow_ImportStoreFailed");
+    public static string AssistantKnow_ImportSuccess => S("AssistantKnow_ImportSuccess", "AssistantKnow_ImportSuccess");
+    public static string AssistantKnow_ImportSuccessWithPages => S("AssistantKnow_ImportSuccessWithPages", "AssistantKnow_ImportSuccessWithPages");
+    public static string AssistantKnow_ImportSummary => S("AssistantKnow_ImportSummary", "AssistantKnow_ImportSummary");
+    public static string AssistantKnow_ImportTitle => S("AssistantKnow_ImportTitle", "AssistantKnow_ImportTitle");
+    public static string AssistantKnow_ImportTitleTooLong => S("AssistantKnow_ImportTitleTooLong", "AssistantKnow_ImportTitleTooLong");
+    public static string AssistantKnow_ImportUnsupportedFormat => S("AssistantKnow_ImportUnsupportedFormat", "AssistantKnow_ImportUnsupportedFormat");
+    public static string AssistantKnow_ListEmpty => S("AssistantKnow_ListEmpty", "AssistantKnow_ListEmpty");
+    public static string AssistantKnow_ListFilterSuffix => S("AssistantKnow_ListFilterSuffix", "AssistantKnow_ListFilterSuffix");
+    public static string AssistantKnow_ListHeader => S("AssistantKnow_ListHeader", "AssistantKnow_ListHeader");
+    public static string AssistantKnow_ListItem => S("AssistantKnow_ListItem", "AssistantKnow_ListItem");
+    public static string AssistantKnow_MetaDevice => S("AssistantKnow_MetaDevice", "AssistantKnow_MetaDevice");
+    public static string AssistantKnow_MetaModel => S("AssistantKnow_MetaModel", "AssistantKnow_MetaModel");
+    public static string AssistantKnow_MetaType => S("AssistantKnow_MetaType", "AssistantKnow_MetaType");
+    public static string AssistantKnow_MetaVersion => S("AssistantKnow_MetaVersion", "AssistantKnow_MetaVersion");
+    public static string AssistantKnow_NotConfigured => S("AssistantKnow_NotConfigured", "AssistantKnow_NotConfigured");
+    public static string AssistantKnow_ParamDeviceDesc => S("AssistantKnow_ParamDeviceDesc", "AssistantKnow_ParamDeviceDesc");
+    public static string AssistantKnow_ParamDocTypeDesc => S("AssistantKnow_ParamDocTypeDesc", "AssistantKnow_ParamDocTypeDesc");
+    public static string AssistantKnow_ParamIdDesc => S("AssistantKnow_ParamIdDesc", "AssistantKnow_ParamIdDesc");
+    public static string AssistantKnow_ParamModelDesc => S("AssistantKnow_ParamModelDesc", "AssistantKnow_ParamModelDesc");
+    public static string AssistantKnow_ParamPathDesc => S("AssistantKnow_ParamPathDesc", "AssistantKnow_ParamPathDesc");
+    public static string AssistantKnow_ParamQueryDesc => S("AssistantKnow_ParamQueryDesc", "AssistantKnow_ParamQueryDesc");
+    public static string AssistantKnow_ParamTitleDesc => S("AssistantKnow_ParamTitleDesc", "AssistantKnow_ParamTitleDesc");
+    public static string AssistantKnow_ParamVersionDesc => S("AssistantKnow_ParamVersionDesc", "AssistantKnow_ParamVersionDesc");
+    public static string AssistantKnow_SearchFootnote => S("AssistantKnow_SearchFootnote", "AssistantKnow_SearchFootnote");
+    public static string AssistantKnow_SearchHeader => S("AssistantKnow_SearchHeader", "AssistantKnow_SearchHeader");
+    public static string AssistantKnow_SearchHitContent => S("AssistantKnow_SearchHitContent", "AssistantKnow_SearchHitContent");
+    public static string AssistantKnow_SearchHitLine => S("AssistantKnow_SearchHitLine", "AssistantKnow_SearchHitLine");
+    public static string AssistantKnow_SearchHitMeta => S("AssistantKnow_SearchHitMeta", "AssistantKnow_SearchHitMeta");
+    public static string AssistantKnow_SearchMore => S("AssistantKnow_SearchMore", "AssistantKnow_SearchMore");
+    public static string AssistantKnow_SearchNoHit => S("AssistantKnow_SearchNoHit", "AssistantKnow_SearchNoHit");
+    public static string AssistantKnow_SearchNoQuery => S("AssistantKnow_SearchNoQuery", "AssistantKnow_SearchNoQuery");
+    public static string AssistantKnow_ToolDescDelete => S("AssistantKnow_ToolDescDelete", "AssistantKnow_ToolDescDelete");
+    public static string AssistantKnow_ToolDescImport => S("AssistantKnow_ToolDescImport", "AssistantKnow_ToolDescImport");
+    public static string AssistantKnow_ToolDescList => S("AssistantKnow_ToolDescList", "AssistantKnow_ToolDescList");
+    public static string AssistantKnow_ToolDescSearch => S("AssistantKnow_ToolDescSearch", "AssistantKnow_ToolDescSearch");
+    public static string AssistantKnow_ToolTitleDelete => S("AssistantKnow_ToolTitleDelete", "AssistantKnow_ToolTitleDelete");
+    public static string AssistantKnow_ToolTitleImport => S("AssistantKnow_ToolTitleImport", "AssistantKnow_ToolTitleImport");
+    public static string AssistantKnow_ToolTitleList => S("AssistantKnow_ToolTitleList", "AssistantKnow_ToolTitleList");
+    public static string AssistantKnow_ToolTitleSearch => S("AssistantKnow_ToolTitleSearch", "AssistantKnow_ToolTitleSearch");
+    public static string AssistantLoss_BenefitHeader => S("AssistantLoss_BenefitHeader", "AssistantLoss_BenefitHeader");
+    public static string AssistantLoss_BenefitListSep => S("AssistantLoss_BenefitListSep", "AssistantLoss_BenefitListSep");
+    public static string AssistantLoss_BenefitMonthlyLine => S("AssistantLoss_BenefitMonthlyLine", "AssistantLoss_BenefitMonthlyLine");
+    public static string AssistantLoss_BenefitNoProfitLine => S("AssistantLoss_BenefitNoProfitLine", "AssistantLoss_BenefitNoProfitLine");
+    public static string AssistantLoss_BenefitSentenceEnd => S("AssistantLoss_BenefitSentenceEnd", "AssistantLoss_BenefitSentenceEnd");
+    public static string AssistantLoss_BenefitSummary => S("AssistantLoss_BenefitSummary", "AssistantLoss_BenefitSummary");
+    public static string AssistantLoss_BenefitTopItem => S("AssistantLoss_BenefitTopItem", "AssistantLoss_BenefitTopItem");
+    public static string AssistantLoss_BenefitTopPrefix => S("AssistantLoss_BenefitTopPrefix", "AssistantLoss_BenefitTopPrefix");
+    public static string AssistantLoss_CapBreakdown => S("AssistantLoss_CapBreakdown", "AssistantLoss_CapBreakdown");
+    public static string AssistantLoss_CapDeviceLine => S("AssistantLoss_CapDeviceLine", "AssistantLoss_CapDeviceLine");
+    public static string AssistantLoss_CapFormula => S("AssistantLoss_CapFormula", "AssistantLoss_CapFormula");
+    public static string AssistantLoss_CapHeader => S("AssistantLoss_CapHeader", "AssistantLoss_CapHeader");
+    public static string AssistantLoss_CapSummary => S("AssistantLoss_CapSummary", "AssistantLoss_CapSummary");
+    public static string AssistantLoss_IdleDeviceLine => S("AssistantLoss_IdleDeviceLine", "AssistantLoss_IdleDeviceLine");
+    public static string AssistantLoss_IdleFormula => S("AssistantLoss_IdleFormula", "AssistantLoss_IdleFormula");
+    public static string AssistantLoss_IdleHeader => S("AssistantLoss_IdleHeader", "AssistantLoss_IdleHeader");
+    public static string AssistantLoss_IdleSummary => S("AssistantLoss_IdleSummary", "AssistantLoss_IdleSummary");
+    public static string AssistantLoss_InvalidMonthDays => S("AssistantLoss_InvalidMonthDays", "AssistantLoss_InvalidMonthDays");
+    public static string AssistantLoss_InvalidTime => S("AssistantLoss_InvalidTime", "AssistantLoss_InvalidTime");
+    public static string AssistantLoss_InvalidUnitProfit => S("AssistantLoss_InvalidUnitProfit", "AssistantLoss_InvalidUnitProfit");
+    public static string AssistantLoss_NoDevices => S("AssistantLoss_NoDevices", "AssistantLoss_NoDevices");
+    public static string AssistantLoss_NoTargetCapacity => S("AssistantLoss_NoTargetCapacity", "AssistantLoss_NoTargetCapacity");
+    public static string AssistantLoss_OpportunityPaused => S("AssistantLoss_OpportunityPaused", "AssistantLoss_OpportunityPaused");
+    public static string AssistantLoss_OpportunityQuality => S("AssistantLoss_OpportunityQuality", "AssistantLoss_OpportunityQuality");
+    public static string AssistantLoss_OpportunitySpeed => S("AssistantLoss_OpportunitySpeed", "AssistantLoss_OpportunitySpeed");
+    public static string AssistantLoss_ParamDeviceDesc => S("AssistantLoss_ParamDeviceDesc", "AssistantLoss_ParamDeviceDesc");
+    public static string AssistantLoss_ParamMonthDaysDesc => S("AssistantLoss_ParamMonthDaysDesc", "AssistantLoss_ParamMonthDaysDesc");
+    public static string AssistantLoss_ParamPeriodDesc => S("AssistantLoss_ParamPeriodDesc", "AssistantLoss_ParamPeriodDesc");
+    public static string AssistantLoss_ParamUnitProfitDesc => S("AssistantLoss_ParamUnitProfitDesc", "AssistantLoss_ParamUnitProfitDesc");
+    public static string AssistantLoss_PremiseAllocation => S("AssistantLoss_PremiseAllocation", "AssistantLoss_PremiseAllocation");
+    public static string AssistantLoss_PremiseHeader => S("AssistantLoss_PremiseHeader", "AssistantLoss_PremiseHeader");
+    public static string AssistantLoss_PremiseNoProfit => S("AssistantLoss_PremiseNoProfit", "AssistantLoss_PremiseNoProfit");
+    public static string AssistantLoss_PremiseNoProfitHint => S("AssistantLoss_PremiseNoProfitHint", "AssistantLoss_PremiseNoProfitHint");
+    public static string AssistantLoss_PremiseNoProfitTail => S("AssistantLoss_PremiseNoProfitTail", "AssistantLoss_PremiseNoProfitTail");
+    public static string AssistantLoss_PremiseNotProfit => S("AssistantLoss_PremiseNotProfit", "AssistantLoss_PremiseNotProfit");
+    public static string AssistantLoss_PremiseProfit => S("AssistantLoss_PremiseProfit", "AssistantLoss_PremiseProfit");
+    public static string AssistantLoss_PremiseRatio => S("AssistantLoss_PremiseRatio", "AssistantLoss_PremiseRatio");
+    public static string AssistantLoss_PremiseTheoretical => S("AssistantLoss_PremiseTheoretical", "AssistantLoss_PremiseTheoretical");
+    public static string AssistantLoss_QualDeviceLine => S("AssistantLoss_QualDeviceLine", "AssistantLoss_QualDeviceLine");
+    public static string AssistantLoss_QualFormula => S("AssistantLoss_QualFormula", "AssistantLoss_QualFormula");
+    public static string AssistantLoss_QualHeader => S("AssistantLoss_QualHeader", "AssistantLoss_QualHeader");
+    public static string AssistantLoss_QualSummary => S("AssistantLoss_QualSummary", "AssistantLoss_QualSummary");
+    public static string AssistantLoss_RankEmpty => S("AssistantLoss_RankEmpty", "AssistantLoss_RankEmpty");
+    public static string AssistantLoss_RankHeader => S("AssistantLoss_RankHeader", "AssistantLoss_RankHeader");
+    public static string AssistantLoss_RankProfitLine => S("AssistantLoss_RankProfitLine", "AssistantLoss_RankProfitLine");
+    public static string AssistantLoss_RankTableHeader => S("AssistantLoss_RankTableHeader", "AssistantLoss_RankTableHeader");
+    public static string AssistantLoss_RankTotal => S("AssistantLoss_RankTotal", "AssistantLoss_RankTotal");
+    public static string AssistantLoss_SpdDeviceLine => S("AssistantLoss_SpdDeviceLine", "AssistantLoss_SpdDeviceLine");
+    public static string AssistantLoss_SpdFormula => S("AssistantLoss_SpdFormula", "AssistantLoss_SpdFormula");
+    public static string AssistantLoss_SpdHeader => S("AssistantLoss_SpdHeader", "AssistantLoss_SpdHeader");
+    public static string AssistantLoss_SpdSummary => S("AssistantLoss_SpdSummary", "AssistantLoss_SpdSummary");
+    public static string AssistantLoss_ToolDescBenefit => S("AssistantLoss_ToolDescBenefit", "AssistantLoss_ToolDescBenefit");
+    public static string AssistantLoss_ToolDescCapacity => S("AssistantLoss_ToolDescCapacity", "AssistantLoss_ToolDescCapacity");
+    public static string AssistantLoss_ToolDescIdle => S("AssistantLoss_ToolDescIdle", "AssistantLoss_ToolDescIdle");
+    public static string AssistantLoss_ToolDescQuality => S("AssistantLoss_ToolDescQuality", "AssistantLoss_ToolDescQuality");
+    public static string AssistantLoss_ToolDescRank => S("AssistantLoss_ToolDescRank", "AssistantLoss_ToolDescRank");
+    public static string AssistantLoss_ToolDescSpeed => S("AssistantLoss_ToolDescSpeed", "AssistantLoss_ToolDescSpeed");
+    public static string AssistantLoss_ToolTitleBenefit => S("AssistantLoss_ToolTitleBenefit", "AssistantLoss_ToolTitleBenefit");
+    public static string AssistantLoss_ToolTitleCapacity => S("AssistantLoss_ToolTitleCapacity", "AssistantLoss_ToolTitleCapacity");
+    public static string AssistantLoss_ToolTitleIdle => S("AssistantLoss_ToolTitleIdle", "AssistantLoss_ToolTitleIdle");
+    public static string AssistantLoss_ToolTitleQuality => S("AssistantLoss_ToolTitleQuality", "AssistantLoss_ToolTitleQuality");
+    public static string AssistantLoss_ToolTitleRank => S("AssistantLoss_ToolTitleRank", "AssistantLoss_ToolTitleRank");
+    public static string AssistantLoss_ToolTitleSpeed => S("AssistantLoss_ToolTitleSpeed", "AssistantLoss_ToolTitleSpeed");
+    public static string AssistantLoss_UnitPiece => S("AssistantLoss_UnitPiece", "AssistantLoss_UnitPiece");
+    public static string AssistantLoss_UnitYuan => S("AssistantLoss_UnitYuan", "AssistantLoss_UnitYuan");
+    public static string AssistantLoss_WindowRange => S("AssistantLoss_WindowRange", "AssistantLoss_WindowRange");
     public static string AssistantMon_ActionQuestionTemplate => S("AssistantMon_ActionQuestionTemplate", "AssistantMon_ActionQuestionTemplate");
     public static string AssistantMon_AnalyzeAction => S("AssistantMon_AnalyzeAction", "AssistantMon_AnalyzeAction");
     public static string AssistantMon_BannerFormat => S("AssistantMon_BannerFormat", "AssistantMon_BannerFormat");

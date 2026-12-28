@@ -165,7 +165,7 @@ internal sealed class OmronPlcBrandDescriptor : PlcBrandDescriptorBase
     public override void Validate(PlcConfig config, ICollection<string> errors)
     {
         if (config.Omron.ReadSplits is < 1 or > 999)
-            errors.Add($"Omron ReadSplits {config.Omron.ReadSplits} 不在合法范围 (1-999)");
+            errors.Add(ServerText.Format("Validation_OmronReadSplitsOutOfRange", "Omron ReadSplits {0} 不在合法范围 (1-999)", config.Omron.ReadSplits));
     }
 }
 

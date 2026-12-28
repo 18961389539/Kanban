@@ -4,39 +4,39 @@ using MainAPP.Services;
 
 namespace MainAPP.Resources;
 
-/// <summary>AI 历史维修经验（P1-02）相关文案：工具说明、案例状态、统计结论与维修记录格式化。</summary>
+/// <summary>AI 历史维修经验（P1-02）相关文案：工具说明、案例状态、统计结论与维修记录格式化。文案统一维护在 Localization.csv（AssistantFault_*）。</summary>
 public static class AssistantFaultExperienceVocabulary
 {
     // ── 工具说明 ──
-    public const string ToolTitleQuery = "故障维修经验";
-    public const string ToolDescQuery = "分析当前设备故障并检索历史维修经验：自动收集报警和生产数据，给出过去3个月内相似故障次数、已确认的历史原因分布、上次同类故障时间与维修耗时、排查建议、相关维修记录和相关手册出处。设备发生报警或故障时调用；当前案例由 AI 自动生成，状态为待确认。";
-    public const string ToolTitleList = "故障案例列表";
-    public const string ToolDescList = "列出故障案例（维修经验库）：案例编号、设备、首发报警、状态（待确认/已确认/已排除）、实际原因、维修耗时；可按设备、状态和时间筛选。只读。";
-    public const string ToolTitleAction = "记录维修措施";
-    public const string ToolDescAction = "为故障案例记录维修人员采取的维修措施（步骤、耗时）。需要提供案例编号，或提供设备名取该设备最新待确认案例。";
-    public const string ToolTitleResult = "记录维修结果";
-    public const string ToolDescResult = "为故障案例记录实际故障原因、解决方法和设备恢复验证结果。设备已验证恢复的案例转为已确认的正式维修经验；未恢复的保持待确认。";
-    public const string ToolTitleFeedback = "故障案例反馈";
-    public const string ToolDescFeedback = "对故障案例或 AI 排查建议提交反馈（有帮助、没帮助、原因不对），用于改进后续诊断。";
+    public static string ToolTitleQuery => Strings.AssistantFault_ToolTitleQuery;
+    public static string ToolDescQuery => Strings.AssistantFault_ToolDescQuery;
+    public static string ToolTitleList => Strings.AssistantFault_ToolTitleList;
+    public static string ToolDescList => Strings.AssistantFault_ToolDescList;
+    public static string ToolTitleAction => Strings.AssistantFault_ToolTitleAction;
+    public static string ToolDescAction => Strings.AssistantFault_ToolDescAction;
+    public static string ToolTitleResult => Strings.AssistantFault_ToolTitleResult;
+    public static string ToolDescResult => Strings.AssistantFault_ToolDescResult;
+    public static string ToolTitleFeedback => Strings.AssistantFault_ToolTitleFeedback;
+    public static string ToolDescFeedback => Strings.AssistantFault_ToolDescFeedback;
 
     // ── 参数说明 ──
-    public const string ParamCaseIdDesc = "故障案例编号，例如 FC-20261223-102301-dev-robot；留空时按设备取最新待确认案例。";
-    public const string ParamDeviceDesc = "设备名，这台表示当前选中的设备。";
-    public const string ParamActionDesc = "维修措施，例如 更换夹具磁性开关并调整位置。";
-    public const string ParamTechnicianDesc = "维修人员姓名，可留空。";
-    public const string ParamDurationDesc = "维修耗时（分钟），可留空。";
-    public const string ParamCauseDesc = "实际故障原因，例如 磁性开关位置异常。";
-    public const string ParamSolutionDesc = "解决方法，例如 更换磁性开关并重新调整感应位置。";
-    public const string ParamRecoveredDesc = "设备是否已验证恢复：true 或 false，默认 true。";
-    public const string ParamVerdictDesc = "反馈结论：有帮助、没帮助、原因不对。";
-    public const string ParamCommentDesc = "反馈说明，可留空。";
-    public const string ParamStatusDesc = "案例状态：待确认、已确认、已排除；留空看全部。";
-    public const string ParamNotesDesc = "备注，可留空。";
+    public static string ParamCaseIdDesc => Strings.AssistantFault_ParamCaseIdDesc;
+    public static string ParamDeviceDesc => Strings.AssistantFault_ParamDeviceDesc;
+    public static string ParamActionDesc => Strings.AssistantFault_ParamActionDesc;
+    public static string ParamTechnicianDesc => Strings.AssistantFault_ParamTechnicianDesc;
+    public static string ParamDurationDesc => Strings.AssistantFault_ParamDurationDesc;
+    public static string ParamCauseDesc => Strings.AssistantFault_ParamCauseDesc;
+    public static string ParamSolutionDesc => Strings.AssistantFault_ParamSolutionDesc;
+    public static string ParamRecoveredDesc => Strings.AssistantFault_ParamRecoveredDesc;
+    public static string ParamVerdictDesc => Strings.AssistantFault_ParamVerdictDesc;
+    public static string ParamCommentDesc => Strings.AssistantFault_ParamCommentDesc;
+    public static string ParamStatusDesc => Strings.AssistantFault_ParamStatusDesc;
+    public static string ParamNotesDesc => Strings.AssistantFault_ParamNotesDesc;
 
     // ── 案例状态 ──
-    public const string StatusPending = "待确认";
-    public const string StatusConfirmed = "已确认";
-    public const string StatusRejected = "已排除";
+    public static string StatusPending => Strings.AssistantFault_StatusPending;
+    public static string StatusConfirmed => Strings.AssistantFault_StatusConfirmed;
+    public static string StatusRejected => Strings.AssistantFault_StatusRejected;
 
     public static string StatusName(FaultCaseStatus status) => status switch
     {
@@ -82,9 +82,9 @@ public static class AssistantFaultExperienceVocabulary
     }
 
     // ── 反馈结论 ──
-    public const string VerdictHelpful = "有帮助";
-    public const string VerdictNotHelpful = "没帮助";
-    public const string VerdictWrongCause = "原因不对";
+    public static string VerdictHelpful => Strings.AssistantFault_VerdictHelpful;
+    public static string VerdictNotHelpful => Strings.AssistantFault_VerdictNotHelpful;
+    public static string VerdictWrongCause => Strings.AssistantFault_VerdictWrongCause;
 
     public static string VerdictName(CaseFeedbackVerdict verdict) => verdict switch
     {
@@ -137,42 +137,42 @@ public static class AssistantFaultExperienceVocabulary
     // ── 证据类型 ──
     public static string EvidenceTypeName(FaultEvidenceType type) => type switch
     {
-        FaultEvidenceType.Alarm => "报警",
-        FaultEvidenceType.StatusTransition => "状态",
-        FaultEvidenceType.Production => "产量",
-        FaultEvidenceType.Diagnosis => "诊断",
-        FaultEvidenceType.SimilarCase => "相似案例",
-        FaultEvidenceType.Manual => "资料",
+        FaultEvidenceType.Alarm => Strings.AssistantFault_EvAlarm,
+        FaultEvidenceType.StatusTransition => Strings.AssistantFault_EvStatus,
+        FaultEvidenceType.Production => Strings.AssistantFault_EvProduction,
+        FaultEvidenceType.Diagnosis => Strings.AssistantFault_EvDiagnosis,
+        FaultEvidenceType.SimilarCase => Strings.AssistantFault_EvSimilarCase,
+        FaultEvidenceType.Manual => Strings.AssistantFault_EvManual,
         _ => type.ToString(),
     };
 
     // ── 通用提示 ──
-    public const string NotConfigured = "维修经验库没有配置。";
-    public const string NoIncident = "所选时间范围内没有报警事件，无法生成故障案例。";
-    public const string CaseNotFound = "没有找到故障案例 {0}。";
-    public const string NoPendingCase = "设备 {0} 当前没有待处理的故障案例。";
-    public const string CaseIdRequired = "需要提供案例编号，或提供设备名取最新待确认案例。";
-    public const string StatusInvalid = "案例状态「{0}」无效，可选：待确认、已确认、已排除。";
+    public static string NotConfigured => Strings.AssistantFault_NotConfigured;
+    public static string NoIncident => Strings.AssistantFault_NoIncident;
+    public static string CaseNotFound => Strings.AssistantFault_CaseNotFound;
+    public static string NoPendingCase => Strings.AssistantFault_NoPendingCase;
+    public static string CaseIdRequired => Strings.AssistantFault_CaseIdRequired;
+    public static string StatusInvalid => Strings.AssistantFault_StatusInvalid;
 
     public static string FormatStatusInvalid(string? value)
         => string.Format(CultureInfo.InvariantCulture, StatusInvalid, value ?? "");
-    public const string FieldNone = "无";
+    public static string FieldNone => Strings.AssistantFault_FieldNone;
     public const string Dash = "-";
 
     // ── 维修措施 ──
-    public const string ActionRequired = "需要填写维修措施。";
-    public const string ActionTooLong = "维修措施不能超过 {0} 个字符。";
-    public const string ActionSaved = "已为案例 {0} 记录维修措施：{1}。";
+    public static string ActionRequired => Strings.AssistantFault_ActionRequired;
+    public static string ActionTooLong => Strings.AssistantFault_ActionTooLong;
+    public static string ActionSaved => Strings.AssistantFault_ActionSaved;
 
     // ── 维修结果 ──
-    public const string CauseRequired = "需要填写实际故障原因。";
-    public const string CauseTooLong = "故障原因不能超过 {0} 个字符。";
-    public const string SolutionRequired = "需要填写解决方法。";
-    public const string SolutionTooLong = "解决方法不能超过 {0} 个字符。";
-    public const string NotesTooLong = "备注不能超过 {0} 个字符。";
-    public const string TechnicianTooLong = "姓名不能超过 {0} 个字符。";
-    public const string DurationInvalid = "维修耗时必须是不小于 0 的整数分钟。";
-    public const string RecoveredInvalid = "恢复验证只能是 true 或 false。";
+    public static string CauseRequired => Strings.AssistantFault_CauseRequired;
+    public static string CauseTooLong => Strings.AssistantFault_CauseTooLong;
+    public static string SolutionRequired => Strings.AssistantFault_SolutionRequired;
+    public static string SolutionTooLong => Strings.AssistantFault_SolutionTooLong;
+    public static string NotesTooLong => Strings.AssistantFault_NotesTooLong;
+    public static string TechnicianTooLong => Strings.AssistantFault_TechnicianTooLong;
+    public static string DurationInvalid => Strings.AssistantFault_DurationInvalid;
+    public static string RecoveredInvalid => Strings.AssistantFault_RecoveredInvalid;
 
     public static bool TryParseRecovered(string? text, out bool recovered)
     {
@@ -206,117 +206,117 @@ public static class AssistantFaultExperienceVocabulary
                 return false;
         }
     }
-    public const string ResultSavedConfirmed = "已为案例 {0} 记录维修结果：实际原因「{1}」，设备已验证恢复，案例转为正式维修经验（知识版本 {2}）。";
-    public const string ResultSavedPending = "已为案例 {0} 记录维修结果：实际原因「{1}」，设备尚未恢复，案例保持待确认。";
+    public static string ResultSavedConfirmed => Strings.AssistantFault_ResultSavedConfirmed;
+    public static string ResultSavedPending => Strings.AssistantFault_ResultSavedPending;
 
     // ── 反馈 ──
-    public const string FeedbackVerdictInvalid = "反馈结论「{0}」无效，可选：有帮助、没帮助、原因不对。";
-    public const string FeedbackCommentTooLong = "反馈说明不能超过 {0} 个字符。";
-    public const string FeedbackSaved = "已记录对案例 {0} 的反馈：{1}。";
+    public static string FeedbackVerdictInvalid => Strings.AssistantFault_FeedbackVerdictInvalid;
+    public static string FeedbackCommentTooLong => Strings.AssistantFault_FeedbackCommentTooLong;
+    public static string FeedbackSaved => Strings.AssistantFault_FeedbackSaved;
 
     // ── 预览字段与摘要 ──
-    public const string FieldCaseId = "案例编号";
-    public const string FieldDevice = "设备";
-    public const string FieldAction = "维修措施";
-    public const string FieldTechnician = "维修人员";
-    public const string FieldCause = "实际原因";
-    public const string FieldSolution = "解决方法";
-    public const string FieldRecovered = "恢复验证";
-    public const string FieldDuration = "维修耗时";
-    public const string FieldVerdict = "反馈结论";
-    public const string FieldComment = "反馈说明";
-    public const string FieldStatus = "案例状态";
-    public const string FieldKnowledgeVersion = "知识版本";
-    public const string RecoveredYes = "已验证恢复";
-    public const string RecoveredNo = "未恢复";
-    public const string DurationMinutes = "{0} 分钟";
+    public static string FieldCaseId => Strings.AssistantFault_FieldCaseId;
+    public static string FieldDevice => Strings.AssistantFault_FieldDevice;
+    public static string FieldAction => Strings.AssistantFault_FieldAction;
+    public static string FieldTechnician => Strings.AssistantFault_FieldTechnician;
+    public static string FieldCause => Strings.AssistantFault_FieldCause;
+    public static string FieldSolution => Strings.AssistantFault_FieldSolution;
+    public static string FieldRecovered => Strings.AssistantFault_FieldRecovered;
+    public static string FieldDuration => Strings.AssistantFault_FieldDuration;
+    public static string FieldVerdict => Strings.AssistantFault_FieldVerdict;
+    public static string FieldComment => Strings.AssistantFault_FieldComment;
+    public static string FieldStatus => Strings.AssistantFault_FieldStatus;
+    public static string FieldKnowledgeVersion => Strings.AssistantFault_FieldKnowledgeVersion;
+    public static string RecoveredYes => Strings.AssistantFault_RecoveredYes;
+    public static string RecoveredNo => Strings.AssistantFault_RecoveredNo;
+    public static string DurationMinutes => Strings.AssistantFault_DurationMinutes;
 
-    public const string ActionPreviewTitle = "记录维修措施";
-    public const string ActionPreviewSummary = "为案例 {0}（{1}）记录维修措施：{2}";
-    public const string ResultPreviewTitle = "记录维修结果";
-    public const string ResultPreviewSummary = "为案例 {0}（{1}）记录维修结果：实际原因「{2}」，{3}";
-    public const string FeedbackPreviewTitle = "提交故障案例反馈";
-    public const string FeedbackPreviewSummary = "对案例 {0} 提交反馈：{1}";
+    public static string ActionPreviewTitle => Strings.AssistantFault_ActionPreviewTitle;
+    public static string ActionPreviewSummary => Strings.AssistantFault_ActionPreviewSummary;
+    public static string ResultPreviewTitle => Strings.AssistantFault_ResultPreviewTitle;
+    public static string ResultPreviewSummary => Strings.AssistantFault_ResultPreviewSummary;
+    public static string FeedbackPreviewTitle => Strings.AssistantFault_FeedbackPreviewTitle;
+    public static string FeedbackPreviewSummary => Strings.AssistantFault_FeedbackPreviewSummary;
 
     // ── 相似度原因 ──
-    public const string ReasonDeviceFirstOut = "同设备且首发报警相同";
-    public const string ReasonDeviceSequence = "同设备，报警序列相似度 {0:0%}";
-    public const string ReasonFirstOut = "首发报警相同，报警序列相似度 {0:0%}";
-    public const string ReasonSequence = "报警序列相似度 {0:0%}";
-    public const string ReasonSequenceExactSuffix = "，报警序列完全一致";
-    public const string ReasonSequenceSuffix = "，报警序列相似度 {0:0%}";
+    public static string ReasonDeviceFirstOut => Strings.AssistantFault_ReasonDeviceFirstOut;
+    public static string ReasonDeviceSequence => Strings.AssistantFault_ReasonDeviceSequence;
+    public static string ReasonFirstOut => Strings.AssistantFault_ReasonFirstOut;
+    public static string ReasonSequence => Strings.AssistantFault_ReasonSequence;
+    public static string ReasonSequenceExactSuffix => Strings.AssistantFault_ReasonSequenceExactSuffix;
+    public static string ReasonSequenceSuffix => Strings.AssistantFault_ReasonSequenceSuffix;
 
     // ── 证据描述 ──
-    public const string EvidenceIncidentSummary = "报警事件 {0}：共 {1} 条报警，首发「{2}」，持续 {3} 分钟";
-    public const string EvidenceAlarm = "{0:HH:mm:ss} 触发报警「{1}」";
-    public const string EvidenceStatus = "{0:HH:mm:ss} 设备状态：{1}";
-    public const string EvidenceProductionSummary = "故障时段（{0:HH:mm}–{1:HH:mm}）产量 {2} 件，上一同等时段 {3} 件";
-    public const string EvidenceProductionDrop = "故障期间产量较上一时段下降 {0:0}%（{1}/{2} 件）";
-    public const string EvidenceNoProduction = "故障时段没有产量记录";
-    public const string EvidenceManual = "相关知识库资料：{0}";
-    public const string EvidenceManualLine = "《{0}》 {1}（文件：{2}）";
-    public const string EvidenceSimilarSummary = "历史相似故障 {0} 次（过去 {1} 天）";
-    public const string EvidenceSourceAlarm = "报警记录";
-    public const string EvidenceSourceStatus = "状态记录";
-    public const string EvidenceSourceProduction = "生产记录";
-    public const string EvidenceSourceDiagnosis = "根因分析";
-    public const string EvidenceSourceKnowledge = "设备知识库";
+    public static string EvidenceIncidentSummary => Strings.AssistantFault_EvidenceIncidentSummary;
+    public static string EvidenceAlarm => Strings.AssistantFault_EvidenceAlarm;
+    public static string EvidenceStatus => Strings.AssistantFault_EvidenceStatus;
+    public static string EvidenceProductionSummary => Strings.AssistantFault_EvidenceProductionSummary;
+    public static string EvidenceProductionDrop => Strings.AssistantFault_EvidenceProductionDrop;
+    public static string EvidenceNoProduction => Strings.AssistantFault_EvidenceNoProduction;
+    public static string EvidenceManual => Strings.AssistantFault_EvidenceManual;
+    public static string EvidenceManualLine => Strings.AssistantFault_EvidenceManualLine;
+    public static string EvidenceSimilarSummary => Strings.AssistantFault_EvidenceSimilarSummary;
+    public static string EvidenceSourceAlarm => Strings.AssistantFault_EvidenceSourceAlarm;
+    public static string EvidenceSourceStatus => Strings.AssistantFault_EvidenceSourceStatus;
+    public static string EvidenceSourceProduction => Strings.AssistantFault_EvidenceSourceProduction;
+    public static string EvidenceSourceDiagnosis => Strings.AssistantFault_EvidenceSourceDiagnosis;
+    public static string EvidenceSourceKnowledge => Strings.AssistantFault_EvidenceSourceKnowledge;
 
     // ── 排查建议 ──
-    public const string SuggestionHistoricalTop = "历史同类故障中「{0}」最常见（已确认 {1} 次），优先按此方向排查。";
-    public const string SuggestionDiagnosis = "AI 初步判断：{0}（待确认）。";
-    public const string SuggestionNoHistory = "暂无足够的历史维修记录，建议先按设备手册排查并记录本次维修结果。";
+    public static string SuggestionHistoricalTop => Strings.AssistantFault_SuggestionHistoricalTop;
+    public static string SuggestionDiagnosis => Strings.AssistantFault_SuggestionDiagnosis;
+    public static string SuggestionNoHistory => Strings.AssistantFault_SuggestionNoHistory;
 
     // ── 报告正文 ──
-    public const string ReportCurrentFault = "当前故障：{0}「{1}」（报警事件 {2}，开始于 {3}）";
-    public const string ReportCaseLine = "案例：{0}（状态：{1}）";
-    public const string ReportCaseConfirmed = "已确认维修结果：实际原因「{0}」，解决方法「{1}」";
-    public const string ReportAiSuggestion = "AI 初步判断：{0}（置信度 {1:0%}，待确认）";
-    public const string ReportAiInsufficient = "AI 初步判断：证据不足，暂未确定原因（待确认）";
-    public const string ReportSimilarWithCount = "当前故障与过去{0}个月内的{1}次「{2}」相似。";
-    public const string ReportSimilarNone = "过去{0}个月内没有找到与「{1}」相似的历史故障。";
-    public const string ReportConfirmedHeader = "已确认的历史维修记录中：";
-    public const string ReportConfirmedNone = "已确认的历史维修记录中暂无同类原因。";
-    public const string ReportCauseLine = "- {0}次为{1}";
-    public const string ReportLastWithDuration = "上次同类故障发生在{0}，维修耗时{1}分钟。";
-    public const string ReportLastOnly = "上次同类故障发生在{0}。";
-    public const string ReportAverageDuration = "已确认历史案例 {0} 条，平均维修耗时 {1:0.#} 分钟。";
-    public const string ReportSimilarHeader = "历史相似案例：";
-    public const string ReportSimilarConfirmed = "- {0} {1}（耗时{2}分钟，案例 {3}，相似度 {4:0%}）";
-    public const string ReportSimilarPending = "- {0} {1}（{2}，案例 {3}，相似度 {4:0%}）";
-    public const string ReportSimilarMore = "（只显示最近 {0} 条）";
-    public const string ReportSuggestionsHeader = "排查建议：";
-    public const string ReportEvidenceHeader = "故障证据：";
-    public const string ReportManualsHeader = "相关手册：";
-    public const string ReportManualLine = "- 《{0}》 {1}（文件：{2}）";
-    public const string ReportFooter = "（以上结论由 AI 根据历史维修记录自动生成，当前状态为待确认；维修完成后请记录实际原因与解决方法，经确认后才会转为正式维修经验。）";
-    public const string ReportRecordHint = "记录维修结果：record_repair_result（case_id={0}）。";
+    public static string ReportCurrentFault => Strings.AssistantFault_ReportCurrentFault;
+    public static string ReportCaseLine => Strings.AssistantFault_ReportCaseLine;
+    public static string ReportCaseConfirmed => Strings.AssistantFault_ReportCaseConfirmed;
+    public static string ReportAiSuggestion => Strings.AssistantFault_ReportAiSuggestion;
+    public static string ReportAiInsufficient => Strings.AssistantFault_ReportAiInsufficient;
+    public static string ReportSimilarWithCount => Strings.AssistantFault_ReportSimilarWithCount;
+    public static string ReportSimilarNone => Strings.AssistantFault_ReportSimilarNone;
+    public static string ReportConfirmedHeader => Strings.AssistantFault_ReportConfirmedHeader;
+    public static string ReportConfirmedNone => Strings.AssistantFault_ReportConfirmedNone;
+    public static string ReportCauseLine => Strings.AssistantFault_ReportCauseLine;
+    public static string ReportLastWithDuration => Strings.AssistantFault_ReportLastWithDuration;
+    public static string ReportLastOnly => Strings.AssistantFault_ReportLastOnly;
+    public static string ReportAverageDuration => Strings.AssistantFault_ReportAverageDuration;
+    public static string ReportSimilarHeader => Strings.AssistantFault_ReportSimilarHeader;
+    public static string ReportSimilarConfirmed => Strings.AssistantFault_ReportSimilarConfirmed;
+    public static string ReportSimilarPending => Strings.AssistantFault_ReportSimilarPending;
+    public static string ReportSimilarMore => Strings.AssistantFault_ReportSimilarMore;
+    public static string ReportSuggestionsHeader => Strings.AssistantFault_ReportSuggestionsHeader;
+    public static string ReportEvidenceHeader => Strings.AssistantFault_ReportEvidenceHeader;
+    public static string ReportManualsHeader => Strings.AssistantFault_ReportManualsHeader;
+    public static string ReportManualLine => Strings.AssistantFault_ReportManualLine;
+    public static string ReportFooter => Strings.AssistantFault_ReportFooter;
+    public static string ReportRecordHint => Strings.AssistantFault_ReportRecordHint;
 
     // ── 列表 ──
-    public const string ListEmpty = "维修经验库里还没有故障案例{0}。";
-    public const string ListHeader = "故障案例（客户：{0}，共 {1} 条）{2}：";
-    public const string ListFilterSuffix = "（{0}）";
-    public const string ListFilterDevice = "设备={0}";
-    public const string ListFilterStatus = "状态={0}";
-    public const string ListFilterJoiner = "，";
-    public const string ListItem = "{0}. {1}｜{2}｜{3}｜{4}｜首发：{5}｜实际原因：{6}｜耗时：{7}";
-    public const string ListDurationSuffix = "{0}分钟";
+    public static string ListEmpty => Strings.AssistantFault_ListEmpty;
+    public static string ListHeader => Strings.AssistantFault_ListHeader;
+    public static string ListFilterSuffix => Strings.AssistantFault_ListFilterSuffix;
+    public static string ListFilterDevice => Strings.AssistantFault_ListFilterDevice;
+    public static string ListFilterStatus => Strings.AssistantFault_ListFilterStatus;
+    public static string ListFilterJoiner => Strings.AssistantFault_ListFilterJoiner;
+    public static string ListItem => Strings.AssistantFault_ListItem;
+    public static string ListDurationSuffix => Strings.AssistantFault_ListDurationSuffix;
 
     // ── 知识版本 ──
-    public const string VersionInitialKind = "初始化";
-    public const string VersionInitialSummary = "初始化维修经验库";
-    public const string VersionConfirmKind = "案例确认";
-    public const string VersionConfirmSummary = "确认故障案例 {0}：{1}（{2}）";
+    public static string VersionInitialKind => Strings.AssistantFault_VersionInitialKind;
+    public static string VersionInitialSummary => Strings.AssistantFault_VersionInitialSummary;
+    public static string VersionConfirmKind => Strings.AssistantFault_VersionConfirmKind;
+    public static string VersionConfirmSummary => Strings.AssistantFault_VersionConfirmSummary;
     public const string VersionPrefix = "KV-";
     public const string VersionFormat = "KV-{0:D4}";
 
     public static string FormatMonthDay(DateTime time, DateTime now)
         => time.Year == now.Year
-            ? string.Format(CultureInfo.InvariantCulture, "{0}月{1}日", time.Month, time.Day)
-            : string.Format(CultureInfo.InvariantCulture, "{0}年{1}月{2}日", time.Year, time.Month, time.Day);
+            ? string.Format(CultureInfo.InvariantCulture, Strings.AssistantFault_MonthDaySameYear, time.Month, time.Day)
+            : string.Format(CultureInfo.InvariantCulture, Strings.AssistantFault_MonthDayWithYear, time.Year, time.Month, time.Day);
 
     public static string FormatShortTime(DateTime time)
-        => time.ToString("M月d日 HH:mm", CultureInfo.InvariantCulture);
+        => time.ToString(Strings.AssistantFault_ShortTimeFormat, CultureInfo.InvariantCulture);
 
     public static string FormatDateTime(DateTime time)
         => time.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
@@ -326,10 +326,10 @@ public static class AssistantFaultExperienceVocabulary
 
     private static string StateName(int state) => state switch
     {
-        0 => "离线",
-        1 => "运行",
-        2 => "报警",
-        3 => "暂停",
+        0 => Strings.Status_Offline,
+        1 => Strings.Status_Running,
+        2 => Strings.Status_Alarm,
+        3 => Strings.Status_Paused,
         _ => state.ToString(CultureInfo.InvariantCulture),
     };
 

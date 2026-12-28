@@ -110,7 +110,7 @@ public partial class AppSettings
             errors.Add(string.IsNullOrWhiteSpace(profileId)
                 || string.Equals(profileId, ConnectionProfile.DefaultId, StringComparison.OrdinalIgnoreCase)
                 ? message
-                : $"连接档案 '{profileId}'：{message}");
+                : ServerText.Format("Validation_ConnectionProfilePrefix", "连接档案 '{0}'：{1}", profileId, message));
         }
 
         // PLC IP 验证：System.Net.IPAddress.TryParse 接受 "1.2.3.4" 但也接受 "1"、"::1" 等，

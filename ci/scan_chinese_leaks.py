@@ -31,6 +31,11 @@ import re
 import sys
 from pathlib import Path
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE_PATH = ROOT / "MainAPP.Tests" / "Unit" / "LocalizationChineseLeakBaseline.txt"
 
@@ -51,7 +56,12 @@ SKIP_FILES = {
     "SampleDeviceBuilder.cs", "SampleDataSeeder.cs", "SampleWorkOrderBuilder.cs",
     "Localization.cs", "LocalizationCatalog.cs", "Strings.cs",
 }
-STRICT_FILES = {"AssistantUiVocabulary.cs", "AssistantMonitoringVocabulary.cs", "AssistantShiftReportVocabulary.cs"}
+STRICT_FILES = {
+    "AssistantUiVocabulary.cs",
+    "AssistantMonitoringVocabulary.cs",
+    "AssistantShiftReportVocabulary.cs",
+    "AssistantLossAnalysisVocabulary.cs",
+}
 LOG_MARKERS = [
     "_logger.Log", "Log.Warning", "Log.Error", "Log.Information",
     "Log.Debug", "Log.Fatal", "Serilog.Log.", "logger.Log", "_log.", "Logger.Log",

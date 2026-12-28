@@ -111,29 +111,46 @@ Kanban.Collector.Core/Localization/ValidationMessages.cs	连接档案 {0} 配置
 Kanban.Collector.Core/Localization/ValidationMessages.cs	连接档案不能为空。
 Kanban.Collector.Core/Models/AiModelConfig.cs	为什么
 Kanban.Collector.Core/Models/AiModelConfig.cs	为什么会
+Kanban.Collector.Core/Models/AiModelConfig.cs	傾向
 Kanban.Collector.Core/Models/AiModelConfig.cs	全年
+Kanban.Collector.Core/Models/AiModelConfig.cs	分析
 Kanban.Collector.Core/Models/AiModelConfig.cs	分析一下
+Kanban.Collector.Core/Models/AiModelConfig.cs	前日比
 Kanban.Collector.Core/Models/AiModelConfig.cs	原因
 Kanban.Collector.Core/Models/AiModelConfig.cs	同比
+Kanban.Collector.Core/Models/AiModelConfig.cs	基準
 Kanban.Collector.Core/Models/AiModelConfig.cs	对比
+Kanban.Collector.Core/Models/AiModelConfig.cs	対比
+Kanban.Collector.Core/Models/AiModelConfig.cs	対策
 Kanban.Collector.Core/Models/AiModelConfig.cs	怎么解决
 Kanban.Collector.Core/Models/AiModelConfig.cs	排名
 Kanban.Collector.Core/Models/AiModelConfig.cs	排查
+Kanban.Collector.Core/Models/AiModelConfig.cs	推移
 Kanban.Collector.Core/Models/AiModelConfig.cs	方案
 Kanban.Collector.Core/Models/AiModelConfig.cs	最低
 Kanban.Collector.Core/Models/AiModelConfig.cs	最差
+Kanban.Collector.Core/Models/AiModelConfig.cs	最悪
 Kanban.Collector.Core/Models/AiModelConfig.cs	标准
 Kanban.Collector.Core/Models/AiModelConfig.cs	根因
+Kanban.Collector.Core/Models/AiModelConfig.cs	根本原因
+Kanban.Collector.Core/Models/AiModelConfig.cs	検索
+Kanban.Collector.Core/Models/AiModelConfig.cs	標準
+Kanban.Collector.Core/Models/AiModelConfig.cs	比較
 Kanban.Collector.Core/Models/AiModelConfig.cs	比较
 Kanban.Collector.Core/Models/AiModelConfig.cs	环比
+Kanban.Collector.Core/Models/AiModelConfig.cs	統計
 Kanban.Collector.Core/Models/AiModelConfig.cs	统计
 Kanban.Collector.Core/Models/AiModelConfig.cs	联网
 Kanban.Collector.Core/Models/AiModelConfig.cs	规范
+Kanban.Collector.Core/Models/AiModelConfig.cs	解決方法
+Kanban.Collector.Core/Models/AiModelConfig.cs	診断
+Kanban.Collector.Core/Models/AiModelConfig.cs	調査
 Kanban.Collector.Core/Models/AiModelConfig.cs	评估
 Kanban.Collector.Core/Models/AiModelConfig.cs	诊断
 Kanban.Collector.Core/Models/AiModelConfig.cs	资料
 Kanban.Collector.Core/Models/AiModelConfig.cs	趋势
 Kanban.Collector.Core/Models/AiModelConfig.cs	跨月
+Kanban.Collector.Core/Models/AiModelConfig.cs	順位
 Kanban.Collector.Core/Services/AlarmHistoryStore.cs	报警事件
 Kanban.Collector.Core/Services/AlarmStateTracker.cs	恢复
 Kanban.Collector.Core/Services/AlarmStateTracker.cs	触发
@@ -141,7 +158,6 @@ Kanban.Collector.Core/Services/AppSettings.Persistence.cs	settings.json 版本 {
 Kanban.Collector.Core/Services/AppSettings.Persistence.cs	夜班
 Kanban.Collector.Core/Services/AppSettings.Persistence.cs	白班
 Kanban.Collector.Core/Services/AppSettings.Persistence.cs	配置文件 settings.json 损坏（{0}），已备份为 settings.json.corrupt。已恢复为默认设置，请重新保存配置。
-Kanban.Collector.Core/Services/AppSettings.Validation.cs	连接档案 '{profileId}'：{message}
 Kanban.Collector.Core/Services/AuditService.cs	审计
 Kanban.Collector.Core/Services/DataSourceReader.cs	, matches.Select(registration => registration.OriginalReader.GetType().Name))}。
 Kanban.Collector.Core/Services/DataSourceReader.cs	reader 不支持{operation}。
@@ -149,12 +165,9 @@ Kanban.Collector.Core/Services/DataSourceReader.cs	reader 不支持回执写入�
 Kanban.Collector.Core/Services/DataSourceReader.cs	reader 不支持触发读取。
 Kanban.Collector.Core/Services/DataSourceReader.cs	reader 不支持该值类型。
 Kanban.Collector.Core/Services/DataSourceReader.cs	值类型 {value.DataType}
-Kanban.Collector.Core/Services/DataSourceReader.cs	地址不可读: {address}
-Kanban.Collector.Core/Services/DataSourceReader.cs	地址格式无效（需要{expectedType}）: {address}
 Kanban.Collector.Core/Services/DataSourceReader.cs	数据源 {source.Name} 匹配了多个 reader：{string.Join(
 Kanban.Collector.Core/Services/DataSourceReader.cs	未找到协议 {protocolKey} 的数据源 reader（适配器 {adapter.GetType().Name}，数据源 {source.Name}）。
 Kanban.Collector.Core/Services/DataSourceReader.cs	触发读取
-Kanban.Collector.Core/Services/DataSourceReader.cs	读取值无效。
 Kanban.Collector.Core/Services/DefectHistoryStore.cs	缺陷历史快照
 Kanban.Collector.Core/Services/DefectHistoryStore.cs	缺陷快照
 Kanban.Collector.Core/Services/DeviceAdapter.cs	、
@@ -168,7 +181,6 @@ Kanban.Collector.Core/Services/DeviceStatusTracker.cs	离线(采集空窗)
 Kanban.Collector.Core/Services/DeviceStatusTracker.cs	运行
 Kanban.Collector.Core/Services/HslAllenBradleyDriver.cs	强迫关闭
 Kanban.Collector.Core/Services/HslAllenBradleyDriver.cs	远程关闭
-Kanban.Collector.Core/Services/PlcBrandDescriptors.cs	Omron ReadSplits {config.Omron.ReadSplits} 不在合法范围 (1-999)
 Kanban.Collector.Core/Services/PlcDataAcquisitionService.cs	NG数量
 Kanban.Collector.Core/Services/PlcDataAcquisitionService.cs	OK数量
 Kanban.Collector.Core/Services/PlcDataAcquisitionService.cs	停止采集服务超时（15s），轮询任务可能仍在运行，将交由 GC 回收；
@@ -263,318 +275,88 @@ MainAPP/App.xaml.cs	释放 Host 失败: {ex.Message}
 MainAPP/App.xaml.cs	释放 Host 超时（>{disposeSlice.TotalSeconds:0}s）：Store 排空未完成，未落盘数据可能丢失
 MainAPP/App.xaml.cs	默认以管理员自动登录：{adminUser.Username}
 MainAPP/Resources/AssistantActionVocabulary.cs	- {0}：{1} → {2}
-MainAPP/Resources/AssistantActionVocabulary.cs	AI 默认只读，不能直接写入数据库 {0}。{1}
-MainAPP/Resources/AssistantActionVocabulary.cs	AI 默认只读，通用 SQL 写入已停用。
-MainAPP/Resources/AssistantActionVocabulary.cs	【{0}】需要人工确认
-MainAPP/Resources/AssistantActionVocabulary.cs	不在可写入数据库白名单内。
-MainAPP/Resources/AssistantActionVocabulary.cs	严重度
-MainAPP/Resources/AssistantActionVocabulary.cs	严重度只能是 低 / 中 / 高。
-MainAPP/Resources/AssistantActionVocabulary.cs	严重度：低、中、高；留空按中。
 MainAPP/Resources/AssistantActionVocabulary.cs	中
-MainAPP/Resources/AssistantActionVocabulary.cs	为维修工单 {0} 追加备注
-MainAPP/Resources/AssistantActionVocabulary.cs	为设备 {0} 创建维修工单：{1}
-MainAPP/Resources/AssistantActionVocabulary.cs	为设备 {0} 创建质量调查：{1}
-MainAPP/Resources/AssistantActionVocabulary.cs	为设备 {0} 追加备注
-MainAPP/Resources/AssistantActionVocabulary.cs	为设备创建维修工单（工程师及以上可用）。属于需要审批的操作：执行前会弹出修改前后差异，用户确认后才写入。
-MainAPP/Resources/AssistantActionVocabulary.cs	为设备创建质量调查单（工程师及以上可用）。需要审批，执行前显示修改前后差异；同一设备同类待处理调查不会重复创建。
-MainAPP/Resources/AssistantActionVocabulary.cs	产品追溯
-MainAPP/Resources/AssistantActionVocabulary.cs	产品追溯记录默认禁止修改。
-MainAPP/Resources/AssistantActionVocabulary.cs	任务号
-MainAPP/Resources/AssistantActionVocabulary.cs	优先级
-MainAPP/Resources/AssistantActionVocabulary.cs	优先级只能是 低 / 普通 / 高 / 紧急。
-MainAPP/Resources/AssistantActionVocabulary.cs	优先级：低、普通、高、紧急；留空按普通。
 MainAPP/Resources/AssistantActionVocabulary.cs	低
-MainAPP/Resources/AssistantActionVocabulary.cs	保存一段分析结论为报告（自动执行并记录审计）。标题和内容必填。
-MainAPP/Resources/AssistantActionVocabulary.cs	保存分析报告
-MainAPP/Resources/AssistantActionVocabulary.cs	保存分析报告：{0}
-MainAPP/Resources/AssistantActionVocabulary.cs	修改前 → 修改后：
-MainAPP/Resources/AssistantActionVocabulary.cs	内容
-MainAPP/Resources/AssistantActionVocabulary.cs	分析报告
-MainAPP/Resources/AssistantActionVocabulary.cs	分析报告 {0} 已保存过，未重复保存。
-MainAPP/Resources/AssistantActionVocabulary.cs	分析覆盖的时间范围，例如 今天、昨天、近7天；可留空。
-MainAPP/Resources/AssistantActionVocabulary.cs	创建一条跟进任务（工程师及以上可用）。需要审批，执行前显示修改前后差异。
-MainAPP/Resources/AssistantActionVocabulary.cs	创建维修工单
-MainAPP/Resources/AssistantActionVocabulary.cs	创建质量调查
-MainAPP/Resources/AssistantActionVocabulary.cs	创建跟进任务
-MainAPP/Resources/AssistantActionVocabulary.cs	创建跟进任务：{0}
-MainAPP/Resources/AssistantActionVocabulary.cs	只读查询
-MainAPP/Resources/AssistantActionVocabulary.cs	备注
-MainAPP/Resources/AssistantActionVocabulary.cs	备注 {0} 已存在，未重复添加。
-MainAPP/Resources/AssistantActionVocabulary.cs	备注内容，必填。
-MainAPP/Resources/AssistantActionVocabulary.cs	备注太长（最多 {0} 个字符）。
-MainAPP/Resources/AssistantActionVocabulary.cs	审计记录
-MainAPP/Resources/AssistantActionVocabulary.cs	审计记录任何角色都不可通过 AI 修改。
-MainAPP/Resources/AssistantActionVocabulary.cs	工单
-MainAPP/Resources/AssistantActionVocabulary.cs	工单号
-MainAPP/Resources/AssistantActionVocabulary.cs	工单需通过专用业务工具并按权限确认。
-MainAPP/Resources/AssistantActionVocabulary.cs	已为维修工单 {0} 添加备注。
-MainAPP/Resources/AssistantActionVocabulary.cs	已为设备 {0} 添加备注。
-MainAPP/Resources/AssistantActionVocabulary.cs	已保存
-MainAPP/Resources/AssistantActionVocabulary.cs	已保存分析报告 {0}：{1}。
-MainAPP/Resources/AssistantActionVocabulary.cs	已创建维修工单 {0}（设备：{1}，事项：{2}），状态：{3}。
-MainAPP/Resources/AssistantActionVocabulary.cs	已创建质量调查 {0}（设备：{1}，问题：{2}），状态：{3}。
-MainAPP/Resources/AssistantActionVocabulary.cs	已创建跟进任务 {0}：{1}。
-MainAPP/Resources/AssistantActionVocabulary.cs	当前账号没有权限执行这项写入。
-MainAPP/Resources/AssistantActionVocabulary.cs	待处理
-MainAPP/Resources/AssistantActionVocabulary.cs	待调查
-MainAPP/Resources/AssistantActionVocabulary.cs	截止日期
-MainAPP/Resources/AssistantActionVocabulary.cs	截止日期格式不对，请用 yyyy-MM-dd。
-MainAPP/Resources/AssistantActionVocabulary.cs	截止日期，yyyy-MM-dd；可留空。
-MainAPP/Resources/AssistantActionVocabulary.cs	执行 SQL 写入
-MainAPP/Resources/AssistantActionVocabulary.cs	找不到维修工单：{0}。
-MainAPP/Resources/AssistantActionVocabulary.cs	找不到设备：{0}。
-MainAPP/Resources/AssistantActionVocabulary.cs	报告太长（最多 {0} 个字符）。
-MainAPP/Resources/AssistantActionVocabulary.cs	报告标题
-MainAPP/Resources/AssistantActionVocabulary.cs	报告正文或分析结论，必填。
-MainAPP/Resources/AssistantActionVocabulary.cs	报告编号
-MainAPP/Resources/AssistantActionVocabulary.cs	报警
-MainAPP/Resources/AssistantActionVocabulary.cs	报警历史数据默认禁止修改。
-MainAPP/Resources/AssistantActionVocabulary.cs	报警记录
-MainAPP/Resources/AssistantActionVocabulary.cs	描述
-MainAPP/Resources/AssistantActionVocabulary.cs	操作对象：{0}
-MainAPP/Resources/AssistantActionVocabulary.cs	操作执行失败，数据没有写入。
-MainAPP/Resources/AssistantActionVocabulary.cs	数据快照
-MainAPP/Resources/AssistantActionVocabulary.cs	数据快照默认禁止修改。
-MainAPP/Resources/AssistantActionVocabulary.cs	无
-MainAPP/Resources/AssistantActionVocabulary.cs	时间范围
 MainAPP/Resources/AssistantActionVocabulary.cs	普通
-MainAPP/Resources/AssistantActionVocabulary.cs	未执行
-MainAPP/Resources/AssistantActionVocabulary.cs	标题
-MainAPP/Resources/AssistantActionVocabulary.cs	标题太长（最多 {0} 个字符）。
-MainAPP/Resources/AssistantActionVocabulary.cs	标题，必填，例如 主轴异响。
-MainAPP/Resources/AssistantActionVocabulary.cs	添加维修备注
-MainAPP/Resources/AssistantActionVocabulary.cs	状态
-MainAPP/Resources/AssistantActionVocabulary.cs	状态历史数据默认禁止修改。
-MainAPP/Resources/AssistantActionVocabulary.cs	状态记录
-MainAPP/Resources/AssistantActionVocabulary.cs	生产历史数据默认禁止修改。
-MainAPP/Resources/AssistantActionVocabulary.cs	生产记录
-MainAPP/Resources/AssistantActionVocabulary.cs	用户已取消「{0}」，数据库没有改动。
-MainAPP/Resources/AssistantActionVocabulary.cs	确认 AI 操作
-MainAPP/Resources/AssistantActionVocabulary.cs	确认执行吗？点取消则不改动任何数据。
-MainAPP/Resources/AssistantActionVocabulary.cs	禁止 AI 直接执行
 MainAPP/Resources/AssistantActionVocabulary.cs	紧急
-MainAPP/Resources/AssistantActionVocabulary.cs	给已有维修工单或设备追加一条备注（工程师及以上可用）。需要审批，执行前显示修改前后差异。
-MainAPP/Resources/AssistantActionVocabulary.cs	维修备注
-MainAPP/Resources/AssistantActionVocabulary.cs	维修工单
-MainAPP/Resources/AssistantActionVocabulary.cs	维修工单 {0} 已关闭，不能追加备注。
-MainAPP/Resources/AssistantActionVocabulary.cs	维修工单 {0} 已存在，未重复创建。
-MainAPP/Resources/AssistantActionVocabulary.cs	维修工单号，例如 MO-20261222-001；与 device 二选一。
-MainAPP/Resources/AssistantActionVocabulary.cs	缺少任务标题。
-MainAPP/Resources/AssistantActionVocabulary.cs	缺少备注内容。
-MainAPP/Resources/AssistantActionVocabulary.cs	缺少报告内容。
-MainAPP/Resources/AssistantActionVocabulary.cs	缺少报告标题。
-MainAPP/Resources/AssistantActionVocabulary.cs	缺少标题。
-MainAPP/Resources/AssistantActionVocabulary.cs	缺少设备名称。
-MainAPP/Resources/AssistantActionVocabulary.cs	缺少质量问题描述。
-MainAPP/Resources/AssistantActionVocabulary.cs	缺陷记录
-MainAPP/Resources/AssistantActionVocabulary.cs	自动执行并记录
-MainAPP/Resources/AssistantActionVocabulary.cs	补充说明，可留空。
-MainAPP/Resources/AssistantActionVocabulary.cs	设备
-MainAPP/Resources/AssistantActionVocabulary.cs	设备名或设备 Id。这台表示当前选中的设备。
-MainAPP/Resources/AssistantActionVocabulary.cs	该操作属于禁止等级。
-MainAPP/Resources/AssistantActionVocabulary.cs	该设备已有同类待处理质量调查 {0}，未重复创建。
-MainAPP/Resources/AssistantActionVocabulary.cs	说明太长（最多 {0} 个字符）。
-MainAPP/Resources/AssistantActionVocabulary.cs	说明：{0}
-MainAPP/Resources/AssistantActionVocabulary.cs	请提供维修工单号（order_id）或设备（device）。
-MainAPP/Resources/AssistantActionVocabulary.cs	调查单号
-MainAPP/Resources/AssistantActionVocabulary.cs	负责人
-MainAPP/Resources/AssistantActionVocabulary.cs	负责人太长（最多 {0} 个字符）。
-MainAPP/Resources/AssistantActionVocabulary.cs	负责人；可留空。
-MainAPP/Resources/AssistantActionVocabulary.cs	质量数据
-MainAPP/Resources/AssistantActionVocabulary.cs	质量记录禁止修改。
-MainAPP/Resources/AssistantActionVocabulary.cs	质量调查
-MainAPP/Resources/AssistantActionVocabulary.cs	质量调查 {0} 已存在，未重复创建。
-MainAPP/Resources/AssistantActionVocabulary.cs	质量问题描述太长（最多 {0} 个字符）。
-MainAPP/Resources/AssistantActionVocabulary.cs	质量问题描述，必填。
-MainAPP/Resources/AssistantActionVocabulary.cs	跟进任务
-MainAPP/Resources/AssistantActionVocabulary.cs	跟进任务 {0} 已存在，未重复创建。
-MainAPP/Resources/AssistantActionVocabulary.cs	这项操作没有配置。
-MainAPP/Resources/AssistantActionVocabulary.cs	这项操作禁止 AI 直接执行：{0}。
-MainAPP/Resources/AssistantActionVocabulary.cs	这项操作禁止 AI 直接执行：{0}（{1}）
-MainAPP/Resources/AssistantActionVocabulary.cs	重复操作未执行：{0}
-MainAPP/Resources/AssistantActionVocabulary.cs	问题
-MainAPP/Resources/AssistantActionVocabulary.cs	需要人工确认
-MainAPP/Resources/AssistantActionVocabulary.cs	需要人工确认。
-MainAPP/Resources/AssistantActionVocabulary.cs	需要人工确认，但当前没有可用的确认界面，操作未执行。
 MainAPP/Resources/AssistantActionVocabulary.cs	高
-MainAPP/Resources/AssistantActionVocabulary.cs	（无字段变化）
-MainAPP/Resources/AssistantActionVocabulary.cs	；
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	PLC 或控制系统异常
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	{0:HH:mm:ss} 恢复 {1}
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	{0:HH:mm:ss} 报警 {1}（+{2:0.#}秒）
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	{0:HH:mm:ss} 报警 {1}（首发）
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	{0:HH:mm:ss} 状态 {1}
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	{0}. {1}｜{2}｜置信度 {3:0%}
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	…… 还有 {0} 个候选原因未列出。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	…… 还有 {0} 条时间轴记录。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	「{0}」在首发报警后 {1:0.#} 秒发生（{2:HH:mm:ss}）。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	「{0}」所指向的故障（需现场确认）
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	事件时间轴：
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	优先检查气源压力与供气管路是否正常
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	エア圧
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	サイクル停止
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	传感器
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	伺服
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	低温
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	供气
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	候选原因：
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	停止
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	光电
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	分析报警事件的根因：把同一故障产生的连续报警归组，识别首发报警，输出事件时间轴，并结合历史共现、条件概率、相似序列、设备关联和维修反馈给出带证据的候选原因，区分已确认原因和推测原因；证据不足时明确返回
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	到位
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	动作超时
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	动作超时（机械卡滞或联锁条件未满足）
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	历史共现
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	历史共现：「{0}」与「{1}」在 {2} 次事件中同时出现（共 {3} 次含「{0}」）。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	历史反馈：同一首发报警「{0}」曾于 {1:yyyy-MM-dd} 由 {2} 确认真实原因为「{3}」。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	历史相似报警序列 {0} 次，最高相似度 {1:0%}（最近一次 {2:yyyy-MM-dd HH:mm}）。
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	压力低
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	压缩空气
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	反馈编号
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	变频
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	吸盘
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	吸着
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	吸附
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	夹具
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	夹具动作异常（气路或机械卡滞）
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	夹爪
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	夹紧
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	安全光栅
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	安全回路
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	安全回路或急停被触发
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	安全扉
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	安全门
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	定位
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	工件定位或检测传感器异常
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	工件未到位
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	已记录根因反馈 {0}：设备 {1}，真实原因：{2}。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	建议排查：
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	当前证据支持优先排查{0}；实际原因仍需现场确认。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	待机
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	循环停止
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	急停
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	所选时间范围内没有报警事件。
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	扫码
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	扫码或视觉识别异常
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	报警
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	报警事件
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	报警事件编号（来自报警根因分析结果），可留空。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	报警事件：{0}，{1:yyyy-MM-dd HH:mm:ss} 至 {2:HH:mm:ss}，共 {3} 条报警，事件编号 {4}。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	报警序列
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	报警根因
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	接近开关
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	提交根因反馈
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	故障原因不能超过 {0} 个字符。
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	料位
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	料空
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	断线
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	无
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	时间范围，例如今天、昨天、当前班次、近7天；留空看最近 24 小时内的报警事件。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	时间顺序
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	暂停
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	未到位
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	未知
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	机器人等待
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	条件概率
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	条件概率：历史上 {0} 次含「{1}」的事件中，{2} 次随后出现「{3}」（P={4:0%}，提升度 {5:0.0}）。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	查看历史相似报警的处理记录
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	查看报警前后的设备状态与动作顺序
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	根因反馈库没有配置。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查 PLC 运行状态与故障代码
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查 PLC 通信参数和远程 IO 状态
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查传动机构是否卡滞或阻力异常
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查减压阀、压力开关设定和过滤杯
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查到位传感器与检测开关信号
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查加热/冷却回路与冷却水流量
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查动作允许的联锁条件是否满足
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查动作机构是否卡滞或负载过大
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查启动按钮与复位回路
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查夹具机械导向、限位和到位反馈
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查夹具气路压力与电磁阀动作
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查安全继电器回路与复位条件
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查工件定位工装是否偏移或有异物
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查循环启动条件与联锁信号
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查急停按钮、安全门和安全光栅状态
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查控制柜供电与后备电池
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查料仓料位与上料机构
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查条码/工件位置与识别参数
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查气缸、接头和气管是否漏气
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查油位、油压与润滑泵工作状态
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查液压管路是否泄漏
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查温控表设定与温度传感器读数
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查电机/伺服驱动器报警代码与负载
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查相关传感器、执行机构与联锁条件
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查真空压力开关设定与过滤芯
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查真空发生器与吸盘是否漏气
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查设备网络与通信线缆连接
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查送料路径是否堵塞
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	检查镜头清洁度、光源和焦距
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	材料
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	欠品
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	气压
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	气压不足（气源或气路异常）
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	气源
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	没有名为 {0} 的设备。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	没有找到对应的报警事件。
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	油位
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	油压
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	油圧
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	润滑
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	润滑或液压系统异常
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	液压
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	温度
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	温度异常（加热或冷却回路）
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	潤滑
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	物料
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	物料供应不足
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	电机
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	电池
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	相似序列
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	画像
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	相机
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	真实原因
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	真空
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	真空吸附不足
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	离线
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	程序
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	空気圧
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	等待超时
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	结论：
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	维修人员确认的真实故障原因。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	维修人员确认真实故障原因后调用，记录到根因反馈库；后续相似报警事件的诊断会把该原因作为已确认原因引用。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	维修反馈
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	维修反馈已确认根本原因为{0}。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	维修反馈：{0} 于 {1:yyyy-MM-dd HH:mm} 确认真实原因为「{2}」{3}。
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	缺件
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	缺料
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	网络
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	自动停止
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	自动循环停止（联锁条件未满足）
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	补充说明
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	补充说明不能超过 {0} 个字符。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	补充说明，可留空。
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	自動停止
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	视觉
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	记录设备 {0} 的真实故障原因：{1}
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	设备
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	设备关联
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	设备关联：同时间窗内设备 {0} 更早出现报警「{1}」（早 {2:0.#} 秒），可能存在上下游影响。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	设备名；这台表示当前选中的设备。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	证据不足，无法确定根本原因。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	证据不足，无法确定根本原因（共 {0} 条报警，历史相似事件 {1} 次，维修反馈 {2} 条）。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	证据：
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	识别
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	请填写真实故障原因。
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	读码
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	超时
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	超温
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	过热
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	过载
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	运行
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	这条根因反馈已经记录过（{0}），未重复保存。
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	连接
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	通信
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	通信链路异常
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	通讯
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	首发报警
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	首发报警「{0}」最早发生（{1:HH:mm:ss}）{2}。
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	首发报警：{0:HH:mm:ss} {1}（最早发生，后续报警 {2} 条）。
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	過熱
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	過負荷
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	電池
+MainAPP/Resources/AssistantDiagnosisVocabulary.cs	非常停止
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	马达
 MainAPP/Resources/AssistantDiagnosisVocabulary.cs	驱动
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	驱动或电机过载
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	（备注：{0}）
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	，无后续报警
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	，比后续报警早 {0:0.#} 秒
-MainAPP/Resources/AssistantDiagnosisVocabulary.cs	；
 MainAPP/Resources/AssistantEvidenceVocabulary.cs	@"(?<num>-?\d+(?:\.\d+)?)\s*(?<unit>个百分点|百分点|％|%|件/小时|件每小时|小时|分钟|件|个|次|名|位)?
 MainAPP/Resources/AssistantEvidenceVocabulary.cs	@"[。！？；;\n，,]
 MainAPP/Resources/AssistantEvidenceVocabulary.cs	@"\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?|\d{1,2}月\d{1,2}日|\d{1,2}:\d{2}(?::\d{2})?
@@ -681,359 +463,79 @@ MainAPP/Resources/AssistantEvidenceVocabulary.cs	这段时间没有查到可用�
 MainAPP/Resources/AssistantEvidenceVocabulary.cs	选中设备
 MainAPP/Resources/AssistantEvidenceVocabulary.cs	额定产能
 MainAPP/Resources/AssistantEvidenceVocabulary.cs	％
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	- {0} {1}（{2}，案例 {3}，相似度 {4:0%}）
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	- {0} {1}（耗时{2}分钟，案例 {3}，相似度 {4:0%}）
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	- {0}次为{1}
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	- 《{0}》 {1}（文件：{2}）
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	AI 初步判断：{0}（待确认）。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	AI 初步判断：{0}（置信度 {1:0%}，待确认）
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	AI 初步判断：证据不足，暂未确定原因（待确认）
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	M月d日 HH:mm
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	{0:HH:mm:ss} 触发报警「{1}」
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	{0:HH:mm:ss} 设备状态：{1}
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	{0} 分钟
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	{0}. {1}｜{2}｜{3}｜{4}｜首发：{5}｜实际原因：{6}｜耗时：{7}
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	{0}分钟
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	{0}年{1}月{2}日
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	{0}月{1}日
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	《{0}》 {1}（文件：{2}）
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	上次同类故障发生在{0}。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	上次同类故障发生在{0}，维修耗时{1}分钟。
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	不准确
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	为故障案例记录实际故障原因、解决方法和设备恢复验证结果。设备已验证恢复的案例转为已确认的正式维修经验；未恢复的保持待确认。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	为故障案例记录维修人员采取的维修措施（步骤、耗时）。需要提供案例编号，或提供设备名取该设备最新待确认案例。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	为案例 {0}（{1}）记录维修措施：{2}
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	为案例 {0}（{1}）记录维修结果：实际原因「{2}」，{3}
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	产量
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	准确
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	分析当前设备故障并检索历史维修经验：自动收集报警和生产数据，给出过去3个月内相似故障次数、已确认的历史原因分布、上次同类故障时间与维修耗时、排查建议、相关维修记录和相关手册出处。设备发生报警或故障时调
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	列出故障案例（维修经验库）：案例编号、设备、首发报警、状态（待确认/已确认/已排除）、实际原因、维修耗时；可按设备、状态和时间筛选。只读。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	初始化
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	初始化维修经验库
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	历史同类故障中「{0}」最常见（已确认 {1} 次），优先按此方向排查。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	历史相似故障 {0} 次（过去 {1} 天）
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	历史相似案例：
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	原因不对
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	反馈结论
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	反馈结论「{0}」无效，可选：有帮助、没帮助、原因不对。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	反馈结论：有帮助、没帮助、原因不对。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	反馈说明
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	反馈说明不能超过 {0} 个字符。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	反馈说明，可留空。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	同设备且首发报警相同
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	同设备，报警序列相似度 {0:0%}
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	否
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	备注不能超过 {0} 个字符。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	备注，可留空。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	姓名不能超过 {0} 个字符。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	实际原因
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	实际故障原因，例如 磁性开关位置异常。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	对故障案例或 AI 排查建议提交反馈（有帮助、没帮助、原因不对），用于改进后续诊断。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	对案例 {0} 提交反馈：{1}
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	已为案例 {0} 记录维修措施：{1}。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	已为案例 {0} 记录维修结果：实际原因「{1}」，设备尚未恢复，案例保持待确认。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	已为案例 {0} 记录维修结果：实际原因「{1}」，设备已验证恢复，案例转为正式维修经验（知识版本 {2}）。
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	已恢复
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	已排除
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	已确认
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	已确认历史案例 {0} 条，平均维修耗时 {1:0.#} 分钟。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	已确认的历史维修记录中暂无同类原因。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	已确认的历史维修记录中：
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	已确认维修结果：实际原因「{0}」，解决方法「{1}」
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	已记录对案例 {0} 的反馈：{1}。
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	已验证
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	已验证恢复
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	当前故障与过去{0}个月内的{1}次「{2}」相似。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	当前故障：{0}「{1}」（报警事件 {2}，开始于 {3}）
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	待确认
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	恢复
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	恢复验证
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	恢复验证只能是 true 或 false。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	所选时间范围内没有报警事件，无法生成故障案例。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	报警
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	报警事件 {0}：共 {1} 条报警，首发「{2}」，持续 {3} 分钟
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	报警序列相似度 {0:0%}
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	报警记录
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	排查建议：
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	提交故障案例反馈
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	故障原因不能超过 {0} 个字符。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	故障时段没有产量记录
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	故障时段（{0:HH:mm}–{1:HH:mm}）产量 {2} 件，上一同等时段 {3} 件
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	故障期间产量较上一时段下降 {0:0}%（{1}/{2} 件）
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	故障案例列表
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	故障案例反馈
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	故障案例编号，例如 FC-20261223-102301-dev-robot；留空时按设备取最新待确认案例。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	故障案例（客户：{0}，共 {1} 条）{2}：
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	故障维修经验
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	故障证据：
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	无
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	无效
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	无用
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	是
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	暂停
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	暂无足够的历史维修记录，建议先按设备手册排查并记录本次维修结果。
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	有帮助
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	有用
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	未恢复
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	未确认
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	未验证
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	根因分析
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	案例状态
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	案例状态「{0}」无效，可选：待确认、已确认、已排除。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	案例状态：待确认、已确认、已排除；留空看全部。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	案例确认
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	案例编号
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	案例：{0}（状态：{1}）
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	正式
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	没帮助
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	没有
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	没有找到故障案例 {0}。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	状态
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	状态={0}
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	状态记录
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	生产记录
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	相似案例
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	相关手册：
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	相关知识库资料：{0}
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	知识版本
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	确认故障案例 {0}：{1}（{2}）
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	离线
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	维修人员
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	维修人员姓名，可留空。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	维修措施
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	维修措施不能超过 {0} 个字符。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	维修措施，例如 更换夹具磁性开关并调整位置。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	维修经验库没有配置。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	维修经验库里还没有故障案例{0}。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	维修耗时
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	维修耗时必须是不小于 0 的整数分钟。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	维修耗时（分钟），可留空。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	解决方法
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	解决方法不能超过 {0} 个字符。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	解决方法，例如 更换磁性开关并重新调整感应位置。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	记录维修措施
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	记录维修结果
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	记录维修结果：record_repair_result（case_id={0}）。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	设备
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	设备 {0} 当前没有待处理的故障案例。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	设备={0}
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	设备名，这台表示当前选中的设备。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	设备是否已验证恢复：true 或 false，默认 true。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	设备知识库
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	诊断
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	资料
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	过去{0}个月内没有找到与「{1}」相似的历史故障。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	运行
 MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	错误
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	需要填写实际故障原因。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	需要填写维修措施。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	需要填写解决方法。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	需要提供案例编号，或提供设备名取最新待确认案例。
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	首发报警相同，报警序列相似度 {0:0%}
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	（{0}）
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	（以上结论由 AI 根据历史维修记录自动生成，当前状态为待确认；维修完成后请记录实际原因与解决方法，经确认后才会转为正式维修经验。）
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	（只显示最近 {0} 条）
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	，
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	，报警序列完全一致
-MainAPP/Resources/AssistantFaultExperienceVocabulary.cs	，报警序列相似度 {0:0%}
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	@"^第[一二三四五六七八九十百零〇0-9]+[章节篇部分]|^\d+(\.\d+){1,3}[\s、.]+\S|^[一二三四五六七八九十]+、
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	ABB 机器人手册
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	ABB手册
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	ABB机器人手册
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	DOCX 文件缺少正文内容或已损坏。
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	PDF 文件无法解析或已损坏。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	PLC 报警代码表
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	PLC报警代码
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	PLC报警代码表
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	XLSX 文件缺少工作表内容或已损坏。
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	abb机器人
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	fmea分析
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	plc报警
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	{0}. {1}｜《{2}》 文件：{3}｜类型：{4}｜设备：{5}｜型号：{6}｜版本：{7}｜{8} 个片段｜导入于 {9}
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	{0}. 《{1}》 {2}（文件：{3}）
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	、
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	不支持的资料类型「{0}」，可选：{1}。
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	作业指导书
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	其他资料
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	内容：{0}
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	写入知识库失败：{0}
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	列出本机设备知识库已导入的资料：标题、文件名称、资料类型、适用设备、设备型号、资料版本和索引片段数；可按设备、型号、版本、资料类型筛选。只读。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	删除知识库资料
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	删除知识库资料失败。
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	参数说明
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	只支持 PDF、DOCX、XLSX、TXT、MD 文件，不支持 {0}。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	型号={0}
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	型号：{0}
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	备件
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	备件清单
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	备件表
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	备品备件
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	失效模式
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	失效模式分析
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	导入《{0}》到设备知识库（类型：{1}；设备：{2}；型号：{3}；版本：{4}）。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	导入知识库资料
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	将删除《{0}》（文件：{1}）及其 {2} 个索引片段，删除后不可恢复。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	工作表：{0}
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	工艺参数
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	工艺参数说明
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	工艺说明
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	已删除《{0}》（{1}）及其 {2} 个索引片段。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	已导入《{0}》（{1}，{2} 个索引片段）。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	已导入《{0}》（{1}，共 {2} 页/表，{3} 个索引片段）。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	把本机的一份技术资料导入设备知识库（支持 PDF、DOCX、XLSX、TXT、MD），解析后按章节和设备切分并建立全文索引。需要提供文件路径，建议同时给出设备、型号、版本和资料类型，便于后续按设备检索
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	报警代码
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	报警代码表
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	按文档 ID 或文件名称删除设备知识库里的一份资料，同时清除它的全部索引片段；需要人工确认。
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	操作规程
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	操作规范
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	文件不存在：{0}
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	文件名称
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	文件里没有可提取的文字内容（可能是扫描件或空文件），未导入。
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	文本文件编码无法识别或内容为空。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	文档 ID
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	文档 ID，或文件名称 / 标题。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	无
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	日常点检
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	有多份资料匹配 {0}：{1}。请用文档 ID 指定。
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	机器人手册
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	机械使用
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	机械使用手册
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	机械手册
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	机械说明
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	标准作业
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	标题
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	检修记录
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	检索关键词，尽量简短具体，例如“气压低报警”“夹具超时 E-1023”。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	检索本机设备知识库（已导入的 PDF、DOCX、XLSX、TXT、MD 技术资料）：按关键词查找相关片段，返回文件名称、页码或章节等出处。用户问到设备手册、PLC 报警代码、电气/气动原理图说明、维修
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	气动原理
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	气动原理图
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	气动图
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	气路图
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	没有找到要导入的文件，请确认路径是否正确。
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	点检
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	点检清单
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	点检表
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	版本={0}
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	版本：{0}
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	电气原理
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	电气原理图
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	电气图
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	电路图
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	知识库检索
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	知识库检索「{0}」：命中 {1} 段{2}。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	知识库目录
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	知识库目录（客户：{0}，共 {1} 份资料）{2}：
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	知识库里没有找到资料 {0}。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	知识库里还没有导入资料{0}。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	章节：{0}
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	第 {0} 段
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	第 {0} 页
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	类型={0}
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	类型：{0}
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	索引片段
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	维修
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	维修履历
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	维修记录
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	要导入的本机文件完整路径，支持 PDF、DOCX、XLSX、TXT、MD。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	设备={0}
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	设备型号
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	设备型号，例如 IRB 6700，可留空。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	设备知识库没有配置。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	设备知识库里没有找到与「{0}」相关的资料{1}。可以先查看知识库目录，确认资料是否已导入以及设备、型号、版本筛选是否正确。
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	设备验收
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	设备验收文件
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	设备：{0}
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	读取资料失败：{0}
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	资料标题
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	资料标题不能超过 {0} 个字符。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	资料标题，可留空，默认用文件名。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	资料版本
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	资料版本，例如 V2.1，可留空。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	资料类型
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	资料类型，例如 PLC 报警代码表、ABB 机器人手册、电气原理图、机械使用手册、气动原理图、维修记录、SOP、FMEA、点检表、备件清单、设备验收文件、工艺参数说明；可留空。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	资料：{0}
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	这份文件已经导入过（文档 ID：{0}，标题：{1}），未重复导入。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	适用设备
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	适用设备名，可留空；这台表示当前选中的设备。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	需要提供检索关键词。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	需要提供要删除的文档 ID 或文件名称。
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	需要提供要导入的文件路径。
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	验收
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	验收报告
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	验收文件
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	（
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	（{0}）
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	（以上内容来自设备知识库；回答时请注明文件名称和页码或章节，资料未提及的内容不要编造。）
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	）
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	，
-MainAPP/Resources/AssistantKnowledgeVocabulary.cs	，只显示前 {0} 段
 MainAPP/Resources/AssistantKnowledgeVocabulary.cs	｜
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	- {0}：合格 {1} 件，不良 {2} 件（不良率 {3}），质量损失 {4} 件。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	- {0}：报警 {1:0.##} 小时 / 待机 {2:0.##} 小时，空闲损失 {3} 件（报警 {4} + 待机 {5}）。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	- {0}：理论 {1} 件 / 实际合格 {2} 件，产能损失 {3} 件（空闲 {4}、速度 {5}、质量 {6}；目标产能 {7} 件/小时）。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	- {0}：运行 {1:0.##} 小时，理论 {2} 件 / 实际 {3} 件（性能率 {4}），速度损失 {5} 件。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	1. 每日理论损失由目标产能与状态/产量数据折算，是理论上限，不等于实际已发生的损失或实际可增产数量。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	2. 预计可恢复比例为经验假设（可按现场改善验证后调整），不是承诺值；实际恢复量取决于故障根因、维修与管理落地。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	3. 单件贡献利润由客户提供，指扣除变动成本后的边际贡献，非销售额；未扣除改善实施、维护、能耗、良率波动及订单/库存约束。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	3. 未提供单件贡献利润，仅估算可恢复产量，不估算经济收益。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	4. 理论产能不等于实际利润，实际收益须以财务核算与订单消化能力为准。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	4. 理论产能不等于实际利润：理论月度收益 = 每日可恢复产量 × 单件贡献利润 × 每月生产天数，仅为估算，实际收益须以财务核算与订单消化能力为准。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	5. 命名改善项目的理论损失按报警触发次数分摊报警停机时长后折算，用于排列优先级，非逐条报警的实测损失。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	{0:yyyy-MM-dd HH:mm} 至 {1:yyyy-MM-dd HH:mm}
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	{0} 产能损失分析（设备 {1} 台，计划生产 {2:0.##} 小时）：
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	{0} 改善收益估算（按 {1:0.##} 天折算的日均损失）：
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	{0} 改善机会排名（每日理论损失 × 预计可恢复比例 = 每日可恢复产量）：
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	{0} 空闲损失分析（设备 {1} 台）：
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	{0} 质量损失分析（设备 {1} 台）：
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	{0} 速度损失分析（设备 {1} 台，运行 {2:0.##} 小时）：
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	{0}.{1}（可恢复 {2} 件/日，{3}）
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	| 优先级 | 改善项目 | 每日理论损失(件) | 预计可恢复比例 | 每日可恢复产量(件) |
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	、
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	主要改善机会：
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	产能损失分析
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	件
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	估算前提：
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	元
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	单件贡献利润无效，请提供大于 0 的数字（元/件）。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	单件贡献利润（元/件），由客户提供，用于估算经济收益；留空则只算可恢复产量，不估算金额。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	口径：理论产能 = 目标产能 × 计划生产小时（运行 + 报警 + 待机，不含离线）；总产能损失 = 理论产能 − 实际合格；空闲 + 速度 + 质量约等于总产能损失。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	口径：空闲损失 = 目标产能 ×（报警小时 + 待机小时），不含离线；按状态时长折算，未逐条核实停机原因。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	口径：质量损失 = 不良件数；按件数折算，未区分返工与报废的实际可挽回率。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	口径：速度损失 = max(0, 目标产能 × 运行小时 − 实际总产量)；反映运行期节拍偏慢与短停，不含报警与待机。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	合格 {0} 件，不良 {1} 件，不良率 {2}；质量损失（可挽回合格品上限）{3} 件，每日约 {4} 件。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	合计：每日理论损失 {0} 件，预计每日可恢复 {1} 件。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	基于产能损失拆解自动生成改善机会并按每日可恢复产量降序排名：每条给出每日理论损失、预计可恢复比例（估算假设）和每日可恢复产量。提供 unit_profit 时一并估算理论月度收益。只读。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	待机等待
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	所选设备未设置目标产能，无法按理论产能折算损失。请先维护设备目标产能（件/小时）。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	报警 {0:0.##} 小时、待机 {1:0.##} 小时；空闲损失 {2} 件（报警 {3} + 待机 {4}），每日约 {5} 件。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	按单件贡献利润 {0} 元、每月 {1} 天：理论月度收益 = {2} × {0} × {1} = {3} 元。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	按改善机会排名估算经济收益：每日可恢复产量 × 单件贡献利润 × 每月生产天数。需客户提供单件贡献利润（unit_profit）；未给出时只算可恢复产量。结果附估算前提，理论产能不等同于实际利润。只读
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	按时间窗把报警停机与待机空闲时长折算为产量损失（空闲损失），给出各设备明细与报警/待机拆分。只读。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	按时间窗比较运行小时内的理论产量与实际总产量，折算速度/节拍损失与性能率，给出各设备明细。只读。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	按时间窗统计不良件数与不良率，折算质量损失（可挽回的合格品上限），给出各设备明细。只读。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	按时间窗计算理论产能与实际合格产量的差额（总产能损失），并按空闲、速度、质量三类损失拆解，给出各设备明细。理论产能 = 目标产能 × 计划生产小时；属理论折算，不等于已确认的实际损失。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	损失拆解：空闲 {0} 件（报警 {1} + 待机 {2}），速度 {3} 件，质量 {4} 件。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	提示：提供 unit_profit（单件贡献利润，元/件）后可估算理论月度收益。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	改善收益估算
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	改善机会排名
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	改善机会每日理论损失合计 {0} 件，预计每日可恢复产量合计 {1} 件。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	无法识别时间条件，请改用今天、昨天或 yyyy-MM-dd 等明确时间。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	未提供单件贡献利润，未估算经济收益；如需估算，请由客户提供单件贡献利润（元/件）。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	本次没有可排名的改善机会（当日各损失折算为 0）。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	每月生产天数无效，请使用 1 到 31 的整数。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	每月生产天数，默认 26 天；必须是 1 到 31 的整数。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	没有可分析的设备。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	理论产能 {0} 件，实际合格 {1} 件，总产能损失 {2} 件（按 {3:0.##} 天折算，每日约 {4} 件）。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	理论月度收益 = {0} 件/日 × {1} 元/件 × {2} 天/月 = {3} 元/月（理论估算，非实际利润）。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	空闲损失分析
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	节拍偏慢
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	设备名，这台表示当前选中的设备；留空看全部设备。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	质量不良
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	质量损失分析
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	运行期理论产量 {0} 件，实际总产量 {1} 件，性能率 {2}；速度损失 {3} 件，每日约 {4} 件。
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	速度损失分析
-MainAPP/Resources/AssistantLossAnalysisVocabulary.cs	问句里的时间，例如昨天、当前班次、近7天；留空看今天。
 MainAPP/Resources/AssistantMemoryVocabulary.cs	- [{label}] {device}{content}（{updated:yyyy-MM-dd HH:mm}，有效期至 {expires:yyyy-MM-dd HH:mm}）
 MainAPP/Resources/AssistantMemoryVocabulary.cs	- {device}：{content}（记录于 {updated:yyyy-MM-dd HH:mm}）
 MainAPP/Resources/AssistantMemoryVocabulary.cs	- {id} {device} {topic}（关注于 {created:yyyy-MM-dd HH:mm}，有效期至 {expires:yyyy-MM-dd HH:mm}）
