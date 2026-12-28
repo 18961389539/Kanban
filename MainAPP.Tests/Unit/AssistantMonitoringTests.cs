@@ -353,10 +353,9 @@ public sealed class AssistantMonitoringTests
         await fixture.Service.RunOnceAsync(Now);
         Assert.Single(fixture.Raised);
 
-        // 相同事件在去重窗口内不再重复弹窗
+        // 相同事件在去重窗口内不再重复提醒
         await fixture.Service.RunOnceAsync(Now.AddSeconds(15));
         Assert.Single(fixture.Raised);
-        Assert.Single(fixture.Dialog.Warnings);
 
         // 暂时忽略 60 分钟：即使去重窗口（30 分钟）已过也不提醒
         fixture.Service.Ignore(fixture.Raised[0].Id, Now.AddSeconds(16));
@@ -438,7 +437,6 @@ public sealed class AssistantMonitoringTests
 
         Assert.Empty(fixture.Raised);
         Assert.Empty(fixture.Service.GetRecentEvents());
-        Assert.Empty(fixture.Dialog.Warnings);
     }
 
     // ──────────── 验收：后台运行，不阻塞调用方 / 不影响 PLC 采集线程 ────────────
@@ -462,7 +460,7 @@ public sealed class AssistantMonitoringTests
         var blocking = new BlockingHistoryService(fixture.Memory);
         var baselines = new ProductionBaselineService(blocking);
         var engine = new AnomalyDetectionEngine(blocking, baselines, new AnomalySeverityEvaluator(), fixture.WorkOrders, fixture.Settings);
-        var notifications = new AnomalyNotificationService(null, fixture.Settings, fixture.Dialog);
+        var notifications = new AnomalyNotificationService(null, fixture.Settings);
         var raised = new List<AnomalyEvent>();
         notifications.NotificationRaised += evt => raised.Add(evt);
         var settings = new AnomalyMonitoringSettings();
@@ -568,9 +566,8 @@ public sealed class AssistantMonitoringTests
             Baselines = new ProductionBaselineService(Memory);
             Severity = new AnomalySeverityEvaluator();
             Dedupe = new AnomalyDeduplicator();
-            Dialog = new RecordingDialog();
             Engine = new AnomalyDetectionEngine(Memory, Baselines, Severity, WorkOrders, Settings);
-            Notifications = new AnomalyNotificationService(chat, Settings, Dialog);
+            Notifications = new AnomalyNotificationService(chat, Settings);
             Notifications.NotificationRaised += evt => Raised.Add(evt);
             Service = new AssistantMonitoringService(Settings, Devices, Engine, Dedupe, Notifications);
         }
@@ -584,7 +581,6 @@ public sealed class AssistantMonitoringTests
         public ProductionBaselineService Baselines { get; }
         public AnomalySeverityEvaluator Severity { get; }
         public AnomalyDeduplicator Dedupe { get; }
-        public RecordingDialog Dialog { get; }
         public AnomalyDetectionEngine Engine { get; }
         public AnomalyNotificationService Notifications { get; }
         public AssistantMonitoringService Service { get; }
@@ -731,23 +727,6 @@ public sealed class AssistantMonitoringTests
             bool allowTools,
             CancellationToken cancellationToken = default)
             => throw new NotSupportedException();
-    }
-
-    private sealed class RecordingDialog : IDialogService
-    {
-        public List<string> Warnings { get; } = [];
-
-        public MessageBoxResult Show(string message, string title, MessageBoxButton buttons, MessageBoxImage icon) => MessageBoxResult.OK;
-        public void NotifySuccess(string message) { }
-        public void NotifyWarning(string message) => Warnings.Add(message);
-        public void NotifyError(string message) { }
-        public void NotifyInfo(string message) { }
-        public string? ShowSaveFileDialog(string title, string defaultFileName, string filter) => null;
-        public string? ShowOpenFileDialog(string title, string filter) => null;
-        public DeviceConfigError? ShowConfigErrors(IReadOnlyList<DeviceConfigError> errors) => null;
-        public string? ShowPasswordInput(string title, string message) => null;
-        public WorkOrder? ShowWorkOrderEditor(WorkOrder? template, IReadOnlyList<(string Id, string Name)>? availableDevices = null) => null;
-        public WorkOrderContinueChoice ShowWorkOrderContinue(WorkOrder completed, IReadOnlyList<WorkOrder> selectableOrders) => WorkOrderContinueChoice.Dismissed;
     }
 
     /// <summary>在首次历史查询时阻塞，用于验证监测服务在后台线程运行、不阻塞调用方。</summary>

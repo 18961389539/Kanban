@@ -188,8 +188,6 @@ public static class AssistantMonitoringVocabulary
             : Format(BannerFormat, title, summary, evt.Explanation);
     }
 
-    public static string FormatNotification(AnomalyEvent evt) => FormatAlertBanner(evt);
-
     public static string FormatBaselineNotice(int samples, int required)
         => Format(BaselineUnavailable, samples, required);
 

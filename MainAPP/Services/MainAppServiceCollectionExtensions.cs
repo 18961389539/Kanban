@@ -234,8 +234,7 @@ public static class MainAppServiceCollectionExtensions
             sp.GetRequiredService<AppSettings>()));
         services.AddSingleton<AnomalyNotificationService>(sp => new AnomalyNotificationService(
             sp.GetService<ILocalLlamaChatClient>(),
-            sp.GetRequiredService<AppSettings>(),
-            sp.GetService<IDialogService>()));
+            sp.GetRequiredService<AppSettings>()));
         services.AddSingleton<AssistantMonitoringService>();
 
         // ──────────── AI 交接班报告（P0-06）────────────

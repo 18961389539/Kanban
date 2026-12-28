@@ -1,6 +1,5 @@
 using Kanban.Collector.Core.Models;
 using Kanban.Collector.Core.Services;
-using MainAPP.Helpers;
 using MainAPP.Resources;
 using Serilog;
 
@@ -14,18 +13,15 @@ public sealed class AnomalyNotificationService
 {
     private readonly ILocalLlamaChatClient? _chat;
     private readonly AppSettings? _settings;
-    private readonly IDialogService? _dialog;
     private readonly TimeSpan _llmTimeout;
 
     public AnomalyNotificationService(
         ILocalLlamaChatClient? chat = null,
         AppSettings? settings = null,
-        IDialogService? dialog = null,
         TimeSpan? llmTimeout = null)
     {
         _chat = chat;
         _settings = settings;
-        _dialog = dialog;
         _llmTimeout = llmTimeout ?? TimeSpan.FromSeconds(8);
     }
 
@@ -75,7 +71,10 @@ public sealed class AnomalyNotificationService
         }
     }
 
-    /// <summary>发布提醒：触发事件并弹出非模态通知（Growl），不阻塞调用线程。</summary>
+    /// <summary>
+    /// 发布提醒：仅触发事件（UI 横幅 / AI 发现页订阅），不再弹出 Growl 通知。
+    /// 后台线程触发，不阻塞调用线程。
+    /// </summary>
     public void Publish(AnomalyEvent evt)
     {
         try
@@ -86,21 +85,6 @@ public sealed class AnomalyNotificationService
         {
             Log.Warning(ex, "Anomaly notification handler failed for {Device}", evt.DeviceName);
         }
-
-        if (_dialog is null)
-            return;
-        var text = AssistantMonitoringVocabulary.FormatNotification(evt);
-        UiDispatcher.Dispatch(() =>
-        {
-            try
-            {
-                _dialog.NotifyWarning(text);
-            }
-            catch (Exception ex)
-            {
-                Log.Warning(ex, "Anomaly dialog notification failed");
-            }
-        });
     }
 
     private LlmEndpoint? ResolveEndpoint()
