@@ -11,9 +11,11 @@
     d:DesignHeight="400"
     d:DesignWidth="500" xmlns:resources="clr-namespace:MainAPP.Resources;assembly=Kanban.Localization">
     <!--
-        主页仪表板卡片 4：OEE设备综合使用效率（OEE 主环 + 可用率/性能率/合格率三环小卡 + 标题栏设备健康分）。
+        主页仪表板卡片 4：OEE设备综合使用效率（OEE 主环 + 可用率/性能率/合格率三环小卡）。
         DataContext 由父级 HomeView 传入 HomeViewModel。
         共享样式（DashboardCard/CardTitleIcon/CardTitleText）从全局资源字典 HomeResources.xaml 查找。
+        外观对齐 0915：三环小卡 名称 FontSizeSubtitle Bold / 数值 FontSizeKpiMd / 公式行 FontSizeHint；
+        设备健康分已迁回设备状态卡，标题栏不再重复显示。
     -->
     <Border Style="{StaticResource DashboardCard}"
             ToolTipService.InitialShowDelay="300"
@@ -25,35 +27,12 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <!--  标题 + 压缩设备健康分（自设备状态卡迁入）  -->
-            <DockPanel Grid.Row="0" Margin="0,0,0,10" LastChildFill="False">
-                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
-                    <materialIcons:MaterialIcon Style="{StaticResource CardTitleIcon}" Kind="Gauge" />
-                    <TextBlock Style="{StaticResource CardTitleText}" Text="{x:Static resources:Strings.Lbl_OEEOverallEquipmentEffectiveness}" />
-                    <controls:KpiScopeChip Kind="Shift" />
-                </StackPanel>
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
-                            ToolTip="{Binding DeviceHealthScoreTooltip}">
-                    <TextBlock VerticalAlignment="Center" FontSize="{DynamicResource FontSizeCaption}"
-                               Foreground="{StaticResource SecondaryTextBrush}"
-                               Text="{x:Static resources:Strings.Home_DeviceHealth}" />
-                    <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="Bold"
-                               Foreground="{Binding DeviceHealthBrush}"
-                               Text="{Binding DeviceHealthScoreText}" />
-                    <!--  2026-09-18 UI 精修：原「白字压满色块」在琥珀/黄等浅语义色档位下
-                          对比度约 1.8:1 不可读。改为 18% 语义色底 + 同色文字 + 同色描边
-                          （与全站状态药丸一致），任何档位都满足可读性。  -->
-                    <Grid Margin="8,0,0,0" VerticalAlignment="Center">
-                        <Border CornerRadius="999" Background="{Binding DeviceHealthBrush}" Opacity="0.18" />
-                        <Border CornerRadius="999" BorderBrush="{Binding DeviceHealthBrush}"
-                                BorderThickness="1" Opacity="0.55" />
-                        <TextBlock Padding="6,2" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                   FontSize="11" FontWeight="Bold"
-                                   Foreground="{Binding DeviceHealthBrush}"
-                                   Text="{Binding DeviceHealthLevel}" />
-                    </Grid>
-                </StackPanel>
-            </DockPanel>
+            <!--  标题  -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,10" Orientation="Horizontal">
+                <materialIcons:MaterialIcon Style="{StaticResource CardTitleIcon}" Kind="Gauge" />
+                <TextBlock Style="{StaticResource CardTitleText}" Text="{x:Static resources:Strings.Lbl_OEEOverallEquipmentEffectiveness}" />
+                <controls:KpiScopeChip Kind="Shift" />
+            </StackPanel>
 
             <!--  左右布局：OEE 主环居左，A/P/Q 三环指标居右，避免上下堆叠导致底部文字被压缩/重叠  -->
             <Grid Grid.Row="1">
@@ -103,20 +82,21 @@
                             </Grid.ColumnDefinitions>
                             <oxy:PlotView Grid.Column="0" Model="{Binding AvailabilityRingChart}"
                                           Width="42" Height="42" Background="Transparent" />
-                            <!--  2026-09-18 UI 精修：名称 16→12、数值 26→20 两行紧凑排布，
-                                  可见的公式行删除（Tooltip 已含公式：HomeViewModel.AvailabilityTooltip），
-                                  单卡高度 76→约 56，三卡不再高过左侧 OEE 主环。  -->
+                            <!--  对齐 0915：名称/数值/公式行字号恢复为 16 Bold / 26 Bold / 13 的完整三行。  -->
                             <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock VerticalAlignment="Center"
-                                               FontSize="{DynamicResource FontSizeMicro}"
-                                               Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Lbl_TimeAvailability2}" />
+                                               FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="Bold"
+                                               Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_TimeAvailability2}" />
                                     <controls:KpiScopeChip Kind="Shift" />
                                 </StackPanel>
                                 <TextBlock Margin="0,2,0,0" VerticalAlignment="Center"
-                                           FontSize="{DynamicResource FontSizeKpiSm}" FontWeight="Bold"
+                                           FontSize="{DynamicResource FontSizeKpiMd}" FontWeight="Bold"
                                            Foreground="{Binding AvailabilityRate, Converter={StaticResource OeeThreshold}}"
                                            Text="{Binding AvailabilityRateDisplay}" />
+                                <TextBlock Margin="0,4,0,0" FontSize="{DynamicResource FontSizeHint}"
+                                           Foreground="{StaticResource ThirdlyTextBrush}"
+                                           Text="{Binding AvailabilityFormulaText}" />
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -134,14 +114,17 @@
                             <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock VerticalAlignment="Center"
-                                               FontSize="{DynamicResource FontSizeMicro}"
-                                               Foreground="{StaticResource ThirdlyTextBrush}" Text="{x:Static resources:Strings.Lbl_BPerformanceRate}" />
+                                               FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="Bold"
+                                               Foreground="{StaticResource SecondaryTextBrush}" Text="{x:Static resources:Strings.Lbl_BPerformanceRate}" />
                                     <controls:KpiScopeChip Kind="Shift" />
                                 </StackPanel>
                                 <TextBlock Margin="0,2,0,0" VerticalAlignment="Center"
-                                           FontSize="{DynamicResource FontSizeKpiSm}" FontWeight="Bold"
+                                           FontSize="{DynamicResource FontSizeKpiMd}" FontWeight="Bold"
                                            Foreground="{Binding PerformanceRate, Converter={StaticResource OeeThreshold}}"
                                            Text="{Binding PerformanceRateDisplay}" />
+                                <TextBlock Margin="0,4,0,0" FontSize="{DynamicResource FontSizeHint}"
+                                           Foreground="{StaticResource ThirdlyTextBrush}"
+                                           Text="{Binding PerformanceFormulaText}" />
                             </StackPanel>
                         </Grid>
                     </Border>
