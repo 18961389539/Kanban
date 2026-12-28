@@ -35,11 +35,11 @@
         </label>
         <label class="filter-item">
             <span class="filter-label">@L.T("Hq_From")</span>
-            <input class="filter-input" type="datetime-local" lang="en-GB" value="@FromText" @onchange="OnFromChanged" />
+            <input class="filter-input" type="datetime-local" lang="@L.Current" value="@FromText" @onchange="OnFromChanged" />
         </label>
         <label class="filter-item">
             <span class="filter-label">@L.T("Hq_To")</span>
-            <input class="filter-input" type="datetime-local" lang="en-GB" value="@ToText" @onchange="OnToChanged" />
+            <input class="filter-input" type="datetime-local" lang="@L.Current" value="@ToText" @onchange="OnToChanged" />
         </label>
         <div class="filter-actions">
             <button class="btn btn-primary" disabled="@(IsLoading || _deviceLoadFailed || DeviceOptions.Count == 0)" @onclick="SearchAsync">@L.T("Hq_Search")</button>
@@ -838,6 +838,7 @@
             {
                 ["backgroundColor"] = "transparent",
                 ["__ganttStateNames"] = stateNames,
+                ["__ganttHoursUnit"] = L.T("Unit_HourShort"),
                 ["tooltip"] = new Dictionary<string, object?>
                 {
                     ["trigger"] = "item",

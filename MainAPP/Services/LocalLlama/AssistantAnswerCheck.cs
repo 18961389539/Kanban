@@ -102,7 +102,8 @@ public static class AssistantAnswerCheck
                 .Where(item => item.Metric == metric)
                 .Any(item => evidence.Contains(item.Alias, StringComparison.OrdinalIgnoreCase));
             if (!supported)
-                violations.Add($"指标「{alias}」未在查询结果中出现。");
+                violations.Add(string.Format(CultureInfo.CurrentCulture,
+                    Strings.AssistantQ_AnswerCheckMetricMissing, alias));
         }
     }
 
@@ -148,7 +149,8 @@ public static class AssistantAnswerCheck
         foreach (var name in mentions)
         {
             if (answer.Contains(name, StringComparison.Ordinal) && !evidence.Contains(name, StringComparison.Ordinal))
-                violations.Add($"设备「{name}」未在查询结果中出现。");
+                violations.Add(string.Format(CultureInfo.CurrentCulture,
+                    Strings.AssistantQ_AnswerCheckDeviceMissing, name));
         }
 
         _ = question;

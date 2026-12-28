@@ -111,6 +111,10 @@ public partial class App : Application
             // 未 Load 时 AppSettings 仍使用 CSV 默认语言，Apply 永远应用默认中文。
             var appSettings = _host.Services.GetRequiredService<AppSettings>();
             appSettings.Load();
+            // 首次运行没有显式语言配置时，把按系统界面语言选出的语言写回设置，
+            // 保证设置页语言下拉框能显示当前选中项；持久化仍由用户保存动作完成。
+            if (string.IsNullOrWhiteSpace(appSettings.LanguageCode))
+                appSettings.LanguageCode = appSettings.EffectiveLanguageCode;
             Services.Localization.Apply(appSettings.EffectiveLanguageCode);
             var localizationOverride = LocalizationOverrideLoader.Load(
                 appSettings.GetFilePath(LocalizationOverrideLoader.FileName),

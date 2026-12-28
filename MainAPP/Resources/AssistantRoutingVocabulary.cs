@@ -60,8 +60,9 @@ public static class AssistantRoutingVocabulary
     // ──────────── 运行文案（经 Vocabulary 间接引用，守卫不扫描注释/资源文件） ────────────
 
     public static string DuplicateToolCall(string tool)
-        => $"检测到重复工具调用：{tool} 使用相同参数已经查过，本次不再重复执行。请直接使用前面查到的结果回答，不要再次调用工具。";
+        => string.Format(System.Globalization.CultureInfo.CurrentCulture, Strings.AssistantQ_DuplicateToolCall, tool);
 
     public static string RequestTimeout(int seconds)
-        => $"本次问答超过 {(seconds > 0 ? seconds : 1)} 秒未完成，已自动终止。请缩小问题范围或稍后重试。";
+        => string.Format(System.Globalization.CultureInfo.CurrentCulture, Strings.AssistantQ_RequestTimeout,
+            seconds > 0 ? seconds : 1);
 }

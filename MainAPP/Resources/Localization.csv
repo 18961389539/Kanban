@@ -3536,3 +3536,247 @@ Core,User_DefaultAdminName,管理员,Administrator,管理者,Administrador
 Core,User_DefaultEngineerName,工程师,Engineer,技術者,Engenheiro
 Core,User_DefaultOperatorName,操作员,Operator,オペレーター,Operador
 Core,Dsv_LegacyDefaultName,值1,Value 1,値1,Valor 1
+Wpf,Language_Chinese,中文,Chinese,中国語,Chinês
+Wpf,Language_English,英语,English,英語,Inglês
+Wpf,Language_Japanese,日语,Japanese,日本語,Japonês
+Wpf,Audit_SettingsDetail,PLC={0}:{1} 班次={2},PLC={0}:{1} shifts={2},PLC={0}:{1} シフト={2},PLC={0}:{1} turnos={2}
+Wpf,Web_Unit_HourShort,小时,h,時間,h
+Wpf,AssistantQ_NoShiftSchedule,这个班次没有排班，算不了。,"No shift is scheduled for this period, so it cannot be calculated.",このシフトのシフト表がないため計算できません。,"Não há turno programado para este período, não é possível calcular."
+Wpf,AssistantQ_TimeNotReached,这个时间还没到，没有查到。,"That time has not arrived yet, so no data was found.",その時刻はまだ来ていないため、データがありません。,"Esse horário ainda não chegou, nenhum dado encontrado."
+Wpf,AssistantQ_OutOfRetention,{0:yyyy-MM-dd HH:mm} 至 {1:yyyy-MM-dd HH:mm} 超出保留的 {2} 天，没有查到。,"{0:yyyy-MM-dd HH:mm} to {1:yyyy-MM-dd HH:mm} exceeds the {2}-day retention period, so no data was found.",{0:yyyy-MM-dd HH:mm} ～ {1:yyyy-MM-dd HH:mm} は保持期間 {2} 日を超えているため、データがありません。,"{0:yyyy-MM-dd HH:mm} a {1:yyyy-MM-dd HH:mm} excede o período de retenção de {2} dias, nenhum dado encontrado."
+Wpf,AssistantQ_NoDevice,没有这台设备，算不了。,"This device does not exist, so it cannot be calculated.",この設備が存在しないため計算できません。,"Este dispositivo não existe, não é possível calcular."
+Wpf,AssistantQ_WholePlant,全厂,Whole plant,工場全体,Toda a fábrica
+Wpf,AssistantQ_DefaultShiftName,班次,Shift,シフト,Turno
+Wpf,AssistantQ_PreviousShiftName,上一班,Previous shift,前のシフト,Turno anterior
+Wpf,AssistantQ_ClockScopePrefix,{0}，{1},"{0}, {1}",{0}、{1},"{0}, {1}"
+Wpf,AssistantQ_WindowRange,{0:yyyy-MM-dd HH:mm} 至 {1:yyyy-MM-dd HH:mm},{0:yyyy-MM-dd HH:mm} to {1:yyyy-MM-dd HH:mm},{0:yyyy-MM-dd HH:mm} ～ {1:yyyy-MM-dd HH:mm},{0:yyyy-MM-dd HH:mm} a {1:yyyy-MM-dd HH:mm}
+Wpf,AssistantQ_ShiftWindow,班次窗 {0}（{1:yyyy-MM-dd HH:mm} 至 {2:yyyy-MM-dd HH:mm}）,Shift window {0} ({1:yyyy-MM-dd HH:mm} to {2:yyyy-MM-dd HH:mm}),シフト窓 {0}（{1:yyyy-MM-dd HH:mm} ～ {2:yyyy-MM-dd HH:mm}）,Janela do turno {0} ({1:yyyy-MM-dd HH:mm} a {2:yyyy-MM-dd HH:mm})
+Wpf,AssistantQ_PiecesFailed,{0}：这次没有查到。,{0}: no data found this time.,{0}：今回はデータがありませんでした。,{0}: nenhum dado encontrado desta vez.
+Wpf,AssistantQ_PieceLineWithRate,{0}：合格 {1} 件，不良 {2} 件，合计 {3} 件，良品率 {4}。{5},"{0}: {1} good, {2} defective, {3} total, pass rate {4}. {5}",{0}：良品 {1} 件、不良 {2} 件、合計 {3} 件、良品率 {4}。{5},"{0}: {1} bons, {2} defeituosos, {3} no total, taxa de aprovação {4}. {5}"
+Wpf,AssistantQ_PieceLineNoOutput,{0}：合格 {1} 件，不良 {2} 件，合计 {3} 件。这段没有产量，没有良品率。{4},"{0}: {1} good, {2} defective, {3} total. No output in this period, so no pass rate. {4}",{0}：良品 {1} 件、不良 {2} 件、合計 {3} 件。この期間は生産がなく、良品率はありません。{4},"{0}: {1} bons, {2} defeituosos, {3} no total. Não há produção neste período, portanto não há taxa de aprovação. {4}"
+Wpf,AssistantQ_TailShiftDiff,这是班次窗口差分，不是首页累计。,"This is a shift-window difference, not the cumulative value on the home page.",これはシフト窓の差分であり、ホーム画面の累計ではありません。,"Esta é a diferença da janela do turno, não o acumulado da página inicial."
+Wpf,AssistantQ_TailWindowDiff,这是窗口差分。,This is a window difference.,これは窓の差分です。,Esta é a diferença da janela.
+Wpf,AssistantQ_RankNoOutput,{0}，没有产量，排不出合格率最低的设备。,"{0}, no output, so the device with the lowest pass rate cannot be ranked.",{0}、生産がないため合格率が最も低い設備を特定できません。,"{0}, sem produção, não é possível ranquear o dispositivo com menor taxa de aprovação."
+Wpf,AssistantQ_RankLowest,{0}，合格率最低的是 {1}，{2}。只在有产量的设备里比。,"{0}, the lowest pass rate is {1}, {2}. Only devices with output are compared.",{0}、合格率が最も低いのは {1}、{2}。生産のある設備のみを比較しています。,"{0}, a menor taxa de aprovação é {1}, {2}. Apenas dispositivos com produção são comparados."
+Wpf,AssistantQ_ListSeparator,、,", ",、,", "
+Wpf,AssistantQ_AlarmFailed,{0}：报警时长这次没有查到。,{0}: alarm duration was not found this time.,{0}：アラーム時間は今回は取得できませんでした。,{0}: a duração dos alarmes não foi encontrada desta vez.
+Wpf,AssistantQ_AlarmNoTransitions,{0}：没有状态切换记录，没有算出报警时长。,"{0}: no status transition records, so alarm duration could not be calculated.",{0}：状態切替の記録がなく、アラーム時間を算出できませんでした。,"{0}: sem registros de transição de status, não foi possível calcular a duração dos alarmes."
+Wpf,AssistantQ_AlarmSummary,{0}：有状态切换的 {1} 台，报警时长合计 {2} 小时。,{0}: {1} devices with status transitions; total alarm duration {2} hours.,{0}：状態切替のある設備 {1} 台、アラーム時間合計 {2} 時間。,{0}: {1} dispositivos com transições de status; duração total de alarmes {2} horas.
+Wpf,AssistantQ_AlarmWorst,最长的是 {0}，{1} 小时。,"Longest is {0}, {1} hours. ",最長は {0}、{1} 時間。,"O mais longo é {0}, {1} horas. "
+Wpf,AssistantQ_AlarmMissing,另有 {0} 台没有状态切换，没有计入。,"In addition, {0} devices have no status transitions and were not counted. ",ほかに状態切替のない設備が {0} 台あり、集計に含めていません。,"Além disso, {0} dispositivos não têm transições de status e não foram contados. "
+Wpf,AssistantQ_AlarmFooter,这是状态里的报警时长，不是报警次数。,"This is alarm duration from status transitions, not alarm count.",これは状態のアラーム時間であり、アラーム回数ではありません。,"Esta é a duração dos alarmes pelos status, não a contagem de alarmes."
+Wpf,AssistantQ_DeltaSame,{0} 和 {1} 一样多，都是 {2} 件。两段都是窗口差分。,"{0} and {1} have the same amount, both {2} units. Both periods are window differences.",{0} と {1} は同じ {2} 件です。どちらも窓の差分です。,"{0} e {1} têm a mesma quantidade, ambas {2} peças. Ambos os períodos são diferenças de janela."
+Wpf,AssistantQ_DeltaMore,{0} 比 {1} 多 {2} 件。两段都是窗口差分。,{0} has {2} more units than {1}. Both periods are window differences.,{0} は {1} より {2} 件多いです。どちらも窓の差分です。,{0} tem {2} peças a mais que {1}. Ambos os períodos são diferenças de janela.
+Wpf,AssistantQ_DeltaLess,{0} 比 {1} 少 {2} 件。两段都是窗口差分。,{0} has {2} fewer units than {1}. Both periods are window differences.,{0} は {1} より {2} 件少ないです。どちらも窓の差分です。,{0} tem {2} peças a menos que {1}. Ambos os períodos são diferenças de janela.
+Wpf,AssistantQ_DuplicateToolCall,检测到重复工具调用：{0} 使用相同参数已经查过，本次不再重复执行。请直接使用前面查到的结果回答，不要再次调用工具。,"Duplicate tool call detected: {0} with the same arguments was already queried, so it will not run again. Answer directly using the previous results instead of calling the tool again.",重複したツール呼び出しを検出しました：{0} は同じ引数で既に照会済みのため、今回再実行しません。前の結果をそのまま使って回答し、再度ツールを呼び出さないでください。,"Chamada duplicada de ferramenta detectada: {0} com os mesmos argumentos já foi consultada, portanto não será executada novamente. Responda diretamente com os resultados anteriores, sem chamar a ferramenta de novo."
+Wpf,AssistantQ_RequestTimeout,本次问答超过 {0} 秒未完成，已自动终止。请缩小问题范围或稍后重试。,This Q&A took longer than {0} seconds and was terminated automatically. Narrow the question or try again later.,この質問は {0} 秒を超えたため自動的に終了しました。質問の範囲を絞るか、後で再試行してください。,Esta consulta excedeu {0} segundos e foi encerrada automaticamente. Reduza o escopo da pergunta ou tente novamente mais tarde.
+Wpf,AssistantSr_UiSubtitle,班次结束后自动生成；下一班登录即可查看指标、问题与重点关注。,"Generated automatically after each shift; the next shift can sign in to view metrics, issues, and focus points.",シフト終了後に自動生成されます。次のシフトのログイン時に指標・課題・重点項目を確認できます。,"Gerado automaticamente após cada turno; o próximo turno pode entrar para ver métricas, problemas e pontos de atenção."
+Wpf,AssistantSr_UiHistory,历史报告,History reports,履歴レポート,Relatórios anteriores
+Wpf,AssistantSr_UiRefresh,刷新,Refresh,更新,Atualizar
+Wpf,AssistantSr_UiExportMd,导出 Markdown,Export Markdown,Markdown をエクスポート,Exportar Markdown
+Wpf,AssistantSr_UiExportTxt,导出 TXT,Export TXT,TXT をエクスポート,Exportar TXT
+Wpf,AssistantSr_UiExportCsv,导出 CSV,Export CSV,CSV をエクスポート,Exportar CSV
+Wpf,AssistantSr_UiNoReports,暂无交接班报告，班次结束后自动生成。,No handover reports yet; reports are generated automatically after each shift.,引き継ぎレポートはまだありません。シフト終了後に自動生成されます。,Ainda não há relatórios de passagem de turno; eles são gerados automaticamente após cada turno.
+Wpf,AssistantSr_UiColumnTitle,报告,Report,レポート,Relatório
+Wpf,AssistantSr_UiColumnPeriod,生产时间,Production time,生産時間,Tempo de produção
+Wpf,AssistantSr_UiColumnGenerated,生成时间,Generated at,生成日時,Gerado em
+Wpf,AssistantSr_UiColumnSource,来源,Source,ソース,Origem
+Wpf,AssistantSr_UiColumnChange,变化,Change,変化,Variação
+Wpf,AssistantSr_UiColumnCurrent,本班,This shift,今回のシフト,Turno atual
+Wpf,AssistantSr_UiColumnPrevious,上一班,Previous shift,前のシフト,Turno anterior
+Wpf,AssistantSr_UiColumnMetric,指标,Metric,指標,Indicador
+Wpf,AssistantSr_UiEmptyContent,请选择左侧的一份报告查看详细内容。,Select a report on the left to view its details.,左側のレポートを選択して詳細を表示してください。,Selecione um relatório à esquerda para ver os detalhes.
+Wpf,AssistantSr_UiExportDone,报告已导出到：{0},Report exported to: {0},レポートをエクスポートしました：{0},Relatório exportado para: {0}
+Wpf,AssistantSr_UiExportFailed,导出失败：{0},Export failed: {0},エクスポートに失敗しました：{0},Falha na exportação: {0}
+Wpf,AssistantSr_UiColumnShift,班次,Shift,シフト,Turno
+Wpf,AssistantSr_ReportTypeShift,班次报告,Shift report,シフト報告,Relatório de turno
+Wpf,AssistantSr_ReportTypeDaily,日报,Daily report,日報,Relatório diário
+Wpf,AssistantSr_ReportTypeWeekly,周报,Weekly report,週報,Relatório semanal
+Wpf,AssistantSr_ShiftReportTitle,{0}生产交接报告,{0} Production Handover Report,{0}生産引き継ぎレポート,Relatório de passagem de turno – {0}
+Wpf,AssistantSr_DailyReportTitle,{0}生产日报,{0} Daily Production Report,{0}生産日報,Relatório diário de produção – {0}
+Wpf,AssistantSr_WeeklyReportTitle,{0}至{1}生产周报,{0} to {1} Production Weekly Report,{0}～{1} 生産週報,Relatório semanal de produção – {0} a {1}
+Wpf,AssistantSr_ProductionTimeLine,生产时间：{0:yyyy-MM-dd HH:mm}—{1:HH:mm},Production time: {0:yyyy-MM-dd HH:mm}—{1:HH:mm},生産時間：{0:yyyy-MM-dd HH:mm}—{1:HH:mm},Tempo de produção: {0:yyyy-MM-dd HH:mm}—{1:HH:mm}
+Wpf,AssistantSr_PeriodLine,统计范围：{0:yyyy-MM-dd HH:mm}—{1:yyyy-MM-dd HH:mm},Period: {0:yyyy-MM-dd HH:mm}—{1:yyyy-MM-dd HH:mm},集計範囲：{0:yyyy-MM-dd HH:mm}—{1:yyyy-MM-dd HH:mm},Período: {0:yyyy-MM-dd HH:mm}—{1:yyyy-MM-dd HH:mm}
+Wpf,AssistantSr_GeneratedLine,生成时间：{0:yyyy-MM-dd HH:mm:ss}（{1}）,Generated at: {0:yyyy-MM-dd HH:mm:ss} ({1}),生成日時：{0:yyyy-MM-dd HH:mm:ss}（{1}）,Gerado em: {0:yyyy-MM-dd HH:mm:ss} ({1})
+Wpf,AssistantSr_GeneratedByRule,基础统计,Rule-based statistics,基本統計,Estatística básica
+Wpf,AssistantSr_GeneratedByLlm,AI 增强,AI enhanced,AI 強化,Aprimorado por IA
+Wpf,AssistantSr_BackfillTag,补生成,Backfilled,追加生成,Regerado
+Wpf,AssistantSr_NoDataNotice,该时段没有生产、状态或报警记录。,"No production, status, or alarm records for this period.",この期間の生産・状態・アラーム記録はありません。,"Nenhum registro de produção, status ou alarme neste período."
+Wpf,AssistantSr_MetricHeaderLine,指标	本班	上一班	变化,Metric	This shift	Previous shift	Change,指標	今回	前回	変化,Indicador	Este turno	Turno anterior	Variação
+Wpf,AssistantSr_MetricOutput,产量,Output,生産量,Produção
+Wpf,AssistantSr_MetricPassRate,合格率,Pass rate,合格率,Taxa de aprovação
+Wpf,AssistantSr_MetricOee,OEE,OEE,OEE,OEE
+Wpf,AssistantSr_MetricDowntime,停机时间,Downtime,停止時間,Tempo parado
+Wpf,AssistantSr_MetricAlarmCount,报警次数,Alarms,アラーム回数,Alarmes
+Wpf,AssistantSr_MetricOkCount,合格品,Good units,良品,Peças boas
+Wpf,AssistantSr_MetricNgCount,不良品,Defective units,不良品,Peças defeituosas
+Wpf,AssistantSr_ValuePieces,{0:N0},{0:N0},{0:N0},{0:N0}
+Wpf,AssistantSr_ValuePercent,{0:0.0%},{0:0.0%},{0:0.0%},{0:0.0%}
+Wpf,AssistantSr_ValueMinutes,{0:0}分钟,{0:0} min,{0:0}分,{0:0} min
+Wpf,AssistantSr_ValueCount,{0}次,{0} times,{0}回,{0} vezes
+Wpf,AssistantSr_DeltaPercent,{0:+0.0%;-0.0%;0.0%},{0:+0.0%;-0.0%;0.0%},{0:+0.0%;-0.0%;0.0%},{0:+0.0%;-0.0%;0.0%}
+Wpf,AssistantSr_DeltaPoints,{0:+0.0;-0.0;0.0}个百分点,{0:+0.0;-0.0;0.0} pp,{0:+0.0;-0.0;0.0}ポイント,{0:+0.0;-0.0;0.0} p.p.
+Wpf,AssistantSr_DeltaMinutes,{0:+0;-0;0}分钟,{0:+0;-0;0} min,{0:+0;-0;0}分,{0:+0;-0;0} min
+Wpf,AssistantSr_DeltaCount,{0:+0;-0;0}次,{0:+0;-0;0} times,{0:+0;-0;0}回,{0:+0;-0;0} vezes
+Wpf,AssistantSr_DeltaNone,—,—,—,—
+Wpf,AssistantSr_DeltaNew,新增,New,新規,Novo
+Wpf,AssistantSr_SectionIssues,本班主要问题,Key issues this shift,今回の主な課題,Principais problemas do turno
+Wpf,AssistantSr_SectionFocus,下一班重点关注,Focus for next shift,次のシフトの重点項目,Pontos de atenção para o próximo turno
+Wpf,AssistantSr_SectionShiftSummary,各班次汇总,Shift summary,シフト別集計,Resumo por turno
+Wpf,AssistantSr_SectionDailySummary,每日汇总,Daily summary,日別集計,Resumo diário
+Wpf,AssistantSr_SectionNoIssues,本班未发现明显异常。,No obvious anomalies found this shift.,今回のシフトでは明らかな異常は見つかりませんでした。,Nenhuma anomalia evidente encontrada neste turno.
+Wpf,AssistantSr_SectionNoFocus,下一班按常规巡检即可。,Next shift can follow standard inspection routines.,次のシフトは通常の点検で問題ありません。,O próximo turno pode seguir a inspeção de rotina.
+Wpf,AssistantSr_ItemNumbered,{0}. {1},{0}. {1},{0}. {1},{0}. {1}
+Wpf,AssistantSr_ItemBulleted,- {0},- {0},- {0},- {0}
+Wpf,AssistantSr_TableSeparator, | , | , | , | 
+Wpf,AssistantSr_ShiftSummaryRow,{0}（{1:HH:mm}—{2:HH:mm}）：产量 {3:N0}，合格率 {4:0.0%}，OEE {5:0.0%}，停机 {6:0}分钟，报警 {7}次,"{0} ({1:HH:mm}—{2:HH:mm}): output {3:N0}, pass rate {4:0.0%}, OEE {5:0.0%}, downtime {6:0} min, alarms {7}",{0}（{1:HH:mm}—{2:HH:mm}）：生産量 {3:N0}、合格率 {4:0.0%}、OEE {5:0.0%}、停止 {6:0}分、アラーム {7}回,"{0} ({1:HH:mm}—{2:HH:mm}): produção {3:N0}, taxa de aprovação {4:0.0%}, OEE {5:0.0%}, parada {6:0} min, alarmes {7}"
+Wpf,AssistantSr_DailySummaryRow,{0:yyyy-MM-dd}：产量 {1:N0}，合格率 {2:0.0%}，OEE {3:0.0%}，停机 {4:0}分钟，报警 {5}次,"{0:yyyy-MM-dd}: output {1:N0}, pass rate {2:0.0%}, OEE {3:0.0%}, downtime {4:0} min, alarms {5}",{0:yyyy-MM-dd}：生産量 {1:N0}、合格率 {2:0.0%}、OEE {3:0.0%}、停止 {4:0}分、アラーム {5}回,"{0:yyyy-MM-dd}: produção {1:N0}, taxa de aprovação {2:0.0%}, OEE {3:0.0%}, parada {4:0} min, alarmes {5}"
+Wpf,AssistantSr_IssueAlarmRepeated,设备{0}「{1}」报警发生 {2} 次。,"Device {0}: alarm ""{1}"" occurred {2} times.",設備{0}の「{1}」アラームが {2} 回発生しました。,"Dispositivo {0}: o alarme ""{1}"" ocorreu {2} vezes."
+Wpf,AssistantSr_IssueAlarmCountHigh,全班报警 {0} 次，较上一班增加 {1} 次。,"Total alarms this shift: {0}, up {1} from the previous shift.",シフト全体のアラーム {0} 回、前のシフトより {1} 回増加。,"Alarmes no turno: {0}, aumento de {1} em relação ao turno anterior."
+Wpf,AssistantSr_IssueDowntimeHigh,停机时间 {0} 分钟，较上一班增加 {1} 分钟。,"Downtime {0} min, up {1} min from the previous shift.",停止時間 {0} 分、前のシフトより {1} 分増加。,"Tempo parado {0} min, aumento de {1} min em relação ao turno anterior."
+Wpf,AssistantSr_IssueQualityDrop,设备{0}合格率降至 {1:0.0%}，较上一班下降 {2:0.0} 个百分点（不良 {3} 件）。,"Device {0} pass rate dropped to {1:0.0%}, down {2:0.0} percentage points from the previous shift ({3} defective units).",設備{0}の合格率が {1:0.0%} に低下、前のシフトより {2:0.0} ポイント低下（不良 {3} 件）。,"Taxa de aprovação do dispositivo {0} caiu para {1:0.0%}, queda de {2:0.0} pontos percentuais em relação ao turno anterior ({3} peças defeituosas)."
+Wpf,AssistantSr_IssueOutputDrop,产量 {0:N0} 件，较上一班减少 {1:0.0%}。,"Output {0:N0} units, down {1:0.0%} from the previous shift.",生産量 {0:N0} 個、前のシフトより {1:0.0%} 減少。,"Produção {0:N0} peças, queda de {1:0.0%} em relação ao turno anterior."
+Wpf,AssistantSr_IssueOeeDrop,OEE {0:0.0%}，较上一班下降 {1:0.0} 个百分点。,"OEE {0:0.0%}, down {1:0.0} percentage points from the previous shift.",OEE {0:0.0%}、前のシフトより {1:0.0} ポイント低下。,"OEE {0:0.0%}, queda de {1:0.0} pontos percentuais em relação ao turno anterior."
+Wpf,AssistantSr_IssueWorkOrderDelay,工单{0}预计延期 {1} 分钟（剩余 {2:N0} 件，计划完成 {3:HH:mm}）。,"Work order {0} is expected to be delayed by {1} min ({2:N0} units remaining, planned completion {3:HH:mm}).",作業指示{0}は {1} 分の遅延見込み（残り {2:N0} 件、完了予定 {3:HH:mm}）。,"Ordem de produção {0} com atraso previsto de {1} min ({2:N0} peças restantes, conclusão prevista {3:HH:mm})."
+Wpf,AssistantSr_IssueWorkOrderOverdue,工单{0}已超计划完成时间 {1} 分钟（剩余 {2:N0} 件）。,Work order {0} is {1} min past its planned completion time ({2:N0} units remaining).,作業指示{0}は計画完了時刻を {1} 分超過（残り {2:N0} 件）。,Ordem de produção {0} está {1} min além do prazo previsto ({2:N0} peças restantes).
+Wpf,AssistantSr_FocusAlarmUnresolved,设备{0}「{1}」报警问题尚未确认解决，需优先排查。,"Device {0}: alarm ""{1}"" has not been confirmed resolved; prioritize investigation.",設備{0}の「{1}」アラームは未解決のため、優先的に調査してください。,"Dispositivo {0}: o alarme ""{1}"" ainda não foi confirmado como resolvido; priorize a investigação."
+Wpf,AssistantSr_FocusConsecutiveNg,设备{0}出现连续不良，需关注合格率与缺陷分布。,Device {0} has consecutive defects; monitor the pass rate and defect distribution.,設備{0}で連続不良が発生。合格率と不良分布に注意してください。,Dispositivo {0} apresentou defeitos consecutivos; acompanhe a taxa de aprovação e a distribuição de defeitos.
+Wpf,AssistantSr_FocusWorkOrderRemaining,工单{0}需跟踪剩余产量与交期。,Track the remaining output and due date of work order {0}.,作業指示{0}の残り生産量と納期を追跡してください。,Acompanhe a produção restante e o prazo da ordem de produção {0}.
+Wpf,AssistantSr_FocusDowntime,停机时长偏高，需确认主要停机原因并跟进改善。,Downtime is high; confirm the main causes and follow up on improvements.,停止時間が長めです。主な停止原因を確認し、改善を進めてください。,O tempo parado está alto; confirme as principais causas e acompanhe as melhorias.
+Wpf,AssistantSr_FocusGeneral,关注设备状态与报警恢复情况，确认交接事项。,"Monitor device status and alarm recovery, and confirm handover items.",設備状態とアラーム復旧状況を確認し、引き継ぎ事項を共有してください。,Acompanhe o status dos dispositivos e a recuperação dos alarmes e confirme os itens de passagem.
+Wpf,AssistantSr_ExportFilePrefix,交接班报告,HandoverReport,引き継ぎレポート,RelatorioTurno
+Wpf,AssistantSr_ExportTypeShift,班次,Shift,シフト,Turno
+Wpf,AssistantSr_ExportTypeDaily,日报,Daily,日報,Diário
+Wpf,AssistantSr_ExportTypeWeekly,周报,Weekly,週報,Semanal
+Wpf,AssistantSr_ExportNoReports,还没有可导出的交接班报告。,No handover reports available to export.,エクスポートできる引き継ぎレポートはありません。,Não há relatórios de passagem de turno para exportar.
+Wpf,AssistantSr_ExportNotFound,没有找到对应的交接班报告：{0},Handover report not found: {0},該当する引き継ぎレポートが見つかりません：{0},Relatório de passagem de turno não encontrado: {0}
+Wpf,AssistantSr_ExportSaved,已导出交接班报告：{0},Handover report exported: {0},引き継ぎレポートをエクスポートしました：{0},Relatório de passagem de turno exportado: {0}
+Wpf,AssistantSr_ExportCsvHeader,"类型,标题,生产开始,生产结束,班次,产量,合格品,不良品,合格率,OEE,停机分钟,报警次数,生成时间,数据来源","Type,Title,Production start,Production end,Shift,Output,Good units,Defective units,Pass rate,OEE,Downtime minutes,Alarms,Generated at,Data source","種類,タイトル,生産開始,生産終了,シフト,生産量,良品,不良品,合格率,OEE,停止分,アラーム回数,生成日時,データソース","Tipo,Título,Início da produção,Fim da produção,Turno,Produção,Peças boas,Peças defeituosas,Taxa de aprovação,OEE,Minutos parados,Alarmes,Gerado em,Origem dos dados"
+Wpf,AssistantSr_QueryNoReport,还没有生成交接班报告。,No handover reports have been generated yet.,引き継ぎレポートはまだ生成されていません。,Ainda não há relatórios de passagem de turno gerados.
+Wpf,AssistantSr_QueryNotFound,没有找到符合条件的交接班报告。,No matching handover reports found.,条件に一致する引き継ぎレポートが見つかりません。,Nenhum relatório de passagem de turno correspondente encontrado.
+Wpf,AssistantSr_LlmListSeparator,；,; ,；,; 
+Wpf,AssistantSr_LlmSystemPrompt,你是工厂生产交接班报告助手。请仅依据给定的统计数据与初步问题清单，用简洁、客观的中文补充「本班主要问题」和「下一班重点关注」。不得编造统计中没有的设备编号、报警名称、工单号或数字，不得修改给定指标。只输出严格 JSON 对象，包含 issues 与 focus 两个字符串数组，最多各 4 条，每条不超过 60 字。,"You are a factory production shift handover report assistant. Based only on the provided statistics and preliminary issue list, add the ""Key issues this shift"" and ""Focus for next shift"" sections in concise, objective English. Do not fabricate device IDs, alarm names, work order numbers, or figures that are not in the statistics, and do not modify the given metrics. Output only a strict JSON object with two string arrays, issues and focus, at most 4 items each and at most 60 words per item.",あなたは工場の生産引き継ぎレポート作成アシスタントです。与えられた統計データと予備課題リストのみに基づき、「今回の主な課題」と「次のシフトの重点項目」を簡潔で客観的な日本語で補足してください。統計にない設備番号・アラーム名・作業指示番号・数値を創作せず、与えられた指標を変更しないでください。issues と focus の2つの文字列配列を含む厳密な JSON オブジェクトのみを出力し、各最大4件、各60文字以内としてください。,"Você é um assistente de relatório de passagem de turno de produção. Com base apenas nas estatísticas e na lista preliminar de problemas fornecidas, complemente as seções ""Principais problemas do turno"" e ""Pontos de atenção para o próximo turno"" em português conciso e objetivo. Não invente IDs de dispositivo, nomes de alarme, números de ordem de produção ou valores ausentes nas estatísticas, e não altere as métricas fornecidas. Retorne apenas um objeto JSON estrito com dois arrays de strings, issues e focus, com no máximo 4 itens cada e no máximo 60 palavras por item."
+Wpf,AssistantSr_LlmUserTemplate,"报告标题：{0}
+时段：{1:yyyy-MM-dd HH:mm}—{2:HH:mm}
+指标：产量 {3:N0}（上一班 {4:N0}），合格率 {5:0.0%}（上一班 {6:0.0%}），OEE {7:0.0%}（上一班 {8:0.0%}），停机 {9:0}分钟（上一班 {10:0}分钟），报警 {11}次（上一班 {12}次）。
+初步问题：{13}
+初步关注：{14}
+请返回 JSON。","Report title: {0}
+Period: {1:yyyy-MM-dd HH:mm}—{2:HH:mm}
+Metrics: output {3:N0} (previous shift {4:N0}), pass rate {5:0.0%} (previous shift {6:0.0%}), OEE {7:0.0%} (previous shift {8:0.0%}), downtime {9:0} min (previous shift {10:0} min), alarms {11} (previous shift {12}).
+Preliminary issues: {13}
+Preliminary focus: {14}
+Please return JSON.","レポートタイトル：{0}
+期間：{1:yyyy-MM-dd HH:mm}—{2:HH:mm}
+指標：生産量 {3:N0}（前シフト {4:N0}）、合格率 {5:0.0%}（前シフト {6:0.0%}）、OEE {7:0.0%}（前シフト {8:0.0%}）、停止 {9:0}分（前シフト {10:0}分）、アラーム {11}回（前シフト {12}回）。
+予備課題：{13}
+予備重点：{14}
+JSON で返してください。","Título do relatório: {0}
+Período: {1:yyyy-MM-dd HH:mm}—{2:HH:mm}
+Métricas: produção {3:N0} (turno anterior {4:N0}), taxa de aprovação {5:0.0%} (turno anterior {6:0.0%}), OEE {7:0.0%} (turno anterior {8:0.0%}), parada {9:0} min (turno anterior {10:0} min), alarmes {11} (turno anterior {12}).
+Problemas preliminares: {13}
+Atenção preliminar: {14}
+Retorne JSON."
+Wpf,AssistantDiag_CauseConfirmed,已确认原因,Confirmed cause,確認済み原因,Causa confirmada
+Wpf,AssistantDiag_CauseSuspected,推测原因,Suspected cause,推定原因,Causa suspeita
+Wpf,AssistantMon_SeverityLow,低,Low,低,Baixo
+Wpf,AssistantMon_SeverityMedium,中,Medium,中,Médio
+Wpf,AssistantMon_SeverityHigh,高,High,高,Alto
+Wpf,AssistantMon_SeverityCritical,严重,Critical,重大,Crítico
+Wpf,AssistantMon_RuleProductionDrop,产量异常,Abnormal output,生産量異常,Produção anormal
+Wpf,AssistantMon_RuleCycleTimeIncrease,节拍异常,Abnormal cycle time,タクト異常,Ciclo anormal
+Wpf,AssistantMon_RuleOeeDrop,OEE 异常,Abnormal OEE,OEE 異常,OEE anormal
+Wpf,AssistantMon_RuleAlarmFrequency,报警频率异常,Abnormal alarm frequency,アラーム頻度異常,Frequência de alarmes anormal
+Wpf,AssistantMon_RuleLongDowntime,长时间停机,Long downtime,長時間停止,Parada prolongada
+Wpf,AssistantMon_RuleMicroStops,微停机频繁,Frequent micro-stops,微停止多発,Microparadas frequentes
+Wpf,AssistantMon_RuleYieldDrop,良率下降,Yield drop,良率低下,Queda de rendimento
+Wpf,AssistantMon_RuleWorkOrderBehind,工单进度异常,Abnormal work order progress,作業指示の進捗異常,Progresso anormal da ordem de produção
+Wpf,AssistantMon_RuleCommunicationLoss,通信异常,Communication anomaly,通信異常,Anomalia de comunicação
+Wpf,AssistantMon_RuleDataFrozen,数据冻结,Data frozen,データ更新停止,Dados congelados
+Wpf,AssistantMon_BaselineUnavailable,数据量不足，无法建立基线（已有 {0} 个历史样本，至少需要 {1} 个）。,"Not enough data to establish a baseline ({0} historical samples available, at least {1} required).",データ不足のためベースラインを確立できません（履歴サンプル {0} 件、最低 {1} 件必要）。,"Dados insuficientes para estabelecer uma linha de base ({0} amostras históricas disponíveis, mínimo de {1} necessário)."
+Wpf,AssistantMon_BaselineUnavailableShort,无法建立基线,Baseline unavailable,ベースライン未確立,Linha de base indisponível
+Wpf,AssistantMon_BaselineNoticeTitle,无法建立基线,Baseline unavailable,ベースライン未確立,Linha de base indisponível
+Wpf,AssistantMon_StateRunning,运行,Running,稼働,Em execução
+Wpf,AssistantMon_StateAlarm,报警,Alarm,アラーム,Alarme
+Wpf,AssistantMon_StatePaused,待机,Standby,待機,Em espera
+Wpf,AssistantMon_StateOffline,离线,Offline,オフライン,Offline
+Wpf,AssistantMon_StateUnknown,未知,Unknown,不明,Desconhecido
+Wpf,AssistantMon_TitleFormat,{0} {1},{0} {1},{0} {1},{0} {1}
+Wpf,AssistantMon_SummaryProductionDrop,最近{0}分钟实际产量{1}件，比历史同期基线{2}件下降{3:0.0}%。,"Actual output in the last {0} minutes was {1} units, down {3:0.0}% from the historical baseline of {2} units.",直近{0}分の実生産量は{1}個、過去同時期のベースライン{2}個より{3:0.0}%減少しました。,"A produção real nos últimos {0} minutos foi de {1} peças, queda de {3:0.0}% em relação à linha de base histórica de {2} peças."
+Wpf,AssistantMon_SummaryCycleTimeIncrease,最近{0}分钟平均节拍{1:0.0}秒，比历史同期基线{2:0.0}秒增加{3:0.0}%。,"Average cycle time in the last {0} minutes was {1:0.0} s, up {3:0.0}% from the historical baseline of {2:0.0} s.",直近{0}分の平均タクトは{1:0.0}秒、過去同時期のベースライン{2:0.0}秒より{3:0.0}%増加しました。,"O tempo de ciclo médio nos últimos {0} minutos foi de {1:0.0} s, aumento de {3:0.0}% em relação à linha de base histórica de {2:0.0} s."
+Wpf,AssistantMon_SummaryOeeDrop,当前班次 OEE {0:0.0}%，比历史同班次基线{1:0.0}%下降{2:0.0}个百分点。,"Current shift OEE is {0:0.0}%, down {2:0.0} percentage points from the historical same-shift baseline of {1:0.0}%.",現在のシフトの OEE は {0:0.0}%、過去の同一シフトのベースライン{1:0.0}%より{2:0.0}ポイント低下しました。,"O OEE do turno atual é {0:0.0}%, queda de {2:0.0} pontos percentuais em relação à linha de base histórica do mesmo turno de {1:0.0}%."
+Wpf,AssistantMon_SummaryAlarmFrequency,最近{0}分钟内「{1}」重复触发{2}次。,"Alarm ""{1}"" triggered {2} times in the last {0} minutes.",直近{0}分間に「{1}」が{2}回繰り返し発生しました。,"O alarme ""{1}"" foi acionado {2} vezes nos últimos {0} minutos."
+Wpf,AssistantMon_SummaryLongDowntime,设备已连续{0}{1:0.0}分钟（自 {2} 起）。,Device status has been {0} for {1:0.0} minutes (since {2}).,設備は{0}の状態が{1:0.0}分間継続しています（{2} から）。,O dispositivo está em estado {0} continuamente por {1:0.0} minutos (desde {2}).
+Wpf,AssistantMon_SummaryMicroStops,最近{0}分钟微停机{1}次，历史基线{2:0.0}次（超过{3:0.0}倍）。,"{1} micro-stops in the last {0} minutes, historical baseline {2:0.0} (over {3:0.0}x).",直近{0}分間の微停止は{1}回、過去のベースラインは{2:0.0}回（{3:0.0}倍超）。,"{1} microparadas nos últimos {0} minutos, linha de base histórica {2:0.0} (acima de {3:0.0}x)."
+Wpf,AssistantMon_SummaryYieldDrop,当前班次良率{0:0.0}%（样本{1}件），比历史同班次基线{2:0.0}%下降{3:0.0}个百分点。,"Current shift yield is {0:0.0}% ({1} samples), down {3:0.0} percentage points from the historical same-shift baseline of {2:0.0}%.",現在のシフトの良率は{0:0.0}%（サンプル{1}件）、過去の同一シフトのベースライン{2:0.0}%より{3:0.0}ポイント低下しました。,"O rendimento do turno atual é {0:0.0}% ({1} amostras), queda de {3:0.0} pontos percentuais em relação à linha de base histórica do mesmo turno de {2:0.0}%."
+Wpf,AssistantMon_SummaryWorkOrderBehind,工单{0}计划进度{1:0.0}%，实际进度{2:0.0}%，落后{3:0.0}个百分点（已完成{4}/{5}件）。,"Work order {0}: planned progress {1:0.0}%, actual progress {2:0.0}%, behind by {3:0.0} percentage points ({4}/{5} units completed).",作業指示{0}の計画進捗{1:0.0}%、実績進捗{2:0.0}%、{3:0.0}ポイント遅れ（{4}/{5}件完了）。,"Ordem de produção {0}: progresso planejado {1:0.0}%, progresso real {2:0.0}%, atraso de {3:0.0} pontos percentuais ({4}/{5} peças concluídas)."
+Wpf,AssistantMon_SummaryCommunicationLoss,设备通信中断已持续{0}秒。,Device communication has been interrupted for {0} seconds.,設備の通信中断が{0}秒間続いています。,A comunicação do dispositivo está interrompida há {0} segundos.
+Wpf,AssistantMon_SummaryDataFrozen,设备数据已{0}秒未更新，超过预期更新周期。,"Device data has not updated for {0} seconds, exceeding the expected update interval.",設備データが{0}秒間更新されておらず、想定更新周期を超えています。,"Os dados do dispositivo não são atualizados há {0} segundos, excedendo o intervalo esperado."
+Wpf,AssistantMon_MetricActualProduction,实际产量,Actual output,実生産量,Produção real
+Wpf,AssistantMon_MetricBaselineProduction,历史同期基线,Historical baseline,過去同時期のベースライン,Linha de base histórica
+Wpf,AssistantMon_MetricCycleCurrent,当前平均节拍,Current average cycle time,現在の平均タクト,Tempo de ciclo médio atual
+Wpf,AssistantMon_MetricCycleBaseline,历史同期节拍,Historical cycle time baseline,過去同時期のタクト,Linha de base do ciclo histórico
+Wpf,AssistantMon_MetricOeeCurrent,当前班次 OEE,Current shift OEE,現在のシフト OEE,OEE do turno atual
+Wpf,AssistantMon_MetricOeeBaseline,历史同班次 OEE,Historical same-shift OEE,過去の同一シフト OEE,OEE histórico do mesmo turno
+Wpf,AssistantMon_MetricYieldCurrent,当前良率,Current yield,現在の良率,Rendimento atual
+Wpf,AssistantMon_MetricYieldBaseline,历史同班次良率,Historical same-shift yield,過去の同一シフト良率,Rendimento histórico do mesmo turno
+Wpf,AssistantMon_MetricAlarmCount,重复触发次数,Repeat trigger count,繰り返し発生回数,Contagem de acionamentos repetidos
+Wpf,AssistantMon_MetricDowntimeMinutes,持续停机时长,Downtime duration,継続停止時間,Duração da parada
+Wpf,AssistantMon_MetricMicroStops,微停机次数,Micro-stop count,微停止回数,Contagem de microparadas
+Wpf,AssistantMon_MetricMicroStopBaseline,历史微停机基线,Historical micro-stop baseline,過去の微停止ベースライン,Linha de base histórica de microparadas
+Wpf,AssistantMon_MetricWorkOrderActual,实际进度,Actual progress,実績進捗,Progresso real
+Wpf,AssistantMon_MetricWorkOrderPlanned,计划进度,Planned progress,計画進捗,Progresso planejado
+Wpf,AssistantMon_MetricOfflineSeconds,通信中断时长,Communication outage duration,通信中断時間,Duração da interrupção de comunicação
+Wpf,AssistantMon_MetricDataAgeSeconds,数据未更新时长,Data age,データ未更新時間,Tempo sem atualização de dados
+Wpf,AssistantMon_UnitPieces,件,pcs,個,peças
+Wpf,AssistantMon_UnitSeconds,秒,s,秒,s
+Wpf,AssistantMon_UnitMinutes,分钟,min,分,min
+Wpf,AssistantMon_UnitTimes,次,times,回,vezes
+Wpf,AssistantMon_UnitPercent,%,%,%,%
+Wpf,AssistantMon_UnitPercentagePoint,个百分点,pp,ポイント,p.p.
+Wpf,AssistantMon_EvidenceWindow,统计窗口：{0} ~ {1},Window: {0} ~ {1},集計期間：{0} ~ {1},Janela: {0} ~ {1}
+Wpf,AssistantMon_EvidenceBaselineSamples,基线样本：{0} 个历史同期窗口,Baseline samples: {0} historical matching windows,ベースラインサンプル：過去同時期の窓 {0} 件,Amostras da linha de base: {0} janelas históricas equivalentes
+Wpf,AssistantMon_EvidenceAlarmName,报警：{0},Alarm: {0},アラーム：{0},Alarme: {0}
+Wpf,AssistantMon_EvidenceTopAlarm,同期出现{0}次{1}报警,{1} alarm occurred {0} times in the same period,同期間に「{1}」アラームが{0}回発生,O alarme {1} ocorreu {0} vezes no mesmo período
+Wpf,AssistantMon_EvidenceWorkOrder,工单：{0}（{1}）,Work order: {0} ({1}),作業指示：{0}（{1}）,Ordem de produção: {0} ({1})
+Wpf,AssistantMon_EvidenceState,当前状态：{0},Current status: {0},現在の状態：{0},Status atual: {0}
+Wpf,AssistantMon_EvidenceLastUpdate,最近一次数据更新：{0},Last data update: {0},最新のデータ更新：{0},Última atualização de dados: {0}
+Wpf,AssistantMon_FallbackProductionDrop,建议检查设备当前状态、节拍变化和近期报警记录，确认是否存在停机或换型影响。,"Check the current device status, cycle time changes, and recent alarms to verify whether downtime or changeovers are affecting output.",設備の現在の状態、タクトの変化、直近のアラーム記録を確認し、停止や段取り替えの影響があるか調べてください。,"Verifique o status atual do dispositivo, as mudanças de ciclo e os alarmes recentes para confirmar se há paradas ou trocas de produto afetando a produção."
+Wpf,AssistantMon_FallbackCycleTimeIncrease,建议检查设备运行速度、来料状态和近期报警，确认是否存在降速运行或频繁等待。,"Check the device running speed, material supply status, and recent alarms to verify whether reduced speed or frequent waiting is occurring.",設備の稼働速度、材料供給状態、直近のアラームを確認し、速度低下や頻繁な待ちが発生していないか調べてください。,"Verifique a velocidade de operação do dispositivo, o estado do material e os alarmes recentes para confirmar se há redução de velocidade ou esperas frequentes."
+Wpf,AssistantMon_FallbackOeeDrop,建议对比本班次与历史同班次的停机、报警和不良情况，优先处理占比最高的损失项。,"Compare downtime, alarms, and defects between the current shift and historical same-shift baselines, and prioritize the largest loss contributor.",現在のシフトと過去の同一シフトの停止・アラーム・不良を比較し、損失の比重が最も大きい項目から対応してください。,"Compare paradas, alarmes e defeitos do turno atual com a linha de base histórica do mesmo turno e priorize o maior fator de perda."
+Wpf,AssistantMon_FallbackAlarmFrequency,建议优先检查该报警对应的部位和动作过程，确认是否存在重复触发或复位不彻底。,Prioritize checking the part and motion sequence associated with this alarm for repeated triggers or incomplete resets.,このアラームに対応する部位と動作過程を優先的に確認し、繰り返し発生やリセット不備がないか調べてください。,Verifique primeiro a parte e a sequência de movimento associadas a este alarme para identificar acionamentos repetidos ou reset incompleto.
+Wpf,AssistantMon_FallbackLongDowntime,建议确认设备当前状态和报警信息，及时安排现场处理。,"Confirm the current device status and alarm information, and arrange on-site handling promptly.",設備の現在の状態とアラーム情報を確認し、速やかに現場対応を手配してください。,Confirme o status atual do dispositivo e as informações de alarme e providencie atendimento no local com brevidade.
+Wpf,AssistantMon_FallbackMicroStops,建议检查频繁短停对应的工位、传感器和来料情况。,"Check the stations, sensors, and material supply associated with frequent short stops.",頻繁な短時間停止に対応する工程、センサー、材料供給を確認してください。,"Verifique as estações, sensores e o suprimento de material associados às paradas curtas frequentes."
+Wpf,AssistantMon_FallbackYieldDrop,建议检查近期不良类型和工艺参数变化，确认是否为连续不良。,Check recent defect types and process parameter changes to determine whether the defects are consecutive.,直近の不良種類と工程パラメータの変化を確認し、連続不良かどうかを調べてください。,Verifique os tipos de defeito recentes e as mudanças de parâmetros do processo para confirmar se os defeitos são consecutivos.
+Wpf,AssistantMon_FallbackWorkOrderBehind,建议评估剩余产量与有效工作时间，必要时调整排产或安排加班。,"Evaluate the remaining output and available working time, and adjust the production schedule or arrange overtime if needed.",残りの生産量と有効稼働時間を見積もり、必要に応じて生産計画の調整や残業を検討してください。,"Avalie a produção restante e o tempo disponível de trabalho e, se necessário, ajuste o programação ou organize horas extras."
+Wpf,AssistantMon_FallbackCommunicationLoss,建议检查 PLC 网络连接、采集服务和设备通讯状态。,"Check the PLC network connection, the collection service, and the device communication status.",PLC のネットワーク接続、収集サービス、設備の通信状態を確認してください。,"Verifique a conexão de rede do PLC, o serviço de coleta e o status de comunicação do dispositivo."
+Wpf,AssistantMon_FallbackDataFrozen,建议检查采集服务、PLC 连接和数据写入状态。,"Check the collection service, PLC connection, and data write status.",収集サービス、PLC 接続、データ書き込み状態を確認してください。,"Verifique o serviço de coleta, a conexão com o PLC e o status de gravação de dados."
+Wpf,AssistantMon_ExplainSystemPrompt,你是工业设备异常分析助手。根据给定的异常事件与证据，用一两句简洁的中文解释可能原因并给出排查建议。只能引用已提供的数据，不要编造未提供的数值。,"You are an industrial equipment anomaly analysis assistant. Based on the given anomaly event and evidence, explain the likely cause and give troubleshooting suggestions in one or two concise sentences in English. Only cite the provided data; do not fabricate values.",あなたは産業設備の異常分析アシスタントです。提示された異常イベントと証拠に基づき、考えられる原因と調査の提案を日本語で1〜2文の簡潔な表現で説明してください。提供されたデータのみを引用し、存在しない数値を創作しないでください。,"Você é um assistente de análise de anomalias em equipamentos industriais. Com base no evento de anomalia e nas evidências fornecidos, explique a provável causa e dê sugestões de investigação em uma ou duas frases concisas em português. Cite apenas os dados fornecidos e não invente valores."
+Wpf,AssistantMon_ExplainUserTemplate,"设备：{0}
+异常类型：{1}
+摘要：{2}
+指标：{3}
+证据：{4}
+请给出原因解释和排查建议。","Device: {0}
+Anomaly type: {1}
+Summary: {2}
+Metrics: {3}
+Evidence: {4}
+Please explain the cause and provide troubleshooting suggestions.","設備：{0}
+異常種別：{1}
+概要：{2}
+指標：{3}
+証拠：{4}
+原因の説明と調査の提案を記述してください。","Dispositivo: {0}
+Tipo de anomalia: {1}
+Resumo: {2}
+Métricas: {3}
+Evidências: {4}
+Explique a causa e forneça sugestões de investigação."
+Wpf,AssistantMon_ExplainSeparator,；,; ,；,; 
+Wpf,AssistantMon_ActionQuestionTemplate,请分析{0}出现「{1}」的原因，并给出排查建议。,"Please analyze why {0} has ""{1}"" and provide troubleshooting suggestions.",{0} で「{1}」が発生した原因を分析し、調査の提案を示してください。,"Analise por que {0} apresenta ""{1}"" e forneça sugestões de investigação."
+Wpf,AssistantMon_BannerFormat,{0} — {1}{2},{0} — {1}{2},{0} — {1}{2},{0} — {1}{2}
+Wpf,AssistantMon_BannerFormatNoExplanation,{0} — {1},{0} — {1},{0} — {1},{0} — {1}
+Wpf,AssistantQ_SqlLimitReached,本次问答的 SQL 查询次数已达上限（{0} 次）。请基于上面已经查到的数据回答，或改用产量、OEE、停机等专用工具；不要再调用 query_sql 或 execute_sql。,"The SQL query limit for this Q&A has been reached ({0} times). Answer using the data already retrieved above, or switch to dedicated tools such as output, OEE, or downtime; do not call query_sql or execute_sql again.",この質問の SQL クエリ回数が上限（{0} 回）に達しました。すでに取得したデータに基づいて回答するか、生産量・OEE・停止時間などの専用ツールに切り替えてください。query_sql や execute_sql を再度呼び出さないでください。,"O limite de consultas SQL desta pergunta foi atingido ({0} vezes). Responda com os dados já obtidos acima ou use ferramentas dedicadas como produção, OEE ou tempo parado; não chame query_sql ou execute_sql novamente."
+Wpf,AssistantQ_AnswerCheckMetricMissing,指标「{0}」未在查询结果中出现。,"Metric ""{0}"" did not appear in the query results.",指標「{0}」が照会結果に現れていません。,"A métrica ""{0}"" não apareceu nos resultados da consulta."
+Wpf,AssistantQ_AnswerCheckDeviceMissing,设备「{0}」未在查询结果中出现。,"Device ""{0}"" did not appear in the query results.",設備「{0}」が照会結果に現れていません。,"O dispositivo ""{0}"" não apareceu nos resultados da consulta."

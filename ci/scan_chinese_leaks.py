@@ -51,7 +51,7 @@ SKIP_FILES = {
     "SampleDeviceBuilder.cs", "SampleDataSeeder.cs", "SampleWorkOrderBuilder.cs",
     "Localization.cs", "LocalizationCatalog.cs", "Strings.cs",
 }
-STRICT_FILES = {"AssistantUiVocabulary.cs"}
+STRICT_FILES = {"AssistantUiVocabulary.cs", "AssistantMonitoringVocabulary.cs", "AssistantShiftReportVocabulary.cs"}
 LOG_MARKERS = [
     "_logger.Log", "Log.Warning", "Log.Error", "Log.Information",
     "Log.Debug", "Log.Fatal", "Serilog.Log.", "logger.Log", "_log.", "Logger.Log",

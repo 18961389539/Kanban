@@ -111,6 +111,19 @@ public sealed class LocalizationGuardTests
 
     // ─── 测试 6：WEB L.cs 所有 key 在 WPF Strings.cs 中有对应 ───
     [Fact]
+    public void LanguageDisplayNames_HaveLocalizedNames_ForEveryConfiguredLanguage()
+    {
+        var missing = Kanban.Localization.LocalizationCatalog.LanguageCodes
+            .Where(code => string.Equals(
+                Kanban.Localization.LocalizationCatalog.GetLanguageDisplayName(code, "zh-CN"),
+                code,
+                StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        Assert.True(missing.Count == 0,
+            $"Language display names missing Wpf Language_* keys: {string.Join(", ", missing)}");
+    }
+
+    [Fact]
     public void Web_LKeys_Have_Corresponding_Wpf_Keys()
     {
         var webPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../../../../Kanban.Web", "Localization.cs");
@@ -232,6 +245,8 @@ public sealed class LocalizationGuardTests
     private static readonly HashSet<string> StrictFiles = new(StringComparer.OrdinalIgnoreCase)
     {
         "AssistantUiVocabulary.cs",
+        "AssistantMonitoringVocabulary.cs",
+        "AssistantShiftReportVocabulary.cs",
     };
 
     private static readonly string[] LogMarkers =
@@ -512,7 +527,7 @@ public sealed class LocalizationGuardTests
     [Fact]
     public void ChineseLeakBaseline_DoesNotGrow()
     {
-        const int maxBaselineEntries = 2297;
+        const int maxBaselineEntries = 2104;
         var path = Path.Combine(AppContext.BaseDirectory, "LocalizationChineseLeakBaseline.txt");
         Assert.True(File.Exists(path), $"基线文件不存在: {path}");
         var count = File.ReadAllLines(path).Count(line => !string.IsNullOrWhiteSpace(line));

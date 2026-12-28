@@ -62,7 +62,7 @@
     // ─── 函数标记解析 ───
     // Blazor JSON 序列化无法携带 JS 函数：C# 侧用约定字符串占位，推送前在此替换为真实函数。
     // 甘特图（custom series）：series.renderItem = '__gantt'，tooltip.formatter = '__ganttTooltip'，
-    // 状态名数组经 option.__ganttStateNames 传入（tooltip 显示用，解析后从 option 删除）。
+    // 状态名数组/小时单位经 option.__ganttStateNames / option.__ganttHoursUnit 传入（解析后从 option 删除）。
     const GANTT_RENDER_ITEM = '__gantt';
     const GANTT_TOOLTIP = '__ganttTooltip';
 
@@ -84,6 +84,8 @@
         if (!option || typeof option !== 'object') return option;
         const stateNames = option.__ganttStateNames;
         if (stateNames) delete option.__ganttStateNames;
+        const hoursUnit = option.__ganttHoursUnit || 'h';
+        if (option.__ganttHoursUnit) delete option.__ganttHoursUnit;
         const seriesList = Array.isArray(option.series) ? option.series : (option.series ? [option.series] : []);
         for (const s of seriesList) {
             if (s && s.renderItem === GANTT_RENDER_ITEM) s.renderItem = ganttRenderItem;
@@ -94,7 +96,7 @@
                 const name = stateNames && stateNames[v[2]] != null ? stateNames[v[2]] : '';
                 const hours = (v[1] - v[0]) / 3600000;
                 return name + '<br/>' + formatAxisTime(v[0]) + ' ~ ' + formatAxisTime(v[1]) +
-                    '<br/>' + hours.toFixed(2) + ' h';
+                    '<br/>' + hours.toFixed(2) + ' ' + hoursUnit;
             };
         }
         return option;

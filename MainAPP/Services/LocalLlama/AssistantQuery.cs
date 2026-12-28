@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using Kanban.Collector.Core.Entities;
 using Kanban.Collector.Core.Models;
 using Kanban.Collector.Core.Services;
+using MainAPP.Resources;
 using MainAPP.ViewModels;
 
 namespace MainAPP.Services;
@@ -111,7 +112,7 @@ public static class AssistantQuery
             {
                 var (shift, start, _) = ShiftConfigResolver.ResolveCurrentShift(shifts, now);
                 resolved.Add(shift == null
-                    ? new ResolvedWindow(now, now, true, "", "这个班次没有排班，算不了。")
+                    ? new ResolvedWindow(now, now, true, "", Strings.AssistantQ_NoShiftSchedule)
                     : Finish(start, now, true, shift.Name, now, retentionDays));
                 continue;
             }
@@ -119,7 +120,7 @@ public static class AssistantQuery
             if (window.Kind == AssistantTimeKind.PreviousShift)
             {
                 if (!TryPreviousShift(shifts, now, out var name, out var from, out var to))
-                    resolved.Add(new ResolvedWindow(now, now, true, "", "这个班次没有排班，算不了。"));
+                    resolved.Add(new ResolvedWindow(now, now, true, "", Strings.AssistantQ_NoShiftSchedule));
                 else
                     resolved.Add(Finish(from, to, true, name, now, retentionDays));
                 continue;
@@ -156,7 +157,7 @@ public static class AssistantQuery
             var selected = devices.FirstOrDefault(item =>
                 string.Equals(item.Name?.Trim(), selectedDeviceName?.Trim(), StringComparison.Ordinal));
             if (selected == null)
-                return "没有这台设备，算不了。";
+                return Strings.AssistantQ_NoDevice;
             if (!scopes.Contains(selected))
                 scopes.Add(selected);
         }
@@ -179,7 +180,8 @@ public static class AssistantQuery
                 if (ask.Pieces)
                 {
                     lines.Add(productionFailed
-                        ? $"{Clock(window)}，{ScopeName(scope)}：这次没有查到。"
+                        ? string.Format(CultureInfo.CurrentCulture, Strings.AssistantQ_PiecesFailed,
+                            FormatScope(Strings.AssistantQ_ClockScopePrefix, Clock(window), ScopeName(scope)))
                         : PieceLine(window, scope, devices, production, totals));
                 }
 
@@ -226,12 +228,13 @@ public static class AssistantQuery
     {
         if (to > now)
             to = now;
-        var name = string.IsNullOrWhiteSpace(shiftName) ? "班次" : shiftName.Trim();
+        var name = string.IsNullOrWhiteSpace(shiftName) ? Strings.AssistantQ_DefaultShiftName : shiftName.Trim();
         if (from > now)
-            return new ResolvedWindow(from, to, shift, name, "这个时间还没到，没有查到。");
+            return new ResolvedWindow(from, to, shift, name, Strings.AssistantQ_TimeNotReached);
         var floor = now.Date.AddDays(-retentionDays);
         if (retentionDays > 0 && from < floor)
-            return new ResolvedWindow(from, to, shift, name, $"{from:yyyy-MM-dd HH:mm} 至 {to:yyyy-MM-dd HH:mm} 超出保留的 {retentionDays} 天，没有查到。");
+            return new ResolvedWindow(from, to, shift, name,
+                string.Format(CultureInfo.CurrentCulture, Strings.AssistantQ_OutOfRetention, from, to, retentionDays));
         return new ResolvedWindow(from, to, shift, name, null);
     }
 
@@ -245,11 +248,13 @@ public static class AssistantQuery
         var (ok, ng) = Sum(scope, devices, production, window.From, window.To);
         var total = ok + ng;
         totals.Add((window.From, window.To, total));
-        var clock = $"{Clock(window)}，{ScopeName(scope)}：合格 {ok} 件，不良 {ng} 件，合计 {total} 件";
-        var tail = window.Shift ? "这是班次窗口差分，不是首页累计。" : "这是窗口差分。";
+        var tail = window.Shift ? Strings.AssistantQ_TailShiftDiff : Strings.AssistantQ_TailWindowDiff;
+        var template = total == 0 ? Strings.AssistantQ_PieceLineNoOutput : Strings.AssistantQ_PieceLineWithRate;
+        var head = FormatScope(Strings.AssistantQ_ClockScopePrefix, Clock(window), ScopeName(scope));
         if (total == 0)
-            return $"{clock}。这段没有产量，没有良品率。{tail}";
-        return $"{clock}，良品率 {Percent(OeeCalculator.CalculateQualityRate(ok, ng))}。{tail}";
+            return string.Format(CultureInfo.CurrentCulture, template, head, ok, ng, total, tail);
+        return string.Format(CultureInfo.CurrentCulture, template, head, ok, ng, total,
+            Percent(OeeCalculator.CalculateQualityRate(ok, ng)), tail);
     }
 
     private static string RankLine(
@@ -268,10 +273,11 @@ public static class AssistantQuery
             .Where(row => row.Total > 0)
             .ToList();
         if (rows.Count == 0)
-            return $"{Clock(window)}，没有产量，排不出合格率最低的设备。";
+            return string.Format(CultureInfo.CurrentCulture, Strings.AssistantQ_RankNoOutput, Clock(window));
         var lowest = rows.Min(row => row.Rate);
         var names = rows.Where(row => row.Rate == lowest).Select(row => row.Name).OrderBy(name => name, StringComparer.Ordinal).ToList();
-        return $"{Clock(window)}，合格率最低的是 {string.Join("、", names)}，{Percent(lowest)}。只在有产量的设备里比。";
+        return string.Format(CultureInfo.CurrentCulture, Strings.AssistantQ_RankLowest,
+            Clock(window), string.Join(Strings.AssistantQ_ListSeparator, names), Percent(lowest));
     }
 
     private static string AlarmLine(
@@ -281,9 +287,9 @@ public static class AssistantQuery
         IReadOnlyDictionary<string, List<StatusTransitionRecord>>? transitions,
         bool statusFailed)
     {
-        var clock = $"{Clock(window)}，{ScopeName(scope)}";
+        var clock = FormatScope(Strings.AssistantQ_ClockScopePrefix, Clock(window), ScopeName(scope));
         if (statusFailed || transitions == null)
-            return $"{clock}：报警时长这次没有查到。";
+            return string.Format(CultureInfo.CurrentCulture, Strings.AssistantQ_AlarmFailed, clock);
         var pool = scope == null ? devices : [scope];
         double alarm = 0;
         var counted = 0;
@@ -310,13 +316,13 @@ public static class AssistantQuery
         }
 
         if (counted == 0)
-            return $"{clock}：没有状态切换记录，没有算出报警时长。";
-        var text = $"{clock}：有状态切换的 {counted} 台，报警时长合计 {Hours(alarm)} 小时。";
+            return string.Format(CultureInfo.CurrentCulture, Strings.AssistantQ_AlarmNoTransitions, clock);
+        var text = string.Format(CultureInfo.CurrentCulture, Strings.AssistantQ_AlarmSummary, clock, counted, Hours(alarm));
         if (worstName != null && worst > 0)
-            text += $"最长的是 {worstName}，{Hours(worst)} 小时。";
+            text += string.Format(CultureInfo.CurrentCulture, Strings.AssistantQ_AlarmWorst, worstName, Hours(worst));
         if (missing > 0)
-            text += $"另有 {missing} 台没有状态切换，没有计入。";
-        return text + "这是状态里的报警时长，不是报警次数。";
+            text += string.Format(CultureInfo.CurrentCulture, Strings.AssistantQ_AlarmMissing, missing);
+        return text + Strings.AssistantQ_AlarmFooter;
     }
 
     private static (int Ok, int Ng) Sum(
@@ -348,21 +354,30 @@ public static class AssistantQuery
         var earlier = first.From <= second.From ? first : second;
         var later = first.From <= second.From ? second : first;
         var gap = later.Total - earlier.Total;
-        var left = $"{later.From:yyyy-MM-dd HH:mm} 至 {later.To:yyyy-MM-dd HH:mm}";
-        var right = $"{earlier.From:yyyy-MM-dd HH:mm} 至 {earlier.To:yyyy-MM-dd HH:mm}";
+        var left = WindowRange(later.From, later.To);
+        var right = WindowRange(earlier.From, earlier.To);
         if (gap == 0)
-            return $"{left} 和 {right} 一样多，都是 {later.Total} 件。两段都是窗口差分。";
-        var word = gap > 0 ? "多" : "少";
-        return $"{left} 比 {right} {word} {Math.Abs(gap)} 件。两段都是窗口差分。";
+            return string.Format(CultureInfo.CurrentCulture, Strings.AssistantQ_DeltaSame, left, right, later.Total);
+        var template = gap > 0 ? Strings.AssistantQ_DeltaMore : Strings.AssistantQ_DeltaLess;
+        return string.Format(CultureInfo.CurrentCulture, template, left, right, Math.Abs(gap));
     }
+
+    private static string WindowRange(DateTime from, DateTime to)
+        => string.Format(CultureInfo.CurrentCulture, Strings.AssistantQ_WindowRange, from, to);
+
+    private static string FormatScope(string template, string clock, string scope)
+        => string.Format(CultureInfo.CurrentCulture, template, clock, scope);
 
     private static string Clock(ResolvedWindow window)
         => window.Shift
-            ? $"班次窗 {window.ShiftName}（{window.From:yyyy-MM-dd HH:mm} 至 {window.To:yyyy-MM-dd HH:mm}）"
-            : $"{window.From:yyyy-MM-dd HH:mm} 至 {window.To:yyyy-MM-dd HH:mm}";
+            ? string.Format(CultureInfo.CurrentCulture, Strings.AssistantQ_ShiftWindow,
+                window.ShiftName, window.From, window.To)
+            : WindowRange(window.From, window.To);
 
     private static string ScopeName(Device? scope)
-        => scope == null || string.IsNullOrWhiteSpace(scope.Name) ? "全厂" : scope.Name.Trim();
+        => scope == null || string.IsNullOrWhiteSpace(scope.Name)
+            ? Strings.AssistantQ_WholePlant
+            : scope.Name.Trim();
 
     private static string Percent(double rate)
         => (rate * 100).ToString("0.0", CultureInfo.InvariantCulture) + "%";
@@ -385,7 +400,7 @@ public static class AssistantQuery
             return false;
         var previous = shifts[(index - 1 + shifts.Count) % shifts.Count];
         var range = previous.ResolveRange(current.ResolveRange(now).Start.AddMinutes(-1));
-        name = string.IsNullOrWhiteSpace(previous.Name) ? "上一班" : previous.Name.Trim();
+        name = string.IsNullOrWhiteSpace(previous.Name) ? Strings.AssistantQ_PreviousShiftName : previous.Name.Trim();
         from = range.Start;
         to = range.End;
         return true;

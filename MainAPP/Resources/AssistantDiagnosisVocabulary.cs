@@ -38,8 +38,8 @@ public static class AssistantDiagnosisVocabulary
     public const string FeedbackTargetMissing = "没有找到对应的报警事件。";
 
     // ── 状态与结论 ──
-    public const string CauseConfirmed = "已确认原因";
-    public const string CauseSuspected = "推测原因";
+    public static string CauseConfirmed => Strings.AssistantDiag_CauseConfirmed;
+    public static string CauseSuspected => Strings.AssistantDiag_CauseSuspected;
     public const string ConclusionNoIncident = "所选时间范围内没有报警事件。";
     public const string ConclusionInsufficient = "证据不足，无法确定根本原因。";
     public const string ConclusionInsufficientDetail = "证据不足，无法确定根本原因（共 {0} 条报警，历史相似事件 {1} 次，维修反馈 {2} 条）。";

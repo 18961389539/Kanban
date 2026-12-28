@@ -39,7 +39,7 @@ public sealed class AssistantConversation
 
     /// <summary>SQL 次数用尽时回给模型的结果：必须作为 tool 消息返回，否则协议不完整。</summary>
     private static string SqlLimitReached(int limit)
-        => $"本次问答的 SQL 查询次数已达上限（{limit} 次）。请基于上面已经查到的数据回答，或改用产量、OEE、停机等专用工具；不要再调用 query_sql 或 execute_sql。";
+        => string.Format(System.Globalization.CultureInfo.CurrentCulture, Strings.AssistantQ_SqlLimitReached, limit);
 
     private readonly ILocalLlamaChatClient _chat;
     private readonly IAssistantToolBroker? _tools;
@@ -400,11 +400,19 @@ public sealed class AssistantConversation
         }
     }
 
+    private static bool IsSqlLimitResult(string result)
+    {
+        var template = Strings.AssistantQ_SqlLimitReached;
+        var markerEnd = template.IndexOf('{');
+        var marker = markerEnd > 0 ? template[..markerEnd] : template;
+        return result.StartsWith(marker, StringComparison.Ordinal);
+    }
+
     private static string ClassifyToolResult(string result)
     {
         if (result.Contains("没有权限", StringComparison.Ordinal) || result.Contains("禁止", StringComparison.Ordinal))
             return "denied";
-        if (result.Contains("次数已达上限", StringComparison.Ordinal))
+        if (IsSqlLimitResult(result))
             return "limit";
         if (result.Contains("超时", StringComparison.Ordinal))
             return "timeout";

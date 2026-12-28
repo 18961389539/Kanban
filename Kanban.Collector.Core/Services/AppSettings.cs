@@ -1,4 +1,5 @@
 using Kanban.Localization;
+using System.Globalization;
 using System.IO;
 using System.Collections.ObjectModel;
 using System.Text.Json;
@@ -257,7 +258,7 @@ public partial class AppSettings : ObservableObject
     }
     }
 
-    /// <summary>规范化后的有效语言代码；未知/损坏配置回退到 CSV 默认语言。</summary>
+    /// <summary>规范化后的有效语言代码；未显式配置时跟随操作系统界面语言，未知/损坏配置回退到 CSV 默认语言。</summary>
     [JsonIgnore]
     public string EffectiveLanguageCode
     {
@@ -265,8 +266,28 @@ public partial class AppSettings : ObservableObject
         {
             if (LocalizationCatalog.IsSupported(LanguageCode))
                 return LocalizationCatalog.Normalize(LanguageCode);
+            // 首次运行（从未保存过语言）LanguageCode 为空且旧枚举仍为默认 Zh：
+            // 此时按系统界面语言匹配受支持的语言，避免英文/日文/葡文系统首装强制显示中文。
+            if (string.IsNullOrWhiteSpace(LanguageCode) && Language == AppLanguage.Zh)
+                return DetectSystemLanguageCode();
             return LegacyLanguageCode(Language);
         }
+    }
+
+    /// <summary>按系统界面语言选择受支持的平台语言；无法匹配时回退 CSV 默认语言。</summary>
+    public static string DetectSystemLanguageCode(CultureInfo? uiCulture = null)
+    {
+        var culture = uiCulture ?? CultureInfo.CurrentUICulture;
+        if (LocalizationCatalog.IsSupported(culture.Name))
+            return LocalizationCatalog.Normalize(culture.Name);
+        var twoLetter = culture.TwoLetterISOLanguageName;
+        foreach (var code in LocalizationCatalog.LanguageCodes)
+        {
+            if (string.Equals(CultureInfo.GetCultureInfo(code).TwoLetterISOLanguageName,
+                    twoLetter, StringComparison.OrdinalIgnoreCase))
+                return LocalizationCatalog.Normalize(code);
+        }
+        return LocalizationCatalog.DefaultLanguage;
     }
 
     /// <summary>把旧枚举映射为兼容文化代码。</summary>

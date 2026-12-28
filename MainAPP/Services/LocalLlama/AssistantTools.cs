@@ -341,12 +341,12 @@ public static class AssistantToolCatalog
 
     private static AssistantToolParam ShiftReportPeriod { get; } = new(
         "period",
-        AssistantShiftReportVocabulary.ParamReportPeriod,
+        AssistantShiftReportPromptVocabulary.ParamReportPeriod,
         false);
 
     private static AssistantToolParam ShiftReportFormat { get; } = new(
         "format",
-        AssistantShiftReportVocabulary.ParamReportFormat,
+        AssistantShiftReportPromptVocabulary.ParamReportFormat,
         false);
 
     // ── 生产损失与收益估算工具参数（P1-03）──
@@ -419,8 +419,8 @@ public static class AssistantToolCatalog
         Tool(null, "query_oee", "OEE", "按时间窗查询每台设备的 OEE：良品率、性能率、开动率、综合 OEE，以及合格和不良件数、运行和报警时长。", Period, Device),
         Tool(null, "query_downtime", "停机", "按时间窗查询停机：停机时长（报警加待机）、运行、报警、待机、离线时长，以及最长的停机报警。", Period, Device),
         Tool(null, "query_alarm_diagnosis", AssistantDiagnosisVocabulary.ToolTitleDiagnosis, AssistantDiagnosisVocabulary.ToolDescDiagnosis, Period, Device),
-        Tool(null, AssistantActionPolicy.ToolQueryShiftReport, AssistantShiftReportVocabulary.ToolTitleQueryReport, AssistantShiftReportVocabulary.ToolDescQueryReport, ShiftReportPeriod),
-        Tool(null, AssistantActionPolicy.ToolExportShiftReport, AssistantShiftReportVocabulary.ToolTitleExportReport, AssistantShiftReportVocabulary.ToolDescExportReport, ShiftReportPeriod, ShiftReportFormat),
+        Tool(null, AssistantActionPolicy.ToolQueryShiftReport, AssistantShiftReportVocabulary.ToolTitleQueryReport, AssistantShiftReportPromptVocabulary.ToolDescQueryReport, ShiftReportPeriod),
+        Tool(null, AssistantActionPolicy.ToolExportShiftReport, AssistantShiftReportVocabulary.ToolTitleExportReport, AssistantShiftReportPromptVocabulary.ToolDescExportReport, ShiftReportPeriod, ShiftReportFormat),
         Tool(null, "list_alarms", "报警记录", "列出报警的触发和恢复，以及当前还没恢复的报警。", Period, Device),
         Tool(null, "list_status", "状态记录", "列出运行、报警、暂停、离线的状态切换。", Period, Device),
         Tool(null, "list_defects", "缺陷", "查询这段时间的缺陷件数。", Period, Device),
@@ -1077,17 +1077,17 @@ public sealed class AssistantToolBroker : IAssistantToolBroker, IAssistantEviden
             || key.StartsWith("WEEKLY-", StringComparison.OrdinalIgnoreCase))
             return repo.GetByKey(key);
 
-        if (key.Contains(AssistantShiftReportVocabulary.PeriodKeywordWeekly, StringComparison.Ordinal))
+        if (key.Contains(AssistantShiftReportPromptVocabulary.PeriodKeywordWeekly, StringComparison.Ordinal))
             return repo.List(AssistantReportType.Weekly, limit: 1).FirstOrDefault();
 
-        if (key.Contains(AssistantShiftReportVocabulary.PeriodKeywordDaily, StringComparison.Ordinal)
-            || key.Contains(AssistantShiftReportVocabulary.PeriodKeywordYesterday, StringComparison.Ordinal)
-            || key.Contains(AssistantShiftReportVocabulary.PeriodKeywordWeek, StringComparison.Ordinal)
-            || key.Contains(AssistantShiftReportVocabulary.PeriodKeywordRecent7, StringComparison.Ordinal))
+        if (key.Contains(AssistantShiftReportPromptVocabulary.PeriodKeywordDaily, StringComparison.Ordinal)
+            || key.Contains(AssistantShiftReportPromptVocabulary.PeriodKeywordYesterday, StringComparison.Ordinal)
+            || key.Contains(AssistantShiftReportPromptVocabulary.PeriodKeywordWeek, StringComparison.Ordinal)
+            || key.Contains(AssistantShiftReportPromptVocabulary.PeriodKeywordRecent7, StringComparison.Ordinal))
         {
-            var from = key.Contains(AssistantShiftReportVocabulary.PeriodKeywordRecent7, StringComparison.Ordinal)
+            var from = key.Contains(AssistantShiftReportPromptVocabulary.PeriodKeywordRecent7, StringComparison.Ordinal)
                 ? now.Date.AddDays(-7)
-                : key.Contains(AssistantShiftReportVocabulary.PeriodKeywordWeek, StringComparison.Ordinal)
+                : key.Contains(AssistantShiftReportPromptVocabulary.PeriodKeywordWeek, StringComparison.Ordinal)
                     ? AssistantWeeklyReportService.WeekStart(now)
                     : now.Date.AddDays(-1);
             return repo.List(from: from, limit: 1).FirstOrDefault();
@@ -1099,7 +1099,7 @@ public sealed class AssistantToolBroker : IAssistantToolBroker, IAssistantEviden
             return repo.List(from: date, to: date.AddDays(1).AddTicks(-1), limit: 1).FirstOrDefault();
         }
 
-        if (key.Contains(AssistantShiftReportVocabulary.PeriodKeywordPreviousShift, StringComparison.Ordinal))
+        if (key.Contains(AssistantShiftReportPromptVocabulary.PeriodKeywordPreviousShift, StringComparison.Ordinal))
         {
             var shifts = repo.List(AssistantReportType.Shift, limit: 2);
             return shifts.Count > 1 ? shifts[1] : shifts.FirstOrDefault();

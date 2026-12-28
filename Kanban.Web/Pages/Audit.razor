@@ -16,11 +16,11 @@
         @* 时间范围（与 WPF 审计页一致：默认近 7 天；此前无时间过滤，全量翻页慢且定位难） *@
         <label class="filter-item">
             <span class="filter-label">@L.T("Hq_From")</span>
-            <input class="filter-input" type="datetime-local" lang="en-GB" value="@FromText" @onchange="OnFromChanged" />
+            <input class="filter-input" type="datetime-local" lang="@L.Current" value="@FromText" @onchange="OnFromChanged" />
         </label>
         <label class="filter-item">
             <span class="filter-label">@L.T("Hq_To")</span>
-            <input class="filter-input" type="datetime-local" lang="en-GB" value="@ToText" @onchange="OnToChanged" />
+            <input class="filter-input" type="datetime-local" lang="@L.Current" value="@ToText" @onchange="OnToChanged" />
         </label>
         <label class="filter-item">
             <span class="filter-label">@L.T("Au_Operator")</span>

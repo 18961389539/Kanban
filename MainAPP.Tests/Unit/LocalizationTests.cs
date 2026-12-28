@@ -107,6 +107,17 @@ public class LocalizationTests
         Assert.Equal(LocalizationCatalog.DefaultLanguage, app.EffectiveLanguageCode);
     }
 
+    [Theory]
+    [InlineData("en-GB", "en-US")]
+    [InlineData("ja-JP", "ja-JP")]
+    [InlineData("pt-PT", "pt-BR")]
+    [InlineData("zh-TW", "zh-CN")]
+    [InlineData("fr-FR", "zh-CN")]
+    public void DetectSystemLanguageCode_MapsUiCultureToSupportedLanguage(string uiCulture, string expected)
+    {
+        Assert.Equal(expected, AppSettings.DetectSystemLanguageCode(CultureInfo.GetCultureInfo(uiCulture)));
+    }
+
     [Fact]
     public void Apply_SetsCurrentUICulture()
     {

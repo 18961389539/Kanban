@@ -77,8 +77,10 @@ public partial class SettingsViewModel : CommunityToolkit.Mvvm.ComponentModel.Ob
     private static string GetLanguageDisplayName(string code)
     {
         var displayCulture = CultureInfo.CurrentUICulture.Name;
-        var resourceName = LocalizationCatalog.Get("Wpf", "Language_" + code.Replace('-', '_'), displayCulture);
-        if (!string.IsNullOrWhiteSpace(resourceName)) return resourceName;
+        var localized = LocalizationCatalog.GetLanguageDisplayName(code, displayCulture);
+        if (!string.IsNullOrWhiteSpace(localized)
+            && !string.Equals(localized, code, StringComparison.OrdinalIgnoreCase))
+            return localized;
         try { return CultureInfo.GetCultureInfo(code).NativeName; }
         catch (CultureNotFoundException) { return code; }
     }
@@ -881,7 +883,8 @@ public partial class SettingsViewModel : CommunityToolkit.Mvvm.ComponentModel.Ob
             AuditLog.Record("Settings.Update", "Settings", null,
                 before: auditBefore,
                 after: auditAfter,
-                detail: $"PLC={DraftSettings.PlcConfig.IpAddress}:{DraftSettings.PlcConfig.Port} 班次={DraftSettings.Shifts.Count}");
+                detail: string.Format(CultureInfo.CurrentCulture, Strings.Audit_SettingsDetail,
+                    DraftSettings.PlcConfig.IpAddress, DraftSettings.PlcConfig.Port, DraftSettings.Shifts.Count));
             _lastSavedAuditSnapshot = auditAfter;
 
             if (plcConfigChanged)

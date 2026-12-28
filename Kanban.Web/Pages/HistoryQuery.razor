@@ -51,11 +51,11 @@
         </label>
         <label class="filter-item">
             <span class="filter-label">@L.T("Hq_From")</span>
-            <input class="filter-input" type="datetime-local" lang="en-GB" value="@FromText" @onchange="OnFromChanged" />
+            <input class="filter-input" type="datetime-local" lang="@L.Current" value="@FromText" @onchange="OnFromChanged" />
         </label>
         <label class="filter-item">
             <span class="filter-label">@L.T("Hq_To")</span>
-            <input class="filter-input" type="datetime-local" lang="en-GB" value="@ToText" @onchange="OnToChanged" />
+            <input class="filter-input" type="datetime-local" lang="@L.Current" value="@ToText" @onchange="OnToChanged" />
         </label>
         <label class="filter-item">
             <span class="filter-label">@L.T("Hq_Shift")</span>

@@ -195,6 +195,7 @@ public partial class HistoryQuery
         {
             ["backgroundColor"] = "transparent",
             ["__ganttStateNames"] = stateNames,
+            ["__ganttHoursUnit"] = L.T("Unit_HourShort"),
             ["tooltip"] = new Dictionary<string, object?>
             {
                 ["trigger"] = "item",

@@ -457,7 +457,7 @@ public sealed class AssistantShiftReportService
                 string.IsNullOrWhiteSpace(aiModel.ApiKey) ? null : aiModel.ApiKey.Trim(),
                 string.IsNullOrWhiteSpace(aiModel.ModelName) ? null : aiModel.ModelName.Trim(),
                 aiModel.EffectiveContextTokens,
-                AiModelConfig.SelectEffort(aiModel.ReasoningEffort, AssistantShiftReportVocabulary.LlmPurposeHandover));
+                AiModelConfig.SelectEffort(aiModel.ReasoningEffort, AssistantShiftReportPromptVocabulary.LlmPurposeHandover));
             var cur = report.Metrics;
             var prev = report.PreviousMetrics ?? cur;
             var user = string.Format(CultureInfo.InvariantCulture,

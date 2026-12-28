@@ -13361,6 +13361,822 @@ public static class LocalizationCatalog
         {
             ["zh-CN"] = "值1", ["en-US"] = "Value 1", ["ja-JP"] = "値1", ["pt-BR"] = "Valor 1"
         },
+        ["Wpf|Language_Chinese"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "中文", ["en-US"] = "Chinese", ["ja-JP"] = "中国語", ["pt-BR"] = "Chinês"
+        },
+        ["Wpf|Language_English"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "英语", ["en-US"] = "English", ["ja-JP"] = "英語", ["pt-BR"] = "Inglês"
+        },
+        ["Wpf|Language_Japanese"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "日语", ["en-US"] = "Japanese", ["ja-JP"] = "日本語", ["pt-BR"] = "Japonês"
+        },
+        ["Wpf|Audit_SettingsDetail"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "PLC={0}:{1} 班次={2}", ["en-US"] = "PLC={0}:{1} shifts={2}", ["ja-JP"] = "PLC={0}:{1} シフト={2}", ["pt-BR"] = "PLC={0}:{1} turnos={2}"
+        },
+        ["Wpf|Web_Unit_HourShort"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "小时", ["en-US"] = "h", ["ja-JP"] = "時間", ["pt-BR"] = "h"
+        },
+        ["Wpf|AssistantQ_NoShiftSchedule"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "这个班次没有排班，算不了。", ["en-US"] = "No shift is scheduled for this period, so it cannot be calculated.", ["ja-JP"] = "このシフトのシフト表がないため計算できません。", ["pt-BR"] = "Não há turno programado para este período, não é possível calcular."
+        },
+        ["Wpf|AssistantQ_TimeNotReached"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "这个时间还没到，没有查到。", ["en-US"] = "That time has not arrived yet, so no data was found.", ["ja-JP"] = "その時刻はまだ来ていないため、データがありません。", ["pt-BR"] = "Esse horário ainda não chegou, nenhum dado encontrado."
+        },
+        ["Wpf|AssistantQ_OutOfRetention"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:yyyy-MM-dd HH:mm} 至 {1:yyyy-MM-dd HH:mm} 超出保留的 {2} 天，没有查到。", ["en-US"] = "{0:yyyy-MM-dd HH:mm} to {1:yyyy-MM-dd HH:mm} exceeds the {2}-day retention period, so no data was found.", ["ja-JP"] = "{0:yyyy-MM-dd HH:mm} ～ {1:yyyy-MM-dd HH:mm} は保持期間 {2} 日を超えているため、データがありません。", ["pt-BR"] = "{0:yyyy-MM-dd HH:mm} a {1:yyyy-MM-dd HH:mm} excede o período de retenção de {2} dias, nenhum dado encontrado."
+        },
+        ["Wpf|AssistantQ_NoDevice"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "没有这台设备，算不了。", ["en-US"] = "This device does not exist, so it cannot be calculated.", ["ja-JP"] = "この設備が存在しないため計算できません。", ["pt-BR"] = "Este dispositivo não existe, não é possível calcular."
+        },
+        ["Wpf|AssistantQ_WholePlant"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "全厂", ["en-US"] = "Whole plant", ["ja-JP"] = "工場全体", ["pt-BR"] = "Toda a fábrica"
+        },
+        ["Wpf|AssistantQ_DefaultShiftName"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次", ["en-US"] = "Shift", ["ja-JP"] = "シフト", ["pt-BR"] = "Turno"
+        },
+        ["Wpf|AssistantQ_PreviousShiftName"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "上一班", ["en-US"] = "Previous shift", ["ja-JP"] = "前のシフト", ["pt-BR"] = "Turno anterior"
+        },
+        ["Wpf|AssistantQ_ClockScopePrefix"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}，{1}", ["en-US"] = "{0}, {1}", ["ja-JP"] = "{0}、{1}", ["pt-BR"] = "{0}, {1}"
+        },
+        ["Wpf|AssistantQ_WindowRange"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:yyyy-MM-dd HH:mm} 至 {1:yyyy-MM-dd HH:mm}", ["en-US"] = "{0:yyyy-MM-dd HH:mm} to {1:yyyy-MM-dd HH:mm}", ["ja-JP"] = "{0:yyyy-MM-dd HH:mm} ～ {1:yyyy-MM-dd HH:mm}", ["pt-BR"] = "{0:yyyy-MM-dd HH:mm} a {1:yyyy-MM-dd HH:mm}"
+        },
+        ["Wpf|AssistantQ_ShiftWindow"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次窗 {0}（{1:yyyy-MM-dd HH:mm} 至 {2:yyyy-MM-dd HH:mm}）", ["en-US"] = "Shift window {0} ({1:yyyy-MM-dd HH:mm} to {2:yyyy-MM-dd HH:mm})", ["ja-JP"] = "シフト窓 {0}（{1:yyyy-MM-dd HH:mm} ～ {2:yyyy-MM-dd HH:mm}）", ["pt-BR"] = "Janela do turno {0} ({1:yyyy-MM-dd HH:mm} a {2:yyyy-MM-dd HH:mm})"
+        },
+        ["Wpf|AssistantQ_PiecesFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}：这次没有查到。", ["en-US"] = "{0}: no data found this time.", ["ja-JP"] = "{0}：今回はデータがありませんでした。", ["pt-BR"] = "{0}: nenhum dado encontrado desta vez."
+        },
+        ["Wpf|AssistantQ_PieceLineWithRate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}：合格 {1} 件，不良 {2} 件，合计 {3} 件，良品率 {4}。{5}", ["en-US"] = "{0}: {1} good, {2} defective, {3} total, pass rate {4}. {5}", ["ja-JP"] = "{0}：良品 {1} 件、不良 {2} 件、合計 {3} 件、良品率 {4}。{5}", ["pt-BR"] = "{0}: {1} bons, {2} defeituosos, {3} no total, taxa de aprovação {4}. {5}"
+        },
+        ["Wpf|AssistantQ_PieceLineNoOutput"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}：合格 {1} 件，不良 {2} 件，合计 {3} 件。这段没有产量，没有良品率。{4}", ["en-US"] = "{0}: {1} good, {2} defective, {3} total. No output in this period, so no pass rate. {4}", ["ja-JP"] = "{0}：良品 {1} 件、不良 {2} 件、合計 {3} 件。この期間は生産がなく、良品率はありません。{4}", ["pt-BR"] = "{0}: {1} bons, {2} defeituosos, {3} no total. Não há produção neste período, portanto não há taxa de aprovação. {4}"
+        },
+        ["Wpf|AssistantQ_TailShiftDiff"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "这是班次窗口差分，不是首页累计。", ["en-US"] = "This is a shift-window difference, not the cumulative value on the home page.", ["ja-JP"] = "これはシフト窓の差分であり、ホーム画面の累計ではありません。", ["pt-BR"] = "Esta é a diferença da janela do turno, não o acumulado da página inicial."
+        },
+        ["Wpf|AssistantQ_TailWindowDiff"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "这是窗口差分。", ["en-US"] = "This is a window difference.", ["ja-JP"] = "これは窓の差分です。", ["pt-BR"] = "Esta é a diferença da janela."
+        },
+        ["Wpf|AssistantQ_RankNoOutput"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}，没有产量，排不出合格率最低的设备。", ["en-US"] = "{0}, no output, so the device with the lowest pass rate cannot be ranked.", ["ja-JP"] = "{0}、生産がないため合格率が最も低い設備を特定できません。", ["pt-BR"] = "{0}, sem produção, não é possível ranquear o dispositivo com menor taxa de aprovação."
+        },
+        ["Wpf|AssistantQ_RankLowest"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}，合格率最低的是 {1}，{2}。只在有产量的设备里比。", ["en-US"] = "{0}, the lowest pass rate is {1}, {2}. Only devices with output are compared.", ["ja-JP"] = "{0}、合格率が最も低いのは {1}、{2}。生産のある設備のみを比較しています。", ["pt-BR"] = "{0}, a menor taxa de aprovação é {1}, {2}. Apenas dispositivos com produção são comparados."
+        },
+        ["Wpf|AssistantQ_ListSeparator"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "、", ["en-US"] = ", ", ["ja-JP"] = "、", ["pt-BR"] = ", "
+        },
+        ["Wpf|AssistantQ_AlarmFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}：报警时长这次没有查到。", ["en-US"] = "{0}: alarm duration was not found this time.", ["ja-JP"] = "{0}：アラーム時間は今回は取得できませんでした。", ["pt-BR"] = "{0}: a duração dos alarmes não foi encontrada desta vez."
+        },
+        ["Wpf|AssistantQ_AlarmNoTransitions"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}：没有状态切换记录，没有算出报警时长。", ["en-US"] = "{0}: no status transition records, so alarm duration could not be calculated.", ["ja-JP"] = "{0}：状態切替の記録がなく、アラーム時間を算出できませんでした。", ["pt-BR"] = "{0}: sem registros de transição de status, não foi possível calcular a duração dos alarmes."
+        },
+        ["Wpf|AssistantQ_AlarmSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}：有状态切换的 {1} 台，报警时长合计 {2} 小时。", ["en-US"] = "{0}: {1} devices with status transitions; total alarm duration {2} hours.", ["ja-JP"] = "{0}：状態切替のある設備 {1} 台、アラーム時間合計 {2} 時間。", ["pt-BR"] = "{0}: {1} dispositivos com transições de status; duração total de alarmes {2} horas."
+        },
+        ["Wpf|AssistantQ_AlarmWorst"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "最长的是 {0}，{1} 小时。", ["en-US"] = "Longest is {0}, {1} hours. ", ["ja-JP"] = "最長は {0}、{1} 時間。", ["pt-BR"] = "O mais longo é {0}, {1} horas. "
+        },
+        ["Wpf|AssistantQ_AlarmMissing"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "另有 {0} 台没有状态切换，没有计入。", ["en-US"] = "In addition, {0} devices have no status transitions and were not counted. ", ["ja-JP"] = "ほかに状態切替のない設備が {0} 台あり、集計に含めていません。", ["pt-BR"] = "Além disso, {0} dispositivos não têm transições de status e não foram contados. "
+        },
+        ["Wpf|AssistantQ_AlarmFooter"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "这是状态里的报警时长，不是报警次数。", ["en-US"] = "This is alarm duration from status transitions, not alarm count.", ["ja-JP"] = "これは状態のアラーム時間であり、アラーム回数ではありません。", ["pt-BR"] = "Esta é a duração dos alarmes pelos status, não a contagem de alarmes."
+        },
+        ["Wpf|AssistantQ_DeltaSame"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} 和 {1} 一样多，都是 {2} 件。两段都是窗口差分。", ["en-US"] = "{0} and {1} have the same amount, both {2} units. Both periods are window differences.", ["ja-JP"] = "{0} と {1} は同じ {2} 件です。どちらも窓の差分です。", ["pt-BR"] = "{0} e {1} têm a mesma quantidade, ambas {2} peças. Ambos os períodos são diferenças de janela."
+        },
+        ["Wpf|AssistantQ_DeltaMore"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} 比 {1} 多 {2} 件。两段都是窗口差分。", ["en-US"] = "{0} has {2} more units than {1}. Both periods are window differences.", ["ja-JP"] = "{0} は {1} より {2} 件多いです。どちらも窓の差分です。", ["pt-BR"] = "{0} tem {2} peças a mais que {1}. Ambos os períodos são diferenças de janela."
+        },
+        ["Wpf|AssistantQ_DeltaLess"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} 比 {1} 少 {2} 件。两段都是窗口差分。", ["en-US"] = "{0} has {2} fewer units than {1}. Both periods are window differences.", ["ja-JP"] = "{0} は {1} より {2} 件少ないです。どちらも窓の差分です。", ["pt-BR"] = "{0} tem {2} peças a menos que {1}. Ambos os períodos são diferenças de janela."
+        },
+        ["Wpf|AssistantQ_DuplicateToolCall"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "检测到重复工具调用：{0} 使用相同参数已经查过，本次不再重复执行。请直接使用前面查到的结果回答，不要再次调用工具。", ["en-US"] = "Duplicate tool call detected: {0} with the same arguments was already queried, so it will not run again. Answer directly using the previous results instead of calling the tool again.", ["ja-JP"] = "重複したツール呼び出しを検出しました：{0} は同じ引数で既に照会済みのため、今回再実行しません。前の結果をそのまま使って回答し、再度ツールを呼び出さないでください。", ["pt-BR"] = "Chamada duplicada de ferramenta detectada: {0} com os mesmos argumentos já foi consultada, portanto não será executada novamente. Responda diretamente com os resultados anteriores, sem chamar a ferramenta de novo."
+        },
+        ["Wpf|AssistantQ_RequestTimeout"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "本次问答超过 {0} 秒未完成，已自动终止。请缩小问题范围或稍后重试。", ["en-US"] = "This Q&A took longer than {0} seconds and was terminated automatically. Narrow the question or try again later.", ["ja-JP"] = "この質問は {0} 秒を超えたため自動的に終了しました。質問の範囲を絞るか、後で再試行してください。", ["pt-BR"] = "Esta consulta excedeu {0} segundos e foi encerrada automaticamente. Reduza o escopo da pergunta ou tente novamente mais tarde."
+        },
+        ["Wpf|AssistantSr_UiSubtitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次结束后自动生成；下一班登录即可查看指标、问题与重点关注。", ["en-US"] = "Generated automatically after each shift; the next shift can sign in to view metrics, issues, and focus points.", ["ja-JP"] = "シフト終了後に自動生成されます。次のシフトのログイン時に指標・課題・重点項目を確認できます。", ["pt-BR"] = "Gerado automaticamente após cada turno; o próximo turno pode entrar para ver métricas, problemas e pontos de atenção."
+        },
+        ["Wpf|AssistantSr_UiHistory"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史报告", ["en-US"] = "History reports", ["ja-JP"] = "履歴レポート", ["pt-BR"] = "Relatórios anteriores"
+        },
+        ["Wpf|AssistantSr_UiRefresh"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "刷新", ["en-US"] = "Refresh", ["ja-JP"] = "更新", ["pt-BR"] = "Atualizar"
+        },
+        ["Wpf|AssistantSr_UiExportMd"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出 Markdown", ["en-US"] = "Export Markdown", ["ja-JP"] = "Markdown をエクスポート", ["pt-BR"] = "Exportar Markdown"
+        },
+        ["Wpf|AssistantSr_UiExportTxt"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出 TXT", ["en-US"] = "Export TXT", ["ja-JP"] = "TXT をエクスポート", ["pt-BR"] = "Exportar TXT"
+        },
+        ["Wpf|AssistantSr_UiExportCsv"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出 CSV", ["en-US"] = "Export CSV", ["ja-JP"] = "CSV をエクスポート", ["pt-BR"] = "Exportar CSV"
+        },
+        ["Wpf|AssistantSr_UiNoReports"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "暂无交接班报告，班次结束后自动生成。", ["en-US"] = "No handover reports yet; reports are generated automatically after each shift.", ["ja-JP"] = "引き継ぎレポートはまだありません。シフト終了後に自動生成されます。", ["pt-BR"] = "Ainda não há relatórios de passagem de turno; eles são gerados automaticamente após cada turno."
+        },
+        ["Wpf|AssistantSr_UiColumnTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报告", ["en-US"] = "Report", ["ja-JP"] = "レポート", ["pt-BR"] = "Relatório"
+        },
+        ["Wpf|AssistantSr_UiColumnPeriod"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生产时间", ["en-US"] = "Production time", ["ja-JP"] = "生産時間", ["pt-BR"] = "Tempo de produção"
+        },
+        ["Wpf|AssistantSr_UiColumnGenerated"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生成时间", ["en-US"] = "Generated at", ["ja-JP"] = "生成日時", ["pt-BR"] = "Gerado em"
+        },
+        ["Wpf|AssistantSr_UiColumnSource"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "来源", ["en-US"] = "Source", ["ja-JP"] = "ソース", ["pt-BR"] = "Origem"
+        },
+        ["Wpf|AssistantSr_UiColumnChange"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "变化", ["en-US"] = "Change", ["ja-JP"] = "変化", ["pt-BR"] = "Variação"
+        },
+        ["Wpf|AssistantSr_UiColumnCurrent"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "本班", ["en-US"] = "This shift", ["ja-JP"] = "今回のシフト", ["pt-BR"] = "Turno atual"
+        },
+        ["Wpf|AssistantSr_UiColumnPrevious"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "上一班", ["en-US"] = "Previous shift", ["ja-JP"] = "前のシフト", ["pt-BR"] = "Turno anterior"
+        },
+        ["Wpf|AssistantSr_UiColumnMetric"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "指标", ["en-US"] = "Metric", ["ja-JP"] = "指標", ["pt-BR"] = "Indicador"
+        },
+        ["Wpf|AssistantSr_UiEmptyContent"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请选择左侧的一份报告查看详细内容。", ["en-US"] = "Select a report on the left to view its details.", ["ja-JP"] = "左側のレポートを選択して詳細を表示してください。", ["pt-BR"] = "Selecione um relatório à esquerda para ver os detalhes."
+        },
+        ["Wpf|AssistantSr_UiExportDone"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报告已导出到：{0}", ["en-US"] = "Report exported to: {0}", ["ja-JP"] = "レポートをエクスポートしました：{0}", ["pt-BR"] = "Relatório exportado para: {0}"
+        },
+        ["Wpf|AssistantSr_UiExportFailed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "导出失败：{0}", ["en-US"] = "Export failed: {0}", ["ja-JP"] = "エクスポートに失敗しました：{0}", ["pt-BR"] = "Falha na exportação: {0}"
+        },
+        ["Wpf|AssistantSr_UiColumnShift"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次", ["en-US"] = "Shift", ["ja-JP"] = "シフト", ["pt-BR"] = "Turno"
+        },
+        ["Wpf|AssistantSr_ReportTypeShift"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次报告", ["en-US"] = "Shift report", ["ja-JP"] = "シフト報告", ["pt-BR"] = "Relatório de turno"
+        },
+        ["Wpf|AssistantSr_ReportTypeDaily"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "日报", ["en-US"] = "Daily report", ["ja-JP"] = "日報", ["pt-BR"] = "Relatório diário"
+        },
+        ["Wpf|AssistantSr_ReportTypeWeekly"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "周报", ["en-US"] = "Weekly report", ["ja-JP"] = "週報", ["pt-BR"] = "Relatório semanal"
+        },
+        ["Wpf|AssistantSr_ShiftReportTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}生产交接报告", ["en-US"] = "{0} Production Handover Report", ["ja-JP"] = "{0}生産引き継ぎレポート", ["pt-BR"] = "Relatório de passagem de turno – {0}"
+        },
+        ["Wpf|AssistantSr_DailyReportTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}生产日报", ["en-US"] = "{0} Daily Production Report", ["ja-JP"] = "{0}生産日報", ["pt-BR"] = "Relatório diário de produção – {0}"
+        },
+        ["Wpf|AssistantSr_WeeklyReportTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}至{1}生产周报", ["en-US"] = "{0} to {1} Production Weekly Report", ["ja-JP"] = "{0}～{1} 生産週報", ["pt-BR"] = "Relatório semanal de produção – {0} a {1}"
+        },
+        ["Wpf|AssistantSr_ProductionTimeLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生产时间：{0:yyyy-MM-dd HH:mm}—{1:HH:mm}", ["en-US"] = "Production time: {0:yyyy-MM-dd HH:mm}—{1:HH:mm}", ["ja-JP"] = "生産時間：{0:yyyy-MM-dd HH:mm}—{1:HH:mm}", ["pt-BR"] = "Tempo de produção: {0:yyyy-MM-dd HH:mm}—{1:HH:mm}"
+        },
+        ["Wpf|AssistantSr_PeriodLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "统计范围：{0:yyyy-MM-dd HH:mm}—{1:yyyy-MM-dd HH:mm}", ["en-US"] = "Period: {0:yyyy-MM-dd HH:mm}—{1:yyyy-MM-dd HH:mm}", ["ja-JP"] = "集計範囲：{0:yyyy-MM-dd HH:mm}—{1:yyyy-MM-dd HH:mm}", ["pt-BR"] = "Período: {0:yyyy-MM-dd HH:mm}—{1:yyyy-MM-dd HH:mm}"
+        },
+        ["Wpf|AssistantSr_GeneratedLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "生成时间：{0:yyyy-MM-dd HH:mm:ss}（{1}）", ["en-US"] = "Generated at: {0:yyyy-MM-dd HH:mm:ss} ({1})", ["ja-JP"] = "生成日時：{0:yyyy-MM-dd HH:mm:ss}（{1}）", ["pt-BR"] = "Gerado em: {0:yyyy-MM-dd HH:mm:ss} ({1})"
+        },
+        ["Wpf|AssistantSr_GeneratedByRule"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "基础统计", ["en-US"] = "Rule-based statistics", ["ja-JP"] = "基本統計", ["pt-BR"] = "Estatística básica"
+        },
+        ["Wpf|AssistantSr_GeneratedByLlm"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "AI 增强", ["en-US"] = "AI enhanced", ["ja-JP"] = "AI 強化", ["pt-BR"] = "Aprimorado por IA"
+        },
+        ["Wpf|AssistantSr_BackfillTag"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "补生成", ["en-US"] = "Backfilled", ["ja-JP"] = "追加生成", ["pt-BR"] = "Regerado"
+        },
+        ["Wpf|AssistantSr_NoDataNotice"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "该时段没有生产、状态或报警记录。", ["en-US"] = "No production, status, or alarm records for this period.", ["ja-JP"] = "この期間の生産・状態・アラーム記録はありません。", ["pt-BR"] = "Nenhum registro de produção, status ou alarme neste período."
+        },
+        ["Wpf|AssistantSr_MetricHeaderLine"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "指标\t本班\t上一班\t变化", ["en-US"] = "Metric\tThis shift\tPrevious shift\tChange", ["ja-JP"] = "指標\t今回\t前回\t変化", ["pt-BR"] = "Indicador\tEste turno\tTurno anterior\tVariação"
+        },
+        ["Wpf|AssistantSr_MetricOutput"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "产量", ["en-US"] = "Output", ["ja-JP"] = "生産量", ["pt-BR"] = "Produção"
+        },
+        ["Wpf|AssistantSr_MetricPassRate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "合格率", ["en-US"] = "Pass rate", ["ja-JP"] = "合格率", ["pt-BR"] = "Taxa de aprovação"
+        },
+        ["Wpf|AssistantSr_MetricOee"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "OEE", ["en-US"] = "OEE", ["ja-JP"] = "OEE", ["pt-BR"] = "OEE"
+        },
+        ["Wpf|AssistantSr_MetricDowntime"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "停机时间", ["en-US"] = "Downtime", ["ja-JP"] = "停止時間", ["pt-BR"] = "Tempo parado"
+        },
+        ["Wpf|AssistantSr_MetricAlarmCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警次数", ["en-US"] = "Alarms", ["ja-JP"] = "アラーム回数", ["pt-BR"] = "Alarmes"
+        },
+        ["Wpf|AssistantSr_MetricOkCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "合格品", ["en-US"] = "Good units", ["ja-JP"] = "良品", ["pt-BR"] = "Peças boas"
+        },
+        ["Wpf|AssistantSr_MetricNgCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "不良品", ["en-US"] = "Defective units", ["ja-JP"] = "不良品", ["pt-BR"] = "Peças defeituosas"
+        },
+        ["Wpf|AssistantSr_ValuePieces"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:N0}", ["en-US"] = "{0:N0}", ["ja-JP"] = "{0:N0}", ["pt-BR"] = "{0:N0}"
+        },
+        ["Wpf|AssistantSr_ValuePercent"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:0.0%}", ["en-US"] = "{0:0.0%}", ["ja-JP"] = "{0:0.0%}", ["pt-BR"] = "{0:0.0%}"
+        },
+        ["Wpf|AssistantSr_ValueMinutes"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:0}分钟", ["en-US"] = "{0:0} min", ["ja-JP"] = "{0:0}分", ["pt-BR"] = "{0:0} min"
+        },
+        ["Wpf|AssistantSr_ValueCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}次", ["en-US"] = "{0} times", ["ja-JP"] = "{0}回", ["pt-BR"] = "{0} vezes"
+        },
+        ["Wpf|AssistantSr_DeltaPercent"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:+0.0%;-0.0%;0.0%}", ["en-US"] = "{0:+0.0%;-0.0%;0.0%}", ["ja-JP"] = "{0:+0.0%;-0.0%;0.0%}", ["pt-BR"] = "{0:+0.0%;-0.0%;0.0%}"
+        },
+        ["Wpf|AssistantSr_DeltaPoints"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:+0.0;-0.0;0.0}个百分点", ["en-US"] = "{0:+0.0;-0.0;0.0} pp", ["ja-JP"] = "{0:+0.0;-0.0;0.0}ポイント", ["pt-BR"] = "{0:+0.0;-0.0;0.0} p.p."
+        },
+        ["Wpf|AssistantSr_DeltaMinutes"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:+0;-0;0}分钟", ["en-US"] = "{0:+0;-0;0} min", ["ja-JP"] = "{0:+0;-0;0}分", ["pt-BR"] = "{0:+0;-0;0} min"
+        },
+        ["Wpf|AssistantSr_DeltaCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:+0;-0;0}次", ["en-US"] = "{0:+0;-0;0} times", ["ja-JP"] = "{0:+0;-0;0}回", ["pt-BR"] = "{0:+0;-0;0} vezes"
+        },
+        ["Wpf|AssistantSr_DeltaNone"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "—", ["en-US"] = "—", ["ja-JP"] = "—", ["pt-BR"] = "—"
+        },
+        ["Wpf|AssistantSr_DeltaNew"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "新增", ["en-US"] = "New", ["ja-JP"] = "新規", ["pt-BR"] = "Novo"
+        },
+        ["Wpf|AssistantSr_SectionIssues"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "本班主要问题", ["en-US"] = "Key issues this shift", ["ja-JP"] = "今回の主な課題", ["pt-BR"] = "Principais problemas do turno"
+        },
+        ["Wpf|AssistantSr_SectionFocus"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "下一班重点关注", ["en-US"] = "Focus for next shift", ["ja-JP"] = "次のシフトの重点項目", ["pt-BR"] = "Pontos de atenção para o próximo turno"
+        },
+        ["Wpf|AssistantSr_SectionShiftSummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "各班次汇总", ["en-US"] = "Shift summary", ["ja-JP"] = "シフト別集計", ["pt-BR"] = "Resumo por turno"
+        },
+        ["Wpf|AssistantSr_SectionDailySummary"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "每日汇总", ["en-US"] = "Daily summary", ["ja-JP"] = "日別集計", ["pt-BR"] = "Resumo diário"
+        },
+        ["Wpf|AssistantSr_SectionNoIssues"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "本班未发现明显异常。", ["en-US"] = "No obvious anomalies found this shift.", ["ja-JP"] = "今回のシフトでは明らかな異常は見つかりませんでした。", ["pt-BR"] = "Nenhuma anomalia evidente encontrada neste turno."
+        },
+        ["Wpf|AssistantSr_SectionNoFocus"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "下一班按常规巡检即可。", ["en-US"] = "Next shift can follow standard inspection routines.", ["ja-JP"] = "次のシフトは通常の点検で問題ありません。", ["pt-BR"] = "O próximo turno pode seguir a inspeção de rotina."
+        },
+        ["Wpf|AssistantSr_ItemNumbered"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}. {1}", ["en-US"] = "{0}. {1}", ["ja-JP"] = "{0}. {1}", ["pt-BR"] = "{0}. {1}"
+        },
+        ["Wpf|AssistantSr_ItemBulleted"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "- {0}", ["en-US"] = "- {0}", ["ja-JP"] = "- {0}", ["pt-BR"] = "- {0}"
+        },
+        ["Wpf|AssistantSr_TableSeparator"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = " | ", ["en-US"] = " | ", ["ja-JP"] = " | ", ["pt-BR"] = " | "
+        },
+        ["Wpf|AssistantSr_ShiftSummaryRow"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0}（{1:HH:mm}—{2:HH:mm}）：产量 {3:N0}，合格率 {4:0.0%}，OEE {5:0.0%}，停机 {6:0}分钟，报警 {7}次", ["en-US"] = "{0} ({1:HH:mm}—{2:HH:mm}): output {3:N0}, pass rate {4:0.0%}, OEE {5:0.0%}, downtime {6:0} min, alarms {7}", ["ja-JP"] = "{0}（{1:HH:mm}—{2:HH:mm}）：生産量 {3:N0}、合格率 {4:0.0%}、OEE {5:0.0%}、停止 {6:0}分、アラーム {7}回", ["pt-BR"] = "{0} ({1:HH:mm}—{2:HH:mm}): produção {3:N0}, taxa de aprovação {4:0.0%}, OEE {5:0.0%}, parada {6:0} min, alarmes {7}"
+        },
+        ["Wpf|AssistantSr_DailySummaryRow"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0:yyyy-MM-dd}：产量 {1:N0}，合格率 {2:0.0%}，OEE {3:0.0%}，停机 {4:0}分钟，报警 {5}次", ["en-US"] = "{0:yyyy-MM-dd}: output {1:N0}, pass rate {2:0.0%}, OEE {3:0.0%}, downtime {4:0} min, alarms {5}", ["ja-JP"] = "{0:yyyy-MM-dd}：生産量 {1:N0}、合格率 {2:0.0%}、OEE {3:0.0%}、停止 {4:0}分、アラーム {5}回", ["pt-BR"] = "{0:yyyy-MM-dd}: produção {1:N0}, taxa de aprovação {2:0.0%}, OEE {3:0.0%}, parada {4:0} min, alarmes {5}"
+        },
+        ["Wpf|AssistantSr_IssueAlarmRepeated"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备{0}「{1}」报警发生 {2} 次。", ["en-US"] = "Device {0}: alarm \"{1}\" occurred {2} times.", ["ja-JP"] = "設備{0}の「{1}」アラームが {2} 回発生しました。", ["pt-BR"] = "Dispositivo {0}: o alarme \"{1}\" ocorreu {2} vezes."
+        },
+        ["Wpf|AssistantSr_IssueAlarmCountHigh"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "全班报警 {0} 次，较上一班增加 {1} 次。", ["en-US"] = "Total alarms this shift: {0}, up {1} from the previous shift.", ["ja-JP"] = "シフト全体のアラーム {0} 回、前のシフトより {1} 回増加。", ["pt-BR"] = "Alarmes no turno: {0}, aumento de {1} em relação ao turno anterior."
+        },
+        ["Wpf|AssistantSr_IssueDowntimeHigh"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "停机时间 {0} 分钟，较上一班增加 {1} 分钟。", ["en-US"] = "Downtime {0} min, up {1} min from the previous shift.", ["ja-JP"] = "停止時間 {0} 分、前のシフトより {1} 分増加。", ["pt-BR"] = "Tempo parado {0} min, aumento de {1} min em relação ao turno anterior."
+        },
+        ["Wpf|AssistantSr_IssueQualityDrop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备{0}合格率降至 {1:0.0%}，较上一班下降 {2:0.0} 个百分点（不良 {3} 件）。", ["en-US"] = "Device {0} pass rate dropped to {1:0.0%}, down {2:0.0} percentage points from the previous shift ({3} defective units).", ["ja-JP"] = "設備{0}の合格率が {1:0.0%} に低下、前のシフトより {2:0.0} ポイント低下（不良 {3} 件）。", ["pt-BR"] = "Taxa de aprovação do dispositivo {0} caiu para {1:0.0%}, queda de {2:0.0} pontos percentuais em relação ao turno anterior ({3} peças defeituosas)."
+        },
+        ["Wpf|AssistantSr_IssueOutputDrop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "产量 {0:N0} 件，较上一班减少 {1:0.0%}。", ["en-US"] = "Output {0:N0} units, down {1:0.0%} from the previous shift.", ["ja-JP"] = "生産量 {0:N0} 個、前のシフトより {1:0.0%} 減少。", ["pt-BR"] = "Produção {0:N0} peças, queda de {1:0.0%} em relação ao turno anterior."
+        },
+        ["Wpf|AssistantSr_IssueOeeDrop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "OEE {0:0.0%}，较上一班下降 {1:0.0} 个百分点。", ["en-US"] = "OEE {0:0.0%}, down {1:0.0} percentage points from the previous shift.", ["ja-JP"] = "OEE {0:0.0%}、前のシフトより {1:0.0} ポイント低下。", ["pt-BR"] = "OEE {0:0.0%}, queda de {1:0.0} pontos percentuais em relação ao turno anterior."
+        },
+        ["Wpf|AssistantSr_IssueWorkOrderDelay"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单{0}预计延期 {1} 分钟（剩余 {2:N0} 件，计划完成 {3:HH:mm}）。", ["en-US"] = "Work order {0} is expected to be delayed by {1} min ({2:N0} units remaining, planned completion {3:HH:mm}).", ["ja-JP"] = "作業指示{0}は {1} 分の遅延見込み（残り {2:N0} 件、完了予定 {3:HH:mm}）。", ["pt-BR"] = "Ordem de produção {0} com atraso previsto de {1} min ({2:N0} peças restantes, conclusão prevista {3:HH:mm})."
+        },
+        ["Wpf|AssistantSr_IssueWorkOrderOverdue"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单{0}已超计划完成时间 {1} 分钟（剩余 {2:N0} 件）。", ["en-US"] = "Work order {0} is {1} min past its planned completion time ({2:N0} units remaining).", ["ja-JP"] = "作業指示{0}は計画完了時刻を {1} 分超過（残り {2:N0} 件）。", ["pt-BR"] = "Ordem de produção {0} está {1} min além do prazo previsto ({2:N0} peças restantes)."
+        },
+        ["Wpf|AssistantSr_FocusAlarmUnresolved"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备{0}「{1}」报警问题尚未确认解决，需优先排查。", ["en-US"] = "Device {0}: alarm \"{1}\" has not been confirmed resolved; prioritize investigation.", ["ja-JP"] = "設備{0}の「{1}」アラームは未解決のため、優先的に調査してください。", ["pt-BR"] = "Dispositivo {0}: o alarme \"{1}\" ainda não foi confirmado como resolvido; priorize a investigação."
+        },
+        ["Wpf|AssistantSr_FocusConsecutiveNg"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备{0}出现连续不良，需关注合格率与缺陷分布。", ["en-US"] = "Device {0} has consecutive defects; monitor the pass rate and defect distribution.", ["ja-JP"] = "設備{0}で連続不良が発生。合格率と不良分布に注意してください。", ["pt-BR"] = "Dispositivo {0} apresentou defeitos consecutivos; acompanhe a taxa de aprovação e a distribuição de defeitos."
+        },
+        ["Wpf|AssistantSr_FocusWorkOrderRemaining"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单{0}需跟踪剩余产量与交期。", ["en-US"] = "Track the remaining output and due date of work order {0}.", ["ja-JP"] = "作業指示{0}の残り生産量と納期を追跡してください。", ["pt-BR"] = "Acompanhe a produção restante e o prazo da ordem de produção {0}."
+        },
+        ["Wpf|AssistantSr_FocusDowntime"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "停机时长偏高，需确认主要停机原因并跟进改善。", ["en-US"] = "Downtime is high; confirm the main causes and follow up on improvements.", ["ja-JP"] = "停止時間が長めです。主な停止原因を確認し、改善を進めてください。", ["pt-BR"] = "O tempo parado está alto; confirme as principais causas e acompanhe as melhorias."
+        },
+        ["Wpf|AssistantSr_FocusGeneral"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "关注设备状态与报警恢复情况，确认交接事项。", ["en-US"] = "Monitor device status and alarm recovery, and confirm handover items.", ["ja-JP"] = "設備状態とアラーム復旧状況を確認し、引き継ぎ事項を共有してください。", ["pt-BR"] = "Acompanhe o status dos dispositivos e a recuperação dos alarmes e confirme os itens de passagem."
+        },
+        ["Wpf|AssistantSr_ExportFilePrefix"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "交接班报告", ["en-US"] = "HandoverReport", ["ja-JP"] = "引き継ぎレポート", ["pt-BR"] = "RelatorioTurno"
+        },
+        ["Wpf|AssistantSr_ExportTypeShift"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "班次", ["en-US"] = "Shift", ["ja-JP"] = "シフト", ["pt-BR"] = "Turno"
+        },
+        ["Wpf|AssistantSr_ExportTypeDaily"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "日报", ["en-US"] = "Daily", ["ja-JP"] = "日報", ["pt-BR"] = "Diário"
+        },
+        ["Wpf|AssistantSr_ExportTypeWeekly"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "周报", ["en-US"] = "Weekly", ["ja-JP"] = "週報", ["pt-BR"] = "Semanal"
+        },
+        ["Wpf|AssistantSr_ExportNoReports"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "还没有可导出的交接班报告。", ["en-US"] = "No handover reports available to export.", ["ja-JP"] = "エクスポートできる引き継ぎレポートはありません。", ["pt-BR"] = "Não há relatórios de passagem de turno para exportar."
+        },
+        ["Wpf|AssistantSr_ExportNotFound"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "没有找到对应的交接班报告：{0}", ["en-US"] = "Handover report not found: {0}", ["ja-JP"] = "該当する引き継ぎレポートが見つかりません：{0}", ["pt-BR"] = "Relatório de passagem de turno não encontrado: {0}"
+        },
+        ["Wpf|AssistantSr_ExportSaved"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已导出交接班报告：{0}", ["en-US"] = "Handover report exported: {0}", ["ja-JP"] = "引き継ぎレポートをエクスポートしました：{0}", ["pt-BR"] = "Relatório de passagem de turno exportado: {0}"
+        },
+        ["Wpf|AssistantSr_ExportCsvHeader"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "类型,标题,生产开始,生产结束,班次,产量,合格品,不良品,合格率,OEE,停机分钟,报警次数,生成时间,数据来源", ["en-US"] = "Type,Title,Production start,Production end,Shift,Output,Good units,Defective units,Pass rate,OEE,Downtime minutes,Alarms,Generated at,Data source", ["ja-JP"] = "種類,タイトル,生産開始,生産終了,シフト,生産量,良品,不良品,合格率,OEE,停止分,アラーム回数,生成日時,データソース", ["pt-BR"] = "Tipo,Título,Início da produção,Fim da produção,Turno,Produção,Peças boas,Peças defeituosas,Taxa de aprovação,OEE,Minutos parados,Alarmes,Gerado em,Origem dos dados"
+        },
+        ["Wpf|AssistantSr_QueryNoReport"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "还没有生成交接班报告。", ["en-US"] = "No handover reports have been generated yet.", ["ja-JP"] = "引き継ぎレポートはまだ生成されていません。", ["pt-BR"] = "Ainda não há relatórios de passagem de turno gerados."
+        },
+        ["Wpf|AssistantSr_QueryNotFound"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "没有找到符合条件的交接班报告。", ["en-US"] = "No matching handover reports found.", ["ja-JP"] = "条件に一致する引き継ぎレポートが見つかりません。", ["pt-BR"] = "Nenhum relatório de passagem de turno correspondente encontrado."
+        },
+        ["Wpf|AssistantSr_LlmListSeparator"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "；", ["en-US"] = "; ", ["ja-JP"] = "；", ["pt-BR"] = "; "
+        },
+        ["Wpf|AssistantSr_LlmSystemPrompt"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "你是工厂生产交接班报告助手。请仅依据给定的统计数据与初步问题清单，用简洁、客观的中文补充「本班主要问题」和「下一班重点关注」。不得编造统计中没有的设备编号、报警名称、工单号或数字，不得修改给定指标。只输出严格 JSON 对象，包含 issues 与 focus 两个字符串数组，最多各 4 条，每条不超过 60 字。", ["en-US"] = "You are a factory production shift handover report assistant. Based only on the provided statistics and preliminary issue list, add the \"Key issues this shift\" and \"Focus for next shift\" sections in concise, objective English. Do not fabricate device IDs, alarm names, work order numbers, or figures that are not in the statistics, and do not modify the given metrics. Output only a strict JSON object with two string arrays, issues and focus, at most 4 items each and at most 60 words per item.", ["ja-JP"] = "あなたは工場の生産引き継ぎレポート作成アシスタントです。与えられた統計データと予備課題リストのみに基づき、「今回の主な課題」と「次のシフトの重点項目」を簡潔で客観的な日本語で補足してください。統計にない設備番号・アラーム名・作業指示番号・数値を創作せず、与えられた指標を変更しないでください。issues と focus の2つの文字列配列を含む厳密な JSON オブジェクトのみを出力し、各最大4件、各60文字以内としてください。", ["pt-BR"] = "Você é um assistente de relatório de passagem de turno de produção. Com base apenas nas estatísticas e na lista preliminar de problemas fornecidas, complemente as seções \"Principais problemas do turno\" e \"Pontos de atenção para o próximo turno\" em português conciso e objetivo. Não invente IDs de dispositivo, nomes de alarme, números de ordem de produção ou valores ausentes nas estatísticas, e não altere as métricas fornecidas. Retorne apenas um objeto JSON estrito com dois arrays de strings, issues e focus, com no máximo 4 itens cada e no máximo 60 palavras por item."
+        },
+        ["Wpf|AssistantSr_LlmUserTemplate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报告标题：{0}\n时段：{1:yyyy-MM-dd HH:mm}—{2:HH:mm}\n指标：产量 {3:N0}（上一班 {4:N0}），合格率 {5:0.0%}（上一班 {6:0.0%}），OEE {7:0.0%}（上一班 {8:0.0%}），停机 {9:0}分钟（上一班 {10:0}分钟），报警 {11}次（上一班 {12}次）。\n初步问题：{13}\n初步关注：{14}\n请返回 JSON。", ["en-US"] = "Report title: {0}\nPeriod: {1:yyyy-MM-dd HH:mm}—{2:HH:mm}\nMetrics: output {3:N0} (previous shift {4:N0}), pass rate {5:0.0%} (previous shift {6:0.0%}), OEE {7:0.0%} (previous shift {8:0.0%}), downtime {9:0} min (previous shift {10:0} min), alarms {11} (previous shift {12}).\nPreliminary issues: {13}\nPreliminary focus: {14}\nPlease return JSON.", ["ja-JP"] = "レポートタイトル：{0}\n期間：{1:yyyy-MM-dd HH:mm}—{2:HH:mm}\n指標：生産量 {3:N0}（前シフト {4:N0}）、合格率 {5:0.0%}（前シフト {6:0.0%}）、OEE {7:0.0%}（前シフト {8:0.0%}）、停止 {9:0}分（前シフト {10:0}分）、アラーム {11}回（前シフト {12}回）。\n予備課題：{13}\n予備重点：{14}\nJSON で返してください。", ["pt-BR"] = "Título do relatório: {0}\nPeríodo: {1:yyyy-MM-dd HH:mm}—{2:HH:mm}\nMétricas: produção {3:N0} (turno anterior {4:N0}), taxa de aprovação {5:0.0%} (turno anterior {6:0.0%}), OEE {7:0.0%} (turno anterior {8:0.0%}), parada {9:0} min (turno anterior {10:0} min), alarmes {11} (turno anterior {12}).\nProblemas preliminares: {13}\nAtenção preliminar: {14}\nRetorne JSON."
+        },
+        ["Wpf|AssistantDiag_CauseConfirmed"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "已确认原因", ["en-US"] = "Confirmed cause", ["ja-JP"] = "確認済み原因", ["pt-BR"] = "Causa confirmada"
+        },
+        ["Wpf|AssistantDiag_CauseSuspected"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "推测原因", ["en-US"] = "Suspected cause", ["ja-JP"] = "推定原因", ["pt-BR"] = "Causa suspeita"
+        },
+        ["Wpf|AssistantMon_SeverityLow"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "低", ["en-US"] = "Low", ["ja-JP"] = "低", ["pt-BR"] = "Baixo"
+        },
+        ["Wpf|AssistantMon_SeverityMedium"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "中", ["en-US"] = "Medium", ["ja-JP"] = "中", ["pt-BR"] = "Médio"
+        },
+        ["Wpf|AssistantMon_SeverityHigh"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "高", ["en-US"] = "High", ["ja-JP"] = "高", ["pt-BR"] = "Alto"
+        },
+        ["Wpf|AssistantMon_SeverityCritical"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "严重", ["en-US"] = "Critical", ["ja-JP"] = "重大", ["pt-BR"] = "Crítico"
+        },
+        ["Wpf|AssistantMon_RuleProductionDrop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "产量异常", ["en-US"] = "Abnormal output", ["ja-JP"] = "生産量異常", ["pt-BR"] = "Produção anormal"
+        },
+        ["Wpf|AssistantMon_RuleCycleTimeIncrease"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "节拍异常", ["en-US"] = "Abnormal cycle time", ["ja-JP"] = "タクト異常", ["pt-BR"] = "Ciclo anormal"
+        },
+        ["Wpf|AssistantMon_RuleOeeDrop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "OEE 异常", ["en-US"] = "Abnormal OEE", ["ja-JP"] = "OEE 異常", ["pt-BR"] = "OEE anormal"
+        },
+        ["Wpf|AssistantMon_RuleAlarmFrequency"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警频率异常", ["en-US"] = "Abnormal alarm frequency", ["ja-JP"] = "アラーム頻度異常", ["pt-BR"] = "Frequência de alarmes anormal"
+        },
+        ["Wpf|AssistantMon_RuleLongDowntime"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "长时间停机", ["en-US"] = "Long downtime", ["ja-JP"] = "長時間停止", ["pt-BR"] = "Parada prolongada"
+        },
+        ["Wpf|AssistantMon_RuleMicroStops"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "微停机频繁", ["en-US"] = "Frequent micro-stops", ["ja-JP"] = "微停止多発", ["pt-BR"] = "Microparadas frequentes"
+        },
+        ["Wpf|AssistantMon_RuleYieldDrop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "良率下降", ["en-US"] = "Yield drop", ["ja-JP"] = "良率低下", ["pt-BR"] = "Queda de rendimento"
+        },
+        ["Wpf|AssistantMon_RuleWorkOrderBehind"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单进度异常", ["en-US"] = "Abnormal work order progress", ["ja-JP"] = "作業指示の進捗異常", ["pt-BR"] = "Progresso anormal da ordem de produção"
+        },
+        ["Wpf|AssistantMon_RuleCommunicationLoss"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "通信异常", ["en-US"] = "Communication anomaly", ["ja-JP"] = "通信異常", ["pt-BR"] = "Anomalia de comunicação"
+        },
+        ["Wpf|AssistantMon_RuleDataFrozen"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据冻结", ["en-US"] = "Data frozen", ["ja-JP"] = "データ更新停止", ["pt-BR"] = "Dados congelados"
+        },
+        ["Wpf|AssistantMon_BaselineUnavailable"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据量不足，无法建立基线（已有 {0} 个历史样本，至少需要 {1} 个）。", ["en-US"] = "Not enough data to establish a baseline ({0} historical samples available, at least {1} required).", ["ja-JP"] = "データ不足のためベースラインを確立できません（履歴サンプル {0} 件、最低 {1} 件必要）。", ["pt-BR"] = "Dados insuficientes para estabelecer uma linha de base ({0} amostras históricas disponíveis, mínimo de {1} necessário)."
+        },
+        ["Wpf|AssistantMon_BaselineUnavailableShort"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "无法建立基线", ["en-US"] = "Baseline unavailable", ["ja-JP"] = "ベースライン未確立", ["pt-BR"] = "Linha de base indisponível"
+        },
+        ["Wpf|AssistantMon_BaselineNoticeTitle"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "无法建立基线", ["en-US"] = "Baseline unavailable", ["ja-JP"] = "ベースライン未確立", ["pt-BR"] = "Linha de base indisponível"
+        },
+        ["Wpf|AssistantMon_StateRunning"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "运行", ["en-US"] = "Running", ["ja-JP"] = "稼働", ["pt-BR"] = "Em execução"
+        },
+        ["Wpf|AssistantMon_StateAlarm"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警", ["en-US"] = "Alarm", ["ja-JP"] = "アラーム", ["pt-BR"] = "Alarme"
+        },
+        ["Wpf|AssistantMon_StatePaused"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "待机", ["en-US"] = "Standby", ["ja-JP"] = "待機", ["pt-BR"] = "Em espera"
+        },
+        ["Wpf|AssistantMon_StateOffline"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "离线", ["en-US"] = "Offline", ["ja-JP"] = "オフライン", ["pt-BR"] = "Offline"
+        },
+        ["Wpf|AssistantMon_StateUnknown"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "未知", ["en-US"] = "Unknown", ["ja-JP"] = "不明", ["pt-BR"] = "Desconhecido"
+        },
+        ["Wpf|AssistantMon_TitleFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} {1}", ["en-US"] = "{0} {1}", ["ja-JP"] = "{0} {1}", ["pt-BR"] = "{0} {1}"
+        },
+        ["Wpf|AssistantMon_SummaryProductionDrop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "最近{0}分钟实际产量{1}件，比历史同期基线{2}件下降{3:0.0}%。", ["en-US"] = "Actual output in the last {0} minutes was {1} units, down {3:0.0}% from the historical baseline of {2} units.", ["ja-JP"] = "直近{0}分の実生産量は{1}個、過去同時期のベースライン{2}個より{3:0.0}%減少しました。", ["pt-BR"] = "A produção real nos últimos {0} minutos foi de {1} peças, queda de {3:0.0}% em relação à linha de base histórica de {2} peças."
+        },
+        ["Wpf|AssistantMon_SummaryCycleTimeIncrease"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "最近{0}分钟平均节拍{1:0.0}秒，比历史同期基线{2:0.0}秒增加{3:0.0}%。", ["en-US"] = "Average cycle time in the last {0} minutes was {1:0.0} s, up {3:0.0}% from the historical baseline of {2:0.0} s.", ["ja-JP"] = "直近{0}分の平均タクトは{1:0.0}秒、過去同時期のベースライン{2:0.0}秒より{3:0.0}%増加しました。", ["pt-BR"] = "O tempo de ciclo médio nos últimos {0} minutos foi de {1:0.0} s, aumento de {3:0.0}% em relação à linha de base histórica de {2:0.0} s."
+        },
+        ["Wpf|AssistantMon_SummaryOeeDrop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前班次 OEE {0:0.0}%，比历史同班次基线{1:0.0}%下降{2:0.0}个百分点。", ["en-US"] = "Current shift OEE is {0:0.0}%, down {2:0.0} percentage points from the historical same-shift baseline of {1:0.0}%.", ["ja-JP"] = "現在のシフトの OEE は {0:0.0}%、過去の同一シフトのベースライン{1:0.0}%より{2:0.0}ポイント低下しました。", ["pt-BR"] = "O OEE do turno atual é {0:0.0}%, queda de {2:0.0} pontos percentuais em relação à linha de base histórica do mesmo turno de {1:0.0}%."
+        },
+        ["Wpf|AssistantMon_SummaryAlarmFrequency"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "最近{0}分钟内「{1}」重复触发{2}次。", ["en-US"] = "Alarm \"{1}\" triggered {2} times in the last {0} minutes.", ["ja-JP"] = "直近{0}分間に「{1}」が{2}回繰り返し発生しました。", ["pt-BR"] = "O alarme \"{1}\" foi acionado {2} vezes nos últimos {0} minutos."
+        },
+        ["Wpf|AssistantMon_SummaryLongDowntime"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备已连续{0}{1:0.0}分钟（自 {2} 起）。", ["en-US"] = "Device status has been {0} for {1:0.0} minutes (since {2}).", ["ja-JP"] = "設備は{0}の状態が{1:0.0}分間継続しています（{2} から）。", ["pt-BR"] = "O dispositivo está em estado {0} continuamente por {1:0.0} minutos (desde {2})."
+        },
+        ["Wpf|AssistantMon_SummaryMicroStops"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "最近{0}分钟微停机{1}次，历史基线{2:0.0}次（超过{3:0.0}倍）。", ["en-US"] = "{1} micro-stops in the last {0} minutes, historical baseline {2:0.0} (over {3:0.0}x).", ["ja-JP"] = "直近{0}分間の微停止は{1}回、過去のベースラインは{2:0.0}回（{3:0.0}倍超）。", ["pt-BR"] = "{1} microparadas nos últimos {0} minutos, linha de base histórica {2:0.0} (acima de {3:0.0}x)."
+        },
+        ["Wpf|AssistantMon_SummaryYieldDrop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前班次良率{0:0.0}%（样本{1}件），比历史同班次基线{2:0.0}%下降{3:0.0}个百分点。", ["en-US"] = "Current shift yield is {0:0.0}% ({1} samples), down {3:0.0} percentage points from the historical same-shift baseline of {2:0.0}%.", ["ja-JP"] = "現在のシフトの良率は{0:0.0}%（サンプル{1}件）、過去の同一シフトのベースライン{2:0.0}%より{3:0.0}ポイント低下しました。", ["pt-BR"] = "O rendimento do turno atual é {0:0.0}% ({1} amostras), queda de {3:0.0} pontos percentuais em relação à linha de base histórica do mesmo turno de {2:0.0}%."
+        },
+        ["Wpf|AssistantMon_SummaryWorkOrderBehind"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单{0}计划进度{1:0.0}%，实际进度{2:0.0}%，落后{3:0.0}个百分点（已完成{4}/{5}件）。", ["en-US"] = "Work order {0}: planned progress {1:0.0}%, actual progress {2:0.0}%, behind by {3:0.0} percentage points ({4}/{5} units completed).", ["ja-JP"] = "作業指示{0}の計画進捗{1:0.0}%、実績進捗{2:0.0}%、{3:0.0}ポイント遅れ（{4}/{5}件完了）。", ["pt-BR"] = "Ordem de produção {0}: progresso planejado {1:0.0}%, progresso real {2:0.0}%, atraso de {3:0.0} pontos percentuais ({4}/{5} peças concluídas)."
+        },
+        ["Wpf|AssistantMon_SummaryCommunicationLoss"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备通信中断已持续{0}秒。", ["en-US"] = "Device communication has been interrupted for {0} seconds.", ["ja-JP"] = "設備の通信中断が{0}秒間続いています。", ["pt-BR"] = "A comunicação do dispositivo está interrompida há {0} segundos."
+        },
+        ["Wpf|AssistantMon_SummaryDataFrozen"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备数据已{0}秒未更新，超过预期更新周期。", ["en-US"] = "Device data has not updated for {0} seconds, exceeding the expected update interval.", ["ja-JP"] = "設備データが{0}秒間更新されておらず、想定更新周期を超えています。", ["pt-BR"] = "Os dados do dispositivo não são atualizados há {0} segundos, excedendo o intervalo esperado."
+        },
+        ["Wpf|AssistantMon_MetricActualProduction"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "实际产量", ["en-US"] = "Actual output", ["ja-JP"] = "実生産量", ["pt-BR"] = "Produção real"
+        },
+        ["Wpf|AssistantMon_MetricBaselineProduction"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史同期基线", ["en-US"] = "Historical baseline", ["ja-JP"] = "過去同時期のベースライン", ["pt-BR"] = "Linha de base histórica"
+        },
+        ["Wpf|AssistantMon_MetricCycleCurrent"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前平均节拍", ["en-US"] = "Current average cycle time", ["ja-JP"] = "現在の平均タクト", ["pt-BR"] = "Tempo de ciclo médio atual"
+        },
+        ["Wpf|AssistantMon_MetricCycleBaseline"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史同期节拍", ["en-US"] = "Historical cycle time baseline", ["ja-JP"] = "過去同時期のタクト", ["pt-BR"] = "Linha de base do ciclo histórico"
+        },
+        ["Wpf|AssistantMon_MetricOeeCurrent"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前班次 OEE", ["en-US"] = "Current shift OEE", ["ja-JP"] = "現在のシフト OEE", ["pt-BR"] = "OEE do turno atual"
+        },
+        ["Wpf|AssistantMon_MetricOeeBaseline"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史同班次 OEE", ["en-US"] = "Historical same-shift OEE", ["ja-JP"] = "過去の同一シフト OEE", ["pt-BR"] = "OEE histórico do mesmo turno"
+        },
+        ["Wpf|AssistantMon_MetricYieldCurrent"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前良率", ["en-US"] = "Current yield", ["ja-JP"] = "現在の良率", ["pt-BR"] = "Rendimento atual"
+        },
+        ["Wpf|AssistantMon_MetricYieldBaseline"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史同班次良率", ["en-US"] = "Historical same-shift yield", ["ja-JP"] = "過去の同一シフト良率", ["pt-BR"] = "Rendimento histórico do mesmo turno"
+        },
+        ["Wpf|AssistantMon_MetricAlarmCount"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "重复触发次数", ["en-US"] = "Repeat trigger count", ["ja-JP"] = "繰り返し発生回数", ["pt-BR"] = "Contagem de acionamentos repetidos"
+        },
+        ["Wpf|AssistantMon_MetricDowntimeMinutes"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "持续停机时长", ["en-US"] = "Downtime duration", ["ja-JP"] = "継続停止時間", ["pt-BR"] = "Duração da parada"
+        },
+        ["Wpf|AssistantMon_MetricMicroStops"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "微停机次数", ["en-US"] = "Micro-stop count", ["ja-JP"] = "微停止回数", ["pt-BR"] = "Contagem de microparadas"
+        },
+        ["Wpf|AssistantMon_MetricMicroStopBaseline"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "历史微停机基线", ["en-US"] = "Historical micro-stop baseline", ["ja-JP"] = "過去の微停止ベースライン", ["pt-BR"] = "Linha de base histórica de microparadas"
+        },
+        ["Wpf|AssistantMon_MetricWorkOrderActual"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "实际进度", ["en-US"] = "Actual progress", ["ja-JP"] = "実績進捗", ["pt-BR"] = "Progresso real"
+        },
+        ["Wpf|AssistantMon_MetricWorkOrderPlanned"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "计划进度", ["en-US"] = "Planned progress", ["ja-JP"] = "計画進捗", ["pt-BR"] = "Progresso planejado"
+        },
+        ["Wpf|AssistantMon_MetricOfflineSeconds"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "通信中断时长", ["en-US"] = "Communication outage duration", ["ja-JP"] = "通信中断時間", ["pt-BR"] = "Duração da interrupção de comunicação"
+        },
+        ["Wpf|AssistantMon_MetricDataAgeSeconds"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "数据未更新时长", ["en-US"] = "Data age", ["ja-JP"] = "データ未更新時間", ["pt-BR"] = "Tempo sem atualização de dados"
+        },
+        ["Wpf|AssistantMon_UnitPieces"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "件", ["en-US"] = "pcs", ["ja-JP"] = "個", ["pt-BR"] = "peças"
+        },
+        ["Wpf|AssistantMon_UnitSeconds"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "秒", ["en-US"] = "s", ["ja-JP"] = "秒", ["pt-BR"] = "s"
+        },
+        ["Wpf|AssistantMon_UnitMinutes"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "分钟", ["en-US"] = "min", ["ja-JP"] = "分", ["pt-BR"] = "min"
+        },
+        ["Wpf|AssistantMon_UnitTimes"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "次", ["en-US"] = "times", ["ja-JP"] = "回", ["pt-BR"] = "vezes"
+        },
+        ["Wpf|AssistantMon_UnitPercent"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "%", ["en-US"] = "%", ["ja-JP"] = "%", ["pt-BR"] = "%"
+        },
+        ["Wpf|AssistantMon_UnitPercentagePoint"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "个百分点", ["en-US"] = "pp", ["ja-JP"] = "ポイント", ["pt-BR"] = "p.p."
+        },
+        ["Wpf|AssistantMon_EvidenceWindow"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "统计窗口：{0} ~ {1}", ["en-US"] = "Window: {0} ~ {1}", ["ja-JP"] = "集計期間：{0} ~ {1}", ["pt-BR"] = "Janela: {0} ~ {1}"
+        },
+        ["Wpf|AssistantMon_EvidenceBaselineSamples"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "基线样本：{0} 个历史同期窗口", ["en-US"] = "Baseline samples: {0} historical matching windows", ["ja-JP"] = "ベースラインサンプル：過去同時期の窓 {0} 件", ["pt-BR"] = "Amostras da linha de base: {0} janelas históricas equivalentes"
+        },
+        ["Wpf|AssistantMon_EvidenceAlarmName"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "报警：{0}", ["en-US"] = "Alarm: {0}", ["ja-JP"] = "アラーム：{0}", ["pt-BR"] = "Alarme: {0}"
+        },
+        ["Wpf|AssistantMon_EvidenceTopAlarm"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "同期出现{0}次{1}报警", ["en-US"] = "{1} alarm occurred {0} times in the same period", ["ja-JP"] = "同期間に「{1}」アラームが{0}回発生", ["pt-BR"] = "O alarme {1} ocorreu {0} vezes no mesmo período"
+        },
+        ["Wpf|AssistantMon_EvidenceWorkOrder"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "工单：{0}（{1}）", ["en-US"] = "Work order: {0} ({1})", ["ja-JP"] = "作業指示：{0}（{1}）", ["pt-BR"] = "Ordem de produção: {0} ({1})"
+        },
+        ["Wpf|AssistantMon_EvidenceState"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "当前状态：{0}", ["en-US"] = "Current status: {0}", ["ja-JP"] = "現在の状態：{0}", ["pt-BR"] = "Status atual: {0}"
+        },
+        ["Wpf|AssistantMon_EvidenceLastUpdate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "最近一次数据更新：{0}", ["en-US"] = "Last data update: {0}", ["ja-JP"] = "最新のデータ更新：{0}", ["pt-BR"] = "Última atualização de dados: {0}"
+        },
+        ["Wpf|AssistantMon_FallbackProductionDrop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "建议检查设备当前状态、节拍变化和近期报警记录，确认是否存在停机或换型影响。", ["en-US"] = "Check the current device status, cycle time changes, and recent alarms to verify whether downtime or changeovers are affecting output.", ["ja-JP"] = "設備の現在の状態、タクトの変化、直近のアラーム記録を確認し、停止や段取り替えの影響があるか調べてください。", ["pt-BR"] = "Verifique o status atual do dispositivo, as mudanças de ciclo e os alarmes recentes para confirmar se há paradas ou trocas de produto afetando a produção."
+        },
+        ["Wpf|AssistantMon_FallbackCycleTimeIncrease"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "建议检查设备运行速度、来料状态和近期报警，确认是否存在降速运行或频繁等待。", ["en-US"] = "Check the device running speed, material supply status, and recent alarms to verify whether reduced speed or frequent waiting is occurring.", ["ja-JP"] = "設備の稼働速度、材料供給状態、直近のアラームを確認し、速度低下や頻繁な待ちが発生していないか調べてください。", ["pt-BR"] = "Verifique a velocidade de operação do dispositivo, o estado do material e os alarmes recentes para confirmar se há redução de velocidade ou esperas frequentes."
+        },
+        ["Wpf|AssistantMon_FallbackOeeDrop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "建议对比本班次与历史同班次的停机、报警和不良情况，优先处理占比最高的损失项。", ["en-US"] = "Compare downtime, alarms, and defects between the current shift and historical same-shift baselines, and prioritize the largest loss contributor.", ["ja-JP"] = "現在のシフトと過去の同一シフトの停止・アラーム・不良を比較し、損失の比重が最も大きい項目から対応してください。", ["pt-BR"] = "Compare paradas, alarmes e defeitos do turno atual com a linha de base histórica do mesmo turno e priorize o maior fator de perda."
+        },
+        ["Wpf|AssistantMon_FallbackAlarmFrequency"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "建议优先检查该报警对应的部位和动作过程，确认是否存在重复触发或复位不彻底。", ["en-US"] = "Prioritize checking the part and motion sequence associated with this alarm for repeated triggers or incomplete resets.", ["ja-JP"] = "このアラームに対応する部位と動作過程を優先的に確認し、繰り返し発生やリセット不備がないか調べてください。", ["pt-BR"] = "Verifique primeiro a parte e a sequência de movimento associadas a este alarme para identificar acionamentos repetidos ou reset incompleto."
+        },
+        ["Wpf|AssistantMon_FallbackLongDowntime"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "建议确认设备当前状态和报警信息，及时安排现场处理。", ["en-US"] = "Confirm the current device status and alarm information, and arrange on-site handling promptly.", ["ja-JP"] = "設備の現在の状態とアラーム情報を確認し、速やかに現場対応を手配してください。", ["pt-BR"] = "Confirme o status atual do dispositivo e as informações de alarme e providencie atendimento no local com brevidade."
+        },
+        ["Wpf|AssistantMon_FallbackMicroStops"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "建议检查频繁短停对应的工位、传感器和来料情况。", ["en-US"] = "Check the stations, sensors, and material supply associated with frequent short stops.", ["ja-JP"] = "頻繁な短時間停止に対応する工程、センサー、材料供給を確認してください。", ["pt-BR"] = "Verifique as estações, sensores e o suprimento de material associados às paradas curtas frequentes."
+        },
+        ["Wpf|AssistantMon_FallbackYieldDrop"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "建议检查近期不良类型和工艺参数变化，确认是否为连续不良。", ["en-US"] = "Check recent defect types and process parameter changes to determine whether the defects are consecutive.", ["ja-JP"] = "直近の不良種類と工程パラメータの変化を確認し、連続不良かどうかを調べてください。", ["pt-BR"] = "Verifique os tipos de defeito recentes e as mudanças de parâmetros do processo para confirmar se os defeitos são consecutivos."
+        },
+        ["Wpf|AssistantMon_FallbackWorkOrderBehind"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "建议评估剩余产量与有效工作时间，必要时调整排产或安排加班。", ["en-US"] = "Evaluate the remaining output and available working time, and adjust the production schedule or arrange overtime if needed.", ["ja-JP"] = "残りの生産量と有効稼働時間を見積もり、必要に応じて生産計画の調整や残業を検討してください。", ["pt-BR"] = "Avalie a produção restante e o tempo disponível de trabalho e, se necessário, ajuste o programação ou organize horas extras."
+        },
+        ["Wpf|AssistantMon_FallbackCommunicationLoss"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "建议检查 PLC 网络连接、采集服务和设备通讯状态。", ["en-US"] = "Check the PLC network connection, the collection service, and the device communication status.", ["ja-JP"] = "PLC のネットワーク接続、収集サービス、設備の通信状態を確認してください。", ["pt-BR"] = "Verifique a conexão de rede do PLC, o serviço de coleta e o status de comunicação do dispositivo."
+        },
+        ["Wpf|AssistantMon_FallbackDataFrozen"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "建议检查采集服务、PLC 连接和数据写入状态。", ["en-US"] = "Check the collection service, PLC connection, and data write status.", ["ja-JP"] = "収集サービス、PLC 接続、データ書き込み状態を確認してください。", ["pt-BR"] = "Verifique o serviço de coleta, a conexão com o PLC e o status de gravação de dados."
+        },
+        ["Wpf|AssistantMon_ExplainSystemPrompt"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "你是工业设备异常分析助手。根据给定的异常事件与证据，用一两句简洁的中文解释可能原因并给出排查建议。只能引用已提供的数据，不要编造未提供的数值。", ["en-US"] = "You are an industrial equipment anomaly analysis assistant. Based on the given anomaly event and evidence, explain the likely cause and give troubleshooting suggestions in one or two concise sentences in English. Only cite the provided data; do not fabricate values.", ["ja-JP"] = "あなたは産業設備の異常分析アシスタントです。提示された異常イベントと証拠に基づき、考えられる原因と調査の提案を日本語で1〜2文の簡潔な表現で説明してください。提供されたデータのみを引用し、存在しない数値を創作しないでください。", ["pt-BR"] = "Você é um assistente de análise de anomalias em equipamentos industriais. Com base no evento de anomalia e nas evidências fornecidos, explique a provável causa e dê sugestões de investigação em uma ou duas frases concisas em português. Cite apenas os dados fornecidos e não invente valores."
+        },
+        ["Wpf|AssistantMon_ExplainUserTemplate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备：{0}\n异常类型：{1}\n摘要：{2}\n指标：{3}\n证据：{4}\n请给出原因解释和排查建议。", ["en-US"] = "Device: {0}\nAnomaly type: {1}\nSummary: {2}\nMetrics: {3}\nEvidence: {4}\nPlease explain the cause and provide troubleshooting suggestions.", ["ja-JP"] = "設備：{0}\n異常種別：{1}\n概要：{2}\n指標：{3}\n証拠：{4}\n原因の説明と調査の提案を記述してください。", ["pt-BR"] = "Dispositivo: {0}\nTipo de anomalia: {1}\nResumo: {2}\nMétricas: {3}\nEvidências: {4}\nExplique a causa e forneça sugestões de investigação."
+        },
+        ["Wpf|AssistantMon_ExplainSeparator"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "；", ["en-US"] = "; ", ["ja-JP"] = "；", ["pt-BR"] = "; "
+        },
+        ["Wpf|AssistantMon_ActionQuestionTemplate"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "请分析{0}出现「{1}」的原因，并给出排查建议。", ["en-US"] = "Please analyze why {0} has \"{1}\" and provide troubleshooting suggestions.", ["ja-JP"] = "{0} で「{1}」が発生した原因を分析し、調査の提案を示してください。", ["pt-BR"] = "Analise por que {0} apresenta \"{1}\" e forneça sugestões de investigação."
+        },
+        ["Wpf|AssistantMon_BannerFormat"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} — {1}{2}", ["en-US"] = "{0} — {1}{2}", ["ja-JP"] = "{0} — {1}{2}", ["pt-BR"] = "{0} — {1}{2}"
+        },
+        ["Wpf|AssistantMon_BannerFormatNoExplanation"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "{0} — {1}", ["en-US"] = "{0} — {1}", ["ja-JP"] = "{0} — {1}", ["pt-BR"] = "{0} — {1}"
+        },
+        ["Wpf|AssistantQ_SqlLimitReached"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "本次问答的 SQL 查询次数已达上限（{0} 次）。请基于上面已经查到的数据回答，或改用产量、OEE、停机等专用工具；不要再调用 query_sql 或 execute_sql。", ["en-US"] = "The SQL query limit for this Q&A has been reached ({0} times). Answer using the data already retrieved above, or switch to dedicated tools such as output, OEE, or downtime; do not call query_sql or execute_sql again.", ["ja-JP"] = "この質問の SQL クエリ回数が上限（{0} 回）に達しました。すでに取得したデータに基づいて回答するか、生産量・OEE・停止時間などの専用ツールに切り替えてください。query_sql や execute_sql を再度呼び出さないでください。", ["pt-BR"] = "O limite de consultas SQL desta pergunta foi atingido ({0} vezes). Responda com os dados já obtidos acima ou use ferramentas dedicadas como produção, OEE ou tempo parado; não chame query_sql ou execute_sql novamente."
+        },
+        ["Wpf|AssistantQ_AnswerCheckMetricMissing"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "指标「{0}」未在查询结果中出现。", ["en-US"] = "Metric \"{0}\" did not appear in the query results.", ["ja-JP"] = "指標「{0}」が照会結果に現れていません。", ["pt-BR"] = "A métrica \"{0}\" não apareceu nos resultados da consulta."
+        },
+        ["Wpf|AssistantQ_AnswerCheckDeviceMissing"] = new Dictionary<string, string>
+        {
+            ["zh-CN"] = "设备「{0}」未在查询结果中出现。", ["en-US"] = "Device \"{0}\" did not appear in the query results.", ["ja-JP"] = "設備「{0}」が照会結果に現れていません。", ["pt-BR"] = "O dispositivo \"{0}\" não apareceu nos resultados da consulta."
+        },
         };
 
     private static readonly Dictionary<string, Dictionary<string, string>> LanguageNames =
@@ -13368,24 +14184,24 @@ public static class LocalizationCatalog
         {
         ["zh-CN"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "zh-CN",
-            ["en-US"] = "zh-CN",
-            ["ja-JP"] = "zh-CN",
-            ["pt-BR"] = "zh-CN",
+            ["zh-CN"] = "中文",
+            ["en-US"] = "Chinese",
+            ["ja-JP"] = "中国語",
+            ["pt-BR"] = "Chinês",
         },
         ["en-US"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "en-US",
-            ["en-US"] = "en-US",
-            ["ja-JP"] = "en-US",
-            ["pt-BR"] = "en-US",
+            ["zh-CN"] = "英语",
+            ["en-US"] = "English",
+            ["ja-JP"] = "英語",
+            ["pt-BR"] = "Inglês",
         },
         ["ja-JP"] = new Dictionary<string, string>
         {
-            ["zh-CN"] = "ja-JP",
-            ["en-US"] = "ja-JP",
-            ["ja-JP"] = "ja-JP",
-            ["pt-BR"] = "ja-JP",
+            ["zh-CN"] = "日语",
+            ["en-US"] = "Japanese",
+            ["ja-JP"] = "日本語",
+            ["pt-BR"] = "Japonês",
         },
         ["pt-BR"] = new Dictionary<string, string>
         {
@@ -13459,7 +14275,7 @@ namespace MainAPP.Resources
 /// 多语言资源强类型访问。译文在 <see cref="Kanban.Localization.LocalizationCatalog"/>，
 /// 本类只保留当前文化和启动覆盖回调。
 /// WARNING: AUTO-GENERATED by ci/generate_localization.py. DO NOT EDIT MANUALLY.
-/// All 3090 Wpf keys come from MainAPP/Resources/Localization.csv.
+/// All 3294 Wpf keys come from MainAPP/Resources/Localization.csv.
 /// </summary>
 public static class Strings
 {
@@ -13494,16 +14310,215 @@ public static class Strings
     public static string Alarm_NameEn => S("Alarm_NameEn", "Alarm_NameEn");
     public static string Alarm_NameJa => S("Alarm_NameJa", "Alarm_NameJa");
     public static string Alarm_NamePt => S("Alarm_NamePt", "Alarm_NamePt");
+    public static string AssistantDiag_CauseConfirmed => S("AssistantDiag_CauseConfirmed", "AssistantDiag_CauseConfirmed");
+    public static string AssistantDiag_CauseSuspected => S("AssistantDiag_CauseSuspected", "AssistantDiag_CauseSuspected");
+    public static string AssistantMon_ActionQuestionTemplate => S("AssistantMon_ActionQuestionTemplate", "AssistantMon_ActionQuestionTemplate");
     public static string AssistantMon_AnalyzeAction => S("AssistantMon_AnalyzeAction", "AssistantMon_AnalyzeAction");
+    public static string AssistantMon_BannerFormat => S("AssistantMon_BannerFormat", "AssistantMon_BannerFormat");
+    public static string AssistantMon_BannerFormatNoExplanation => S("AssistantMon_BannerFormatNoExplanation", "AssistantMon_BannerFormatNoExplanation");
+    public static string AssistantMon_BaselineNoticeTitle => S("AssistantMon_BaselineNoticeTitle", "AssistantMon_BaselineNoticeTitle");
+    public static string AssistantMon_BaselineUnavailable => S("AssistantMon_BaselineUnavailable", "AssistantMon_BaselineUnavailable");
+    public static string AssistantMon_BaselineUnavailableShort => S("AssistantMon_BaselineUnavailableShort", "AssistantMon_BaselineUnavailableShort");
     public static string AssistantMon_EnableLabel => S("AssistantMon_EnableLabel", "AssistantMon_EnableLabel");
     public static string AssistantMon_EnableTooltip => S("AssistantMon_EnableTooltip", "AssistantMon_EnableTooltip");
+    public static string AssistantMon_EvidenceAlarmName => S("AssistantMon_EvidenceAlarmName", "AssistantMon_EvidenceAlarmName");
+    public static string AssistantMon_EvidenceBaselineSamples => S("AssistantMon_EvidenceBaselineSamples", "AssistantMon_EvidenceBaselineSamples");
+    public static string AssistantMon_EvidenceLastUpdate => S("AssistantMon_EvidenceLastUpdate", "AssistantMon_EvidenceLastUpdate");
+    public static string AssistantMon_EvidenceState => S("AssistantMon_EvidenceState", "AssistantMon_EvidenceState");
+    public static string AssistantMon_EvidenceTopAlarm => S("AssistantMon_EvidenceTopAlarm", "AssistantMon_EvidenceTopAlarm");
+    public static string AssistantMon_EvidenceWindow => S("AssistantMon_EvidenceWindow", "AssistantMon_EvidenceWindow");
+    public static string AssistantMon_EvidenceWorkOrder => S("AssistantMon_EvidenceWorkOrder", "AssistantMon_EvidenceWorkOrder");
+    public static string AssistantMon_ExplainSeparator => S("AssistantMon_ExplainSeparator", "AssistantMon_ExplainSeparator");
+    public static string AssistantMon_ExplainSystemPrompt => S("AssistantMon_ExplainSystemPrompt", "AssistantMon_ExplainSystemPrompt");
+    public static string AssistantMon_ExplainUserTemplate => S("AssistantMon_ExplainUserTemplate", "AssistantMon_ExplainUserTemplate");
+    public static string AssistantMon_FallbackAlarmFrequency => S("AssistantMon_FallbackAlarmFrequency", "AssistantMon_FallbackAlarmFrequency");
+    public static string AssistantMon_FallbackCommunicationLoss => S("AssistantMon_FallbackCommunicationLoss", "AssistantMon_FallbackCommunicationLoss");
+    public static string AssistantMon_FallbackCycleTimeIncrease => S("AssistantMon_FallbackCycleTimeIncrease", "AssistantMon_FallbackCycleTimeIncrease");
+    public static string AssistantMon_FallbackDataFrozen => S("AssistantMon_FallbackDataFrozen", "AssistantMon_FallbackDataFrozen");
+    public static string AssistantMon_FallbackLongDowntime => S("AssistantMon_FallbackLongDowntime", "AssistantMon_FallbackLongDowntime");
+    public static string AssistantMon_FallbackMicroStops => S("AssistantMon_FallbackMicroStops", "AssistantMon_FallbackMicroStops");
+    public static string AssistantMon_FallbackOeeDrop => S("AssistantMon_FallbackOeeDrop", "AssistantMon_FallbackOeeDrop");
+    public static string AssistantMon_FallbackProductionDrop => S("AssistantMon_FallbackProductionDrop", "AssistantMon_FallbackProductionDrop");
+    public static string AssistantMon_FallbackWorkOrderBehind => S("AssistantMon_FallbackWorkOrderBehind", "AssistantMon_FallbackWorkOrderBehind");
+    public static string AssistantMon_FallbackYieldDrop => S("AssistantMon_FallbackYieldDrop", "AssistantMon_FallbackYieldDrop");
     public static string AssistantMon_IgnoreAction => S("AssistantMon_IgnoreAction", "AssistantMon_IgnoreAction");
+    public static string AssistantMon_MetricActualProduction => S("AssistantMon_MetricActualProduction", "AssistantMon_MetricActualProduction");
+    public static string AssistantMon_MetricAlarmCount => S("AssistantMon_MetricAlarmCount", "AssistantMon_MetricAlarmCount");
+    public static string AssistantMon_MetricBaselineProduction => S("AssistantMon_MetricBaselineProduction", "AssistantMon_MetricBaselineProduction");
+    public static string AssistantMon_MetricCycleBaseline => S("AssistantMon_MetricCycleBaseline", "AssistantMon_MetricCycleBaseline");
+    public static string AssistantMon_MetricCycleCurrent => S("AssistantMon_MetricCycleCurrent", "AssistantMon_MetricCycleCurrent");
+    public static string AssistantMon_MetricDataAgeSeconds => S("AssistantMon_MetricDataAgeSeconds", "AssistantMon_MetricDataAgeSeconds");
+    public static string AssistantMon_MetricDowntimeMinutes => S("AssistantMon_MetricDowntimeMinutes", "AssistantMon_MetricDowntimeMinutes");
+    public static string AssistantMon_MetricMicroStopBaseline => S("AssistantMon_MetricMicroStopBaseline", "AssistantMon_MetricMicroStopBaseline");
+    public static string AssistantMon_MetricMicroStops => S("AssistantMon_MetricMicroStops", "AssistantMon_MetricMicroStops");
+    public static string AssistantMon_MetricOeeBaseline => S("AssistantMon_MetricOeeBaseline", "AssistantMon_MetricOeeBaseline");
+    public static string AssistantMon_MetricOeeCurrent => S("AssistantMon_MetricOeeCurrent", "AssistantMon_MetricOeeCurrent");
+    public static string AssistantMon_MetricOfflineSeconds => S("AssistantMon_MetricOfflineSeconds", "AssistantMon_MetricOfflineSeconds");
+    public static string AssistantMon_MetricWorkOrderActual => S("AssistantMon_MetricWorkOrderActual", "AssistantMon_MetricWorkOrderActual");
+    public static string AssistantMon_MetricWorkOrderPlanned => S("AssistantMon_MetricWorkOrderPlanned", "AssistantMon_MetricWorkOrderPlanned");
+    public static string AssistantMon_MetricYieldBaseline => S("AssistantMon_MetricYieldBaseline", "AssistantMon_MetricYieldBaseline");
+    public static string AssistantMon_MetricYieldCurrent => S("AssistantMon_MetricYieldCurrent", "AssistantMon_MetricYieldCurrent");
+    public static string AssistantMon_RuleAlarmFrequency => S("AssistantMon_RuleAlarmFrequency", "AssistantMon_RuleAlarmFrequency");
+    public static string AssistantMon_RuleCommunicationLoss => S("AssistantMon_RuleCommunicationLoss", "AssistantMon_RuleCommunicationLoss");
+    public static string AssistantMon_RuleCycleTimeIncrease => S("AssistantMon_RuleCycleTimeIncrease", "AssistantMon_RuleCycleTimeIncrease");
+    public static string AssistantMon_RuleDataFrozen => S("AssistantMon_RuleDataFrozen", "AssistantMon_RuleDataFrozen");
+    public static string AssistantMon_RuleLongDowntime => S("AssistantMon_RuleLongDowntime", "AssistantMon_RuleLongDowntime");
+    public static string AssistantMon_RuleMicroStops => S("AssistantMon_RuleMicroStops", "AssistantMon_RuleMicroStops");
+    public static string AssistantMon_RuleOeeDrop => S("AssistantMon_RuleOeeDrop", "AssistantMon_RuleOeeDrop");
+    public static string AssistantMon_RuleProductionDrop => S("AssistantMon_RuleProductionDrop", "AssistantMon_RuleProductionDrop");
+    public static string AssistantMon_RuleWorkOrderBehind => S("AssistantMon_RuleWorkOrderBehind", "AssistantMon_RuleWorkOrderBehind");
+    public static string AssistantMon_RuleYieldDrop => S("AssistantMon_RuleYieldDrop", "AssistantMon_RuleYieldDrop");
+    public static string AssistantMon_SeverityCritical => S("AssistantMon_SeverityCritical", "AssistantMon_SeverityCritical");
+    public static string AssistantMon_SeverityHigh => S("AssistantMon_SeverityHigh", "AssistantMon_SeverityHigh");
+    public static string AssistantMon_SeverityLow => S("AssistantMon_SeverityLow", "AssistantMon_SeverityLow");
+    public static string AssistantMon_SeverityMedium => S("AssistantMon_SeverityMedium", "AssistantMon_SeverityMedium");
+    public static string AssistantMon_StateAlarm => S("AssistantMon_StateAlarm", "AssistantMon_StateAlarm");
+    public static string AssistantMon_StateOffline => S("AssistantMon_StateOffline", "AssistantMon_StateOffline");
+    public static string AssistantMon_StatePaused => S("AssistantMon_StatePaused", "AssistantMon_StatePaused");
+    public static string AssistantMon_StateRunning => S("AssistantMon_StateRunning", "AssistantMon_StateRunning");
+    public static string AssistantMon_StateUnknown => S("AssistantMon_StateUnknown", "AssistantMon_StateUnknown");
+    public static string AssistantMon_SummaryAlarmFrequency => S("AssistantMon_SummaryAlarmFrequency", "AssistantMon_SummaryAlarmFrequency");
+    public static string AssistantMon_SummaryCommunicationLoss => S("AssistantMon_SummaryCommunicationLoss", "AssistantMon_SummaryCommunicationLoss");
+    public static string AssistantMon_SummaryCycleTimeIncrease => S("AssistantMon_SummaryCycleTimeIncrease", "AssistantMon_SummaryCycleTimeIncrease");
+    public static string AssistantMon_SummaryDataFrozen => S("AssistantMon_SummaryDataFrozen", "AssistantMon_SummaryDataFrozen");
+    public static string AssistantMon_SummaryLongDowntime => S("AssistantMon_SummaryLongDowntime", "AssistantMon_SummaryLongDowntime");
+    public static string AssistantMon_SummaryMicroStops => S("AssistantMon_SummaryMicroStops", "AssistantMon_SummaryMicroStops");
+    public static string AssistantMon_SummaryOeeDrop => S("AssistantMon_SummaryOeeDrop", "AssistantMon_SummaryOeeDrop");
+    public static string AssistantMon_SummaryProductionDrop => S("AssistantMon_SummaryProductionDrop", "AssistantMon_SummaryProductionDrop");
+    public static string AssistantMon_SummaryWorkOrderBehind => S("AssistantMon_SummaryWorkOrderBehind", "AssistantMon_SummaryWorkOrderBehind");
+    public static string AssistantMon_SummaryYieldDrop => S("AssistantMon_SummaryYieldDrop", "AssistantMon_SummaryYieldDrop");
+    public static string AssistantMon_TitleFormat => S("AssistantMon_TitleFormat", "AssistantMon_TitleFormat");
+    public static string AssistantMon_UnitMinutes => S("AssistantMon_UnitMinutes", "AssistantMon_UnitMinutes");
+    public static string AssistantMon_UnitPercent => S("AssistantMon_UnitPercent", "AssistantMon_UnitPercent");
+    public static string AssistantMon_UnitPercentagePoint => S("AssistantMon_UnitPercentagePoint", "AssistantMon_UnitPercentagePoint");
+    public static string AssistantMon_UnitPieces => S("AssistantMon_UnitPieces", "AssistantMon_UnitPieces");
+    public static string AssistantMon_UnitSeconds => S("AssistantMon_UnitSeconds", "AssistantMon_UnitSeconds");
+    public static string AssistantMon_UnitTimes => S("AssistantMon_UnitTimes", "AssistantMon_UnitTimes");
     public static string AssistantMon_ViewAction => S("AssistantMon_ViewAction", "AssistantMon_ViewAction");
+    public static string AssistantQ_AlarmFailed => S("AssistantQ_AlarmFailed", "AssistantQ_AlarmFailed");
+    public static string AssistantQ_AlarmFooter => S("AssistantQ_AlarmFooter", "AssistantQ_AlarmFooter");
+    public static string AssistantQ_AlarmMissing => S("AssistantQ_AlarmMissing", "AssistantQ_AlarmMissing");
+    public static string AssistantQ_AlarmNoTransitions => S("AssistantQ_AlarmNoTransitions", "AssistantQ_AlarmNoTransitions");
+    public static string AssistantQ_AlarmSummary => S("AssistantQ_AlarmSummary", "AssistantQ_AlarmSummary");
+    public static string AssistantQ_AlarmWorst => S("AssistantQ_AlarmWorst", "AssistantQ_AlarmWorst");
+    public static string AssistantQ_AnswerCheckDeviceMissing => S("AssistantQ_AnswerCheckDeviceMissing", "AssistantQ_AnswerCheckDeviceMissing");
+    public static string AssistantQ_AnswerCheckMetricMissing => S("AssistantQ_AnswerCheckMetricMissing", "AssistantQ_AnswerCheckMetricMissing");
+    public static string AssistantQ_ClockScopePrefix => S("AssistantQ_ClockScopePrefix", "AssistantQ_ClockScopePrefix");
+    public static string AssistantQ_DefaultShiftName => S("AssistantQ_DefaultShiftName", "AssistantQ_DefaultShiftName");
+    public static string AssistantQ_DeltaLess => S("AssistantQ_DeltaLess", "AssistantQ_DeltaLess");
+    public static string AssistantQ_DeltaMore => S("AssistantQ_DeltaMore", "AssistantQ_DeltaMore");
+    public static string AssistantQ_DeltaSame => S("AssistantQ_DeltaSame", "AssistantQ_DeltaSame");
+    public static string AssistantQ_DuplicateToolCall => S("AssistantQ_DuplicateToolCall", "AssistantQ_DuplicateToolCall");
+    public static string AssistantQ_ListSeparator => S("AssistantQ_ListSeparator", "AssistantQ_ListSeparator");
+    public static string AssistantQ_NoDevice => S("AssistantQ_NoDevice", "AssistantQ_NoDevice");
+    public static string AssistantQ_NoShiftSchedule => S("AssistantQ_NoShiftSchedule", "AssistantQ_NoShiftSchedule");
+    public static string AssistantQ_OutOfRetention => S("AssistantQ_OutOfRetention", "AssistantQ_OutOfRetention");
+    public static string AssistantQ_PieceLineNoOutput => S("AssistantQ_PieceLineNoOutput", "AssistantQ_PieceLineNoOutput");
+    public static string AssistantQ_PieceLineWithRate => S("AssistantQ_PieceLineWithRate", "AssistantQ_PieceLineWithRate");
+    public static string AssistantQ_PiecesFailed => S("AssistantQ_PiecesFailed", "AssistantQ_PiecesFailed");
+    public static string AssistantQ_PreviousShiftName => S("AssistantQ_PreviousShiftName", "AssistantQ_PreviousShiftName");
+    public static string AssistantQ_RankLowest => S("AssistantQ_RankLowest", "AssistantQ_RankLowest");
+    public static string AssistantQ_RankNoOutput => S("AssistantQ_RankNoOutput", "AssistantQ_RankNoOutput");
+    public static string AssistantQ_RequestTimeout => S("AssistantQ_RequestTimeout", "AssistantQ_RequestTimeout");
+    public static string AssistantQ_ShiftWindow => S("AssistantQ_ShiftWindow", "AssistantQ_ShiftWindow");
+    public static string AssistantQ_SqlLimitReached => S("AssistantQ_SqlLimitReached", "AssistantQ_SqlLimitReached");
+    public static string AssistantQ_TailShiftDiff => S("AssistantQ_TailShiftDiff", "AssistantQ_TailShiftDiff");
+    public static string AssistantQ_TailWindowDiff => S("AssistantQ_TailWindowDiff", "AssistantQ_TailWindowDiff");
+    public static string AssistantQ_TimeNotReached => S("AssistantQ_TimeNotReached", "AssistantQ_TimeNotReached");
+    public static string AssistantQ_WholePlant => S("AssistantQ_WholePlant", "AssistantQ_WholePlant");
+    public static string AssistantQ_WindowRange => S("AssistantQ_WindowRange", "AssistantQ_WindowRange");
+    public static string AssistantSr_BackfillTag => S("AssistantSr_BackfillTag", "AssistantSr_BackfillTag");
+    public static string AssistantSr_DailyReportTitle => S("AssistantSr_DailyReportTitle", "AssistantSr_DailyReportTitle");
+    public static string AssistantSr_DailySummaryRow => S("AssistantSr_DailySummaryRow", "AssistantSr_DailySummaryRow");
+    public static string AssistantSr_DeltaCount => S("AssistantSr_DeltaCount", "AssistantSr_DeltaCount");
+    public static string AssistantSr_DeltaMinutes => S("AssistantSr_DeltaMinutes", "AssistantSr_DeltaMinutes");
+    public static string AssistantSr_DeltaNew => S("AssistantSr_DeltaNew", "AssistantSr_DeltaNew");
+    public static string AssistantSr_DeltaNone => S("AssistantSr_DeltaNone", "AssistantSr_DeltaNone");
+    public static string AssistantSr_DeltaPercent => S("AssistantSr_DeltaPercent", "AssistantSr_DeltaPercent");
+    public static string AssistantSr_DeltaPoints => S("AssistantSr_DeltaPoints", "AssistantSr_DeltaPoints");
     public static string AssistantSr_EnableLabel => S("AssistantSr_EnableLabel", "AssistantSr_EnableLabel");
     public static string AssistantSr_EnableTooltip => S("AssistantSr_EnableTooltip", "AssistantSr_EnableTooltip");
+    public static string AssistantSr_ExportCsvHeader => S("AssistantSr_ExportCsvHeader", "AssistantSr_ExportCsvHeader");
+    public static string AssistantSr_ExportFilePrefix => S("AssistantSr_ExportFilePrefix", "AssistantSr_ExportFilePrefix");
+    public static string AssistantSr_ExportNoReports => S("AssistantSr_ExportNoReports", "AssistantSr_ExportNoReports");
+    public static string AssistantSr_ExportNotFound => S("AssistantSr_ExportNotFound", "AssistantSr_ExportNotFound");
+    public static string AssistantSr_ExportSaved => S("AssistantSr_ExportSaved", "AssistantSr_ExportSaved");
+    public static string AssistantSr_ExportTypeDaily => S("AssistantSr_ExportTypeDaily", "AssistantSr_ExportTypeDaily");
+    public static string AssistantSr_ExportTypeShift => S("AssistantSr_ExportTypeShift", "AssistantSr_ExportTypeShift");
+    public static string AssistantSr_ExportTypeWeekly => S("AssistantSr_ExportTypeWeekly", "AssistantSr_ExportTypeWeekly");
+    public static string AssistantSr_FocusAlarmUnresolved => S("AssistantSr_FocusAlarmUnresolved", "AssistantSr_FocusAlarmUnresolved");
+    public static string AssistantSr_FocusConsecutiveNg => S("AssistantSr_FocusConsecutiveNg", "AssistantSr_FocusConsecutiveNg");
+    public static string AssistantSr_FocusDowntime => S("AssistantSr_FocusDowntime", "AssistantSr_FocusDowntime");
+    public static string AssistantSr_FocusGeneral => S("AssistantSr_FocusGeneral", "AssistantSr_FocusGeneral");
+    public static string AssistantSr_FocusWorkOrderRemaining => S("AssistantSr_FocusWorkOrderRemaining", "AssistantSr_FocusWorkOrderRemaining");
+    public static string AssistantSr_GeneratedByLlm => S("AssistantSr_GeneratedByLlm", "AssistantSr_GeneratedByLlm");
+    public static string AssistantSr_GeneratedByRule => S("AssistantSr_GeneratedByRule", "AssistantSr_GeneratedByRule");
+    public static string AssistantSr_GeneratedLine => S("AssistantSr_GeneratedLine", "AssistantSr_GeneratedLine");
+    public static string AssistantSr_IssueAlarmCountHigh => S("AssistantSr_IssueAlarmCountHigh", "AssistantSr_IssueAlarmCountHigh");
+    public static string AssistantSr_IssueAlarmRepeated => S("AssistantSr_IssueAlarmRepeated", "AssistantSr_IssueAlarmRepeated");
+    public static string AssistantSr_IssueDowntimeHigh => S("AssistantSr_IssueDowntimeHigh", "AssistantSr_IssueDowntimeHigh");
+    public static string AssistantSr_IssueOeeDrop => S("AssistantSr_IssueOeeDrop", "AssistantSr_IssueOeeDrop");
+    public static string AssistantSr_IssueOutputDrop => S("AssistantSr_IssueOutputDrop", "AssistantSr_IssueOutputDrop");
+    public static string AssistantSr_IssueQualityDrop => S("AssistantSr_IssueQualityDrop", "AssistantSr_IssueQualityDrop");
+    public static string AssistantSr_IssueWorkOrderDelay => S("AssistantSr_IssueWorkOrderDelay", "AssistantSr_IssueWorkOrderDelay");
+    public static string AssistantSr_IssueWorkOrderOverdue => S("AssistantSr_IssueWorkOrderOverdue", "AssistantSr_IssueWorkOrderOverdue");
+    public static string AssistantSr_ItemBulleted => S("AssistantSr_ItemBulleted", "AssistantSr_ItemBulleted");
+    public static string AssistantSr_ItemNumbered => S("AssistantSr_ItemNumbered", "AssistantSr_ItemNumbered");
+    public static string AssistantSr_LlmListSeparator => S("AssistantSr_LlmListSeparator", "AssistantSr_LlmListSeparator");
+    public static string AssistantSr_LlmSystemPrompt => S("AssistantSr_LlmSystemPrompt", "AssistantSr_LlmSystemPrompt");
+    public static string AssistantSr_LlmUserTemplate => S("AssistantSr_LlmUserTemplate", "AssistantSr_LlmUserTemplate");
+    public static string AssistantSr_MetricAlarmCount => S("AssistantSr_MetricAlarmCount", "AssistantSr_MetricAlarmCount");
+    public static string AssistantSr_MetricDowntime => S("AssistantSr_MetricDowntime", "AssistantSr_MetricDowntime");
+    public static string AssistantSr_MetricHeaderLine => S("AssistantSr_MetricHeaderLine", "AssistantSr_MetricHeaderLine");
+    public static string AssistantSr_MetricNgCount => S("AssistantSr_MetricNgCount", "AssistantSr_MetricNgCount");
+    public static string AssistantSr_MetricOee => S("AssistantSr_MetricOee", "AssistantSr_MetricOee");
+    public static string AssistantSr_MetricOkCount => S("AssistantSr_MetricOkCount", "AssistantSr_MetricOkCount");
+    public static string AssistantSr_MetricOutput => S("AssistantSr_MetricOutput", "AssistantSr_MetricOutput");
+    public static string AssistantSr_MetricPassRate => S("AssistantSr_MetricPassRate", "AssistantSr_MetricPassRate");
+    public static string AssistantSr_NoDataNotice => S("AssistantSr_NoDataNotice", "AssistantSr_NoDataNotice");
+    public static string AssistantSr_PeriodLine => S("AssistantSr_PeriodLine", "AssistantSr_PeriodLine");
+    public static string AssistantSr_ProductionTimeLine => S("AssistantSr_ProductionTimeLine", "AssistantSr_ProductionTimeLine");
+    public static string AssistantSr_QueryNoReport => S("AssistantSr_QueryNoReport", "AssistantSr_QueryNoReport");
+    public static string AssistantSr_QueryNotFound => S("AssistantSr_QueryNotFound", "AssistantSr_QueryNotFound");
+    public static string AssistantSr_ReportTypeDaily => S("AssistantSr_ReportTypeDaily", "AssistantSr_ReportTypeDaily");
+    public static string AssistantSr_ReportTypeShift => S("AssistantSr_ReportTypeShift", "AssistantSr_ReportTypeShift");
+    public static string AssistantSr_ReportTypeWeekly => S("AssistantSr_ReportTypeWeekly", "AssistantSr_ReportTypeWeekly");
+    public static string AssistantSr_SectionDailySummary => S("AssistantSr_SectionDailySummary", "AssistantSr_SectionDailySummary");
+    public static string AssistantSr_SectionFocus => S("AssistantSr_SectionFocus", "AssistantSr_SectionFocus");
+    public static string AssistantSr_SectionIssues => S("AssistantSr_SectionIssues", "AssistantSr_SectionIssues");
+    public static string AssistantSr_SectionNoFocus => S("AssistantSr_SectionNoFocus", "AssistantSr_SectionNoFocus");
+    public static string AssistantSr_SectionNoIssues => S("AssistantSr_SectionNoIssues", "AssistantSr_SectionNoIssues");
+    public static string AssistantSr_SectionShiftSummary => S("AssistantSr_SectionShiftSummary", "AssistantSr_SectionShiftSummary");
+    public static string AssistantSr_ShiftReportTitle => S("AssistantSr_ShiftReportTitle", "AssistantSr_ShiftReportTitle");
+    public static string AssistantSr_ShiftSummaryRow => S("AssistantSr_ShiftSummaryRow", "AssistantSr_ShiftSummaryRow");
+    public static string AssistantSr_TableSeparator => S("AssistantSr_TableSeparator", "AssistantSr_TableSeparator");
+    public static string AssistantSr_UiColumnChange => S("AssistantSr_UiColumnChange", "AssistantSr_UiColumnChange");
+    public static string AssistantSr_UiColumnCurrent => S("AssistantSr_UiColumnCurrent", "AssistantSr_UiColumnCurrent");
+    public static string AssistantSr_UiColumnGenerated => S("AssistantSr_UiColumnGenerated", "AssistantSr_UiColumnGenerated");
+    public static string AssistantSr_UiColumnMetric => S("AssistantSr_UiColumnMetric", "AssistantSr_UiColumnMetric");
+    public static string AssistantSr_UiColumnPeriod => S("AssistantSr_UiColumnPeriod", "AssistantSr_UiColumnPeriod");
+    public static string AssistantSr_UiColumnPrevious => S("AssistantSr_UiColumnPrevious", "AssistantSr_UiColumnPrevious");
+    public static string AssistantSr_UiColumnShift => S("AssistantSr_UiColumnShift", "AssistantSr_UiColumnShift");
+    public static string AssistantSr_UiColumnSource => S("AssistantSr_UiColumnSource", "AssistantSr_UiColumnSource");
+    public static string AssistantSr_UiColumnTitle => S("AssistantSr_UiColumnTitle", "AssistantSr_UiColumnTitle");
+    public static string AssistantSr_UiEmptyContent => S("AssistantSr_UiEmptyContent", "AssistantSr_UiEmptyContent");
+    public static string AssistantSr_UiExportCsv => S("AssistantSr_UiExportCsv", "AssistantSr_UiExportCsv");
+    public static string AssistantSr_UiExportDone => S("AssistantSr_UiExportDone", "AssistantSr_UiExportDone");
+    public static string AssistantSr_UiExportFailed => S("AssistantSr_UiExportFailed", "AssistantSr_UiExportFailed");
+    public static string AssistantSr_UiExportMd => S("AssistantSr_UiExportMd", "AssistantSr_UiExportMd");
+    public static string AssistantSr_UiExportTxt => S("AssistantSr_UiExportTxt", "AssistantSr_UiExportTxt");
+    public static string AssistantSr_UiHistory => S("AssistantSr_UiHistory", "AssistantSr_UiHistory");
+    public static string AssistantSr_UiNoReports => S("AssistantSr_UiNoReports", "AssistantSr_UiNoReports");
+    public static string AssistantSr_UiRefresh => S("AssistantSr_UiRefresh", "AssistantSr_UiRefresh");
+    public static string AssistantSr_UiSubtitle => S("AssistantSr_UiSubtitle", "AssistantSr_UiSubtitle");
     public static string AssistantSr_UiTypeDaily => S("AssistantSr_UiTypeDaily", "AssistantSr_UiTypeDaily");
     public static string AssistantSr_UiTypeShift => S("AssistantSr_UiTypeShift", "AssistantSr_UiTypeShift");
     public static string AssistantSr_UiTypeWeekly => S("AssistantSr_UiTypeWeekly", "AssistantSr_UiTypeWeekly");
+    public static string AssistantSr_ValueCount => S("AssistantSr_ValueCount", "AssistantSr_ValueCount");
+    public static string AssistantSr_ValueMinutes => S("AssistantSr_ValueMinutes", "AssistantSr_ValueMinutes");
+    public static string AssistantSr_ValuePercent => S("AssistantSr_ValuePercent", "AssistantSr_ValuePercent");
+    public static string AssistantSr_ValuePieces => S("AssistantSr_ValuePieces", "AssistantSr_ValuePieces");
+    public static string AssistantSr_WeeklyReportTitle => S("AssistantSr_WeeklyReportTitle", "AssistantSr_WeeklyReportTitle");
     public static string AssistantToolTitle_add_maintenance_note => S("AssistantToolTitle_add_maintenance_note", "AssistantToolTitle_add_maintenance_note");
     public static string AssistantToolTitle_analyze_capacity_loss => S("AssistantToolTitle_analyze_capacity_loss", "AssistantToolTitle_analyze_capacity_loss");
     public static string AssistantToolTitle_analyze_cpk => S("AssistantToolTitle_analyze_cpk", "AssistantToolTitle_analyze_cpk");
@@ -13836,6 +14851,7 @@ public static class Strings
     public static string Audit_Detail_RoleMustChangePwd => S("Audit_Detail_RoleMustChangePwd", "Audit_Detail_RoleMustChangePwd");
     public static string Audit_Detail_SnQuery => S("Audit_Detail_SnQuery", "Audit_Detail_SnQuery");
     public static string Audit_Detail_WoAdd => S("Audit_Detail_WoAdd", "Audit_Detail_WoAdd");
+    public static string Audit_SettingsDetail => S("Audit_SettingsDetail", "Audit_SettingsDetail");
     public static string Common_ClauseSeparator => S("Common_ClauseSeparator", "Common_ClauseSeparator");
     public static string Common_ColonSeparator => S("Common_ColonSeparator", "Common_ColonSeparator");
     public static string Common_CommaSeparator => S("Common_CommaSeparator", "Common_CommaSeparator");
@@ -14167,6 +15183,9 @@ public static class Strings
     public static string Hq_Tip_WindowQuality => S("Hq_Tip_WindowQuality", "Hq_Tip_WindowQuality");
     public static string Hq_Tip_WindowRecovered => S("Hq_Tip_WindowRecovered", "Hq_Tip_WindowRecovered");
     public static string Hq_Tip_WindowTriggered => S("Hq_Tip_WindowTriggered", "Hq_Tip_WindowTriggered");
+    public static string Language_Chinese => S("Language_Chinese", "Language_Chinese");
+    public static string Language_English => S("Language_English", "Language_English");
+    public static string Language_Japanese => S("Language_Japanese", "Language_Japanese");
     public static string Language_Portuguese => S("Language_Portuguese", "Language_Portuguese");
     public static string Lbl_Abort => S("Lbl_Abort", "Lbl_Abort");
     public static string Lbl_Aborted => S("Lbl_Aborted", "Lbl_Aborted");
@@ -16526,6 +17545,7 @@ public static class Strings
     public static string Web_Tab_Oee => S("Web_Tab_Oee", "Web_Tab_Oee");
     public static string Web_Tab_Production => S("Web_Tab_Production", "Web_Tab_Production");
     public static string Web_Tab_Status => S("Web_Tab_Status", "Web_Tab_Status");
+    public static string Web_Unit_HourShort => S("Web_Unit_HourShort", "Web_Unit_HourShort");
     public static string Web_Unit_PerHour => S("Web_Unit_PerHour", "Web_Unit_PerHour");
     public static string Web_Val_DynAddr => S("Web_Val_DynAddr", "Web_Val_DynAddr");
     public static string Web_Val_No => S("Web_Val_No", "Web_Val_No");
