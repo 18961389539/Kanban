@@ -7,6 +7,7 @@ namespace MainAPP.ViewModels;
 
 /// <summary>
 /// 主页上班次对比：读取采集服务的内存上班次缓存，无缓存时按 60 秒退避在后台查询历史库回填。
+/// 回填成功的结果会按 deviceId|班次名 缓存复用，避免节流窗口内每 tick 回落为 0/—。
 /// 结果通过回调推送给 HomeViewModel（同步缓存路径 + 异步回填路径均已封送回 UI 线程）。
 /// </summary>
 public sealed class LastShiftComparisonProvider : IDisposable
@@ -19,6 +20,15 @@ public sealed class LastShiftComparisonProvider : IDisposable
     private readonly AppSettings _appSettings;
 
     private readonly Dictionary<string, DateTime> _fallbackAttemptAtByKey = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// 回填成功的上班次快照缓存（Key = deviceId|班次名）。
+    /// 内存缓存（ShiftContext）为空时（如程序重启后），历史库回填的结果写回此处并在后续每个 UI tick 直接复用，
+    /// 避免因 60 秒退避节流而回落为 0/— 造成闪烁。
+    /// 仅缓存查询到数据的非空结果；空结果不缓存，继续按 60 秒节奏重试以便补上迟到数据。
+    /// </summary>
+    private readonly Dictionary<string, LastShiftSnapshot> _fallbackResultByKey = new(StringComparer.OrdinalIgnoreCase);
+
     private CancellationTokenSource? _cts;
 
     public LastShiftComparisonProvider(
@@ -58,6 +68,14 @@ public sealed class LastShiftComparisonProvider : IDisposable
         var now = DateTime.Now;
         var currentShift = ShiftConfigResolver.ResolveCurrentShift(_appSettings.GetShiftsSnapshot(), now).Shift; // P0-1 修复 2026-09-02：后台线程禁止直接枚举 Shifts
         var fallbackKey = BuildFallbackKey(deviceId, currentShift?.Name);
+
+        // 命中回填缓存：直接复用上次结果，避免每 tick 被 60 秒节流回落为 0/—（重启后上班次闪烁的根因）
+        if (_fallbackResultByKey.TryGetValue(fallbackKey, out var cached))
+        {
+            onResult(cached);
+            return;
+        }
+
         if (_fallbackAttemptAtByKey.TryGetValue(fallbackKey, out var lastAttempt)
             && now - lastAttempt < FallbackRetryInterval)
         {
@@ -88,9 +106,17 @@ public sealed class LastShiftComparisonProvider : IDisposable
             UiDispatcher.Dispatch(() =>
             {
                 if (token.IsCancellationRequested) return;
-                onResult(lastOther != null
-                    ? new LastShiftSnapshot(lastOther.ShiftName, lastOther.OkProduction, lastOther.NgProduction)
-                    : new LastShiftSnapshot("", 0, 0));
+                if (lastOther != null)
+                {
+                    // 写回回填缓存：后续 tick 直接复用，不再因节流回落为 0
+                    var snapshot = new LastShiftSnapshot(lastOther.ShiftName, lastOther.OkProduction, lastOther.NgProduction);
+                    _fallbackResultByKey[fallbackKey] = snapshot;
+                    onResult(snapshot);
+                }
+                else
+                {
+                    onResult(new LastShiftSnapshot("", 0, 0));
+                }
             });
         }, token).Forget();
     }
